@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Common depth comparisons beyond rank nine},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Larger finite ranks}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Common depth comparisons\\[3pt]beyond rank nine}
+
+\par\medskip\noindent
+The rule for deleting a run endpoint in [2] fails at rank ten. Reassigning the amounts on deletion edges gives common comparisons at ranks 10 through 14. The certificate works for every nonnegative superadditive function on the sign cube. We verify it twice using different path counts and different bases of functions.
+
+\head{1}{The finite theorem}
+For $1\le i\le m$ take the families
+\[
+ \HH_i=\{A\in\tbinom{[2m]}m:|A\cap[2i-1]|\ge i\}.
+\]
+Given $\G\subseteq\binom{[2m]}m$, let $\Gamma_{kl}\G$ contain all $(m-k+l)$-sets $B$ with $|A\setminus B|\le k$ for some $A\in\G$. This is the upper $l$-shadow of the lower $k$-shadow.
+
+\subhead{Theorem.}
+If $1\le m\le14$ and $\G$ is intersecting, there is a single vector of nonnegative weights satisfying
+\[
+ \sum_i\lambda_i=\frac{2|\G|}{\binom{2m}m},\qquad
+ |\Gamma_{kl}\G|\ge\sum_i\lambda_i|\Gamma_{kl}\HH_i|
+                  \quad(0\le k,l\le m).                             \tag{1}
+\]
+At each rank the weights can be taken to be linear in the sign function defined after shifting. Their sum is at most one by complementation.
+
+\subhead{Certificates.}
+Ranks up to 9 follow from [1,2]. The table lists the additional ranks. Each ordered pair with $0<k+l<m$ requires one identity. The fourth column counts the strictly positive coefficients of disjoint-union inequalities, including those encoded by reflection.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$& Deletion edges & Depth pairs & Terms & Monomial tests\\\midrule
+10&4,096&54&482,724&55,242\\
+11&8,960&65&1,531,530&133,055\\
+12&19,456&77&4,789,037&315,315\\
+13&41,984&90&14,815,494&737,190\\
+14&90,112&104&45,470,336&1,703,832\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each monomial test checks all contributions to one coefficient identity. Many positive summands occur in a single identity. The verification uses exact integers throughout.
+
+\subhead{Scope.}
+The theorem allows an arbitrary deficit from maximum size. It does not imply that a common linear map works at every rank. The reduction to sign functions and the subsequent choice of weights are separate steps.
+
+\page{2}{A linear map on the sign cube}
+Let $N_{kl}(S)$ count walks of $2m$ steps $\pm1$ from $2k$ to $2l$ for which the height at $2i-1$ is positive precisely when $i\in S$. Write
+\[
+ H_{kl}(f)=\sum_{S\subseteq[m]}N_{kl}(S)f(S),\quad
+ N=\binom{2m}m,\quad x_i(S)=\ind_{\{i\in S\}} .
+\]
+We use the reduction in [1, Sections 2--3]. For every intersecting $\G$ there is a nonnegative function $f$ with $f(\varnothing)=0$ such that
+\[
+ \begin{split}
+ H_{00}(f)=|\G|,\qquad H_{kl}(f)\le|\Gamma_{kl}\G|,\qquad
+ H_{kl}(x_i)=|\Gamma_{kl}\HH_i|,\\
+ \Delta_{A,B}f=f(A\cup B)-f(A)-f(B)\ge0
+       \quad(\varnothing\ne A,B,\ A\cap B=\varnothing).
+ \end{split}                                                       \tag{2}
+\]
+In particular $f$ is increasing. After shifting, $f(S)$ is the proportion of accepted base walks with the specified signs. The coupling in [1] is needed to pass from the family to (2).
+
+\subhead{The map.}
+The files contain a positive integer $D$ and nonnegative integer amounts $q(S,i)$ sent from $S$ to $S\setminus\{i\}$. Set
+\[
+ \lambda_i(f)=D^{-1}\sum_{S\ni i}q(S,i)
+                   \big(f(S)-f(S\setminus\{i\})\big).
+\]
+Their sum is $2H_{00}(f)/N$, since at every nonempty $S$ the recorded outgoing amount minus the incoming amount is $2DN_{00}(S)/N$. For $k+l\ge m$ every sign is positive, so (1) follows from $f([m])\ge 2H_{00}(f)/N$, obtained by pairing complementary sign patterns in (2). The base case $(0,0)$ is equality.
+
+\subhead{Remaining tests.}
+Set $F=[k]\cup\{m-l+1,\ldots,m\}$. Consider unordered disjoint nonempty pairs $A,B$ such that $A$ or $B$ misses $F$, or $A\cup B$ contains $F$. For each $0<k+l<m$ the following identity on all functions vanishing at the empty set is verified with strictly positive integers $z_{A,B}$:
+\[
+ D\left(H_{kl}(f)-\sum_i H_{kl}(x_i)\lambda_i(f)\right)
+                      =\sum_{A,B}z_{A,B}\Delta_{A,B}f.              \tag{3}
+\]
+This proves (1). For (2), equality in (3) is equivalent to
+\[
+ f(S)=f(S\cap F)+\sum_{i\in S\setminus F}f(\{i\}),\qquad
+ f(T)+f(F\setminus T)=f(F)\quad(T\subseteq F).
+\]
+Indeed, split off free singletons and then consider every complementary split of $F$. Conversely these conditions annihilate all indicated increments. This describes equality at the sign-function step.
+
+\page{3}{Two independent verifications}
+The files store the deletion edges and one record for each $k\ge l$. A record lists a common positive integer $b$ and sparse replacements of $b$ on specific eligible pairs. Reflection $i\mapsto m+1-i$ supplies the other order of depths. The deletion amounts are invariant under reflection. For rank 14 the first JSON line gives the rank, denominator and edges. Each subsequent line contains one depth record, so both checkers can process the data incrementally.
+
+\subhead{Point indicators.}
+The first checker counts the walks by elapsed time, number of up-steps and sign mask. It expands the table for each ordered pair, including reversed pairs, enumerates all eligible splits and verifies (3) on every nonempty point indicator. It also tests positivity, the divergence condition and the absence of duplicate or missing terms.
+
+\subhead{Monomials.}
+The second checker uses $M_T(S)=\ind_{\{T\subseteq S\}}$ for every nonempty $T$. They are a basis by triangularity. Put
+\[
+ Z_{kl}(T)=\sum_{S\supseteq T}N_{kl}(S),\qquad
+ Q_i(T)=\sum_{S\supseteq T}q(S,i)\quad(i\in T).
+\]
+Then it suffices to check the base condition
+$N\sum_{i\in T}Q_i(T)=2DZ_{00}(T)$, and
+\[
+ DZ_{kl}(T)-\sum_{i\in T} Z_{kl}(\{i\}) Q_i(T)
+             =b C_F(T)+\sum_{A,B}(z_{A,B}-b)\Delta_{A,B} M_T.    \tag{4}
+\]
+The second sum needs only the replacements. It is evaluated by summing the changes on all supersets of $T$.
+
+\subhead{Counting the common terms.}
+Let $t=|T|$, $a=|F\cap T|$, $r=|F\setminus T|$, $p=2^{t-1}-1$. The count of eligible pairs with $\Delta_{A,B}M_T=1$ is
+\[
+ C_F(T)=3^{m-t-r}\left[p2^r+(2^{t-a}-1-\ind_{\{a=0\}})(2^r-1)
+                         -\ind_{\{a=0\}}p\right].                 \tag{5}
+\]
+Indeed, $T$ must be covered and split between the two parts. Outside $T\cup F$ there are three choices at each position. Covering all of $F$ gives $p2^r$ unordered choices inside $T\cup F$. Otherwise orient the pair so the first part misses $F$. There are $2^{t-a}-1-\ind_{\{a=0\}}$ ways to choose its nonempty portion of $T$ while leaving a nonempty portion for the second part. For the remaining forced positions use the second part or omit them, with at least one omission. This counts both orientations if neither part meets $F$, explaining the last subtraction.
+
+Both programs check the total amount on edges deleting any one coordinate equals $D$. They read the same certificate data, but the second imports no code from the first.
+
+\page{4}{Counting the walks and finding the certificates}
+The monomial checker obtains $N_{kl}(S)$ by a separate reflection count. Write
+\[
+ B(a,j)=\binom{2a}{a-j}-\binom{2a}{a-j-1}
+       =\frac{2j+1}{a+j+1}\binom{2a}{a-j}
+\]
+for $a\ge j$, and set $B(a,j)=0$ if $a<j$. These count nonnegative walks from height $2j$ to zero in $2a$ steps by reflection at $-1$.
+
+If all signs are positive, count all nonnegative walks from $2k$ to $2l$, giving
+\[
+ N_{kl}([m])=\binom{2m}{m-k+l}-\binom{2m}{m-k-l-1}.
+\]
+Otherwise let $u,v$ be the lengths of the initial and terminal positive runs, possibly zero. A change of sign forces the intervening even height to be zero. The initial and final pieces give $B(u,k)B(v,l)$. Multiply by $B(a,0)$ for each run of length $a$ in the remaining word, reflecting negative runs. This gives all walks once, including those with additional zeros inside runs. An impossible binomial coefficient is understood to be zero.
+
+\subhead{How the tables were found.}
+We search for a nonnegative deletion flow with prescribed divergence. Given a proposed flow and depths, testing (3) is membership in a cone generated by the disjoint-union differences. A separating functional gives another constraint on the flow. At higher ranks, one can adjust the probabilities of deletion paths by minimizing relative entropy subject to the current constraints. The partition functions are evaluated on the subset lattice. This search is only a means to obtain the integer tables.
+
+For each rank the denominator is $2N\cdot10^{20}$. Round the flow in decreasing order of set size, correcting the total outflow at each vertex. Symmetrize by adding its reflection. For each depth, round the coefficients and correct residuals by splitting off unforced singletons, followed by complementary splits of the forced set. With only one free mark, the split coefficients can also be assigned directly, as explained by the nonnegative terms in Section 2 of \emph{Which depths work for every deletion flow?} Each checker tests those depths by its usual method.
+
+\subhead{Reproduction.}
+In the \texttt{checks} directory use Python 3.10 or newer, with assertions enabled. The following commands need only its standard library.
+\begin{verbatim}
+python -B check_extended.py 10 11 12 13 14
+python -B check_moments.py 10 11 12 13 14
+\end{verbatim}
+\subhead{Companion drafts.}
+[1] \emph{Linear choice of block weights for mixed neighbourhoods}, file \texttt{linear-certificates.pdf}.
+[2] \emph{Limits of linear block weights for intersecting families}, file \texttt{linear-limits.pdf}. These are research drafts without external peer review.
+\end{document}

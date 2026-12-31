@@ -1,0 +1,412 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Adding two signs in a common comparison}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Adding two signs}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Adding two signs in a\\[3pt]common comparison}
+\par\medskip\noindent
+An increasing intersecting rule in which every accepted set meets
+the first two positions has three relevant sections. The density difference
+from a baseline rule decides whether position 2 alone works. When that test fails, weights for a section on two fewer
+signs transfer to the full rule. The section need not be intersecting.
+
+\head{1}{The extension theorem}
+A size-\(m\) bridge is a uniform walk of \(2m\) unit steps between
+zeros. Its sign word has bits \(x_s=\ind_{\{Z_{2s-1}>0\}}\),
+\(1\le s\le m\). For \(0\le i,h\le m\) set
+\[
+ R_i=\min\{r\ge i:Z_{2r}=0\},\qquad
+ V_h=\max\{v\le m-h:Z_{2v}=0\}.
+\]
+The cut forces the bits on \([R_i]\cup[V_h+1,m]\) to 1.
+Let \(A_s(i,h)\) be the event that \(s\) is forced.
+Write \(G_{i,h}(f)\) for the resulting mean,
+\(\gamma=G_{0,0}(f)\) and \(\Delta_{i,h}(f)=G_{i,h}(f)-\gamma\).
+A comparison is a choice of nonnegative \(u_s\) with
+\begin{equation}\label{target}
+ \sum_s u_s=\gamma,\qquad
+ \Delta_{i,h}(f)\ge\sum_s u_s\Prb(A_s(i,h))
+                    \quad\text{for all cuts}.
+\end{equation}
+Assume \(m=n+2\), \(n\ge1\), and \(f\) increasing and intersecting.
+For a tail \(X\subseteq[n]\) write
+\[
+ f(00,X)=0,\quad f(10,X)=b(X),\quad f(01,X)=c(X),\quad
+ f(11,X)=a(X),\quad c([n])=1 .
+\]
+Thus the latest first positive of an accepted word is 2.
+Use \(\nu\) for the size-\(n\) bridge law, \(\alpha=\nu a\),
+\(N_j=\binom{2j}j\), \(\beta=N_n/N_m\), and
+\[
+  F=x_2 a(X),\qquad \gamma_0=\EE_m F,\qquad
+  \eta=\frac{\gamma-\gamma_0}{\beta},\qquad
+  C_s=\Prb_m(R_2<s+2).
+\]
+Here \(X\) in \(F\) consists of the final \(n\) signs of the
+full bridge. They do not in general form a fresh bridge.
+\newpage
+\begin{thm}\label{extension}
+Position 2 alone works in \eqref{target} if and only if
+\(\eta\le0\). If \(\eta>0\), take a probability vector \(w\) on
+\([n]\). On size-\(n\) bridges put \(Q_{j,h}=\sum_s w_s\Prb_n(A_s(j,h))\).
+Suppose
+\begin{align}
+ 3\Delta_{j,h}(a)&\ge\eta Q_{j,h}
+                                 &&(0\le j,h\le n),\label{all}\\
+ 2\Delta_{0,h}(a)+\Delta_{0,h}(b)
+  +\min\{\Delta_{0,h}(b),\Delta_{0,h}(c)\}
+   &\ge 2\eta Q_{0,h}             &&(0\le h\le n).\label{pure}
+\end{align}
+Then \eqref{target} holds with
+\begin{equation}\label{weights}
+  u_{s+2}=\frac{2\beta\eta\,w_s}{C_s},\qquad
+  u_2=\gamma-\sum_{s=1}^n u_{s+2},\qquad u_1=0
+\end{equation}
+with all weights automatically nonnegative.
+\end{thm}
+
+\subhead{Two immediate uses.}
+When \(0<\eta\le\alpha\), any solution of \eqref{target} for
+the section \(a\) transfers after normalizing its weights to sum
+to 1. When \(a=b=c\) and the section has a solution,
+the transfer always works by the bound below.
+
+\subhead{The effective size of the correction.}
+Write \(\bar X=[n]\setminus X\), \(z(X)=a(X)(1-a(\bar X))\),
+\(\tau=\nu z\) and \(\kappa=N_{n+1}/(2N_n)=2-1/(n+1)\). Then
+\begin{equation}\label{eta}
+      \eta\le\kappa\tau\le\kappa\min\{\alpha,1-\alpha\}.
+\end{equation}
+Indeed the two mixed prefixes \(10,01\) force a zero at time 2
+but need not force one at time 4. Each has probability
+\(\beta\kappa\), by reflection after time 2.
+For their tail laws \(\mu_-,\mu_+\), respectively, we have
+\[
+ \eta=\kappa\big(\mu_- b-\mu_+(a-c)\big)
+     =\kappa\,\EE_{\mu_-}\big[b(X)-(a-c)(\bar X)\big].
+\]
+If \(b(X)=1\), intersection implies \(c(\bar X)=0\), and
+\(a(X)=1\). Thus the integrand is bounded by \(z(X)\).
+This increasing function has \(\mu_-\)-mean at most \(\nu z\).
+Indeed the height at time 4 under \(\mu_-\) is nonpositive.
+A bridge starting two steps higher requires one extra down-step.
+Take the required numbers of down-steps first in a common random
+ordering of locations, so the walks stay ordered.
+The last inequality follows by reflection.
+\newpage
+\head{2}{Two probabilities from one coupling}
+The cut \((2,0)\) activates position 2 and gives
+\(G_{2,0}(f)=2\gamma_0=2\gamma-2\beta\eta\).
+Indeed reflecting the excursion at 2 to positive gives the law
+conditioned on \(x_2=1\). Its tail is the tail after the cut.
+This proves necessity of \(\eta\le0\) for the single position.
+The height at time 4 given \(x_2=1\) is nonnegative, so the
+ordering on the previous page gives \(\gamma_0\ge\alpha/2\).
+
+\subhead{Nonnegativity.}
+Suppose \(\eta>0\). Split the prefix \(10\) according as the
+height at time 4 is \(0\) or \(-2\). Their probabilities are
+\(\beta\) and \((\kappa-1)\beta\). In the second case the next
+height is at most \(-1\), so the remaining signs are dominated by
+a fresh bridge conditioned on its first bit being 0. Since forcing
+the first excursion gives the law conditioned on its bit being 1,
+we have \(\nu(a\mid x_1=0)=\alpha-\Delta_{1,0}(a)\). Thus
+\[
+ \eta\le\kappa\mu_- b\le\alpha+(\kappa-1)\nu(a\mid x_1=0)
+       \le 2\alpha-\Delta_{1,0}(a)\le 2\alpha-\eta w_1/3
+\]
+by \eqref{all}. Here \(C_1=6\beta\) and \(C_s\ge C_2
+=6\beta+8N_{n-1}/N_m\ge8\beta\) for \(s\ge2\), since
+\(N_3-N_2N_1=8\) prefixes through position 3 return there without
+returning at 2. Therefore the mass shifted in \eqref{weights} is
+at most \(\eta(3+w_1)/12\le\alpha/2\le\gamma\).
+
+\begin{lem}\label{couple}
+For \(0\le h\le n\), write \(V=V_h\) in the full bridge and use
+primes on the smaller one. For every \(s\in[n]\) one has
+\begin{align}
+ \Prb_m(R_i<s+2,\ V\ge s+2)
+    &\ge C_s\Prb_n(R'_{i-2}<s,\ V'\ge s) &&(2\le i\le m),
+                                                   \label{idle}\\
+ \Prb_m(2\le V<s+2)
+    &\le C_s\Prb_n(V'<s).                          \label{right}
+\end{align}
+\end{lem}
+\begin{proof}
+Condition on \(R_2=r<s+2\). Reverse the remaining bridge from
+the common right endpoint. Couple its absolute heights with those of
+the reversed size-\(n\) bridge on the positions they share.
+The shorter bridge has smaller or equal absolute heights throughout.
+Indeed at absolute height \(k>0\) with \(d\) steps remaining,
+the probability of moving towards zero is \((d+k)/(2d)\).
+At equal heights use the same uniform number. At unequal heights
+parity preserves the order, and at zero the next height is 1.
+Consequently every zero of the longer bridge on the common segment
+is also a zero of the shorter one.
+
+If \(i\le r\), then \(R_i=r\). Otherwise a zero of the longer
+bridge on \([i,s+1]\) in full indices is inherited by the shorter
+one. Similarly any zero on \([s+2,m-h]\) is inherited.
+This proves \eqref{idle} after summing over \(r\).
+Finally, \(2\le V<s+2\) entails \(R_2<s+2\).
+The case \(i=2\) of \eqref{idle} bounds the complementary
+contribution with \(V\ge s+2\), proving \eqref{right}.
+\end{proof}
+
+\subhead{When the right cut is very long.}
+If \(h>n\), it forces all positions from 2 onwards. The condition
+\(c([n])=1\) gives certain acceptance.
+Thus \eqref{target} follows from \(2\gamma\le1\) by intersection.
+Below assume \(h\le n\), abbreviating \(A_s=A_s(i,h)\).
+\newpage
+\head{3}{Verification of the cuts}
+Put \(\eta_+=\max\{\eta,0\}\). For \(\eta\le0\) take
+\(u_2=\gamma\) and other weights zero.
+Abbreviate \(\Delta_{0,h}(d)\) on the smaller bridge by \(D(d)\).
+For \(\eta>0\), multiply \eqref{all} by \(2\beta\) and
+\eqref{pure} by \(\beta\), then apply Lemma~\ref{couple}. We obtain
+\begin{align}
+ 6\beta\Delta_{i-2,h}(a)
+ &\ge 2\beta\eta_+-\sum_s u_{s+2}\Prb_m(A_{s+2}^c)
+                                          &&(i\ge2), \label{big}\\
+ \beta\big(2D(a)+D(b)+D(d)\big)
+ &\ge \sum_s u_{s+2}\Prb_m(2\le V<s+2)
+                                          &&(d=b,c). \label{small}
+\end{align}
+When \(\eta\le0\) these bounds are automatic by monotonicity.
+
+\subhead{Left cut of length at least 2.}
+The gain over \((2,0)\) is at least \(6\beta\Delta_{i-2,h}(a)\)
+by retaining only walks with a zero at time 4. Their tail is a
+fresh bridge and both cuts on that tail are the indicated ones.
+Thus \eqref{big} and \(G_{2,0}(f)=2\gamma-2\beta\eta\) give
+\eqref{target}, since \(A_2\) is certain.
+
+\subhead{No left cut.}
+On \(V<2\) acceptance becomes certain. By reflection of the
+original walks the conditional gain is at least \(1/2\ge\gamma\).
+Separately, the six prefixes returning to zero at time 4 have
+sign patterns \(00,11,10,01\) with counts \(2,2,1,1\),
+respectively. Their total gain is
+\(\beta(2D(a)+D(b)+D(c))\). These walks have \(V\ge2\), so
+\eqref{small} proves the claim.
+
+\subhead{Association for the remaining cut.}
+Conditional on prescribing one sign, the bridge heights are positively
+associated. Generate the next height by a fresh uniform quantile
+given the current height and remaining constraints.
+From two possible heights the smaller one's largest next height
+cannot exceed the larger one's smallest next height, by parity.
+Thus all heights are increasing functions of independent uniforms,
+giving association by conditioning one variable at a time.
+Given \(x_s=1\), activation \(A_s\) is increasing in the heights.
+It requires a positive excursion reaching one of the cut segments.
+Given \(x_s=0\), activation is decreasing. Its conditional probability
+in either case is \(\Prb(A_s)\), by reflection.
+
+\subhead{The baseline for \(i=1\).}
+Put \(T=\{R_1\ge2\}\). The mean of \(F\) after \((1,0)\) is at
+least \(\gamma_0(1+\Prb_m(T))\).
+Indeed on \(T\), reflecting the first excursion to positive produces
+the law conditioned on \(T,x_2=1\), and the conditional gain is
+half its acceptance probability. Association given \(x_2=1\) bounds
+this probability below by \(2\gamma_0\). Off \(T\), \(F\) is unchanged.
+\newpage
+\head{4}{The mixed prefix in the first cut}
+Let \(i=1\) and \(E=T^c\cap\{V<2\}\). On \(T^c\) the initial
+excursion ends at time 2, and only \(x_1\) is forced by the left cut.
+After this cut \(f\) dominates \(F\) with extra mean
+\[
+               \Prb_m(T^c,\ x_2=0,\ b(X)=1)
+                       =2\beta\kappa\mu_- b .
+\]
+Indeed either orientation of the first excursion now works.
+
+\subhead{What a right cut can count twice.}
+On \(E\), the right cut ensures acceptance. Pair each walk with its
+negative. The two values of \(f\) after the left cut, before the
+right one, are \(b(X)\) on the orientation with \(x_2=0\) and
+\(a(\bar X)\) on the other. For both to equal 1 we must have
+\(c(\bar X)=0\), by intersection of the original rules at
+\(10,X\) and \(01,\bar X\). Consequently the mean gain from
+adding the right cut, restricted to \(E\), is at least
+\[
+ \tfrac12\Prb_m(E)-\Prb_m(T^c,\ x_2=1,\ (a-c)(X)=1)
+          =\tfrac12\Prb_m(E)-2\beta\kappa\mu_+(a-c).
+\]
+When the subtraction exceeds the extra mean, we may instead ignore
+that mean altogether. On \(E\) the baseline \(F\) requires \(x_2=1\),
+so certain acceptance improves the baseline by at least
+\(\Prb_m(E)/2\). The two estimates together give the correction
+\(2\beta\eta_++\Prb_m(E)/2\) over the baseline.
+
+\subhead{The remaining mass.}
+The four prefixes returning to zero at both times 2 and 4 all
+satisfy \(V\ge2\). With \(x_1\) forced, their additional right
+gain totals \(2\beta(D(a)+D(b))\). Thus
+\begin{align*}
+ G_{1,h}(f)
+ &\ge \gamma_0(1+\Prb_m(T))+2\beta\eta_+
+           +\tfrac12\Prb_m(E)+2\beta(D(a)+D(b))\\
+ &\ge \gamma(1+\Prb_m(T)+\Prb_m(E))
+                  +\sum_s u_{s+2}\Prb_m(2\le V<s+2).
+\end{align*}
+Here we used \(\gamma=\gamma_0+\beta\eta\), \(\gamma\le1/2\)
+and \eqref{small} with \(d=b\).
+Since \(A_2=T\cup E\) and \(A_{s+2}\setminus A_2\) implies
+\(2\le V<s+2\), this is \eqref{target}. The proof of
+Theorem~\ref{extension} is complete. \hfill\(\square\)
+
+\subhead{A convenient sufficient condition.}
+The results below use the simpler inequalities
+\begin{equation}\label{tail}
+ \Delta_{0,h}(a)\ge\eta Q_{0,h},\qquad
+       3\Delta_{j,h}(a)\ge\eta Q_{j,h}\qquad(1\le j\le n).
+\end{equation}
+When \(\eta>0\), these imply all transfer conditions.
+\newpage
+\head{5}{Tail rules with no intersection assumption}
+Suppose \(0<\eta\le\alpha\), so \(a\) is nonconstant by \eqref{eta}.
+A common position \(s\) of all words accepted by \(a\) satisfies
+\eqref{tail} with \(w_s=1\). Indeed given \(x_s=1,A_s\),
+association bounds the probability of \(a\) below by \(2\alpha\).
+Forcing just the active excursion at \(s\) therefore gains at least
+\(\alpha\Prb_n(A_s)\).
+If \(a(\{s\})=1\) and \(\eta\le1-\alpha\), use the same weights. Activation gives certain
+acceptance and the dual rule \(1-a(\bar X)\) has common position
+\(s\). Reflection and association give gain at least
+\((1-\alpha)\Prb_n(A_s)\).
+
+For a general \(a\), let \(p_a\) be its latest first positive
+and \(q_a\) its earliest last positive. For \(2\le s\le\min(p_a,q_a)\)
+write \(r_j=\Prb_n(R_j=n)\) and
+\[
+ J_s=\Prb_n(a=0,\ x_s=0),\qquad
+ B_s=\min\left\{\frac32 r_s,\ 
+                 \min_{1\le j<s}\frac{r_j}{\Prb_n(R_j\ge s)}\right\}.
+\]
+\begin{prop}\label{smallcor}
+If \(0<\eta\le\min(\alpha,J_s,B_s)\), then \(w_s=1\) works in
+\eqref{tail}. In particular every rule in Theorem~\ref{extension}
+with \(0<\eta\le1/(n+1)\) has a comparison supported on
+position 2 and at most one of positions 3 and 4.
+\end{prop}
+\begin{proof}
+A right cut with \(V_h<s\) guarantees acceptance because
+\(s\le p_a\). Given \(x_s=0\), both this event and rejection are
+decreasing. Hence \(\Delta_{j,h}(a)\ge J_s\Prb_n(V_h<s)\).
+For \(1\le j\le s\), if \(R_j=n\) and the final excursion is
+negative, the original positives lie in \([s-1]\) and so fail
+since \(s\le q_a\). Forcing gives success, whence
+\(\Delta_{j,h}(a)\ge r_j/2\).
+For \(j\ge s\), monotonicity gives at least \(r_s/2\ge\eta/3\).
+For \(0<j<s\), combine the two lower bounds with coefficients
+\(1/3,2/3\), respectively. Their average bounds
+\((\eta/3)(\Prb_n(V_h<s)+\Prb_n(R_j\ge s))\) from below.
+
+Both \(\alpha,1-\alpha\) are at least \(1/(n+1)\) by the
+constant sign words. Now \(p_a=1\) gives a common first position and
+\(q_a=1\) gives a winning singleton. Otherwise take \(s=2\).
+The all-negative event gives \(J_2\ge1/(n+1)\).
+With \(D_k=N_k/(k+1)\), the count for one excursion of a fixed sign
+and length \(2k+2\) is \(D_k\). Thus
+\[
+ r_1=\frac{2D_{n-1}}{N_n}=\frac1{2n-1},\quad
+ \Prb_n(R_1\ge2)=\frac{n-1}{2n-1},\quad
+ r_2=\frac{2D_{n-1}+4D_{n-2}}{N_n}.
+\]
+Since \(D_{n-1}<4D_{n-2}\), both terms of \(B_2\) exceed \(1/(n+1)\).
+\end{proof}
+\newpage
+\head{6}{Iteration and scale}
+\subhead{Arbitrarily many new variables.}
+Take any nonzero increasing intersecting \(a\) with a comparison.
+Take \(b=c=a\). The new rule is increasing and intersecting
+since every accepted tail passes \(a\). Its comparison follows
+from Theorem~\ref{extension} and \eqref{eta}. The procedure can
+be repeated at either end by reversing positions.
+
+For example, start with majority on three signs, which has weight
+\(1/2\) at the middle one. Activation there forces acceptance,
+and opposite walks originally contribute exactly one success.
+Apply \(k\ge2\) extensions, always taking \(b=c=a\). This gives
+\[
+    f=\left(\bigwedge_{j=1}^k (x_{2j-1}\lor x_{2j})\right)
+                  \land\ind_{\{x_{2k+1}+x_{2k+2}+x_{2k+3}\ge2\}}.
+\]
+All \(m=2k+3\) signs matter and none is common. The latest first
+positive is 2 and the earliest last positive is \(m-1\).
+All \(2^{m-4}\) words beginning \(0011\) fail together with their
+complements, with no two of those words complementary.
+Thus the comparison tolerates an interval of missing words of
+width \(m-4\).
+
+\subhead{A larger range for the numerical test.}
+For \(1\le j<s\), the conditional law of \(R_j\) given \(R_j\ge s\)
+stochastically dominates that of \(R_s\). To verify this, put
+\(d_v=4^{-v}N_v\) and use the first-return count
+\[
+ \Prb_n(R_j=v)=\frac{j d_j d_{v-j} d_{n-v}}{v d_n}
+                                  \quad(j\le v\le n).
+\]
+It follows by splitting at the last zero before \(j\), or by the
+recurrence in Section 3 of \emph{Localizing the defect of an
+intersecting sign rule}. The likelihood ratio on \(v\ge s\) is
+proportional to \(d_{v-j}/d_{v-s}\), increasing since
+\(d_{v+1}/d_v=(2v+1)/(2v+2)\) increases. Hence
+\[
+ B_s\ge r_s=\frac{s d_s d_{n-s}}{n d_n},\qquad
+ J_s\ge (1-\alpha)/2 .
+\]
+The second bound is association of two decreasing events.
+For \(s/n\) in a compact subinterval of \((0,1)\),
+\(r_s\asymp n^{-1/2}\) by the central binomial estimate.
+Thus the test can admit \(\eta\) of this order when \(1-\alpha\)
+is bounded below.
+
+\subhead{Scope.}
+The deterministic cuts imply the same comparison at all raised
+endpoint pairs by the cut identity in Section 9 of the cited note.
+The code \texttt{check\_pair.py} checks all \(312\,811\) rules
+with latest first positive 2 for \(3\le m\le6\), including
+\(15\,311\,575\) cuts. Universal transfer is open here.
+\end{document}

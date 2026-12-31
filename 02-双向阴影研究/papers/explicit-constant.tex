@@ -1,0 +1,410 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={An explicit constant for mixed neighbourhoods},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}An explicit constant}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Proj}{\mathcal B}
+\newcommand{\Bstar}{\widetilde{\mathcal B}}
+\newcommand{\early}{s_*}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\free}{\mathbb P_{\rm free}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\mm}{\mu}
+\newcommand{\fbar}{\overline f}
+\newcommand{\ws}{\mathcal W}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Ul}{\mathcal U}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\ecal}{\mathcal E}
+\newcommand{\RR}{\mathcal R}
+\setlength{\emergencystretch}{1em}
+\newcommand{\ub}[1]{\mathrel{\leqslant_{#1}}}
+\newcommand{\cmp}[1]{\mathrel{\asymp_{#1}}}
+\newcommand{\Vcal}{\mathcal V}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+An explicit constant for\\[3pt] mixed neighbourhoods}
+\par\medskip\noindent
+This supplement gives a numerical choice for the absolute constant in the exponential deficit theorem [X]. We check the reduction to sign words, track the estimates on both sides of a cut and combine the constants. We have favored simple bounds over small values.
+
+\head{1}{Result and notation}
+Let $\G\subseteq\binom{[2m]}m$ be intersecting, $N=\binom{2m}m/2$ and $D=N-|\G|$. Write $\Gamma_{kl}\G$ for the sets $B$ of size $m-k+l$ satisfying $|A\setminus B|\le k$ for some $A\in\G$. Put $\HH_s=\{A\in\binom{[2m]}m:|A\cap[2s-1]|\ge s\}$, $1\le s\le m$, and $\HH_0=\varnothing$.
+
+\subhead{Theorem.}
+If $D<2^\ell$ and $m\ge 2^{256}\ell$ for some positive integer $\ell$, there is a random index $I$ in $\{0,\ldots,m\}$ with
+\[
+  \E|\HH_I|=|\G|,\qquad
+  \E|\Gamma_{kl}\HH_I|\le|\Gamma_{kl}\G|\qquad (0\le k,l\le m).
+\]
+For example, $D\le2^{m/2^{257}}$ suffices when $m\ge2^{257}$. One can use $\ell=1+\lfloor\log_2\max(1,D)\rfloor$.
+
+\subhead{Numerical convention.}
+In this supplement $x\cmp{b} y$ means $2^{-b}y\le x\le 2^b y$. The subscript on this symbol is an exponent. The key constants in the notation of [X] are
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Quantity & Value & Quantity & Value\\ \midrule
+Lower bound $c_0$ for $\gamma$ & $2^{-10}$ & Bound $C_T$ on $T_1$ & $2^{10}$\\
+First loss constant $C_L$ & $2^{18}$ & Earlier position bound $B$ & $2^{54}$\\
+Theorem 3 of [F] & $2^{100}$ & Equation (1) of [S] & $2^{44}$\\
+Local parameter $\delta$ & $2^{-32}$ & Combined bound $K_0$ & $2^{120}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We follow the notation of [F] and use $J=j-p$ for the accessible length on the right. A list of the companion manuscripts appears at the end. This research draft has not been externally peer reviewed.
+\page{2}{Checking the reductions}
+We record several details in [M, Sections 2--5] and [L, Section 9] that require no numerical slack.
+
+\subhead{Shifting and the largest witness.}
+Under a shift from label $b$ to $a<b$, every new neighbour $B$ contains $a$ and misses $b$. Its exchange $B'$ was an old neighbour. If a stationary set still witnesses $B'$, either it witnesses $B$ already or it contains $b$ alone and its exchange was present before the shift, witnessing $B$. If a newly moved set witnesses $B'$, its preimage witnesses $B$ by simultaneous exchange of both sets. Each case contradicts newness. Thus new neighbours inject into lost ones.
+
+For fixed $B$ of size $m-k+l$, a witness can have at most $\min(t,m,k+|B\cap[t]|)$ elements in $[t]$. Adding the first $k$ missing labels and retaining the first $m$ available labels attains these counts simultaneously, since there are $m+k-l\ge k$ missing labels. The resulting low walk is the lifted walk capped by $t$ and $2m-t$. Both caps are positive at odd times.
+
+\subhead{The coupling.}
+At an odd site, the least and greatest legal heights are increasing in the neighbours within a fixed sign, while a change of prescribed sign orders all choices. At an even site with equal-sign odd neighbours the possible heights are nonnegative or nonpositive accordingly. Opposite signs force zero. Thus the common uniform updates of [M] are ordered, including when a singleton is compared with a two-element choice. Reversing the order of the bit on the negative side preserves reflection. The marginal chains are symmetric, have holding probabilities at least half, and are connected by lowering peaks above a pointwise minimum. In climbing to such a peak one cannot reach an endpoint while the positive difference persists. This proves the uniform coupling on passing to a joint subsequential limit. Uniform lifted walks for any realized word can be coupled above uniform low walks by the same ordered updates. Their comparison uses only the marginal law of each word.
+
+The rule on words is increasing and forbids accepting both orientations, hence is intersecting. A missing pair of words gives a distinct missing pair of sets in each sample. The reduction therefore preserves the strict bound $D<2^\ell$ sample by sample.
+
+\subhead{Cuts.}
+In [L, Section 9], splitting at the first zero at or after the chosen index gives a triangular system with diagonal $N_0(0)=1$. The inversion includes index zero, accounting for a missing cut. If the forced regions cross, the word is all positive. The remaining coefficient is nonnegative because $|k-l|\le\max(k,l)$. Averaging the resulting sign weights gives the claimed distribution.
+\page{3}{Basic bounds and the first loss}
+For a nonzero sign rule $f$ on $[m]$, write $p=\max_{f(T)=1}\min T$ and $q=\min_{f(T)=1}\max T$. Then $q-p\le\ell$ by [M, (5)]. Reverse time to have $p+q\le m+1$. Activation at $p=q$ forces acceptance. When $q\ge3\ell$ and $m\ge40\ell$, both pivots together force acceptance since $m-q+1\ge(m+1-\ell)/2\ge\ell$. The two single-pivot guarantees in [M, Section 5] suffice since $\ell/(m-p+1)+\ell/q\le1/20+1/3<1/2$. In what follows,
+\[
+               p<q\le3\ell,\qquad m\ge40\ell .
+\]
+For a free walk write $a_n$ for the return probability at $2n$, $e_n$ for the first-return probability, $c_t(r)$ for the law of $R_t$ and $\nu_t(r)$ for that law on the size-$m$ bridge. The binomial ratios and [L, (5)] give
+\[
+ \frac1{2\sqrt{n+1}}\le a_n\le\frac1{\sqrt{n+1}},\qquad
+ \frac1{4n^{3/2}}\le e_n\le\frac1{2n^{3/2}}\quad(n\ge1).
+\]
+Also $a_n\ge1/(2\sqrt n)$ for $n\ge1$. For $1\le t\le r<q$,
+\[
+ \frac{\sqrt t}{4r\sqrt{r-t+1}}\le c_t(r)
+     =\frac{t a_t a_{r-t}}r\le\frac{\sqrt t}{r\sqrt{r-t+1}},
+ \qquad 1\le\frac{\nu_t(r)}{c_t(r)}=\frac{a_{m-r}}{a_m}\le2 .
+\]
+
+\subhead{The available mass.}
+In [A, Section 11] each pair $0\le u\le m/4$, $3m/4\le v\le m$ of consecutive zeros occurs with probability $a_u e_{v-u}a_{m-v}/a_m\ge1/(16m^2)$. There are at least $m^2/16$ disjoint possibilities. On each corresponding partition at most half the sign assignments can be defective, by flipping the long excursion. Otherwise an interval of words differing on more than $\ell$ signs would consist entirely of defects. Hence $2\gamma\ge2^{-9}$, where $\gamma$ denotes the acceptance probability on the original bridge.
+
+\subhead{Sparsity.}
+The two constants in [F, Theorem 1] sum to $(4\sqrt2+16\sqrt6)(37/34)^{3/2}<64$. Since $m/(m-r)\le40/37$, one can use $72$ in [F, (3)] and $36$ in [F, (2)]. The disjoint reflection argument uses $m-r\ge2\ell$. In particular the two orientation tests with the same random continuation need not cover every prefix.
+\page{4}{The endpoint groups}
+Use the groups of [F, Section 5]. For a dyadic $d\le q-p$ let $n_d=\min(q-1,p+2d-2)$, $I_d=[p+d-1,n_d]$, $\Lambda_t(d)=\sum_{r=p}^{n_d}\nu_t(r)$. The parameter $t$ is allowed when $1\le t\le n_d$ and $d<2a$, $a=\max(t,p)$. For $d\ge a$ the group includes the entire remaining tail after $I_d$. Each source measure $\mu_d$ gives these endpoints mass $\nu_t(r)/\Lambda_t(d)$.
+
+\subhead{Total source mass.}
+If the group extends past $n_d$, then $a\le d<2a$, $n_d=p+2d-2$ and the $d$ indices of $I_d$ all lie between $t$ and $3d$. Hence
+\[
+ \Lambda_t(d)\ge2^{-5}\sqrt{t/d},\qquad
+ \sum_{n_d<r<q}\nu_t(r)\le 2^3\sqrt{t/d}.
+\]
+The first inequality uses $d\sqrt t/(4(3d)^{3/2})$. The second uses $r\ge2d\ge2t$ and $\sum_{r>n_d}r^{-3/2}\le2/\sqrt{n_d}$. Thus the mass is at most $1+2^8\le2^{10}$, also a bound $C_T$ on the maximum $T_1$ of the continuation coefficients.
+
+\subhead{Costs for a fixed $t$.}
+When $d<a$ and the group is full, the nontrivial case in [F, Section 6] has $a<p+d-1$, so $a\le r\le3a$ on the support. We have
+\[
+ \Lambda_t(d)\le\frac{8d\sqrt t}{a\sqrt{a-t+d}},\qquad
+ \sum_{r\in I_d}\nu_t(r)\ge\frac{d\sqrt t}{32a\sqrt{a-t+d}}.
+\]
+For the upper bound use $\sum_{x=1}^b(u+x)^{-1/2}\le2b/\sqrt{u+b}$, by integration, with $b=2d$, $u=a-t$. For the lower bound use $r-t+1\le2(a-t+d)$. The ratio is at most $2^8$. The one remaining piece, truncated or extended, needs one additional copy of the right side in [F, (5)]. Thus $2^9$ suffices there.
+
+The convolution weights in [L, (6)] are nonnegative and reproduce $\nu_i$ on $[p,m]$. Applying the preceding bound to both terms of [F, (2)] and retaining $V\ge q$ at cost at most two, as in [F, Section 6], gives $36\cdot2\cdot2^9\cdot2\le2^{18}$. We may therefore take $C_L=2^{18}$.
+\page{5}{Right boundary probabilities}
+Use $0\le i<p$, $h>0$, $j=m-h+1>p$, $J=j-p$, $e=\min(d,J)$, $R=p-i$, $L_e=\sqrt{p+e}/e$ and $K=h a_h/(m a_m\sqrt J)$. In the notation of [F, Section 7],
+\begin{equation}
+ P_d\cmp{7} K/L_e,\qquad
+ P_d^*\cmp{13} K\sqrt{R/p}\,\frac e{\sqrt{R+e}}.                  \tag{1}
+\end{equation}
+Here $P_d=\Prb(p\le V\le n_d)$ and $P_d^*$ also requires $R_i<p$. Indeed, with $\pi_v=\Prb(V=v)$ the last-zero formula gives
+\[
+ \pi_v\cmp{1} K a_v\sqrt{J/(j-v)}\quad(0\le v<\min(q,j)),\qquad
+ \pi_{p+x}\cmp{2}\frac K{\sqrt{p+x}}\sqrt{\frac J{J-x}} .
+\]
+For $v=p+x$ in this range, the conditional probability $H_v$ of $R_i<p$ satisfies
+\[
+ H_v=\sum_{u=i}^{p-1}c_i(u)a_{v-u}/a_v
+                  \cmp{6}\sqrt{\frac{R(p+x)}{p(R+x)}}.
+\]
+For $i\le p/2$ the expression on the right is between $1/\sqrt2$ and $1$. If $i=0$ then $H_v=1$, otherwise keeping $i\le u<2i$ gives $H_v\ge1/8$. For $i>p/2$ apply Section 3 to obtain
+\[
+ H_v\cmp{4}\sqrt{\frac{p+x}p}\sum_{y=0}^{R-1}
+                         \frac1{\sqrt{(y+1)(R-y+x+1)}} .
+\]
+More precisely the multiplicative factors lie between $1/(8\sqrt2)$ and $4$. The sum is at least $\sqrt{R/(2(R+x))}$ by bounding both factors termwise, and at most $4\sqrt2\sqrt{R/(R+x)}$ by splitting at $R/2$ and using the integral bound of Section 4 on the smaller denominator.
+
+For $B\ge1$, $e\le b\le\min(J,2e)$,
+\[
+ \sum_{x=0}^{b-1}\frac1{\sqrt{B+x}}\sqrt{\frac J{J-x}}
+                  \cmp{5}\frac e{\sqrt{B+e}}.
+\]
+The first $e$ terms give the lower bound with factor one. For $x<J/2$ integration gives an upper factor $8$. For $x\ge J/2$, use $J\le4e$, $B+x\ge(B+e)/2$ and $\sum_{y=1}^J\sqrt{J/y}\le2J$ for a further factor at most $8\sqrt2$. Applying these bounds to $\pi_v$ and $\pi_vH_v$ proves (1).
+\page{6}{Consequences of normalization}
+Set $\eta_d=P_d^*/P_d$, let $\early$ be the earlier position from [E] and use $A=p-\early$. Denote by $E^*$ and $Q^*$ the two quantities in [F, Section 7]. The following explicit estimates are used several times.
+
+\subhead{Geometric summation.}
+On any nonempty sublist $\DD_0$ of powers of two with at most one $d\ge J$,
+\begin{equation}
+       \sum_{d\in\DD_0}P_d^*\le2^{29}\max_{d\in\DD_0} P_d^*.
+                                                                    \tag{2}
+\end{equation}
+Indeed $e/\sqrt{R+e}$ increases by at least $\sqrt2$ at a doubling. One additional truncated term is permitted. The coefficient is at most $2^{26}(1+1/(1-2^{-1/2}))$ by (1).
+
+\subhead{An earlier position.}
+From the $\min(A,e)$ terms just before $p$ we have $E=\Prb(\early\le V<p)\ge2^{-3}K\min(A,e)/\sqrt p$. The inequality [E, (6)] follows from the decreasing ratios $a_{v-u}/a_v$. More precisely, the probability of $R_i<\early$ conditional on $V=v\ge\early$ decreases with $v$. Thus the mass below $\early$ in $P_d^*$ can use the relative factor $E/P_d$, and the rest is already counted in $E^*$. It follows that
+\begin{equation}
+ E^*\ge2^{-10} P_d^*\min\{1,L_e\min(A,e)/\sqrt p\},\qquad
+ \eta_d K A/\sqrt p\le2^{18} E^*\quad(A\le e).                     \tag{3}
+\end{equation}
+For the second inequality use $A\le\min(e,p)$, so $L_e A/\sqrt p\le\sqrt2$, and the lower bound of (1).
+
+\subhead{The first position in the interval.}
+For $b_p=\Prb_p(\Proj_p)$, [F, (9)] gives
+\[
+  P_d\le2^9 e\pi_p,\qquad \pi_p b_p\le4Q^*,\qquad
+  \mu_d(\Proj_r^\#)\le2^{10} b_p .
+\]
+The first inequality uses (1) and $\pi_p\ge K/(4\sqrt p)$. For the second, at $V=p$ the last negative sign and a zero at $p-1$ have probability $a_{p-1}/(4a_p)\ge1/4$. For the third, conditional on $R_t=r$ the projected overlap is at most $b_p$ as explained next. Then apply the mass bound in Section 4.
+\page{7}{An earlier interval and a second success}
+For the overlap comparison [A, Section 5], orient the sign at $p$ negatively. The event of overlap at $p$ is reflection invariant. It remains to test the increasing event $Y_p(W_p)=1$, since the other orientation contains $p$. At a given negative height at $2p-1$, the unrestricted prefix is dominated by one ending at $-1$ by nested up-step locations. If $t<p$, the condition $R_t=r$ imposes additional strictly negative even heights before $p$ and these form a decreasing event. The conditional fixed-endpoint path is associated, since successive heights can be sampled by independent uniform quantiles increasing in the current height. The distinct possible heights at one time are at least two apart, so every choice at the greater height dominates every choice at the lesser. Thus the increasing test cannot become more likely. Future restrictions given the endpoint are independent of the prefix. This proves the comparison for the all-positive projection and hence for its subset $\Proj_r^\#$.
+
+\subhead{The local comparison in [E, Sections 5--6].}
+Take
+\[
+  \delta=2^{-32},\quad e_0=2^{34},\quad e\ge e_0,\quad
+  b=\lfloor\delta\min(p-u,p-i,e)\rfloor\ge1,\quad s=p-b .
+\]
+Here $u<p$, $z=p+\lfloor e/4\rfloor$ and $X_{u,z}=\Prb_u(Y_z(W_u)=1)$. In [E] the symbol $b$ here was $a$. If $Z(s)\le1/16$ then the occupation estimate gives
+\[
+     1-H_r\le1/8+4/37<6/25\quad(s\le r<p),
+\]
+where $H_r$ here is the acceptance with the first $r$ signs forced and a fresh remaining bridge. Indeed the complementary projection can accept with probability at most $2Z(s)$ by conditioning on nonnegative height at $2r$. If it fails, rejection requires fewer than $\ell$ positives beyond $z$. This gives $A\ge b$.
+
+Suppose $Z(s)>1/16$. For $w\le k\le z$, the probability of no return through $k$ in the size-$(m-w)$ bridge started at $w$ is
+\[
+       Q_{w,k}=\frac{c_{m-k}(m-w)}{a_{m-w}}
+                      \cmp{2}\frac1{\sqrt{k-w+1}},
+\]
+with upper factor $2$ and lower factor $1/4$ by Section 3. Therefore $\Prb(U_s=w)\ge1/(8\sqrt{p(s-w+1)})$ for $s-b\le w\le s$. The mass there is at least $\sqrt{b/p}/8$. It guarantees $R_i<p$, since $w\ge\max(i,u)$. Given $U_s=w$, the prefix supplies the first success with probability at least $X_{u,z}/2$. The continuation alone supplies the opposite one with probability at least $Z(s)/2>1/32$. Both follow by conditioning on a nonnegative height in the chosen orientation, at $2u$ and $2s$ respectively.
+\page{8}{Bounds for the local comparison}
+Take $\xi$ uniformly from $[p+\lfloor e/8\rfloor,z]$, independently, and put $b_0=p+\lfloor\delta e\rfloor$. Conditional on $U_s=w$ as above, the probability of first return after $\xi$ is
+\[
+ \frac{Q_{w,\xi}}{Q_{w,s}}\le8\sqrt{\frac{s-w+1}{\xi-w+1}}
+                    \le32\sqrt\delta.
+\]
+If the first return is at $l$ with $s<l<b_0$, the probability of no zero on $[b_0,\xi]$ is at most
+\[
+      4\sum_{v=l}^{b_0-1}\frac{a_{v-l}}{\sqrt{\xi-v+1}}
+      \le32\sqrt{(b_0-l)/e}\le32\sqrt{2\delta}.
+\]
+The first bound uses the last-zero law and $a_{m-v}/a_{m-l}\le2$, and the second uses $\xi-v+1\ge e/16$. The two errors sum to at most $2^7\sqrt\delta<1/64$. This restriction is on the continuation, so the joint success and $U_\xi\in\mathcal I_e=[b_0,z]$ have probability at least $2^{-10}X_{u,z}\sqrt{b/p}$.
+
+For a given $v\in\mathcal I_e$ the average last-zero weight is at most $2^6 a_v/\sqrt e$. Indeed the interval for $\xi$ has at least $e/8$ indices, and its summands are at most $4a_v/\sqrt{\xi-v+1}$ for $\xi\ge v$. The successes imply $\Bstar_v$ at $v=U_\xi$, with $R_i<p$. Since $\pi_v\ge K a_v/2$ and $P_d\le2^7 K/L_e$, this proves the explicit alternative
+\begin{equation}
+       A\ge b\qquad\text{or}\qquad
+       X_{u,z}\sqrt{\frac bp}\sqrt{\frac{p+e}e}
+                   \le 2^{24}\frac{Q^*(\mathcal I_e)}{P_d}.         \tag{4}
+\end{equation}
+Only the right-side success uses the continuation restriction. This independence is essential when $X_{u,z}$ is very small.
+
+\subhead{Overlap of the intervals.}
+For $e\ge e_0$, membership in $\mathcal I_e$ implies $\delta e/2\le v-p\le e/4$. The multiplicity of these intervals from a sublist as in (2) is at most $2^6$, including the single possible index at or beyond $J$. No additional factor depending on $q-p$ is needed.
+\page{9}{The earlier position and the intermediate weights}
+We use the notation of [X, Section 4]. For $c$ a power of two at most $\min(p,q-p)$,
+\[
+ M_c=\max_{0\le u\le p-c}\Prb_u(Y_{p+c-1}(W_u)=1),\qquad
+ \Delta_c=M_c-M_{2c},\qquad P'_c=\Prb(R_i<p\le V<p+c).
+\]
+Use $M_{2c}=0$ after the last index. We verify [E, (2)] with $B=2^{54}$.
+
+\subhead{One index.}
+Take $d=c$ and $e=\min(c,J)$. If $e<e_0$, then $M_c\pi_p\le8Q^*$. Indeed conditioning at $V=p$ on a zero at $p-1$ with a negative final sign has probability at least $1/4$. From the earlier bridge retain nonnegative height at $2u$ for a maximizing $u$, with probability at least $1/2$. The prefix dominates the size-$u$ bridge and the other orientation contains $p$. Hence $M_c P'_c\le2^{46}Q^*$ by Section 6.
+
+If $M_c>0$ and $i\ge p-c$, then $f([i]\cup[p+c,m])=1$, so $P'_c\le Q^*$. Otherwise for positive $M_c$ and $e\ge e_0$ use a maximizing $u\le p-c$. In (4), $b=\lfloor\delta e\rfloor\ge2^{-33} e$ and $X_{u,z}\ge M_c$. When $A\ge b$ we obtain $P'_c\le P_c^*\le2^{43}E^*$ by (3). In the other case
+\[
+                M_c P'_c\le 2^{41} Q^*(\mathcal I_e).
+\]
+
+\subhead{Summing the differences.}
+All $c\ge J$ have the same $P'_c$, so their differences need only the first individual bound in this range. Below $J$ there are at most $34$ small indices. The cases with $P'_c\le Q^*$ or $P'_c\le2^{43}E^*$ use $\sum_c\Delta_c\le1$. For the localized cases use $\Delta_c\le M_c$ and Section 8. In total
+\[
+  \sum_c\Delta_c P'_c\le
+       (35\cdot 2^{46}+2^{43}+2^6\cdot 2^{41})(Q^*+E^*)
+          \le2^{54}(Q^*+E^*).
+\]
+Finally [E, (3)] gives $1-H_{r,v}\le2(1-H_r)$ by conditioning on a nonpositive height. The resulting gain at least $1/50$ on $\early\le R_i<p\le V$ can be averaged with the bound $Q^*/2$, giving [X, (5)] for $w\le1/200$.
+\page{10}{The auxiliary last zero}
+For $e\ge64$ choose $y$ as in [F, Section 9] and write $u=U_y$. Suppose $t\ge p/2$, so $d<2\max(p,t)\le4t$. We give explicit versions of [F, (10)]:
+\begin{equation}
+ \lambda_u\le2^{16}L_e a_u,\qquad
+ \lambda_{u,r}\le2^{16}a_u r^{-3/2}\quad(e=d,\ r>n_d).            \tag{5}
+\end{equation}
+Here $\lambda_{u,r}$ denotes the joint source mass of the chosen endpoint and last zero, $\lambda_u=\sum_r\lambda_{u,r}$.
+
+\subhead{The ordinary group.}
+For $r\in I_d$ with $r\ge t$, $u\le y$, $u<t$, the conditional probability in [A, (10)] equals
+\[
+ \frac{a_u}{c_t(r)}
+ \left[e_{r-u}+\sum_{w=y+1}^{t-1} e_{w-u} c_{t-w}(r-w)\right].
+\]
+Here $r\le10t$ and $r-u\ge d/4$. After division by $c_t(r)$, the direct term is at most $2r/(\sqrt t(r-u))\le2^6 L_e$ by Section 3.
+
+Write $n=t-u$, $H=r-u$, $b=y-u+1$. After multiplication by $\sqrt{r-t+1}$ the sum in brackets is bounded by
+\[
+ \frac12\sum_{k=b}^{n-1}k^{-3/2}\frac{\sqrt{n-k}}{H-k}
+                       \le 2^4\frac{\sqrt n}{H\sqrt b}.
+\]
+For $k\le n/2$, use $\sum_{k\ge b}k^{-3/2}\le3/\sqrt b$. For $k>n/2$ put $l=n-k$ and use $\sum_{l=1}^n\sqrt l/(H-n+l)\le4n^{3/2}/H$, by splitting $H\le2n$ and $H>2n$. When the sum is nonempty, $b\le n$.
+
+Divide by $c_t(r)$, restoring the factor $1/\sqrt{r-t+1}$. The bound is at most
+\[
+ 2^6\frac{r\sqrt n}{\sqrt t H\sqrt b}
+ \le 2^6\sqrt{\frac rH}\frac1{\sqrt b}
+ \le 2^8\sqrt{\frac{p+e}e}\frac1{\sqrt b}.
+\]
+Averaging over $y$ with $u\le y$ gives a factor at most $4/\sqrt e$ in place of $1/\sqrt b$. The ordinary group has mass at most one, so its total contribution is at most $2^{11} L_e a_u$.
+\page{11}{The extended tail and the earlier returns}
+For $r>n_d$ in (5), $t\le d$, $d<4t$, $r\ge2d$ and $\Lambda_t(d)\ge2^{-6}$ by Section 4. Multiplication of the formula in Section 10 by $\nu_t(r)/\Lambda_t(d)$ cancels $c_t(r)$, leaving a factor at most $2^7a_u$ before the brackets. For $u\le y$ the bracket is at most
+\[
+ r^{-3/2}\left(2+4\sqrt d/\sqrt{y-u+1}\right).
+\]
+Indeed $r-u\ge r/2$, $c_{t-w}(r-w)\le4\sqrt d\,r^{-3/2}$ and $\sum_{w>y} e_{w-u}=a_{y-u}$. Averaging as before gives $\lambda_{u,r}\le2^{12}a_u r^{-3/2}\sqrt{d/e}$. Summing contributes at most $2^{13}a_u/\sqrt e$ and proves (5). For $t<p/2$ one has $u<t<p/2$, $e<2p$ and source mass at most $2^{10}$.
+
+\subhead{Summing [F, Theorem 3].}
+On the source event $R_i<p$ we have $i\le R_i\le u$, so in (4) the parameter $b$ for $u<p$ uses only $\min(p-u,e)$. Begin with all indices $e\le2^{40}(A+1)$. For $A=0$ the estimates of Section 6 give cost at most $2^{61}Q^*$ per index, with at most $42$ such indices. When $A\ge1$, $e\le2^{41}A$ gives $P_d^*\le2^{51}E^*$ by (3). With (2) and the source mass bound these indices together cost at most $2^{90}E^*$.
+
+Now $e>2^{40}(A+1)$. For $u<p$ write $g=p-u$ and $B_e=Q^*(\mathcal I_e)/P_d$. When $b\ge1$ and the second bound in (4) holds,
+\[
+ X_{u,z}\le2^{41} B_e\sqrt{\frac{pe}{\min(g,e)(p+e)}} .
+\]
+For $g\ge e/4$ the bounded source mass gives a total at most $2^{52}B_e$. This covers $t<p/2$. For $t\ge p/2$, $g<e/4$ and $e\le p$, (5) gives $\lambda_u\le2^{17}/e$, and $\sum_{1\le g\le e}\sqrt{e/g}\le2e$ gives $2^{59}B_e$. When $e>p$ use $\lambda_u\le2^{17}/\sqrt{e(u+1)}$ and $\sum_{u<p}[(u+1)(p-u)]^{-1/2}\le8$ to get $2^{61}B_e$. Multiplying by $P_d^*$ and summing with multiplicity at most $2^6$ costs at most $2^{68}Q^*$.
+\page{12}{The cost at a fixed prefix}
+The remaining $u<p$ satisfy $p-u<(A+1)/\delta<e/8$. For $u\ge p$, [F, (13)] has coefficient $2^{24}$, by (1), (5) and $\pi_u\ge K a_u/2$. This pays all $u\ge p+e/8$, since $u\le p+e/2$ and the intervals have multiplicity at most four, including a possible $d\ge J$. This contribution is at most $2^{26}Q^*$.
+
+Consider the remaining prefixes with $|u-p|<e/8$. Their oriented positive positions $T$ are those in [F, (11)], with the next excursion negative. For fixed $u,r,y$, each entire oriented prefix has the ordinary bridge law at $u$, by reflection. The restriction $R_i<p$ stays inside the integral over these paths. We bound a contribution of $K a_u\eta_d$ integrated against that law once for each eligible prefix, taking the largest eligible $\eta_d$ if needed.
+
+\begin{itemize}
+ \setlength{\itemsep}{4pt}
+ \item For $u\ge p$ the successes imply $\Proj_u$ and $R_i<p$ in the prefix. Thus the sum is at most $2Q^*$ since $\pi_u\ge K a_u/2$.
+ \item If $u<p$ and $A\ge1$, then $p-u\le2^{33}A$. Hence $\sum a_u\le2^{34} A/\sqrt p$, by the integral bound of Section 4 on a terminal interval ending at $p-1$. As $A<e$, (3) gives cost at most $2^{52}E^*$.
+ \item If $u<p$ and $A=0$, then $\sum a_u\le2^{33}/\sqrt p$. The necessary test $Y_p(T)=1$ has probability at most $8b_p$, by the zero at $p-1$ followed by a negative sign as in Section 9. Since $K b_p/\sqrt p\le16Q^*$, this costs at most $2^{40}Q^*$.
+\end{itemize}
+A single such contribution is therefore bounded by $2^{54}(Q^*+E^*)$.
+
+\subhead{Direct applications.}
+Let $L$ be the last successful index for $T$ through $\min(j-1,q-1)$ as in [F, Section 11], and write $D'=L-u$. Then $D'\ge e/16$. By (1) and (5) the possible index $d\ge J$ needs at most $2^{23}$ copies of the preceding bound. When $d<J$ and $D'<4d$, the same argument works at most seven times at this prefix because $d/16\le D'<4d$. These applications together require at most $2^{26}$ copies.
+\page{13}{Summing over continuations}
+It remains to consider $d<J$ with $D'\ge4d$ at a close prefix. The terms with $r>L$ in [F, Section 12] are in the extended tail. Their cost is at most $2^{24}K\eta_d a_u\sqrt{d/D'}$ by (1), (5) and $\sum_{r>L}r^{-3/2}\le2/\sqrt L$. The sum of the square roots over such $d$ is less than four.
+
+For $r\le L$ the free walk after $u$ can be required to stay strictly positive for $2(r-u)$ steps at cost at most $4\sqrt{r-u}$ relative to the event $\mathcal H$ of [F, Section 12]. This uses $a_{r-u}/2$ and stochastic domination after the imposed run. The necessary source event is bounded by this comparison since its continuation has the same free law after $r$ as in [F, (14)].
+
+For $r\le n_d$, use $r-u\le3d$ and (5). For $n_d<r\le L$ use the second part of (5), $P_d^*\le2^7 K\eta_d\sqrt d$ and
+\[
+ \sum_{r=n_d+1}^L\frac1r\le\log(L/n_d)\le 1+\log(D'/d),
+\]
+since $L\le p+d/8+D'$ and $n_d\ge p+d-1$. The combined numerical factor in [F, (15)] is at most $2^{28}$ since $2^{7+16}(4\sqrt3+4)\le2^{28}$.
+
+Averaging the last zero $v$ through a uniform point in the second half of $[u,L]$ has mass at most $4a_{v-u}/\sqrt{D'}$. Hence the coefficient in [F, Section 13] is at most $2^{30}\rho$ with
+\[
+ \rho=\sqrt{d/D'}(1+\log(D'/d))\le4(d/D')^{1/4}.
+\]
+For $v=u$ these factors $\rho$ sum to at most $32$ over powers $d\le D'/4$. For $v>b_d=p+\lfloor d/2\rfloor$, the assembled path determines $u=U_{b_d}$ uniquely. Here $D'\ge3(v-p)/4$ and $d<2(v-p)$, so the factors sum to at most $64$ at fixed $v$, even when $D'$ varies. Both estimates use $1/(1-2^{-1/4})<7$.
+
+This last case costs at most $2^{37}Q^*$. Including the direct cases of Section 12, the other terms use at most $2^{37}$ copies of the fixed-prefix bound there. Combining Sections 11--13 gives the permissible constant $2^{100}$ in [F, Theorem 3].
+\page{14}{The other auxiliary returns}
+Consider $R_i\ge p$ in [X, Section 7]. For $e<64$, Section 6 gives at most $2^{27}Q^*$ per index and at most seven indices. Take $e\ge64$ and $i\ge1$, since $i=0$ is impossible on this event. If any successful source has $R_i\ge p+\lfloor e/16\rfloor$, then the orientation negative through $R_i$ from $i$ gives $f([i]\cup[R_i+1,m])=1$.
+
+\subhead{The forced interval.}
+We recall the argument for [B, (3)]. Fix $R_i=u<p$, $p\le V\le n_d$ and put $b=\min(n_d-p+1,J)$. The conditional weights at $x=V-p$ are proportional to
+\[
+       a_{p+x-u} a_{J-x-1}/(m-p-x)\quad(0\le x<b).
+\]
+Dropping the first, decreasing factor can only reduce the initial share. The reciprocal denominator costs at most $40/37$. The ratio $a_{J-x-1}/a_{b-x-1}$ decreases with $x$, so the share is bounded below by $37/40$ times the initial share for weights $a_{b-x-1}$. For the first $k=\lfloor e/16\rfloor+1$ indices this is at least $(37/40) k a_b/(2b a_b)>1/70$. Both orientations accept after forcing on this interval. Thus $P_d^*\le70Q^*$ for these indices. By (2) and the mass bound their sum costs at most $2^{46}Q^*$.
+
+\subhead{Shorter intervals.}
+Otherwise $R_i=p+x$ with $0\le x<e/16$. Necessarily $u=U_y\ge p+x$, so $t\ge p/2$. Put $b(x)$ equal to the greatest power of two at most $\min(x+1,R)$, with $R=p-i$. The orientation negative on $i,\ldots,p+x$ yields the test in [X, Section 7]. In the size-$u$ bridge, given this return and orientation, the height at $2i-2$ is nonpositive. Conditioned on that height the earlier prefix is unrestricted, so its increasing probabilities are bounded by the reset law of size $i-1$. This gives the factor $M_{b(x)}$. Multiplication by the return law $c_i(p+x)a_{u-p-x}/a_u$ and (5), followed by summing $a_{u-p-x}$ over at most $e$ terms, bounds the mass by $2^{17}F_d$, where
+\[
+  F_d=W_d\sum_{x=0}^{e-1}c_i(p+x)M_{b(x)},\qquad W_d=\sqrt{(p+e)/e}.
+\]
+\page{15}{Summation on short intervals}
+We now check [S, (1)] with $2^{44}$ on the right. For $S_c=\Prb(p\le R_i<p+c\le V)$ it gives
+\begin{equation}
+ \sum_{d\in\DD_0}P_d^*F_d\le
+       2^{44}\left(\sum_{2c\le J}\Delta_c S_c+
+                          \sum_{2c>J}\Delta_c P'_c\right).        \tag{6}
+\end{equation}
+Let $A_0=\min(p,e)$ and $L'_n=\sum_{x<n,\ x\ge0}c_i(p+x)$. By Section 3,
+\[
+   L'_e\le 2^3\sqrt{i A_0}/p,\qquad
+   L'_R\ge2^{-4}\sqrt{iR}/p,\qquad L'_{2c}\le 2 L'_c .
+\]
+For the upper bound sum $(x+1)^{-1/2}$ through $\min(p,e)-1$, then sum $x^{-3/2}$ from $p$ onwards. For the lower bound use $p+x\le2p$ and $R+x+1\le2R$ for $x<R$. The last inequality uses the decreasing summands. Also, by (1),
+\[
+ \eta_d\le2^{21}\sqrt{R/A_0},\qquad
+ P_d W_d\le2^8\sqrt{e/J},\qquad \sum_{d\in\DD_0}P_d W_d\le2^{11},
+\]
+using $K\le2/\sqrt J$ and the geometric sum with one truncated term.
+
+\subhead{When $2c\le J$.}
+Expand $M_{b(x)}$ as $\sum_{c\ge b(x)}\Delta_c$. If $2c\le R$, then $b(x)\le c$ implies $x+1<2c$, so the sum of $c_i(p+x)$ in the coefficient is at most $2L'_c$. Otherwise $\eta_d L'_e\le2^{28} L'_R\le2^{29}L'_c$. The sum over $d$ therefore costs at most $2^{40}L'_c$ in this coefficient. By symmetry of $a_y a_{J-x-1-y}$ and the increasing multiplier $1/(m-p-x-y)$ in the conditional law given $R_i=p+x$, $0\le x<c$, the chance of $V\ge p+c$ is at least half since $2(c-x)\le J-x$. Thus $S_c\ge L'_c/2$.
+
+\subhead{When $2c>J$.}
+Here $W_d L'_e\le2^4$. Set $Y=K\sqrt{R/p}\,J/\sqrt{R+J}$. By (1) and doubling, $\sum_{d\in\DD_0}P_d^*\le2^{16}Y$. In $P'_c$ the first $\lceil J/2\rceil$ possible positions are available. The lower estimates for $\pi_v H_v$ in Section 5 give $P'_c\ge2^{-9}Y$. Thus $2^{29}$ suffices for these coefficients, proving (6).\Proof
+\page{16}{Choosing the final constant}
+For the common continuation weights of [F], summation by differences as in [X, Section 5] uses a sublist of the kind in (2). Beyond the accessible length $J$ every $P_d^*$ coincides, so that part requires only one maximizing index. For the source returns before $p$ the coefficient from Section 13 is $2^{100}$. For returns at or after $p$, Sections 14--15 give a further coefficient of at most
+\[
+          7\cdot2^{27}+2^{46}+2^{17+44}(1+2^{54})
+\]
+on $Q^*+E^*+\sum_c\Delta_c S_c$, by Section 9. The sum of these bounds is at most $2^{120}$, giving $K_0$ in [X, (7)].
+
+Use $\beta=C_L\ell/m$, $b=K_0\beta$, $w=(1+B)b$. The sum of all masses moved in [X, Section 8] is at most
+\[
+ \beta C_T+b+w
+ \ \le\ \big(2^{18+10}+2^{18+120}(2+2^{54})\big)\frac{\ell}m
+ \ \le\ 2^{194}\frac{\ell}m .
+\]
+For $m\ge2^{256}\ell$ this is at most $2^{-62}$, smaller than both $c_0=2^{-10}$ and $1/200$. Thus the construction gives nonnegative weights with all the required savings and gains. This proves the theorem.\Proof
+
+\subhead{Companion manuscripts.}
+The source files have the same names as the following PDFs with extension \texttt{.tex}.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Key & File & Role in the argument\\ \midrule
+{[X]} & \texttt{exponential-deficit.pdf} & Main construction\\
+{[M]} & \texttt{near-maximum.pdf} & Transfer to signs\\
+{[L]} & \texttt{local-defect.pdf} & Cut identities\\
+{[A]} & \texttt{both-axes.pdf} & Projection and return laws\\
+{[E]} & \texttt{early-mixed.pdf} & Earlier interval\\
+{[F]} & \texttt{free-continuation.pdf} & Common continuation\\
+{[B]} & \texttt{short-interval.pdf} & Initial share\\
+{[S]} & \texttt{mixed-summation.pdf} & Short intervals\\ \bottomrule
+\end{tabular}
+\end{center}
+\subhead{Arithmetic check.}
+The program \texttt{check\_constant.py} verifies $86$ numerical comparisons with rational upper bounds, including the geometric series and the final mass. It checks the scalar arithmetic of this note. The mathematical inequalities in arbitrary rank are established in the text and its companion manuscripts.
+\end{document}

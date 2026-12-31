@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173654}
+\definecolor{linkink}{HTML}{005D70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdftitle={The first six-percent violation for greedy trees},
+ pdfauthor={AI-generated research note}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Greedy-tree distance spectra}}
+\fancyhead[R]{\small\color{ink}Research note \enspace\textbar\enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{linkink}\textsc{Spectral graph theory}\hfill
+AI-generated research draft \enspace\textbar\enspace 28 December 2026}
+\par\medskip
+{\noindent\fontsize{22}{27}\selectfont\bfseries\color{ink}
+The first six-percent violation\\for greedy-tree distance spectra\par}
+\smallskip
+{\noindent\large An exact classification of the maximizer at every order through 125\par}
+\medskip
+\noindent\rule{\linewidth}{0.45pt}
+
+\section{Result and scope}
+For a tree degree sequence in nonincreasing order $d_1,\ldots,d_n$, form
+its \emph{greedy tree} by giving the root $d_1$ children and each later
+vertex $i$ in breadth-first order $d_i-1$ children. Let $D$ be the ordinary
+distance matrix on \emph{all} vertices. Write
+\[
+ r=D\mathbf 1,\qquad U=\mathbf 1^{\mathsf T}D\mathbf 1,\qquad R=U/n,
+ \qquad \rho=\lambda_{\max}(D),\qquad E=1-R/\rho .
+\]
+All edge lengths are one. Let $E_n$ denote the maximum of $E$ over greedy
+trees of order $n$. A balanced spider $S(n,m)$ consists of $m$ paths
+sharing just one endpoint, with lengths summing to $n-1$ and differing
+by at most one. Its degree sequence is $(m,2^{n-m-1},1^m)$, with
+exponents denoting multiplicities. Its greedy realization is precisely
+this spider, since successive layers extend the arms in order.
+
+\begin{theorem}\label{thm:main}
+The smallest order with $E>3/50$ is $125$. At that order exactly one
+degree sequence violates the bound, namely $(8,2^{116},1^8)$.
+For every $3\le n\le125$ there is a unique maximizing degree sequence.
+Its greedy tree is $S(n,m)$ with $m$ as follows.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rc@{\hspace{13mm}}rc@{\hspace{13mm}}rc}
+\hline
+$n$ & $m$ & $n$ & $m$ & $n$ & $m$\\
+\hline
+3--5 & 2 & 67--68 & 7 & 99--102 & 8\\
+6--13 & 3 & 69--72 & 6 & 103--105 & 7\\
+14--27 & 4 & 73--77 & 7 & 106--112 & 8\\
+28--45 & 5 & 78 & 6 & 113 & 9\\
+46--47 & 6 & 79--91 & 7 & 114--120 & 8\\
+48--49 & 5 & 92--93 & 8 & 121 & 9\\
+50--66 & 6 & 94--98 & 7 & 122--125 & 8\\
+\hline
+\end{tabular}
+\end{center}
+The maximum drops from $n$ to $n+1$ at $n=84$ and $112$. All other
+successive comparisons within this table are strict increases. For $n=2$
+the unique tree has $E=0$.
+
+Goubko \cite[p.~14]{G} suggested a six-percent bound and observed a
+starlike pattern for the largest errors through order 23. We use the
+general degree-sequence interpretation suggested by the surrounding
+text. His displayed formula also permits a narrower reading restricted
+to arms of lengths one and two. Our counterexample concerns the general
+reading only. A prior abstract by He \cite{He} gives a 201-vertex example.
+Here we determine the first violation by an exact finite computation.
+This AI-assisted research draft has not undergone external peer review.
+
+\newpage
+\section{Two bounds that apply to entire sets of sequences}
+\heading{A necessary variance test.}
+Let $V=n^{-1}\sum_i(r_i-R)^2$. For every real tree vector $x$ of sum
+zero, cutting each edge $e$ and choosing either component $A_e$ gives
+\[
+ x^{\mathsf T}Dx=-2\sum_e\left(\sum_{i\in A_e}x_i\right)^2\le0.
+\]
+Indeed the contribution at a cut is twice the product of the sums on the
+two sides. Write a unit top eigenvector as $\alpha\mathbf 1/\sqrt n+x$
+with $x$ of sum zero. By Cauchy--Schwarz,
+\[
+ \rho\le R\alpha^2+2|\alpha|\sqrt{V}\,\|x\|_2
+ \le\tfrac12\left(R+\sqrt{R^2+4V}\right),
+\]
+where the last bound is the largest eigenvalue of the two-by-two matrix
+with diagonal $R,0$ and off-diagonal $\sqrt V$. For any $b>1$ this gives
+\begin{equation}\label{eq:test}
+ \frac{V}{R^2}\le b(b-1)\quad\Longrightarrow\quad \rho/R\le b.
+\end{equation}
+In particular $E>3/50$ requires $\rho/R>50/47$ and $V/R^2>150/2209$.
+
+\heading{Order properties.}
+Number the vertices from $1$ in breadth-first order. Let $p_i$ be the
+parent of $i>1$, and let $a_i$ be the number of vertices in its rooted
+subtree, including $i$. The child counts $c_i=d_i-1+\mathbf 1_{\{i=1\}}$
+are nonincreasing, with sum $n-1$. Put
+\[
+ C_j=1+\sum_{i=1}^j c_i,\qquad C_0=1.
+\]
+Since the mean child count on an initial segment is at least $(n-1)/n$,
+one has $C_j>j$ for $1\le j<n$. Vertex $i$ has the children in the
+interval $(C_{i-1},C_i]$. In particular $p_i=\min\{j:C_j\ge i\}$.
+
+The sequence $a_i$ is nonincreasing. Backward induction compares the
+children of consecutive vertices by matching those of the later vertex
+to the first children of the earlier one. Every nonroot $a_i$ is at
+most $n/2$. Indeed vertex 2 has at most $d_1-1$ children and their
+subtrees are no larger than the last root branch. Thus $a_2$ is at most
+one plus the total size of all other root branches. The identities
+\begin{equation}\label{eq:row}
+ r_i-r_{p_i}=n-2a_i,\qquad U=2\sum_{i=2}^n a_i(n-a_i)
+\end{equation}
+follow by counting paths at a cut. The row sums are nondecreasing by
+forward induction since the parent indices and increments are both
+nondecreasing, and every increment is nonnegative.
+
+\begin{lemma}\label{lem:sum}
+Between two greedy trees on $n$ vertices, $C'_j\ge C_j$ for every $j$
+implies $U'\le U$.
+\end{lemma}
+\begin{proof}
+The tail sums $S_j=\sum_{i>j}a_i$ satisfy $S_j=n-j+S_{C_j}$ for $j\ge1$,
+since all children of vertices after $j$ form exactly the suffix after
+$C_j$. Backward induction from $S_n=0$ gives $S'_j\le S_j$. By
+\eqref{eq:row} and the tangent inequality for $s(n-s)$,
+\[
+ (U'-U)/2\le\sum_{i=2}^n(n-2a_i)(a'_i-a_i)\le0.
+\]
+The final sum is nonpositive by the tail inequalities, since its
+coefficients are nonnegative and nondecreasing.
+\end{proof}
+
+\newpage
+\section{A certificate for all completions of one prefix}
+List the positive entries of $d_i-1$ as $b_1\ge\cdots\ge b_k\ge1$.
+For $n\ge3$ these form a partition of $n-2$, and every such partition
+gives one tree degree sequence, completed by $n-k$ degrees one.
+Fix $k$ and the first $t\ge1$ parts. Let $s$ be the sum of the
+remaining $h=k-t$ parts and let $B=b_t$. If $h>0$, then $h\le s\le hB$.
+Consider the two completions obtained as follows.
+\begin{itemize}
+\item For $C^-$, divide $s$ as evenly as possible between the $h$ parts,
+putting any larger parts first.
+\item For $C^+$, start with $h$ ones and distribute $s-h$ extra units
+in order, filling each part up to $B$ before moving on.
+\end{itemize}
+When $h=0$ both completions are the given list. In every case
+\[
+ C^-_j\le C_j\le C^+_j,\qquad
+ p_i^{\rm early}\le p_i\le p_i^{\rm late},\qquad U\ge U^+ .
+\]
+The parent bounds come from $C^+$ and $C^-$ respectively, and the last
+bound is Lemma~\ref{lem:sum}. The upper prefix bound follows from
+the cap and the required ones. For the lower bound, repeatedly transfer
+one unit from a largest remaining part to a smallest one whenever they
+differ by at least two, reordering after each transfer. No prefix sum
+increases, and the sum of squares decreases until the parts are balanced.
+
+\heading{Backward bounds on subtree sizes.}
+For each $2\le i\le k$ choose lower and upper bounds $\ell_i,u_i$ on its
+child count. For $i\le t$ use $\ell_i=u_i=b_i$. For $i=t+j$ use
+\begin{equation}\label{eq:parts}
+ \ell_i=\max\left\{1,\left\lceil\frac{s-(j-1)B}{h-j+1}\right\rceil\right\},
+ \qquad
+ u_i=\min\left\{B,1+\left\lfloor\frac{s-h}{j}\right\rfloor\right\}.
+\end{equation}
+Indeed the first $j-1$ suffix parts use at most $(j-1)B$, and the first
+$j$ use at least $j(b_i-1)$ extra units. Set $L_i=H_i=1$ for $i>k$.
+For $i=k,k-1,\ldots,2$ set
+\begin{align}
+ L_i&=\max\left\{L_{i+1},\,1+\sum_{v=0}^{\ell_i-1}L_{C_i^+-v}\right\},
+ \label{eq:back}\\
+ H_i&=\min\left\{\lfloor n/2\rfloor,\,1+\sum_{v=1}^{\min(u_i,n-C_{i-1}^-)}H_{C_{i-1}^-+v}\right\}.
+ \notag
+\end{align}
+Then $L_i\le a_i\le H_i$. For the lower bound take the last $\ell_i$
+actual children and move their indices as far right as the endpoint
+bound allows. Their subtree sizes can only decrease. For the upper
+bound move all actual child indices to the earliest allowed positions
+and extend the sum to the displayed limit. The remaining positions
+after $C^-_{i-1}$ suffice for all actual children. This proves both
+bounds by backward induction.
+
+\newpage
+\heading{Forward bounds on transmissions.}
+Write $z_i=r_i-r_1$. Starting with $x_1=y_1=0$, go forward through
+$i=2,\ldots,n$ and put
+\begin{equation}\label{eq:forward}
+ x_i=\max\left\{x_{i-1},x_{p_i^{\rm early}}+n-2H_i\right\},\qquad
+ y_i=y_{p_i^{\rm late}}+n-2L_i.
+\end{equation}
+By monotonicity of the actual $z_i$ and \eqref{eq:row},
+$x_i\le z_i\le y_i$. Set
+\[
+ K=\sum_{i=1}^n(x_i+y_i),\qquad
+ A=\sum_{i=1}^n\max\{K-2nx_i,\,2ny_i-K\}^2 .
+\]
+The mean minimizes the sum of squared deviations. Using $K/(2n)$ as
+a common trial centre for every completion, we obtain
+\begin{equation}\label{eq:box}
+ \frac V{R^2}=\frac n{U^2}\sum_i(z_i-\overline z)^2
+ \le\frac n{(U^+)^2}\sum_i\left(z_i-\frac K{2n}\right)^2
+ \le\frac{A}{4n(U^+)^2}.
+\end{equation}
+
+\heading{An example of a complete exclusion.}
+Take $n=11$, $k=3$, and fix the prefix $(4)$. The two completions are
+$(4,3,2)$ and $(4,4,1)$. Their root has five children. In the second
+tree the two nonroot internal vertices have subtree sizes $5,2$,
+so $U^+=2(5\cdot6+2\cdot9+8\cdot10)=256$. In the whole class
+\eqref{eq:back} gives $4\le a_2\le5$ and $2\le a_3\le3$. Then
+\eqref{eq:forward} gives
+\[
+ \begin{array}{c|rrrrrrr}
+ i&1&2&3&4\text{--}6&7\text{--}9&10&11\\ \hline
+ x_i&0&1&5&9&10&10&14\\
+ y_i&0&3&7&9&12&16&16
+ \end{array}
+\]
+and $K=192$, $A=139\,348$. With $b=10463/10000$,
+\[
+ \frac{139\,348}{4\cdot11\cdot256^2}
+       <\frac{4\,844\,369}{100\,000\,000}=b(b-1).
+\]
+Neither completion can maximize $\rho/R$. Indeed, for $S(11,3)$ the
+Rayleigh quotient at $f=D^2\mathbf 1$, divided by $R$, equals
+$95\,523\,307/91\,284\,309>b$.
+
+\section{The finite search}
+For each $n=3,\ldots,125$, choose the test tree $S(n,m_0)$ with
+$m_0=1+\lfloor\sqrt{n/2}\rfloor$. Its only role is to provide a feasible
+lower bound. For this tree put $f=D^4\mathbf1$ and
+\begin{equation}\label{eq:target}
+ b=\min\left\{\frac{50}{47},
+    \frac{n f^{\mathsf T}Df}{U f^{\mathsf T}f}-10^{-7}\right\}.
+\end{equation}
+We check $b>1$. The maximum of $\rho/R$ at this order strictly exceeds
+$b$ by the Rayleigh principle. Thus a class satisfying
+$A\le4n(U^+)^2b(b-1)$ contains neither a maximizer nor a six-percent
+violation. The small rational subtraction avoids needing an equality
+test for the trial vector.
+
+\newpage
+\heading{Exhaustive recursion.}
+For each $1\le k\le n-2$, start with every first part from
+$\lceil(n-2)/k\rceil$ through $n-k-1$. At a node use the following rules.
+\begin{enumerate}
+\item Compute \eqref{eq:box}. If its right side is at most $b(b-1)$,
+discard the node by \eqref{eq:test}.
+\item Otherwise, if the extreme completions coincide, keep that unique
+sequence for the spectral test.
+\item In every other case branch over the next part
+$\lceil s/h\rceil\le a\le\min\{B,s-h+1\}$. Append it to the prefix and
+replace $(s,h,B)$ by $(s-a,h-1,a)$.
+\end{enumerate}
+The ranges are exact. The next part must be at least the remaining
+average, at most the cap, and leave at least one for every later part.
+Conversely these inequalities allow the rest to be balanced under the
+new cap. Thus the recursion covers every sequence once. The script
+independently counts completions by separating partitions using a part
+equal to the cap from those having all parts smaller.
+
+\heading{Spectral test.}
+For each retained sequence set $x=D^{32}\mathbf 1$ and compute
+\[
+ l=\min_i\frac{n(Dx)_i}{Ux_i}\ \le\ \rho/R\
+       \le\ u=\max_i\frac{n(Dx)_i}{Ux_i}.
+\]
+Both inequalities follow by multiplying the coordinatewise bounds
+by a positive top eigenvector. No eigenvalue approximation is needed.
+For computing $Dx$, the cut formula \eqref{eq:row} generalizes by
+replacing $n$ with $\sum_i x_i$ and $a_i$ with subtree sums of $x$.
+The root entry of $Dx$ is the sum of all nonroot subtree sums, since
+each weight is counted once per edge of its path from the root.
+
+For each order exactly one retained sequence has $l>b$ and $l$ larger
+than all other retained upper bounds. Every other retained upper bound
+is below $50/47$. The winning interval lies strictly below $50/47$
+through order $124$ and strictly above it at $125$. These tests prove
+Theorem~\ref{thm:main}. The successive comparisons use disjoint winning
+intervals and the fact that $1-1/x$ is strictly increasing for $x>0$.
+
+\heading{Reproduction.}
+Run \texttt{python check\_minimal.py} with Python 3.9 or later.
+No third-party packages or input data are needed. The run covers
+$24\,170\,148\,650$ degree sequences using $713\,700$ prefix nodes
+and $879$ spectral tests. The last four winning error intervals,
+rounded outwards, are
+\[
+ \begin{array}{c|c|rr}
+ n&m&\text{lower bound}&\text{upper bound}\\ \hline
+ 122&8&0.059844166917&0.059844166918\\
+ 123&8&0.059915097761&0.059915097762\\
+ 124&8&0.059971330307&0.059971330308\\
+ 125&8&0.060013680668&0.060013680669
+ \end{array}
+\]
+The script numbers vertices from zero. Its two optional arguments
+specify the first and last orders to check. For example,
+\texttt{python check\_minimal.py 125 125} verifies just the final row,
+including uniqueness among all degree sequences at that order.
+
+\newpage
+\section{A short witness independent of the search}
+The strict failure at $n=125$ can also be checked with a single
+quadratic form. There are four arms of length $15$ and four of length
+$16$. Give the centre value $f_0=1100$. At distance $j$ from the centre
+on an arm of length $l$ put
+\[
+ f_{l,j}=1100+(115-2l)j+j^2,\qquad
+ s_{l,i}=\sum_{j=i}^l f_{l,j},\qquad
+ S=1100+4s_{15,1}+4s_{16,1}.
+\]
+The cut at depth $i$ separates total weights $s_{l,i}$ and $S-s_{l,i}$.
+It separates $l-i+1$ vertices from the others. Hence, with both sums
+over $l\in\{15,16\}$,
+\begin{align*}
+ Q=f^{\mathsf T}Df
+   &=8\sum_l\sum_{i=1}^{l}s_{l,i}(S-s_{l,i})
+     =926\,981\,416\,192,\\
+ N=f^{\mathsf T}f
+   &=1100^2+4\sum_l\sum_{i=1}^l f_{l,i}^2
+     =465\,242\,960,\\
+ U&=8\sum_l\sum_{a=1}^{l}a(125-a)
+     =234\,112 .
+\end{align*}
+The Rayleigh quotient $Q/N$ suffices, since
+\[
+ 47\cdot125\,Q-50\,UN=67\,827\,552\,000>0.
+\]
+The finite comparison on the preceding pages is what establishes
+minimality and uniqueness. In particular it covers all the greedy
+trees that have more than one vertex of degree above two.
+
+\begin{thebibliography}{9}
+\bibitem{G}
+M.~Goubko, On minimum terminal distance spectral radius of trees with
+given degree sequence, \href{https://arxiv.org/abs/1507.01733v2}{arXiv:1507.01733v2}
+(2015), especially equation (2) and page 14.
+
+\bibitem{He}
+Z.~He, Sharp terminal distance spectral error and an all-vertex
+counterexample for greedy trees,
+\href{https://api.datacite.org/dois/10.5281/zenodo.24958900}{DataCite abstract},
+8 December 2026. Only the abstract was available for this comparison.
+\end{thebibliography}
+\end{document}
+

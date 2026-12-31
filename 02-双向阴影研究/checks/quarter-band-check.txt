@@ -1,0 +1,5 @@
+boundary constants and residual word inequalities: PASS
+22 <= m <= 336: pairs 28114 windows 3453 tests 573198
+m >= 337: 23 ratio polynomials and 3818 upset polynomials
+m=1000: covered 991944 uncovered 10057
+PASS: a quarter of the rank at either axis.

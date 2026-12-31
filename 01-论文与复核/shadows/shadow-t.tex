@@ -1,0 +1,650 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A complete intersection theorem with weighted shadows}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Weighted shadows and \(t\)-intersection}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 28 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Om}{\Omega}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\conv}{\operatorname{conv}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 28 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A complete intersection theorem\\[3pt]with weighted shadows}
+\par\medskip
+\noindent
+We allow arbitrary nonnegative costs on all lower shadows of a uniform
+\(t\)-intersecting family. The Ahlswede--Khachatrian families, together
+with the empty family, suffice for every choice of these costs.
+The same candidates also give a simultaneous bound at fixed expected
+size. The key step locates an interval of sign coordinates on which the
+weighted comparison of path counts has the right direction.
+
+\head{1}{Statement}
+Let \(1\le t\le R\le n\) be integers and \([s]=\{1,\ldots,s\}\).
+A family \(\G\subseteq\binom{[n]}R\) is \(t\)-intersecting when any
+two members have at least \(t\) common points. Write
+\[
+ p_k(\G)=\left|\left\{B\in\tbinom{[n]}{R-k}:
+             B\subseteq G\text{ for some }G\in\G\right\}\right|
+             \qquad(0\le k\le R).
+\]
+Thus \(p_0(\G)=|\G|\). For real \(a\) and \(b_1,\ldots,b_R\ge0\) put
+\[
+             V(\G)=a|\G|-\sum_{k=1}^R b_k p_k(\G).
+\]
+Assume first that \(n>2R-t\). Throughout, use
+\[
+ d=t-1,\qquad m=R-d,\qquad T=n-2R+d\ge0,\qquad n=d+2m+T.
+\]
+For \(1\le j\le m\) put \(u_j=d+2j-1\) and define
+\[
+ \Hh_j=\big\{G\in\tbinom{[n]}R:|G\cap[u_j]|\ge d+j\big\},
+ \qquad \Hh_0=\varnothing .
+\]
+Two members of \(\Hh_j\) meet in at least \(2(d+j)-u_j=t\)
+block points. Write \(C_k(j)=p_k(\Hh_j)\).
+A lower set extends to a member exactly when it has at least
+\(d+j-k\) block points, so for \(j\ge1\)
+\begin{equation}\label{counts}
+ C_k(j)=\sum_{q=\max(0,d+j-k)}^{R-k}
+                   \binom{u_j}q\binom{n-u_j}{R-k-q}.
+\end{equation}
+An out-of-range lower binomial index gives zero.
+
+\newpage
+\begin{thm}\label{main}
+For \(n>2R-t\) we have
+\begin{equation}\label{opt}
+ \boxed{\quad\max_{\G\ \text{\rm \(t\)-intersecting}}V(\G)
+                        =\max_{0\le j\le m}V(\Hh_j).\quad}
+\end{equation}
+Suppose \(a>0\). Every nonempty maximizer is a permutation of an
+\(\Hh_j\) attaining the maximum on the right, with one exception.
+If \(t=1,\ n=2R\) and \(b_k=0\) for all \(k<R\), the nonempty
+maximizers are all choices of one set from each complementary pair
+provided \(a\binom{2R}R/2-b_R\ge0\), and there are none otherwise.
+The empty family maximizes exactly when all candidate scores are
+nonpositive.
+\end{thm}
+
+\begin{thm}\label{mix}
+For every \(t\)-intersecting \(\G\) in the same range, a single
+random index \(J\in\{0,\ldots,m\}\) satisfies
+\[
+    |\G|=\E\, C_0(J),\qquad
+    p_k(\G)\ge\E\, C_k(J)\quad (1\le k\le R).
+\]
+\end{thm}
+
+\noindent
+A nonpositive \(a\) makes the empty family optimal. It is uniquely
+optimal unless all coefficients vanish, since every nonempty family
+has nonempty shadows at every depth.
+
+\subhead{The remaining range.}
+When \(n\le2R-t\) every family is \(t\)-intersecting. Counting pairs
+\(B\subseteq G\) yields
+\[
+  \frac{p_k(\G)}{\binom n{R-k}}\ \ge\ \frac{|\G|}{\binom nR}.
+\]
+Thus the full layer and the empty family suffice in both conclusions.
+For a proper nonempty family each inequality with \(k>0\) is strict.
+Indeed equality would force every extension of every shadow member
+to belong to the family. Any two \(R\)-sets differing by one exchange
+have a common \((R-k)\)-subset, and exchanges connect the full layer.
+This also gives the equality cases in this range.
+
+\subhead{Background and scope.}
+With zero costs and \(a>0\), Theorem~\ref{main} recovers the size
+statement of the complete intersection theorem~\cite{AK}. For earlier
+bounds on ratios of shadows of \(t\)-intersecting families see~\cite{FK}.
+At prescribed integral size the exact minimization of an individual
+shadow is a distinct question, studied for large families
+in~\cite{AAK}. Theorem~\ref{mix} gives a convex bound at fixed \(n\)
+and makes no claim of attainability for every intermediate size.
+We build on the sign coupling and counting arguments for ordinary
+intersection in~\cite{finite,weighted}. In the present setting the
+prefix ratios move in opposite directions at different depths.
+Sections 4--6 show how their weighted sum still controls every
+admissible cost vector. The proof is included in full.
+This AI-assisted research draft has not been externally peer reviewed.
+
+\newpage
+\head{2}{Shifts and the path representation}
+Fix \(a>0\). For labels \(x<y\), replace a set containing \(y\) and
+missing \(x\) by the set obtained by exchanging \(y\) for \(x\), if that
+mate is absent. Apply the rule simultaneously, denoting this left
+shift by \(L\). It preserves size and \(t\)-intersection. Indeed a
+new pair with intersection below \(t\) would consist of a moved
+set and a stationary set containing \(y\) and missing \(x\).
+The stationary set's mate must have been present and its intersection
+with the moved set's preimage would have been below \(t\).
+
+Write \(\partial^k\G\) for the family counted by \(p_k(\G)\).
+Then
+\begin{equation}\label{shift}
+               \partial^k(L\G)\subseteq L(\partial^k\G).
+\end{equation}
+A subset of a moved member either misses both labels or contains
+\(x\) with its mate in the old shadow. For a subset of a stationary
+member the only possible issue is a subset containing \(y\) and
+missing \(x\). Its mate is in the old shadow too, by using the
+same stationary member if it contains \(x\), and its mate otherwise.
+Each nontrivial shift decreases the sum of the labels used.
+Thus we can first assume that \(\G\) is left shifted.
+
+Let paths have \(n\) steps, each \(+1\) or \(-1\), ordered pointwise.
+A set \(G\) of size \(R\) gives the path \(P_s=2|G\cap[s]|-s-d\),
+from \(-d\) to \(-T\). Membership in the shifted family is increasing
+on these paths, since prefix domination means that each successive
+element occurs no later, a change obtainable by left shifts.
+For any path \(Q\) define \(\chi(Q)=1\) if it dominates the path of a
+member of \(\G\), and \(0\) otherwise. A set \(B\) of size \(R-k\)
+gives a path
+\[
+   Q_s=2k-d+2|B\cap[s]|-s,\qquad Q_0=2k-d,\quad Q_n=-T.
+\]
+Adding the first \(k\) missing elements to \(B\) gives its largest
+extension, with height \(\min(s-d,Q_s)\). As every low path
+starting at \(-d\) has height at most \(s-d\), we obtain
+\begin{equation}\label{extension}
+      B\in\partial^k\G \quad\Longleftrightarrow\quad \chi(Q)=1 .
+\end{equation}
+
+For two low paths ending at \(-T\),
+\begin{equation}\label{opp}
+         P\le -P'\quad\Longrightarrow\quad \chi(P)+\chi(P')\le1 .
+\end{equation}
+Indeed the corresponding sets \(A,A'\) then satisfy
+\(|A\cap[s]|+|A'\cap[s]|\le s+d\) in every prefix.
+Take all points outside \(A'\) and the first \(d\) points of \(A'\).
+This set has at least \(|A\cap[s]|\) points in each prefix.
+Its first \(R\) points dominate \(A\) and meet \(A'\) in at most
+\(d=t-1\) points. Both paths cannot be accepted.
+
+\newpage
+\head{3}{Coupling the observed signs}
+For a path \(P\) put
+\(S(P)=\{i\in[m]:P_{u_i}>0\}\).
+The heights at these times are odd. Let \(\Om_k(S)\) be the paths
+from \(2k-d\) to \(-T\) with \(S(P)=S\). All low classes
+\(\Om_0(S)\) are nonempty. Indeed take \(d\) up steps to zero,
+then \(m\) successive two-step returns to zero through the prescribed
+signs, then \(T\) down steps. Every odd height of a low path outside
+the observation window is automatically negative, by
+\(P_s\le\min(s-d,d+2m-s)\).
+
+\begin{lem}\label{couple}
+There are jointly distributed paths \(P^S\), uniform on their respective
+\(\Om_0(S)\), such that
+\[
+ P^S\le P^U\quad(S\subseteq U),\qquad P^S\le-P^{[m]\setminus S}.
+\]
+When \(\Om_k(S)\ne\varnothing\), its uniform law can be coupled
+above the uniform law on \(\Om_0(S)\).
+\end{lem}
+\begin{proof}
+For the first assertion use the initial paths just constructed.
+Choose an internal time and a fair bit uniformly, using both choices
+simultaneously on all paths. Resample the height at this time uniformly
+from the feasible choices, keeping the prescribed signs and all other
+heights fixed. The unconstrained extremes are
+\[
+ \max(P_{s-1},P_{s+1})-1,\qquad \min(P_{s-1},P_{s+1})+1.
+\]
+They are increasing in the two neighbours. There are at most two choices.
+At an odd height with positive prescribed sign use bit zero for the lower
+choice and bit one for the upper choice. For negative sign reverse this
+convention. Include the automatic odd signs in these prescriptions.
+At an even height use the positive rule when both neighbours are positive,
+and the negative rule when both are negative. Mixed signs force zero.
+
+At odd heights a common sign simply truncates the available interval,
+while distinct ordered signs give ordered heights. At even heights the
+three neighbour patterns in order permit only nonpositive heights, zero,
+or nonnegative heights, respectively. Thus order is preserved within
+and across the patterns. The update also commutes with negation, since
+negation reverses the order of the choices and the bit convention.
+The negated complementary path has the same observed signs and positive
+odd signs outside the window, so both required inequalities persist.
+
+For the last assertion use a separate two-path coupling. The minimum
+and maximum of any pair from the two classes provide ordered initial
+paths, since the endpoints are ordered and both paths have the same
+parity at each time. Prescribe only the \(m\) observed signs. In
+particular, early signs of a path from \(2k-d\) are free. Use the
+ordinary common bit, lower or upper simultaneously at every update.
+The extremes, with common truncations at observation times, preserve
+order. This coupling needs no negation symmetry.
+
+\newpage
+For each individual class these updates give a symmetric transition
+matrix, because any change has its reverse at equal probability.
+The class is connected. Pointwise minima are paths by parity and the
+unit step bound, and preserve the prescribed signs. For two ordered paths
+differing on a maximal interval, the lower path enters that interval
+by a down step and leaves by an up step. Raise a valley in it by two.
+The result stays below the upper path, preserving all prescribed signs.
+Iteration connects the paths.
+
+In any stationary probability vector a largest entry is the average of
+its neighbours with the transition weights. Symmetry and connectivity
+therefore force uniformity. For either joint process, a subsequential
+limit of the time averages of its laws exists by finiteness and is
+stationary by telescoping. Its marginals are uniform and the orders
+persist, proving the lemma.
+\end{proof}
+
+For \(f:2^{[m]}\to\{0,1\}\) set
+\[
+ A_k(f)=\sum_{S\subseteq[m]}|\Om_k(S)|f(S),\qquad
+ L(f)=aA_0(f)-\sum_{k=1}^R b_k A_k(f).
+\]
+Write \(e_j(S)=\ind_{\{j\in S\}}\). Positivity at \(u_j\) means
+at least \(d+j-k\) up steps by that time, so
+\begin{equation}\label{coord}
+              A_k(e_j)=C_k(j),\qquad L(e_j)=V(\Hh_j).
+\end{equation}
+For a joint low sample set \(f(S)=\chi(P^S)\).
+By Lemma~\ref{couple} and~\eqref{opp} this is an increasing Boolean
+function with \(f(S)+f([m]\setminus S)\le1\).
+Therefore any two accepted sign sets meet. The separate two-path
+coupling and monotonicity of \(\chi\) give, by~\eqref{extension},
+\begin{equation}\label{average}
+ |\G|=\E\,A_0(f),\qquad p_k(\G)\ge\E\,A_k(f),\qquad V(\G)\le\E\,L(f).
+\end{equation}
+
+\head{4}{Prefix counts and a weighted interval}
+For \(h\ge0\) and \(1\le k\le R\), define
+\[
+ r_{h,k}=\frac{\binom{d+2h}{h+k}}{\binom{d+2h}h},\quad
+ W(h)=\sum_{k=1}^R b_k r_{h,k},\quad
+ U(i)=\sum_{k=1}^R b_k\left(1+\frac{k}{i}\right)r_{i,k}\quad(i\ge1).
+\]
+The ratio \(r_{h,k}\) compares the counts of prefixes ending at
+zero at time \(d+2h\), starting at \(2k-d\) and at \(-d\).
+
+\newpage
+More generally, fix the same time and terminal height for two
+prefixes. If a low prefix requires \(q\) ups in \(s\) steps,
+the higher prefix requires \(q-k\). Whenever both exist, choose the
+low prefix uniformly and turn \(k\) uniformly chosen up steps into
+down steps, raising the start by \(2k\). This gives a uniform higher
+prefix, since the remaining up positions are uniform. It dominates
+the low prefix, as the difference at any time is twice the number
+of changes still to come. Thus for a fixed continuation, an increasing
+event has high count at least the low count times the prefix ratio.
+For a decreasing event the inequality reverses.
+
+At time \(u_i\) and height \(+1\), the prefix ratio is
+\begin{equation}\label{plus}
+ \frac{\binom{u_i}{d+i-k}}{\binom{u_i}{d+i}}
+                         =\left(1+\frac{k}{i}\right)r_{i,k}.
+\end{equation}
+At any higher positive height with a low prefix the ratio is
+at least this large. Indeed \(\binom{s}{q-k}/\binom{s}q\)
+is zero for \(q<k\) and then increases with \(q\), by its product
+formula. Endpoints reached only from the higher start can only add
+to a high count.
+
+\begin{lem}\label{valley}
+If \(1\le i_0\le i_1\) and \(U(i_0),U(i_1)\le a\), then
+\(W(h)<a\) for every \(i_0\le h\le i_1\).
+\end{lem}
+\begin{proof}
+For \(h\ge0\) the binomial ratios satisfy
+\begin{equation}\label{difference}
+ r_{h+1,k}-r_{h,k}=
+       \frac{k(k-d)}{(h+d+1)(h+1)}\,r_{h+1,k}.
+\end{equation}
+When \(k\le h+d+1\) this follows by expressing \(r_{h,k}\)
+as \((h+d+1-k)(h+1+k)r_{h+1,k}/((h+d+1)(h+1))\).
+For larger \(k\) both ratios are zero.
+Hence the sign of \(W(h+1)-W(h)\) is the sign of
+\[
+                       \sum_{k=1}^R b_k k(k-d)r_{h+1,k}.
+\]
+By~\eqref{difference} every summand here is nondecreasing in \(h\),
+including when \(k<d\). The differences of \(W\) can therefore
+change sign only from negative to positive. The maximum on a finite
+interval is attained at an endpoint. At either specified endpoint
+\(i\), we have \(W(i)<U(i)\le a\) if \(W(i)>0\), and otherwise
+\(W(i)=0<a\).
+\end{proof}
+
+\newpage
+\head{5}{Locating the relevant coordinates}
+\begin{prop}\label{boolean}
+Let \(f\) be increasing with intersecting accepted sign sets. If
+\(f\ne0\) and \(L(f)\ge0\), then some \(j\in[m]\) satisfies
+\[
+                        L(f)\le L(e_j).
+\]
+Suppose equality holds for the index produced below.
+If \(T>0\) or \(j=m\), then \(f=e_j\).
+\end{prop}
+\begin{proof}
+Let \(i_0\) be the first \(i\in[m]\) with \(U(i)\le a\), taking
+\(i_0=m+1\) if there is none. Starting with \(f\), set coordinates
+\(1,\ldots,i_0-1\) successively to zero in the argument of the function.
+Each operation preserves monotonicity and intersection of the accepted
+sets. It cannot decrease the score \(L\), and strictly increases it
+whenever it changes the function.
+
+Indeed at step \(i\), the lost event has a positive sign at \(u_i\),
+and whether it occurs then depends only on signs strictly after \(u_i\),
+since all earlier coordinates have been erased. Fix the suffix of the
+path starting at \(u_i\), including the height there. By~\eqref{plus}
+the lost event has total weighted high count at least \(U(i)\)
+times its low count. Its score is nonpositive because \(U(i)>a\),
+and is strictly negative if the function changes, as every sign
+pattern occurs at the low start.
+
+Write \(g(S)=f(S\setminus[i_0-1])\) for the result. We have
+\(L(g)\ge L(f)\ge0\). If \(g=0\), some step must have strictly
+increased the score, an impossibility. Thus \(i_0\le m\), and
+\[
+        j=\min\{i:g([i])=1\}
+\]
+is well defined and at least \(i_0\). Every accepted sign set meets
+\(\{i_0,\ldots,j\}\), since this interval itself is accepted.
+Every accepted sign set also contains some index at least \(j\),
+by \(g([j-1])=0\).
+
+Group the accepted paths by their last positive sign \(i\ge j\)
+and fix the suffix starting at \(u_i\). The height there must be
+\(+1\), since either two steps later it is negative, or \(i=m\)
+and just \(T+1\) steps remain to \(-T\).
+Acceptance is increasing in the prefix. The prefix coupling and
+\eqref{plus} imply that the score of this group is at most
+\(a-U(i)\) times its low count. This remains valid if a high prefix
+does not exist, since its corresponding ratio is zero.
+As \(A_0(g)>0\) and \(L(g)\ge0\), there is an \(i_1\ge j\) with
+\(U(i_1)\le a\). Lemma~\ref{valley} now gives
+\begin{equation}\label{safe}
+                         W(h)<a\quad (i_0\le h<j).
+\end{equation}
+
+\newpage
+\head{6}{Comparing the deviations}
+For each start, \(A_k(e_j)-A_k(g)\) counts two types of path
+with opposite signs. Write \(D\) for a path positive at \(u_j\)
+but rejected by \(g\), and \(B\) for a path negative there but accepted.
+Both types have a zero strictly before \(u_j\) and no earlier than
+\(d+2i_0\). For \(D\), some sign in \(\{i_0,\ldots,j-1\}\) is
+negative, since all of \(\{i_0,\ldots,j\}\) would suffice for
+acceptance. For \(B\), some sign in that earlier interval is positive
+by intersection. Both types also have a zero strictly after \(u_j\).
+For \(D\) use the nonpositive terminal height, and for \(B\) use the
+existence of a positive sign after \(j\). If \(i_0=j\) both deviation
+classes are empty.
+
+Let \(d+2h\) be the last zero before \(u_j\) and \(d+2s\) the final
+zero in the entire path. Thus \(i_0\le h<j\le s\le m\).
+Fix \(h,s\), the suffix after the final zero, and a segment \(M\)
+from zero at \(d+2h\) to zero at \(d+2s\) that is strictly positive
+from \(d+2h+1\) through \(u_j\). Use \(M\) for \(D\) and \(-M\)
+for \(B\). The suffix is strictly negative or empty.
+Every deviation occurs in exactly one such group. Any prefix ending
+at zero at \(d+2h\) is compatible with the fixed segments.
+
+Use \(D_k,B_k\) for the counts within one group, with start \(2k-d\).
+The \(D\) event is decreasing in the prefix and \(B\) is increasing,
+so the prefix comparison gives
+\begin{equation}\label{pair}
+              D_k\le r_{h,k}D_0,\qquad B_k\ge r_{h,k}B_0 .
+\end{equation}
+If \(k>d+h\), both high counts and the ratio vanish.
+To see \(B_0\le D_0\), negate each \(B_0\) path up to its final zero.
+It now starts at \(d\), uses the required segment \(M\), and has
+the complementary signs on \([s]\). Both sign sets are empty after
+\(s\), so intersection forces the new path to be rejected.
+The operation injects into \(D_d\). If \(d>0\), \eqref{pair}
+and \(r_{h,d}=1\) give \(D_d\le D_0\). If \(d=0\), the injection
+is already into \(D_0\).
+
+The contribution of this group to \(L(e_j)-L(g)\) is therefore
+\[
+ a(D_0-B_0)-\sum_{k=1}^R b_k(D_k-B_k)
+              \ \ge\ (a-W(h))(D_0-B_0)\ \ge\ 0 .
+\]
+Summation proves \(L(e_j)\ge L(g)\ge L(f)\).
+
+\newpage
+\noindent
+For equality, the erasures must have left \(f\) unchanged.
+If \(g\ne e_j\), the singleton \(\{j\}\) is rejected, since an
+accepted singleton forces exactly its coordinate by monotonicity and
+intersection. When \(T>0\) or \(j=m\) there is a low path whose
+only positive sign is \(j\) and whose last zero is at \(d+2j\).
+Use \(d\) up steps, \(j-1\) negative two-step returns to zero,
+one positive return, then all remaining down steps followed by all
+remaining up steps. For \(T>0\) the suffix stays strictly negative,
+and for \(j=m,\ T=0\) it is empty.
+In its group \(D_0>0\) and \(B_0=0\), since a \(B\) path would have
+all its positive signs in \([j-1]\). Equation~\eqref{safe} makes this
+group strictly positive, a contradiction.
+\end{proof}
+
+\head{7}{The optimum and the boundary \(T=0\)}
+Equations~\eqref{coord} and~\eqref{average} and
+Proposition~\ref{boolean} prove~\eqref{opt}. A negative score is
+already below the empty candidate, while every candidate is admissible.
+We next prepare the equality argument.
+
+Suppose \(T=0\), so \(n=d+2m\).
+For \(j<m\), write \(M_j=C_0(j)\),
+\(v_k=\binom{u_j}{d+j-k}\), and
+\(A=\binom{2(m-j)-1}{m-j}\). Adding the next two points of the
+block raises the threshold by one. Losses have \(d+j-k\) old
+block points and neither new point, gains have \(d+j-k-1\)
+old block points and both new points. The two outside counts
+are equal by binomial symmetry. Consequently
+\[
+ D_k:=C_k(j)-C_k(j+1)=A(v_k-v_{k+1}),\qquad
+ D_0=-Av_0 d/j .
+\]
+For \(k\ge1\), use \(v_k/v_0=(1+k/j)r_{j,k}\) and
+\(v_{k+1}/v_0=(1+(d-k)/j)r_{j,k}\), also valid when the
+binomial coefficients vanish. This yields
+\[
+            D_k-r_{j,k} D_0=2Av_0(k/j)r_{j,k}\ge0 .
+\]
+If \(d>0\), then \(D_0<0\) and \(C_k(j)/M_j>r_{j,k}\).
+The latter follows by counting positive heights as in~\eqref{plus}
+when \(r_{j,k}>0\), and by nonemptiness otherwise. Hence
+\(D_k>(C_k(j)/M_j)D_0\). Thus \(M_j\) strictly increases and each
+ratio \(C_k(j)/M_j\) strictly decreases as \(j\) increases.
+If any nonempty candidate has nonnegative optimal score, the only
+possible optimal nonempty index is \(m\).
+
+\newpage
+When \(d=0=T\), the sizes are equal. Here \(D_k\ge0\) at every depth,
+and at \(j=m-1\) it is positive for \(1\le k<m\).
+Thus again only \(m\) can maximize among nonempty candidates if some
+such cost is positive. Otherwise the score on nonempty families is
+\(a|\G|-b_R\). Two \(R\)-sets are disjoint precisely when complementary.
+This proves the exceptional case in Theorem~\ref{main}.
+
+\head{8}{All maximizing families}
+Outside that exception, consider a shifted nonempty maximizer \(\G\).
+Every sample of positive probability in~\eqref{average} must achieve
+the optimum in \(L\). At least one nonzero sample occurs, since
+\(|\G|=\E\, A_0(f)>0\). Every such sample is \(e_j\) by
+Proposition~\ref{boolean} and Section 7, since each maximizing
+nonempty index satisfies \(T>0\) or \(j=m\).
+
+\subhead{Excluding zero even at a tie.}
+A nonzero sample gives an accepted path \(P\) with sign set \(\{j\}\).
+Such a low path cannot reach height two, since it would need two
+adjacent positive odd heights and all odd heights outside the window
+are negative. Thus its even heights are at most zero and its odd
+heights at most one.
+Every low path \(Q\) with sign set \([m]\) dominates \(P\).
+Indeed it must rise at every step through \(u_1=d+1\), it has
+positive odd heights and nonnegative intervening even heights in
+the window, and it must descend at every step from \(u_m\).
+Thus \(\chi(Q)=1\) for every such path and zero samples are impossible.
+
+If two distinct coordinates occur, take accepted paths with those
+two singleton sign sets. Their pointwise sum is nonpositive by the
+same height bounds, contrary to~\eqref{opp}. Every sample gives the
+same \(e_j\). Since the low marginals have full support,
+\(\chi(P)=e_j(S(P))\) for every low path. This means \(\G=\Hh_j\).
+
+\subhead{Reversing a single shift.}
+Suppose \(y\mapsto x\) takes an optimal family to the majority on
+a block \(K\) of size \(d+2j-1\), with threshold \(d+j\).
+Every charged shadow has the same size before and after, so
+\eqref{shift} is an equality whenever \(b_k>0\).
+If both labels are in \(K\), or neither is, the two members of
+each shift pair have the same status in the output and hence in
+the input. If \(y\in K,\ x\notin K\), a member containing \(y\)
+with exactly \(d+j-1\) other block points and \(m-j\) points
+outside \(K\cup\{x\}\) would be present without its mate.
+This cannot be the output of the shift.
+
+\newpage
+Let \(x\in K,\ y\notin K\), and set
+\[
+ Z=K\setminus\{x\},\qquad W=[n]\setminus(K\cup\{y\}),\qquad
+ v=j-1,\qquad u=m-j.
+\]
+Then \(|Z|=d+2v\), \(|W|=2u+T\). The only undetermined pairs are
+\[
+ A\cup U\cup\{x\},\qquad A\cup U\cup\{y\},\qquad
+ A\in\tbinom Z{d+v},\qquad U\in\tbinom W u .
+\]
+Exactly one of each pair was present. Call the selected label the
+orientation of \((A,U)\).
+If \(Z\setminus A\) and \(Z\setminus A'\) are disjoint and
+\(U,U'\) are disjoint, the two orientations agree. Otherwise the
+two selected members meet in exactly \(d<t\) points.
+
+For fixed \(A\), the orientation does not depend on \(U\).
+If \(u>0\) then \(T>0\), so any two \(u\)-sets differing by one
+exchange have a common disjoint \(u\)-set in \(W\).
+Choose any \(v\)-subset of \(Z\) disjoint from \(Z\setminus A\)
+as the other complement. This connects the two orientations through
+one common choice. Exchanges connect all \(u\)-sets, and \(u=0\)
+is immediate.
+When \(d>0\) exactly the same argument works for the \(v\)-sets
+\(Z\setminus A\) since \(|Z|\ge2v+1\), using any disjoint partner
+for \(U\). Thus one orientation holds throughout.
+
+For \(d=0\) it remains to compare \(A\)'s if \(j>1\).
+Some \(k<j\) must have \(b_k>0\). For \(T=0\) this follows from
+Section 7. For \(T>0\), otherwise all charged shadows are full for
+both \(\Hh_j\) and \(\Hh_1\), whereas \(|\Hh_1|>|\Hh_j|\).
+Indeed for adjacent indices \(i,i+1\), the size difference at
+\(d=0\) is
+\[
+ \binom{2i-1}{i}\left[\binom{n-2i-1}{R-i}
+               -\binom{n-2i-1}{R-i-1}\right]>0
+\]
+by the same loss and gain count as above.
+Two adjacent \(A\)'s have a common subset \(B\) of size \(j-k-1\).
+With the same \(U\), opposite orientations would give both
+\(B\cup U\cup\{x\}\) and \(B\cup U\cup\{y\}\) in the input shadow.
+Both would survive the shift, although the latter lacks the required
+\(j-k\) block points. This contradicts equality in~\eqref{shift}.
+Again exchanges force a common orientation.
+
+Consequently the input was the majority on \(K\) or on
+\(Z\cup\{y\}\). Reversing all shifts proves Theorem~\ref{main}.
+\hfill\(\square\)
+
+\newpage
+\head{9}{One distribution for all depths}
+\begin{proof}[Proof of Theorem~\ref{mix}]
+Put \(p=p(\G)=(p_0(\G),\ldots,p_R(\G))\),
+\(C(j)=(C_0(j),\ldots,C_R(j))\), and
+\[
+  \mathcal K=\conv\{C(0),C(1),\ldots,C(m)\}
+                         +\big(\{0\}\times[0,\infty)^R\big).
+\]
+This set is convex and closed, since the first summand is compact
+and the second closed. If \(p\notin\mathcal K\), let \(q\) be a nearest
+point in \(\mathcal K\), which exists by restricting the minimization
+to a sufficiently large closed ball. For every \(z\in\mathcal K\),
+differentiating squared distance on the segment from \(q\) to \(z\)
+at \(q\) gives
+\[
+ (p-q)\cdot z\ \le\ (p-q)\cdot q\ <\ (p-q)\cdot p.
+\]
+The last \(R\) coordinates of \(p-q\) must be nonpositive, since
+\(\mathcal K\) contains the corresponding positive rays from \(q\).
+The displayed strict separation contradicts Theorem~\ref{main}
+with size coefficient \((p-q)_0\) and costs \(-(p-q)_k\).
+Thus \(p\in\mathcal K\), and its convex combination coefficients in
+the first summand give the required law.
+\end{proof}
+
+\subhead{A ratio consequence.}
+For costs \(b_k\ge0\) with at least one positive entry,
+\[
+ \min_{\substack{\G\ne\varnothing\\ \G\ \text{\rm \(t\)-intersecting}}}
+ \frac{\sum_{k=1}^R b_k p_k(\G)}{|\G|}
+       =\min_{1\le j\le m}\frac{\sum_{k=1}^R b_k C_k(j)}{C_0(j)}.
+\]
+Indeed take \(a\) equal to the right side of this formula. It is
+positive and the optimal score is zero, so Theorem~\ref{main}
+also classifies equality in the ratio.
+
+\subhead{Finite checks.}
+The independent script \texttt{check\_shadow\_t.py} tests the two
+couplings for \(n\le8\) and the erasure and deviation inequalities
+for all increasing intersecting Boolean functions on at most five
+signs at selected \(d,T\). It also enumerates \(2\,962\,641\) families
+in the range \(n>2R-t\), including all \(t\)-intersecting families
+for \(2\le n\le7\) and all shifted ones with \(R\le4\) for
+\(8\le n\le10\). It checks every extreme ray of the candidates'
+nonnegative price cones by integer arithmetic. The proof above
+is independent of this computation.
+
+\begin{thebibliography}{9}\small
+\bibitem{AK}
+R.~Ahlswede and L.~H.~Khachatrian.
+\href{https://doi.org/10.1006/eujc.1995.0092}{The complete intersection theorem
+for systems of finite sets}. European Journal of Combinatorics 18
+(1997), 125--136.
+\bibitem{FK}
+P.~Frankl and G.~O.~H.~Katona.
+\href{https://arxiv.org/abs/2101.03015}{On strengthenings of the
+intersecting shadow theorem}. arXiv:2101.03015.
+\bibitem{AAK}
+R.~Ahlswede, H.~Aydinian and L.~H.~Khachatrian.
+\href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/176.pdf}
+{On shadows of intersecting families}. Combinatorica 24 (2004), 555--566.
+\bibitem{finite}
+\emph{The finite intersecting shadow problem at every depth}.
+Companion research draft, 28 December 2026.
+\bibitem{weighted}
+\emph{Weighted shadows of intersecting families: a size-preserving
+mixture of block majorities}. Companion research draft, 28 December 2026.
+\end{thebibliography}
+\end{document}
+

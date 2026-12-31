@@ -1,0 +1,6 @@
+gate ranks 24 30 min at 24 floor x 1e10 2110109
+gate ranks 31 88 min at 31 floor x 1e10 2035125
+gate ranks 89 624 min at 89 floor x 1e10 5711289
+Walsh compression triples 451584 equalities 31780
+8-bit all-upset flows 35
+PASS

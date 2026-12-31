@@ -1,0 +1,5 @@
+Common return risks at equal sides 141 and 142: 0.125086529, 0.124651568.
+All rational constant checks pass.
+Ordinary comparisons: 162; extracted comparisons: 216.
+Residual word masses checked: 26112; smallest marked probability: 3/13.
+PASS

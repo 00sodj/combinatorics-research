@@ -1,0 +1,182 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A residue criterion for negative members},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A residue criterion for negative members}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\linespread{1.07}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\Dleft}{D_{\rm L}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A residue criterion for negative members}
+\par\medskip\noindent
+At maximum family size, which counts of exceptions to a block majority are possible? Under one trace intersection condition, a single threshold in each residue class answers this question when the majority block is sufficiently large. We give explicit polynomials for the thresholds.
+
+\head{1}{The exact spectrum}
+Let $s,r$ be positive integers, $m=s+r-1$, and partition $2m$ points into blocks $L,R$ of sizes $2s-1,2r-1$. In a family $\G$ of $m$-sets require the traces $A\cap L$ to intersect pairwise, including pairing a member with itself. This already makes $\G$ intersecting. We impose no condition on the right traces and no order or shifting requirement. Let
+\[
+ e=\#\{A\in\G:|A\cap L|<s\},\qquad
+ D=\tfrac12\binom{2m}{m}-|\G|.
+\]
+Call the $e$ exceptions negative. For $1\le i\le r$ put
+\[
+ b_i=\binom{2r-1}{r-i},\quad c_i=\binom{2s-2}{s-i-1},\quad
+ g_i=\gcd(b_1,\ldots,b_i),\quad E_*=\sum_{i=1}^r b_i c_i.
+\]
+Take $r\ge2$, set $q_i=g_{i-1}/g_i$ for $2\le i\le r$, and assume
+\begin{equation}\label{size}
+  s\ge\max\left\{1+\sum_{i=2}^r(q_i-1),\
+                      2r+\lceil\log_2(r-1)\rceil\right\}.
+\end{equation}
+For integer digits $z_1=0$, $0\le z_i<q_i$ $(i\ge2)$ put $t_i=\sum_{j>i}z_j$ and
+\begin{equation}\label{poly}
+ x_h(z)=\sum_{i=h}^r
+ \left[\binom{s+i-t_i}{i-h+1}-\binom{s+i-t_i-z_i}{i-h+1}\right],
+ \qquad W_z=\sum_{h=1}^r b_h x_h(z).
+\end{equation}
+\subhead{Theorem.}
+The feasible counts are precisely the integers $0\le e\le E_*$. For each such $e$ there is a unique digit vector $z$ with $W_z\equiv e\pmod{b_1}$. Then
+\[
+ \boxed{\ \text{An admissible family with this $e$ and $D=0$ exists}
+                    \quad\Longleftrightarrow\quad e\ge W_z.\ }
+\]
+In particular, the last feasible count at which $D=0$ is impossible equals $W_{z^*}-b_1$ for $z^*=(0,q_2-1,\ldots,q_r-1)$. Section 5 gives the minimum deficit for every $e$. This is a self-contained research draft.
+\page{2}{The finite problem on trace counts}
+Write $n=2s-1$ and $k_i=s-i$. A negative trace in layer $i$ has size $k_i$. Each such trace supports $b_i$ members because their right parts have size $r+i-1$. Positive traces in layer $i$ have size $s+i-1$ and again support $b_i$ members. Complementation interchanges the two signs.
+
+Order $L$ arbitrarily. In lexicographic order the earlier set contains the least differing point. Write $u_i(a)$ for the number of $(k_i+1)$-sets containing at least one of the first $a$ sets of size $k_i$, for $2\le i\le r$. These upper shadows are lexicographic initial segments and are smallest possible for their input sizes. We prove these facts and the intersecting cap in Section 6.
+
+Call an integer vector $y$ admissible if
+\begin{equation}\label{ad}
+ 0\le y_i\le c_i\quad(1\le i\le r),\qquad
+ y_{i-1}\ge u_i(y_i)\quad(2\le i\le r).
+\end{equation}
+Put $W(y)=\sum_i b_i y_i$. The minimum deficit at count $e$ satisfies
+\begin{equation}\label{opt}
+ \Dleft(e)=\min\{W(y)-e:y\text{ admissible},\ W(y)\ge e\}.
+\end{equation}
+
+\subhead{Lower bound.}
+At level $k_i$ take all sets containing a negative trace of some member of $\G$. Their number $y_i$ satisfies \eqref{ad} since upward closure preserves intersection and the cap for $k_i$-sets is $c_i$. We have $e\le W(y)$. A positive trace whose complement in $L$ belongs to this closure is disjoint from a negative trace. All $W(y)$ members with those positive traces are therefore excluded. Starting from all positive members, exactly half the middle level, gives $D\ge W(y)-e$.
+
+\subhead{Realization.}
+For any vector in \eqref{ad} use the first $y_i$ traces at each negative level. They all contain the first point by the caps. The shadow constraints make these segments upward closed within the negative levels. Take all $W(y)$ corresponding negative members and all positives except the $W(y)$ forbidden above. Each retained positive trace meets every negative trace, since otherwise its complement would be in the closure. Any two positive traces intersect by size.
+
+Keep any $e$ of the negative members. This preserves trace intersection and gives $D=W(y)-e$. The freedom to retain an arbitrary subfamily uses the absence of a shifting requirement. The vector $(c_i)_i$ is admissible by the full star construction, proving feasibility through $E_*$. Thus \eqref{opt} holds and the counts with $D=0$ are precisely the values $W(y)$ in \eqref{ad}.\done
+
+Every integer deficit between $\Dleft(e)$ and $\tfrac12\binom{2m}{m}-e$ also occurs. Simply delete positive members one by one from a minimizing family.
+\page{3}{Small additions to a lexicographic segment}
+For any digit vector $z$, the counts in \eqref{poly} obey
+\begin{equation}\label{rec}
+ x_r=z_r,\qquad x_i=u_{i+1}(x_{i+1})+z_i\quad (1\le i<r).
+\end{equation}
+They are admissible. We also need the strict increment
+\begin{equation}\label{step}
+ u_i(x_i+1)-u_i(x_i)=s+i-1-t_i-z_i>z_{i-1}\quad(2\le i\le r).
+\end{equation}
+
+\subhead{Construction.}
+Work from $i=r$ down to $1$, taking immediate upper shadows and adding $z_i$ new traces at step $i$. At this step $t_i$ points have been marked in earlier steps. Let $C_i$ consist of the first $k_i-1$ unmarked points and let $M_i$ consist of the next $z_i$ unmarked points. Add
+\[
+                     C_i\cup\{a\}\qquad(a\in M_i)
+\]
+and then mark $M_i$. The number of unmarked points outside $C_i$ before this addition is $s+i-t_i\ge z_i+1$ by \eqref{size}. The cores $C_i$ grow by inclusion as $i$ decreases, since none of their points are marked. They all contain the first point because $k_r\ge2$.
+
+\subhead{Why these are the next rows.}
+Call a set covered if it contains an earlier added trace. A set containing $C_i$ is uncovered exactly when it avoids every old mark. Indeed an old mark together with its earlier core would cover the set. Among sets containing $C_i$ the proposed rows are therefore the first uncovered ones.
+
+Any uncovered set missing a point of $C_i$ comes later than those rows. To see this, its first omitted core point precedes every old mark it contains. Otherwise the set would contain such a mark and the entire earlier core associated to it, since that core lies in $C_i$ and precedes the mark. All unmarked points outside $C_i$ also follow its first omitted core point. The lexicographic comparison follows. Induction using initiality of shadows now proves \eqref{rec} for the constructed segments. The common first point proves the caps.
+
+\subhead{Counting.}
+At level $k_h$ with $h\le i$, the sets newly covered by step $i$ contain $C_i$, avoid old marks and use at least one point from $M_i$. Choosing $i-h+1$ additional points gives the $i$-term of \eqref{poly}. These classes partition the final segment at level $k_h$. One further row at step $i$ uses the next unmarked point. Its new immediate supersets choose one more point avoiding all previous marks. This gives the count in \eqref{step}, strictly larger than $z_{i-1}$ since $\sum_j z_j\le s-1$.\done
+\page{4}{Minimal representatives and the top of the range}
+\subhead{Distinct residues.}
+Two digit vectors differing last at $i$ give equal counts in all layers $j>i$, and their counts in layer $i$ differ by the difference of their digits. Congruence of the weights modulo $b_1$ would imply congruence modulo $g_{i-1}$. Thus $g_{i-1}$ would divide $b_i$ times the digit difference. Since $\gcd(g_{i-1},b_i)=g_i$, the difference would be divisible by $q_i$, which is impossible. There are $\prod_{i=2}^r q_i=b_1$ choices since $b_r=1$, so every residue occurs once.
+
+\subhead{Minimality.}
+Fix $x=x(z)$. If $y$ is admissible and $y_i>x_i$ at any $i\ge2$, then by \eqref{step}
+\[
+  y_{i-1}\ge u_i(y_i)\ge u_i(x_i+1)>u_i(x_i)+z_{i-1}=x_{i-1}.
+\]
+Suppose $W(y)\equiv W_z\pmod{b_1}$ with $y\ne x$. If the largest differing index is $i\ge2$, we have $y_i\equiv x_i\pmod{q_i}$ by the same divisibility argument. Also $y_i\ge x_i-z_i$ by \eqref{ad} and \eqref{rec}. As $z_i<q_i$, we get $y_i>x_i$. If only index $1$ differs, the same strict ordering follows from $z_1=0$. Propagation gives $W(y)>W_z$ in either case. Comparing the largest differing digit with $z^*$ and propagating likewise gives $W_z<W_{z^*}$ whenever $z\ne z^*$.
+
+\subhead{Filling all larger counts.}
+Increasing $x_1$ to $c_1$ realizes every count in the given residue between $W_z$ and $b_1c_1$, when this interval is nonempty. We show that every integer from $b_1c_1$ to $E_*$ occurs.
+
+Let $\ell=1+\lceil\log_2(r-1)\rceil$. At every level take all traces containing the first $\ell$ points, of counts $v_i=\binom{2s-1-\ell}{s-i-\ell}$. These are admissible. We have $v_r\ge b_1$ since $s-r-\ell\ge r-1$ and the complementary index is $s+r-1$. Also
+\[
+ \frac{v_i}{c_i}=\prod_{j=1}^{\ell-1}\frac{s-i-j}{2s-1-j}
+      \le 2^{1-\ell},\qquad S_0=\sum_{i<r}b_i v_i\le b_1c_1
+\]
+by $b_i\le b_1$, $c_i\le c_1$ and $r-1\le2^{\ell-1}$.
+
+Start with $y_i=v_i$ for $i<r$. Increase these counts one at a time to $c_i$, in order $1,\ldots,r-1$. Every step preserves \eqref{ad}, since preceding levels are full stars. Throughout, $y_r$ can range from $0$ to $v_r$ because decreasing $y_r$ only relaxes the last shadow constraint. As $b_r=1$ and each step costs at most $b_1$, the resulting integer intervals overlap. Finally increase $y_r$ to $c_r$. This covers $[S_0,E_*]$ and proves the criterion.\done
+
+In fact the minimal vector $x(z)$ is the unique admissible vector of its weight. While \eqref{ad} determines the level sizes at that weight, the proof does not require uniqueness of the underlying set family.
+\page{5}{Consequences and explicit examples}
+\subhead{All deficits.}
+Combining the criterion with \eqref{opt} gives
+\begin{equation}\label{def}
+ \Dleft(e)=\min_z\left\{W_z+b_1\max\left(0,
+          \left\lceil\frac{e-W_z}{b_1}\right\rceil\right)-e\right\}.
+\end{equation}
+Indeed, each expression finds the next count at least $e$ in one progression. A candidate above $E_*$ cannot win since $E_*$ is attainable.
+
+\subhead{The last exception.}
+The number of missing counts in $[0,E_*]$ at $D=0$ is $\sum_z\lfloor W_z/b_1\rfloor$. The last missing count is
+\[
+                    H_r(s)=W_{z^*}-b_1.
+\]
+Here $W_{z^*}>b_1$ because $b_1>b_2>0$ gives $q_2>1$ and then $x_1(z^*)>0$. For fixed $r$, let $j$ be the first index with $g_j=1$, equivalently the last with $q_j>1$. Formula \eqref{poly} makes $H_r$ a polynomial of degree $j-1$ with leading coefficient $b_1(q_j-1)/(j-1)!$. Only the $i=j$, $h=1$ difference contributes at that degree.
+
+\subhead{Small right blocks.}
+For $r=2$ and $s\ge4$, the three weights are $0,3s+4,6s+5$. Thus all counts from $6s+3$ through $E_*$ occur at zero deficit. For $r=3$ and $s\ge7$, the weights $b_i$ are $10,5,1$ and $(q_2,q_3)=(2,5)$. At the maximal digits,
+\[
+ x=(2s^2+s-1,4s+3,4),\qquad H_3(s)=20s^2+30s-1.
+\]
+Some positions may have no choice of digit. For $r=4$, for example, $(q_2,q_3,q_4)=(5,1,7)$ and $z_3=0$. For $r=1$ there is only one layer with unit weight, so all counts from $0$ to $c_1$ occur, taking $c_1=0$ if $s=1$.
+
+\subhead{A simpler sufficient size.}
+The condition $s\ge2r^2$ implies \eqref{size}. Indeed, $q_i$ divides $b_{i-1}/\gcd(b_{i-1},b_i)$ since $g_{i-1}$ divides $b_{i-1}$. The latter quotient divides $r+i-1$ by $b_i/b_{i-1}=(r-i+1)/(r+i-1)$. Hence $1+\sum_{i=2}^r(q_i-1)\le1+(r-1)(2r-2)\le2r^2$. The other bound follows from $\lceil\log_2(r-1)\rceil\le r-2$.
+
+\subhead{Computation.}
+To test a single count, find the digits from $r$ down to $2$. At step $i$ require $\sum_{h=i}^r b_h x_h\equiv e\pmod{g_{i-1}}$. The earlier steps ensure consistency modulo $g_i$, and $x_i$ is a known term plus $z_i$. Exactly one allowed digit works. Formula \eqref{poly} then supplies the threshold.
+
+\subhead{Finite check.}
+The companion script \texttt{check\_residue.py} recomputes the attainable weights from \eqref{ad} for seven pairs $(s,r)$ and tests \eqref{def} at all $66\,542$ feasible counts. For $(7,3)$ it finds $\Dleft(1189)=1$ and $\Dleft(e)=0$ for $1190\le e\le10615$.
+\page{6}{The two extremal facts}
+\subhead{Intersecting cap (Erd\H{o}s--Ko--Rado).}
+For $1\le k\le n/2$, a pairwise intersecting family $\mathcal F$ of $k$-sets has size at most $\binom{n-1}{k-1}$. Place the $n$ points uniformly around a circle. At most $k$ cyclic intervals of length $k$ can be members. Indeed, if one starts at $0$, the others start between $1-k$ and $k-1$ modulo $n$. For each negative start $a$ the starts $a,a+k$ give disjoint intervals, so at most one is allowed. The expected number of accepted intervals is $n|\mathcal F|/\binom nk$, giving the claim.\done
+
+\subhead{Shadow bound (Kruskal--Katona).}
+Complementation followed by reversing labels turns upper shadows into lower shadows and lexicographic order into colexicographic order, where the later set contains the greatest differing point. Write $\partial$ for the lower shadow, formed by all single deletions.
+
+Initial colexicographic segments have initial lower shadows. The first $k$-set containing a given $(k-1)$-set adds its least missing point. This map is weakly increasing in colexicographic order. For two inputs differing last at $a$, both added points lie below $a$ unless the earlier input contains $[a-1]$, in which case the enlarged sets coincide.
+
+We show by induction on $n$ that initial segments minimize lower shadow size. The empty family, $k=1$ and $k=n$ are immediate. For $a<b$, shift each set containing $b$ and missing $a$ by replacing $b$ with $a$ unless the result already belongs. Any new shadow member $T$ contains $a$ and misses $b$. Its exchange $T'$ belonged to the old shadow and has disappeared. Indeed, any surviving superset of $T'$ contains $b$, so was stationary. It either contains $T$ or had its own exchange present before the shift containing $T$. Either contradicts newness. This injection shows shifts cannot increase the shadow. Iterate until stationary, as changes decrease the label sum.
+
+Split the shifted family into members containing $1$, deleting $1$ to obtain $\mathcal A$, and the remaining family $\mathcal B$. Then $\partial\mathcal B\subseteq\mathcal A$ by shifting and the shadow size is $|\mathcal A|+|\partial\mathcal A|$. Replace both parts by initial colexicographic segments $\mathcal A',\mathcal B'$ on the other $n-1$ points. By induction and initiality, $\partial\mathcal B'\subseteq\mathcal A'$ and $|\partial\mathcal A'|\le|\partial\mathcal A|$.
+
+Take all $k$-sets whose $k-1$ largest points belong to $\mathcal A'$. They form an initial segment, since colexicographic order compares the largest points first. It contains $\mathcal B'$ and every set formed by adjoining $1$ to a member of $\mathcal A'$. Its lower shadow has size $|\mathcal A'|+|\partial\mathcal A'|$, as any deletion from a member missing $1$ lies in $\mathcal A'$ by initiality. Truncating to the original size proves the shadow bound.\done
+\end{document}

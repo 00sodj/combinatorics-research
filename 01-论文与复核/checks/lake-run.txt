@@ -1,0 +1,37 @@
++ lake env lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Cyclic.olean Cyclic.lean
+'CyclicArrangement.true_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicArrangement.predicted_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicArrangement.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env leanchecker -v Cyclic
+replaying Cyclic
++ lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Distance.olean Distance.lean
+'OrdinaryDistance.exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryDistance.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryDistance.error_above_six' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env leanchecker -v Distance
+replaying Distance
++ lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Terminal.olean Terminal.lean
+'TerminalDistance.SingleEdge.goubko_three_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalDistance.BFS.terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalDistance.BFS.error_lt_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalDistance.BFS.goubko_three_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalDistance.BFS.goubko_three' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env leanchecker -v Terminal
+replaying Terminal
++ lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/DeepShadows.olean DeepShadows.lean
+'Deep.weighted_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.shadow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.exact_shadow_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.explicit_shadow_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.all_extremizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_opt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_nonpos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.simultaneous_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env leanchecker -v DeepShadows
+replaying DeepShadows
+All selected Lean checks passed.

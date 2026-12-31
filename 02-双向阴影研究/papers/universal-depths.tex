@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Which depths work for every deletion flow?},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Universal depths}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Which depths work for every\\[3pt]deletion flow?}
+
+\par\medskip\noindent
+We determine the exact region of the two-depth comparison that is automatic for a deletion flow of prescribed divergence. Outside this region we give an explicit failing flow made entirely of deletions at run endpoints. The same family and flow witness many of the failures simultaneously.
+
+\head{1}{Statement}
+Fix $m\ge1$. On a uniform walk of $2m$ steps $\pm1$ from $2k$ to $2l$, let $S\subseteq[m]$ be the positions $j$ at which the height at time $2j-1$ is positive. Denote this law by $\nu_{kl}$, its base law by $\mu=\nu_{00}$, and write $x_j(S)=\ind_{\{j\in S\}}$. We use $\mu(S)$ for a point mass and $\mu(f)$ for the expectation of a function.
+
+A deletion flow assigns nonnegative $q(S,j)$ to edges from $S$ to $S\setminus\{j\}$ with $j\in S$. The outgoing flow minus the incoming flow must be $2\mu(S)$ at each nonempty $S$. Write
+\[
+       \lambda_j(f)=\sum_{S\ni j}q(S,j)
+                       (f(S)-f(S\setminus\{j\})).
+\]
+Every increasing $f$ vanishing at $\varnothing$ then gives nonnegative coefficients summing to $2\mu(f)$. Each coordinate is reproduced, since $\lambda_j(x_i)$ vanishes for $j\ne i$ and $2\mu(x_i)=1$.
+
+\subhead{Theorem.}
+For $0\le k,l\le m$, the following comparison holds for every deletion flow and every increasing intersecting Boolean rule $f$ if and only if $(k,l)=(0,0)$ or $k+l\ge m-1$:
+\[
+               \nu_{kl}(f)\ \ge\ \sum_i\lambda_i(f)\nu_{kl}(x_i). \tag{1}
+\]
+The classification remains the same when deletion is allowed only at an end of a maximal run of consecutive positive positions. All counterexamples below are self-dual. The positive result holds even for nonnegative superadditive functions.
+
+\subhead{Quantifiers.}
+Failure means that some flow gives the wrong coefficients for some rule at the specified depth. The rule in our counterexample has a simple working choice of coefficients at that depth, as seen in Section 4. The theorem concerns a guarantee for every flow. It does not preclude a single carefully chosen flow working for every rule and every depth at a particular rank.
+
+\page{2}{When at most one sign is free}
+Assume $f(\varnothing)=0$, $f\ge0$, and $f(A\cup B)\ge f(A)+f(B)$ for every disjoint pair. In particular, this is true of an increasing intersecting Boolean rule. Write $U=[m]$. For $A\subseteq U$ put
+\[
+ d_A=f(U)-f(A)-f(U\setminus A)\ge0 .
+\]
+By the symmetry of the base law,
+\[
+ f(U)-2\mu(f)=\sum_{A\subseteq U}\mu(A)d_A .                      \tag{2}
+\]
+The base comparison is equality. When $k+l\ge m$, every mark is positive, and (1) follows from (2).
+
+\subhead{One free mark.}
+Suppose $k+l=m-1$ and $m\ge2$. Let $j=k+1$. Except for one path, every mark is positive. The exception consists of $2k+1$ down-steps followed by $2l+1$ up-steps. It has exactly one negative mark, $j$. Write
+\[
+     \delta=1/\binom{2m}{2l+1},\qquad
+     p=\mu(\{j\})=\frac{\operatorname{Cat}_k\operatorname{Cat}_l}{\binom{2m}m},
+     \qquad \operatorname{Cat}_u=\frac{\binom{2u}u}{u+1}.
+\]
+The base count follows by splitting at the forced zeros on both sides of the positive mark, and reflecting the two negative parts. Direct cancellation yields
+\[
+ \frac p\delta
+ =\frac{\binom{m}k\binom{m}l}{(2k+1)(2l+1)}>\frac12.               \tag{3}
+\]
+If an endpoint parameter vanishes the ratio is $m/(2m-1)$. Otherwise both binomial coefficients are at least $m$ and the denominator is at most $m^2$ by the arithmetic-geometric mean inequality.
+
+Since $\sum_{S\ni j}q(S,j)=1$, superadditivity gives $\lambda_j(f)\ge f(\{j\})$. In fact the gap in (1) equals
+\[
+ \begin{aligned}
+ &(2p-\delta)d_{\{j\}}
+  +\sum_{A\notin\{\{j\},\,U\setminus\{j\}\}}\mu(A)d_A\\
+ &\hspace{28mm}+\delta\sum_{S\ni j}q(S,j)
+      \big(f(S)-f(S\setminus\{j\})-f(\{j\})\big).                 \end{aligned}\tag{4}
+\]
+This follows by subtracting $\delta(f(U)-f(U\setminus\{j\})-\lambda_j(f))$ from (2). Every term is nonnegative.
+
+All base words have positive mass. Thus equality requires $d_A=0$ for every $A$, and equality at every positive deletion edge of $j$ in (4). These conditions are also sufficient. For nonzero Boolean rules the first condition is exactly self-duality.
+
+\page{3}{A counterexample at every interior depth}
+Suppose $1\le k+l\le m-2$. Reverse the positions if necessary so that $k\ge l$. We have $k\ge1$. Set $j=k+1$, $b=m-k-1\ge l+1$, and $U=[m]$. Consider
+\[
+        f(S)=\ind_{\{j\in S,\ |S|\ge2\}\ \cup\ \{S=U\setminus\{j\}\}} .
+\]
+The rule is increasing and self-dual, hence intersecting. It differs from $x_j$ on exactly one complementary pair.
+
+\subhead{The flow.}
+For each starting word $S$ send its mass $2\mu(S)$ down a chain to the empty set. Superposing chains gives the required divergence. An accepted starting word contributes its full mass to exactly one coefficient, corresponding to the deletion that first destroys acceptance. A rejected word contributes nothing.
+
+If $S=U\setminus\{j\}$, delete 1 first. Otherwise, for an accepted $S$ meeting $[k]$, let $a$ be the greatest member of $S\cap[k]$. Keep $a,j$ and delete every other mark, then delete $a$. This can be done using only run endpoints. Indeed $a,j$ are consecutive in the ordered list of positive positions, so one may repeatedly delete the smallest or largest remaining position outside this pair. If an accepted $S$ misses $[k]$, delete $j$ first, which is an endpoint. In this last case the remaining set cannot be $U\setminus\{j\}$ since $k\ge1$. All unspecified deletions can be made in increasing order.
+
+Only coefficients in $[k]\cup\{j\}$ receive mass. A base word whose first $k$ signs are negative and whose next sign is positive forces a zero at time $2k$. Consequently
+\[
+ \lambda_j(f)\le\frac{\operatorname{Cat}_k\binom{2(m-k)}{m-k}}{\binom{2m}m}
+                     \le \frac{2}{3(k+1)}.                        \tag{5}
+\]
+The first bound counts a negative prefix and a bridge starting with a positive step, with the factor two from the flow. For the second, the central term in the Vandermonde sum for $\binom{2m}m$ is $\binom{2k}k\binom{2(m-k)}{m-k}$. Each of its two neighbours is at least one quarter as large.
+
+\subhead{The lifted walk.}
+The probability $\delta_j$ that mark $j$ is negative is positive. Conditional on this event, the first $2k+1$ steps must all be down. The remaining $2b+1$ steps, from $-1$ to $2l$, have $\binom{2b+1}{b-l}$ possibilities. The number leaving every subsequent mark positive is
+\[
+             \binom{2b}{b-l}-\binom{2b}{b-l-1}.
+\]
+Indeed the first step must return to zero, followed by a nonnegative path. The conditional fraction with only mark $j$ negative is $(2l+1)/(2b+1)$.
+
+\page{4}{Strict failure and interpretation}
+The first $k$ positions are forced positive in the lifted walk. Thus the sole rejected pattern among those with mark $j$ positive, namely $\{j\}$, cannot occur. The calculation on the preceding page gives
+\[
+       1-\nu_{kl}(f)=\delta_j\frac{2(b-l)}{2b+1}.
+\]
+Since $b\ge l+1$ and $l\le k$,
+\[
+       \frac{2(b-l)}{2b+1}\ge\frac{2}{2l+3}
+                 \ge\frac{2}{2k+3}>\frac{2}{3(k+1)}\ge\lambda_j(f).
+\]
+As the coefficients sum to one, this proves
+\[
+       \nu_{kl}(f)<1-\delta_j\lambda_j(f)
+                   =\sum_i\lambda_i(f)\nu_{kl}(x_i).
+\]
+At fixed $m,k$ the same flow and rule work for every $0\le l\le\min(k,m-k-2)$. Time reversal handles all other interior pairs. This proves the theorem.\Proof
+
+\subhead{The rule has its own solution.}
+At the displayed depth, placing all the mass on $j$ works, since $1-\nu_{kl}(f)\le\delta_j$. In fact that choice works at every depth. For a nonnegative lift the probability of $U\setminus\{j\}$ is at least the probability of $\{j\}$. To see this, if a position other than $j$ is forced, the latter probability vanishes. Otherwise, for our choice $1<j<m$, the only possibility is $(0,0)$, where the probabilities are equal. Thus the strict failure above concerns only the selection method.
+
+\subhead{From signs to families.}
+For each accepted word take all middle-layer sets producing that word on their base path. The resulting family is intersecting since complementary paths have complementary signs. In a lifted layer the maximal attainable prefix count from a set $B$ at time $s$ is $\min(s,m,k+|B\cap[s]|)$. It is attained for all $s$ by adding the first $k$ missing elements and retaining the first $m$. Thus (1) is exactly the size-normalized neighbourhood comparison for these families. This also explains why switching from a failing flow to the coordinate $j$ is legitimate.
+
+\subhead{Verification.}
+The standard-library script \texttt{check\_boundary.py} constructs the chains, checks their divergence, and enumerates the walks at ranks 3 through 10. It checks 156 interior depth comparisons including reflections, the single-free-sign count and the binomial estimates through rank 320. The argument above is independent of the finite tests. This research draft has not been peer reviewed.
+\end{document}

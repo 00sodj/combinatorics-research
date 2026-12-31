@@ -1,0 +1,42 @@
+all 2 2 families 5 breakpoints 1
+all 3 2 families 21 breakpoints 1
+all 3 3 families 9 breakpoints 1
+all 4 2 families 393 breakpoints 2
+all 4 3 families 49 breakpoints 1
+all 4 4 families 17 breakpoints 1
+all 5 2 families 84297 breakpoints 2
+all 5 3 families 1777 breakpoints 2
+all 5 4 families 113 breakpoints 1
+all 5 5 families 33 breakpoints 1
+shifted 2 2 families 2 breakpoints 1
+shifted 3 2 families 3 breakpoints 1
+shifted 3 3 families 2 breakpoints 1
+shifted 4 2 families 7 breakpoints 2
+shifted 4 3 families 3 breakpoints 1
+shifted 4 4 families 2 breakpoints 1
+shifted 5 2 families 21 breakpoints 2
+shifted 5 3 families 8 breakpoints 2
+shifted 5 4 families 3 breakpoints 1
+shifted 5 5 families 2 breakpoints 1
+shifted 6 2 families 135 breakpoints 3
+shifted 6 3 families 28 breakpoints 2
+shifted 6 4 families 9 breakpoints 2
+shifted 6 5 families 3 breakpoints 1
+shifted 6 6 families 2 breakpoints 1
+shifted 7 2 families 2470 breakpoints 3
+shifted 7 3 families 269 breakpoints 3
+shifted 7 4 families 36 breakpoints 2
+shifted 7 5 families 10 breakpoints 2
+shifted 7 6 families 3 breakpoints 1
+shifted 7 7 families 2 breakpoints 1
+shifted 8 2 families 319124 breakpoints 4
+shifted 8 3 families 9613 breakpoints 3
+shifted 8 4 families 509 breakpoints 3
+shifted 8 5 families 45 breakpoints 2
+shifted 8 6 families 11 breakpoints 2
+shifted 8 7 families 3 breakpoints 1
+shifted 8 8 families 2 breakpoints 1
+Uncompressed families counted with t: 86714
+Shifted ideals counted with t: 332327
+Exact comparisons of weighted candidate gaps: 9306
+PASS

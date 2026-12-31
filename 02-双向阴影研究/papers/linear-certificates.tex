@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Linear choice of block weights for mixed neighbourhoods},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Mixed neighbourhoods}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Linear choice of block weights\\[3pt]for mixed neighbourhoods}
+\par\medskip\noindent
+On the middle layer we give an exact finite proof of a common-mixture comparison through rank eight. One linear operator on sign functions chooses the coefficients for every mixed neighbourhood. The proof uses only a disjoint-union inequality on these functions. Separate certificates extend the comparison of equal-cost block majorities for pure shadows through rank ten.
+
+\head{1}{Results}
+Let $\G\subseteq\binom{[2m]}m$ be intersecting. For $0\le k,l\le m$ and $1\le i\le m$ put
+\[
+\begin{aligned}
+ \Gamma_{kl}\G&=\{B\in\tbinom{[2m]}{m-k+l}: |A\setminus B|\le k
+                                      \text{ for some } A\in\G\},\\
+ \HH_i&=\{A\in\tbinom{[2m]}m: |A\cap[2i-1]|\ge i\}.
+\end{aligned}
+\]
+Each $\HH_i$ has size $N/2$ by complementation, where $N=\binom{2m}m$.
+
+\subhead{Theorem 1.}
+For $1\le m\le8$ there are $\lambda_i\ge0$ such that
+\[
+  \sum_{i=1}^m\lambda_i=\frac{2|\G|}N\le1,\qquad
+  |\Gamma_{kl}\G|\ge\sum_{i=1}^m\lambda_i|\Gamma_{kl}\HH_i|
+                        \qquad (0\le k,l\le m).                    \tag{1}
+\]
+Thus the same coefficients work for the two pure shadows, all closed Johnson neighbourhoods and all other pairs of depths. Any remaining probability is assigned to the empty family.
+
+\subhead{Theorem 2.}
+For $1\le m\le10$ take arbitrary nonnegative prices $b_k,c_k$ and put
+\[
+ \mathcal P(\G)=\sum_{k=1}^m\bigl(b_k|\Gamma_{k0}\G|+c_k|\Gamma_{0k}\G|\bigr).
+\]
+If $\mathcal P(\HH_i)$ has the same value $C$ for every $i$, then
+\[
+                     \mathcal P(\G)\ge 2C|\G|/N.                    \tag{2}
+\]
+For $m\le8$ the first theorem gives (2) even with $C=\min_i\mathcal P(\HH_i)$.
+
+\subhead{Method.}
+Sections 2 and 3 give a reduction valid for every rank. The finite part is an integer verification of coefficient identities in Sections 4 and 5. Section 6 specifies the two independent checks. The case $m=1$ follows immediately since an intersecting family then has at most one member.
+
+
+\page{2}{Reduction to functions of signs}
+A function $f:\pow\to\mathbb R$ will be called superadditive here if $f(\varnothing)=0$ and
+\[
+ \Delta_{A,B}f:=f(A\cup B)-f(A)-f(B)\ge0
+                  \quad\text{for nonempty disjoint }A,B\subseteq[m].       \tag{3}
+\]
+A nonnegative such function is increasing. An increasing Boolean rule accepting only mutually intersecting sets satisfies (3).
+
+Write $N_{kl}(S)$ for the number of walks $P$ of $2m$ steps $\pm1$ from $2k$ to $2l$ with positive marks precisely at $S=\{i:P_{2i-1}>0\}$. Define
+\[
+  H_{kl}(f)=\sum_{S\subseteq[m]}N_{kl}(S) f(S),\qquad
+  x_i(S)=\ind_{\{i\in S\}},\qquad \mu(f)=H_{00}(f)/N .
+\]
+We claim that every intersecting family $\G$ admits a nonnegative superadditive $f$ with
+\[
+     |\G|=H_{00}(f),\qquad
+     |\Gamma_{kl}\G|\ge H_{kl}(f),\qquad
+     |\Gamma_{kl}\HH_i|=H_{kl}(x_i).                                \tag{4}
+\]
+
+\subhead{Shifting.}
+For $x<y$, replace a member containing $y$ but missing $x$ by its mate with $x$ in place of $y$ whenever that mate is absent. Size and intersection are preserved. Indeed, a new disjoint pair would have one changed member and one unchanged member containing $y$. The latter's mate and the original of the changed member would have been disjoint.
+
+A lower shadow of the shifted family is contained in the shift of the corresponding shadow. To see this, a subset of a changed member that uses $x$ has its mate in the original shadow if it lacks $y$. A subset using $y$ but missing $x$ must lie in an unchanged member, guaranteeing both subset and mate were in the shadow. Subsets containing both labels or neither retain a witness. Complementing all sets gives the upper-shadow inclusion with the shift direction reversed on complements. Since $\Gamma_{kl}$ is the upper $l$-shadow of the lower $k$-shadow, the same inclusion holds for it. Iteration terminates as the sum of all labels strictly decreases at each change.
+
+\subhead{Paths.}
+Use the shifted family from now on. Identify $B\in\binom{[2m]}{m-k+l}$ with the walk $P_s=2k+2|B\cap[s]|-s$. On base walks ($k=l=0$) membership is increasing in the pointwise order. Indeed a larger path has weakly smaller elements in each position of the sorted list, so is reachable by left replacements.
+
+A high walk dominating a base member witnesses membership in its neighbourhood. In fact, among $m$-sets $A$ with $|A\setminus B|\le k$ the largest possible prefix counts are $\min(s,m,|B\cap[s]|+k)$, attained simultaneously by adding the first $k$ missing elements to $B$ and keeping the first $m$ elements. This set dominates any base member below the high walk. At $s=2i-1$ both caps are at least $i$, proving the coordinate equality in (4).
+
+
+\page{3}{A simultaneous coupling on the base layer}
+\subhead{The base function.}
+For each $S\subseteq[m]$ let $f(S)$ be the conditional probability of shifted membership given precisely these marks in a uniform base walk. All prescriptions occur, since one may take $m$ successive two-step returns with arbitrary signs. We prove (3) by coupling all these conditional laws.
+
+For every nonempty interval $I=[a,b]\subseteq[m]$ take a uniform nonnegative bridge $D_I$ from zero at time $2a-2$ to zero at time $2b$. These bridges can be sampled together so that
+\[
+                       D_I\le D_J\ \text{on } I\quad (I\subseteq J),
+\]
+where the comparison is on the entire time span of $I$. To construct the coupling start every bridge with repeated up-down pairs. Repeatedly choose a uniform internal time of the full walk, and resample the height there on every bridge for which the time is internal. Use a common fair coin for the smaller or larger of the feasible heights, taking the unique height if there is just one. The two choices are increasing in each neighbour. Indeed the larger feasible height is one plus the smaller neighbour, and the smaller feasible height is one below the larger neighbour unless nonnegativity excludes it. Thus all inclusions persist, also at endpoints where the smaller bridge is zero.
+
+Each individual update chain is symmetric and irreducible on its bridge space. Any bridge can be reduced to repeated up-down pairs by lowering peaks of height at least two. Consequently a subsequential limit of the joint Ces\`aro averages has all the required uniform marginals and the inclusion property.
+
+For a sign string $S$ concatenate the bridges of its maximal constant runs, using $D_I$ for a positive run and $-D_I$ for a negative run. Denote this path by $P^S$. Every change of sign forces a zero between the two observations, and between positive observations the path cannot be negative. Hence the conditional uniform law is exactly the product of the uniform laws on the runs. To ensure this product law in the joint construction, note that for a fixed partition into runs, each update changes at most one run bridge. The joint chain of the disjoint run bridges is symmetric and irreducible by the same argument. Its limiting law is therefore the uniform product.
+
+We have $P^{S^c}=-P^S$ and $P^S\le P^T$ whenever $S\subseteq T$. For disjoint $A,B$, the inequality $P^A\le -P^B$ prevents both paths from being members. Otherwise the complement of the member corresponding to $P^B$ would be a member by shifting. Any accepted path among $P^A,P^B$ forces $P^{A\cup B}$ to be accepted. This proves (3) by taking expectations. Also $P^\varnothing\le-P^\varnothing$, giving $f(\varnothing)=0$.
+
+\subhead{Lifted endpoints.}
+Given any feasible high sign prescription $S$, sample independent uniform base and high walks with these marks. If they meet, exchange the pieces between their first and last meetings. This is an involution preserving both endpoint pairs and prescriptions. The new high walk dominates the old base walk, by parity and the ordered endpoints outside the exchanged portion. The same holds if they never meet. Thus the conditional high probability of neighbourhood membership is at least $f(S)$. This completes (4).
+
+
+\page{4}{One deletion flow for every pair of depths}
+Fix $2\le m\le8$. The certificate specifies an integer $D>0$ and nonnegative integers $q(S,i)$ for $i\in S\subseteq[m]$. Regard this as flow from $S$ to $S\setminus\{i\}$. Its divergence satisfies
+\[
+   \sum_{i\in S}q(S,i)-\sum_{i\notin S} q(S\cup\{i\},i)
+                  =2D N_{00}(S)/N \qquad(S\ne\varnothing).        \tag{5}
+\]
+For every function vanishing at the empty set define
+\[
+     \lambda_i(f)=D^{-1}\sum_{S\ni i}q(S,i)
+                         \big(f(S)-f(S\setminus\{i\})\big).       \tag{6}
+\]
+Thus $\sum_i\lambda_i(f)=2\mu(f)$ by (5). For a nonnegative superadditive function, $\lambda_i(f)\ge0$ and $2\mu(f)\le f([m])$, the latter by pairing each set with its complement in the symmetric base law. Also $\lambda_i(x_j)=\ind_{\{i=j\}}$.
+
+\subhead{The certificate identity.}
+For every pair with $0<k+l<m$, put
+\[
+    F=[k]\cup\{m-l+1,\ldots,m\}.
+\]
+These positions are forced positive for the given endpoints. Call a disjoint pair of nonempty sets $A,B$ admissible here if at least one misses $F$ or their union contains $F$. The certificate gives positive integers $z_{kl}(A,B)$ for exactly these unordered pairs, satisfying
+\[
+ D\left(H_{kl}(f)-\sum_i H_{kl}(x_i)\lambda_i(f)\right)
+                  =\sum_{A,B} z_{kl}(A,B)\Delta_{A,B} f.          \tag{7}
+\]
+This identity holds coefficient by coefficient on all nonempty sign sets. It yields the desired inequality on every superadditive function. When $k+l\ge m$, every position is forced positive, and the inequality reduces to $f([m])\ge2\mu(f)$. The base equation follows from (5). Applying (4) proves Theorem 1 subject to the exact verification in Section 6.
+
+\subhead{Equality in (7).}
+Positivity for every indicated pair gives a further conclusion for superadditive functions. Equality occurs precisely when
+\[
+ f(S)=g(S\cap F)+\sum_{i\in S\setminus F}f(\{i\}),
+ \qquad g(T)+g(F\setminus T)=g(F)\quad(T\subseteq F).
+\]
+Indeed, split off the unforced singletons in (3), then use the complementary splits of $F$. Conversely the displayed conditions make every indicated increment zero. In particular, a nonzero increasing intersecting Boolean rule giving equality is either an unforced coordinate or a self-dual rule on $F$. If $|F|\le2$, only coordinates occur.
+
+\subhead{Why the restriction on pairs is natural.}
+If both parts meet $F$ and the union misses an element of $F$, choose one forced position in each of the three regions. Majority on these three positions has zero left side in (7) and gives a strictly positive increment on this pair. Thus no nonnegative identity of this form can charge the pair.
+
+
+\page{5}{Equal prices at the block majorities}
+We now prove Theorem 2 for $m=9,10$. Remove $b_m,c_m$ first. Each of these charges contributes $f([m])$ per unit and already satisfies the comparison to $2\mu(f)$. The remaining prices form the vector
+\[v=(b_1,\ldots,b_{m-1},c_1,\ldots,c_{m-1}).\]
+Put
+\[
+      B_v(f)=\sum_{k=1}^{m-1}\bigl(b_k H_{k0}(f)+c_k H_{0k}(f)\bigr).
+\]
+
+\subhead{Flatness equations.}
+For $1\le h,k<m$ let
+\[
+        L_{hk}=\frac k h\binom{2h}{h-k}\binom{2m-2h}{m-h},\qquad
+        M_{hk}=L_{hk},\quad M_{h,m-1+k}=-L_{m-h,k}.
+\]
+Then $2(B_v(x_h)-B_v(x_{h+1}))=(Mv)_h$. Indeed a sign can change between these two observations only by going from $1$ to $-1$ or conversely in two steps. For a lifted start the two counts are
+\[
+ \binom{2h-1}{h-k}\binom{2m-2h-1}{m-h},
+ \qquad
+ \binom{2h-1}{h-k-1}\binom{2m-2h-1}{m-h-1}.
+\]
+Their difference is $L_{hk}/2$, using zero for impossible binomial coefficients. Reversal gives the other side. Thus the reduced prices of interest satisfy $v\ge0$ and $Mv=0$.
+
+\subhead{Enumerating the rays.}
+The first $m-1$ columns of $M$ form a triangular matrix with positive diagonal. Any nonzero nonnegative kernel vector uses both halves. The first and last rows then show that $b_1,c_1>0$. On the support of an extreme ray the kernel must be one-dimensional. Otherwise two small perturbations in opposite directions within that support express a vector on the ray as an average of nonproportional feasible vectors.
+
+Extend the support to $m$ columns of rank $m-1$ by adding columns that increase the rank one at a time. It suffices therefore to enumerate every $m$-column choice containing $b_1,c_1$, retain only rank $m-1$, and normalize each nonnegative kernel vector to relatively prime integers. Duplicates are discarded. This lists all extreme rays and suffices by convexity, for instance by slicing at $\sum v_i=1$ and taking the vertices of the resulting polytope.
+
+\subhead{Certificate for a ray.}
+For each listed $v$, with $C=B_v(x_1)$, form the integer functional
+\[
+                      N B_v(f)-2C H_{00}(f).                       \tag{8}
+\]
+The second verifier checks that this is a nonnegative rational combination of the increments in (3). Reversing the order of signs interchanges the two halves of $v$, so only one certificate per reflection pair is needed. Equation (8) is therefore nonnegative for every superadditive $f$. Using (4) and restoring the omitted prices proves (2).
+
+
+\page{6}{Reproducing the finite proof}
+The two checks use Python 3.10 or newer with the standard library. In the directory containing the scripts and their compressed JSON certificates, run
+\begin{verbatim}
+python check_linear.py 2 3 4 5 6 7 8
+python check_flat.py 9 10
+\end{verbatim}
+All calculations in the verifiers use integers. Neither command invokes a linear programming solver. The certificates and the two verifiers are part of the finite proof.
+
+\subhead{Common weights.}
+In \texttt{linear-m8.json.gz}, for example, the data consist of $D$, the positive deletion flows and a list of the tests with their increments. A subset of $[m]$ is encoded by a mask with bit $i-1$ for position $i$. The verifier computes the walk counts by a dynamic program on elapsed time, up-step count and mask. It checks (5), the load $\sum_{S\ni i}q(S,i)=D$ for each $i$, and the list of all pairs with $0<k+l<m$. For each such pair it compares the coefficient of every $f(S)$ for $S\ne\varnothing$ on the two sides of (7), checks strict positivity of all listed coefficients, and tests the list of admissible disjoint pairs for completeness.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Rank $m$ & Positive deletion edges & Depth pairs & Terms in (7)\\
+\midrule
+2 & 4 & 2 & 2\\
+3 & 10 & 5 & 30\\
+4 & 28 & 9 & 189\\
+5 & 64 & 14 & 882\\
+6 & 156 & 20 & 3,536\\
+7 & 345 & 27 & 12,960\\
+8 & 675 & 35 & 44,837\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Equal costs.}
+The files \texttt{flat-m9.json.gz} and \texttt{flat-m10.json.gz} contain one record per reflected pair of price rays, including a single record for any fixed ray. Each record gives the price vector, a common positive denominator and a list of integer multiples of increments. The verifier independently enumerates the rays using Section 5, computes path counts by height and mask, and checks the equal costs. It divides the nonempty coefficients of (8) by their common gcd before comparing with the supplied combination after clearing denominators.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Rank $m$ & Reduced rays & Certificates & Disjoint-union terms\\
+\midrule
+9 & 198 & 99 & 49,680\\
+10 & 448 & 232 & 234,294\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip\noindent{\small\color{teal}Scope.} {\small The reductions and sufficient identities are valid at any rank. The two finite verifications establish their respective conclusions only in the ranges stated in Section 1. This AI-assisted draft has not been peer reviewed.}
+\end{document}

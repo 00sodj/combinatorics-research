@@ -1,0 +1,5 @@
+# Preserve the exact bytes recorded in the three SHA-256 manifests on all platforms.
+* -text
+*.pdf binary
+*.gz binary
+*.zip binary

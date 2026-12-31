@@ -1,0 +1,730 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173654}
+\definecolor{linkink}{HTML}{005D70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+  pdftitle={Terminal distance spectra of greedy trees},
+  pdfauthor={AI-generated research note}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Terminal distance spectra of greedy trees}}
+\fancyhead[R]{\small\color{ink}Research note \enspace\textbar\enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ds}{\mathbf d}
+\newcommand{\G}{G(\ds)}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\term}{\rho_{\mathrm L}}
+\newcommand{\ww}{w_1}
+\newcommand{\Rpw}{\mathcal R_{p,w}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{linkink}\textsc{Spectral graph theory}\hfill
+AI-generated research draft \enspace\textbar\enspace 28 December 2026}
+\par\medskip
+{\noindent\fontsize{23}{28}\selectfont\bfseries\color{ink}
+Terminal distance spectra of greedy trees\par}
+\smallskip
+{\noindent\large Degree weights, sharp row-mean bounds and the exceptional 37-leaf tie\par}
+\medskip
+\noindent\rule{\linewidth}{0.45pt}
+
+\begin{abstract}
+For trees with a prescribed degree sequence, we characterize exactly which
+degree weights make the greedy tree minimize the distance quadratic form on
+weighted $\ell^p$ spheres. This recovers Chen's result for the terminal distance
+spectral radius, including uniqueness.
+For the terminal matrix of a greedy tree, we determine the largest possible
+relative error of the mean row sum at each fixed number of leaves.
+The extremizers have arms of lengths one and two, with two distinct optimal
+trees precisely at 37 leaves. The sharp universal supremum is
+$(3\sqrt 2-4)/(3\sqrt 2+4)$. These results address Conjectures 2 and 3
+of Goubko, for which solutions were announced previously. For the ordinary
+distance matrix we also distinguish two readings of a suggested $6\%$ bound.
+\end{abstract}
+
+\section{The two terminal questions}
+All trees are finite and simple, with at least two vertices and unit edge lengths.
+Let $D_T$ denote the
+distance matrix of $T$ and let $B_T$ be its principal submatrix on the $m$ leaves.
+Write $\term(T)=\lambda_{\max}(B_T)$, and put
+\[
+ R(T)=\frac{1}{m}\one^{\mathsf T}B_T\one,\qquad
+ E(T)=1-\frac{R(T)}{\term(T)}.
+\]
+The constant vector shows that $E(T)\ge 0$.
+For a nonincreasing tree degree sequence $\ds=(d_1,\ldots,d_n)$, construct the
+\emph{greedy tree} $\G$ by giving the root $d_1$ children, then giving vertex
+$i>1$ exactly $d_i-1$ children in order of discovery. This is also called the BFS
+tree. The process fills $n-1$ child positions. It cannot run out of vertices
+early, since an unused degree above one forces all earlier degrees to be at
+least two.
+
+\begin{theorem}\label{thm:terminal}
+For every tree degree sequence $\ds$ and every realization $T$,
+\[
+  \term(T)\ \ge\ \term(\G),
+\]
+with equality precisely when $T$ is isomorphic to $\G$.
+\end{theorem}
+
+\noindent
+Let $S_{m,a}$ be a tree with $m$ arms at one centre, $a$ of length two and
+$m-a$ of length one. Each such tree is greedy.
+
+\begin{theorem}\label{thm:error}
+For any greedy tree with $m\ge3$ leaves,
+\[
+ E(T)\le\max_{1\le a<m} E(S_{m,a})
+ <\frac{3\sqrt2-4}{3\sqrt2+4}.
+\]
+The constant is a supremum. For fixed $m$ the only extremizers are the indicated
+spiders. If $m=3k$, the optimal $a$ is $k$. If $m=3k+2$, it is $k+1$.
+If $m=3k+1$, it is $k+1$ for $k<12$, either $12$ or $13$ for $k=12$, and $k$
+for $k>12$. For two leaves $E(T)=0$.
+\end{theorem}
+
+\newpage
+\heading{Relation to the literature.}
+Goubko \cite[pp.~5, 12]{goubko} asked whether the greedy tree minimizes
+the ordinary and terminal distance spectral radii and whether, for every degree
+sequence, the terminal error of its greedy tree is bounded by that of some
+$S_{a+b,a}$ with $a,b\ge1$. Theorem~\ref{thm:terminal} proves his Conjecture~2.
+Theorem~\ref{thm:error} strengthens his Conjecture~3 by holding $m$ fixed.
+The $m=2$ case of that conjecture follows from nonnegativity of the error.
+
+Stevanovi\'c and Ili\'c \cite[Conjecture~4.2]{stevanovic} proposed the ordinary
+minimum under a maximum-degree constraint. Li and Khan \cite{khan} treated
+$2\Delta+1\le n\le\Delta^2+1$. A December 2026 preprint by Eriksson
+\cite[pp.~1--2]{eriksson} gives the ordinary minimum for every degree sequence
+and maximum degree, including the unweighted $\ell^p$ extension, and explicitly
+leaves the terminal question outside its scope.
+
+The public abstracts of He \cite{he1,he2} announce the terminal minimum,
+the same universal error constant and a 201-vertex ordinary counterexample.
+The deposits were removed and we could not inspect the full texts.
+Chen \cite[Theorem~1.1 and Proposition~4.1]{chen} has proved
+Theorem~\ref{thm:terminal}, including uniqueness, and the case $p=2$ of
+Theorem~\ref{thm:weights} with $w_1=1$ and $0\le w_j\le1$. His quadratic
+potential and branch translation coincide with ours in that case up to
+normalization. Here we determine the full weight criterion and the exact
+fixed-leaf error maximum. This draft is unrefereed and makes no priority claim.
+
+\section{Which degree weights preserve the greedy minimum?}
+Fix $1<p<\infty$ and put $q=p/(p-1)$. For any sequence of finite weights
+$w_j\ge0$ with $\ww>0$, put $W_i=w_{\deg_T(i)}$ and define
+\[
+ \Rpw(T)=
+ \max_{\substack{x\ge0,\ x\ne0\\ x_i=0\ \text{if } W_i=0}}
+ \frac{x^{\mathsf T}D_T x}{L_T(x)^2},\qquad
+ L_T(x)=\left(\sum_{i:W_i>0}\frac{x_i^p}{W_i^{\,p-1}}\right)^{1/p}.
+\]
+For $p=2$ this is the largest eigenvalue of
+$\operatorname{diag}(\sqrt W)D_T\operatorname{diag}(\sqrt W)$.
+Taking $\ww=1$ and all other weights zero gives $\term(T)$.
+
+\begin{theorem}\label{thm:weights}
+For each fixed $p\in(1,\infty)$, the following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item For every degree sequence the greedy tree minimizes $\Rpw$.
+\item For every degree sequence the greedy tree is the unique minimizer of
+$\Rpw$ up to isomorphism.
+\item The weight sequence satisfies
+\begin{equation}\label{eq:condition}
+ w_j-w_{j+1}\ \le\ \ww \qquad (j\ge2).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\heading{Potential and the direction of comparison.}
+Take a maximizing $x$ for a tree $T$, normalized by $\sum x_i=1$.
+It exists by compactness on $L_T(x)=1$ and homogeneity. All positive-weight
+coordinates have $x_i>0$. Introducing a missing one by $\varepsilon$ would
+increase the numerator to first order and the denominator only by
+$O(\varepsilon^p)$. There are at least two positive weights.
+Set $y=D_Tx$, which is positive at every vertex, and
+\[
+   M_T(z)=\left(\sum_i W_i|z_i|^q\right)^{1/q}.
+\]
+At a maximizer, differentiation gives
+\[
+   y_i=\Rpw(T)L_T(x)^{2-p}(x_i/W_i)^{p-1}
+   \qquad(W_i>0).
+\]
+Normalizing the mass and evaluating the dual seminorm now gives
+\begin{equation}\label{eq:euler}
+  x_i=\frac{W_i y_i^{q-1}}{\sum_j W_j y_j^{q-1}},
+  \qquad M_T(y)=\Rpw(T)L_T(x).
+\end{equation}
+
+\newpage
+Root a tree at $r$. For the edge from parent $u$ to child $v$ write $s_v$
+for the sum of $x$ in the branch rooted at $v$, including $v$. Counting the
+pairs separated by each edge and comparing distances across that edge give
+\begin{equation}\label{eq:cut}
+ x^{\mathsf T}D_Tx=2\sum_{v\ne r}s_v(1-s_v),
+ \qquad y_v-y_u=1-2s_v .
+\end{equation}
+For $\lambda>0$ and any real vector $z$ on the vertices, define
+\begin{equation}\label{eq:F}
+ F_{T,\lambda}(z)=
+ \frac12\sum_{u\to v}(z_v-z_u-1)^2+\frac{M_T(z)^2}{\lambda}-2z_r .
+\end{equation}
+For $p=2$, this is $(n-1-Q_{T,2/\lambda}(z))/2$ in the notation of
+\cite[eqs.~(2.1), (3.1)]{chen}.
+
+\begin{lemma}\label{lem:certificate}
+For every $z$ and any maximizing $x$ as above,
+\[
+ F_{T,\lambda}(z)\ge
+ (\Rpw(T)-\lambda)L_T(x)^2.
+\]
+For $\lambda=\Rpw(T)$ the minimum is zero and is attained at $y=D_Tx$.
+Thus $F_{T,\lambda}(z)<0$ certifies $\Rpw(T)<\lambda$.
+\end{lemma}
+
+\begin{proof}
+For each edge put $\delta=z_v-z_u$. Then
+\[
+ \tfrac12(\delta-1)^2=
+ \tfrac12(\delta-1+2s_v)^2-2s_v\delta+2s_v(1-s_v).
+\]
+Since $\sum_{u\to v}s_v(z_v-z_u)=x^{\mathsf T}z-z_r$, summation gives
+\begin{align*}
+F_{T,\lambda}(z)
+ &= \tfrac12\sum_{u\to v}(z_v-z_u-1+2s_v)^2
+   + x^{\mathsf T}D_Tx-2x^{\mathsf T}z+M_T(z)^2/\lambda\\
+ &\ge(\Rpw(T)-\lambda)L_T(x)^2+
+   \left(M_T(z)/\sqrt\lambda-\sqrt\lambda L_T(x)\right)^2.
+\end{align*}
+The inequality is weighted H\"older. At $z=y$, $\lambda=\Rpw(T)$ both
+squares vanish and H\"older is exact by \eqref{eq:euler} and \eqref{eq:cut}.
+\end{proof}
+
+\noindent
+In particular, for a minimizing $T$ in a class and $\lambda=\Rpw(T)$,
+every competing tree $T'$ has $F_{T',\lambda}\ge0$ everywhere. If equality is
+attained at a positive vector, its gradient must vanish there. For $T$ itself
+the gradient of the vertex term $M_T(z)^2/\lambda$ at $y$ is $2x$, by
+\eqref{eq:euler}. We will use this to handle ties.
+
+For the terminal problem the same certificate has a direct sum-of-squares
+form. Take $x$ to be the terminal Perron vector of sum one, extended by zero
+on internal vertices. Then
+\begin{align*}
+ F_{T,\lambda}(z)
+  &=(\term(T)-\lambda)\norm{x}_2^2
+  +\frac1\lambda\sum_{i\text{ leaf}}(z_i-\lambda x_i)^2\\
+  &\hspace{2em}+\frac12\sum_{u\to v}(z_v-z_u-1+2s_v)^2 .
+\end{align*}
+Only the edge terms involve the potentials at internal vertices apart from
+the linear term at the chosen root.
+
+\section{Two local changes force the greedy tree}
+Assume \eqref{eq:condition} and fix a degree sequence. Trees with just two
+leaves are paths, so assume there are at least three leaves. Take a minimizer
+$T$, and fix $x,y,\lambda$ as above.
+
+\heading{Rooting.}
+Every leaf $i$ satisfies $x_i<1/2$. Indeed, let $j$ be a farthest vertex
+from $i$, necessarily another leaf, and put $d=\dd(i,j)$. If $x_i\ge1/2$,
+then $y_i\le d(1-x_i)\le d x_i\le y_j$. Equal leaf weights in
+\eqref{eq:euler} give $x_j\ge x_i$, contradicting the positive mass of a
+third leaf. Root $T$ at a minimum of $y$. No leaf is such a minimum, by
+\eqref{eq:cut}. The branches at the root have mass at most $1/2$, and each
+deeper branch is contained in one of them. Hence $y$ is nondecreasing down
+every path from the root and strictly increases on every final leaf edge.
+
+\newpage
+\heading{Ordering the vertices.}
+Traverse $T$ in breadth-first order with the children of each parent listed
+in nondecreasing order of $y$. The entire list is nondecreasing in $y$.
+Otherwise take its first adjacent descent $a,b$, with different parents $u,v$.
+The parents are already in order, so $y_u\le y_v$. The case $a=v$ contradicts
+monotonicity on an edge. Thus both parents occur before $a$ and neither lies
+in the two branches to be exchanged. These branches are disjoint, since
+$a,b$ are consecutive and $a$ is not the parent of $b$.
+
+Swap the two branches by replacing $ua,vb$ by $ub,va$. All degrees are
+unchanged. Evaluating \eqref{eq:F} at the same $y$ changes it by
+\[
+   (y_v-y_u)(y_b-y_a)\le0 .
+\]
+Strict inequality contradicts Lemma~\ref{lem:certificate}. In a tie the
+derivative with respect to $z_u$ changes at $y$ by $y_a-y_b>0$, contradicting
+stationarity. This proves the ordering.
+
+\heading{Ordering the degrees.}
+Suppose a vertex $u$ earlier in this order has degree $i$ smaller than
+the degree $j$ of a later vertex $v$. Put $l=j-i$, $\delta=y_v-y_u\ge0$.
+Move any $l$ child branches of $v$ to $u$. This is possible since $j-1\ge l$
+and no branch below $v$ contains $u$. Let $U$ be the union of the moved
+branches. The new tree $T'$ exchanges the two degrees and preserves the degree
+sequence. Evaluate its potential at
+\[
+ z_t=\begin{cases}
+      y_t-\delta,&t\in U,\\
+      y_t,&t\notin U.
+     \end{cases}
+\]
+Every edge increment remains unchanged, including each reattached edge.
+The root is unchanged. All entries of $z$ are positive since $y_t\ge y_v$
+on $U$. The only change to the $q$th power of the vertex seminorm is
+\begin{equation}\label{eq:move}
+ M_{T'}(z)^q-M_T(y)^q
+  =(w_i-w_j)(y_v^q-y_u^q)
+  -\sum_{t\in U}W_t\big(y_t^q-(y_t-\delta)^q\big).
+\end{equation}
+By telescoping \eqref{eq:condition}, $w_i-w_j\le l\ww$. The same inequality
+for $i=1$ follows from $w_j\ge0$. Each moved branch contains a leaf $t$ with
+$y_t>y_v$. If $\delta>0$, strict convexity gives
+$y_t^q-(y_t-\delta)^q>y_v^q-y_u^q$ at each such leaf. All other summands
+are nonnegative. Thus \eqref{eq:move} is negative, a contradiction.
+
+If $\delta=0$, then $F_{T',\lambda}(y)=0$. The change of the $z_u$ derivative
+from the edge terms is $2\sum_{t\in U}x_t$, by \eqref{eq:cut}. Put
+$C=(\sum_t W_t y_t^{q-1})^{-1}$. Since the vertex seminorm itself is
+unchanged, the derivative of its squared, scaled term changes by
+$2C(w_j-w_i)y_u^{q-1}$. The total change is
+\[
+ 2C\left(\sum_{t\in U} W_t y_t^{q-1}-(w_i-w_j)y_u^{q-1}\right)>0,
+\]
+again using one strictly higher leaf in each branch. This contradicts
+stationarity. The degrees are therefore nonincreasing throughout the
+breadth-first list, determining $\G$ up to isomorphism. This proves
+sufficiency in Theorem~\ref{thm:weights} and proves Theorem~\ref{thm:terminal}.
+
+\heading{The terminal case when a leaf changes status.}
+If $u$ was a leaf, then $v$ becomes a leaf. With unit leaf weights, zero
+internal weights and $p=2$, this adds $y_v^2-y_u^2$ to the vertex sum of
+squares. For any leaf $t$ in the moved branches the subtraction from that
+single leaf exceeds this amount by
+\[
+ y_t^2-(y_t-\delta)^2-(y_v^2-y_u^2)=2\delta(y_t-y_v).
+\]
+This is strictly positive if $\delta>0$. If $\delta=0$, the derivative
+comparison uses the strict inequality $y_t>y_v$ instead. In particular,
+the argument does not assume a fixed set of leaves during the exchange.
+
+\newpage
+\heading{Ordinary maximum degree.}
+For $w_j=1$ and a bound $\Delta$ on the degrees, the same ordering argument
+applies to a minimizer. If an earlier vertex has degree below $\Delta$ and a
+later vertex has a child, move that one child branch to the earlier vertex.
+There is no weight change at the two endpoints. The translation and derivative
+arguments above give strict improvement. Consequently every child position
+is filled in order, with a possible final partial group. For $2\le\Delta\le n-1$
+this yields the complete tree of maximum degree $\Delta$, including the path
+when $\Delta=2$. At $p=2$ this recovers the Stevanovi\'c--Ili\'c minimum.
+For ordinary equal weights the leaf estimate used above only needs a third
+positive coordinate, which is available for any $n\ge3$.
+
+\section{Why the degree condition is necessary}
+Suppose $w_k-w_{k+1}>\ww$ for some $k\ge2$. Start with a rooted tree of
+height $h\ge3$ in which the root has $k+1$ children and each other internal
+vertex has $k$ children. Give the first vertex $u$ on level $h$ exactly $k-1$
+new children. Call the resulting greedy tree $T_h$. Write $b$ for the parent
+of $u$, choose a sibling $v$ of $b$, and let $a$ be a leaf child of $v$.
+Reattach $a$ to $u$ to form $T'_h$. This exchanges the degrees $k$ and
+$k+1$ at $u$ and $v$.
+
+For the maximizer on $T_h$, we claim that as $h\to\infty$,
+\begin{equation}\label{eq:growth}
+ \max_i x_i=O(k^{-h}),\qquad y_v\longrightarrow\infty,
+ \qquad \delta:=y_u-y_v=1+O(k^{-h}).
+\end{equation}
+Indeed $y_i\le2(h+1)$ for every vertex. Leaves in different root branches
+are at distance at least $2h$, so the triangle inequality gives
+$y_i+y_j\ge2h$ for any such pair. All leaves in all but at most one root
+branch have $y_i\ge h$. Each branch contains at least $k^{h-1}$ leaves.
+As the weights used are from the fixed set $\{\ww,w_k,w_{k+1}\}$,
+\eqref{eq:euler} gives the first bound. A ball of fixed radius $L$ around
+$v$ has size bounded in terms of $k,L$ only, so its mass tends to zero.
+This gives $\liminf y_v\ge L$ for every fixed $L$. The three branches below
+the edges into $b,v,u$ have bounded sizes. Applying \eqref{eq:cut} along the
+three-edge path gives the estimate for $\delta$. It also gives
+$y_a=y_v+1+O(k^{-h})$.
+
+Use the old potential on $T'_h$, increasing just $y_a$ by $\delta$. Edge
+increments are again unchanged. The change of the $q$th power of the
+vertex seminorm is
+\[
+  -(w_k-w_{k+1})(y_u^q-y_v^q)
+  +\ww\big((y_a+\delta)^q-y_a^q\big).
+\]
+Dividing by $q\delta y_v^{q-1}$ and applying the mean value theorem and
+\eqref{eq:growth} gives the negative limit $\ww-w_k+w_{k+1}$.
+For all sufficiently large $h$, Lemma~\ref{lem:certificate} yields
+$\Rpw(T'_h)<\Rpw(T_h)$. This proves necessity and completes the proof of
+Theorem~\ref{thm:weights}.
+
+\section{Terminal row sums and the sharp universal constant}
+We now work only with the terminal matrix $B=B_T$. We first establish a row
+spread bound special to greedy trees. The rest of the argument applies to
+every tree satisfying that bound.
+
+\newpage
+Let $m\ge3$, write $r_i$ for the sum of distances from vertex $i$ to all
+leaves, and let $h_0,H$ be the minimum and maximum of $r_i$ over leaves.
+Set $A=2(m-1)$ and $L=m-2$.
+
+\begin{lemma}\label{lem:range}
+In any greedy tree $H-h_0\le L$. In every tree,
+\begin{equation}\label{eq:triangle}
+ mR\le 2(m-1)(h_0-m+2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\ell_v$ for the number of leaves below $v$, including $v$ if it is
+a leaf. In a greedy tree the child counts are nonincreasing in breadth-first
+order. Hence $\ell_v$ is nonincreasing in that order. Indeed, for any two
+vertices in that order, match the children of the later one to the first
+children of the earlier one. Matched children remain in order. Induction
+from the end of the list proves the assertion, with the leaf case following
+from $\ell_v\ge1$.
+
+Across an edge $u\to v$ we have $r_v-r_u=m-2\ell_v$. At the root, the
+largest child branch has at most half the leaves. To see this, let the root
+have $d$ children. If its first child is internal, that child has at most
+$d-1$ children. Each has at most as many leaves below it as the last child
+of the root. The other $d-1$ root branches therefore have at least as many
+leaves together as the first one. The claim also holds if the first child is
+a leaf. Thus $r_i$ is nondecreasing in breadth-first order, by induction
+using the order of parents and the monotonicity of $\ell_v$. The parent of
+the last leaf occurs before the first leaf, and its final edge adds $m-2$.
+This proves the spread bound.
+
+For \eqref{eq:triangle}, choose a leaf $i$ with $r_i=h_0$. The paths from
+$i$ to two other distinct leaves $j,k$ share at least the first edge, so
+$d(j,k)\le d(i,j)+d(i,k)-2$. Sum over all unordered pairs of other leaves,
+include the pairs involving $i$, and double. Equality requires the paths
+from the neighbour of $i$ to all other leaves to be disjoint beyond that
+neighbour.
+\end{proof}
+
+Assume $H-h_0\le L$ from now on. Put
+\[
+  V=\frac1m\sum_{i\text{ leaf}}(r_i-R)^2,\qquad
+  u=\frac{R-h_0}{L},\qquad s=\frac{R-A}{A}.
+\]
+Then $0\le u\le1$ and \eqref{eq:triangle} gives $s\ge u$. The leaf row
+values normalized by $b_i=(r_i-h_0)/L$ are in $[0,1]$ with mean $u$.
+In particular,
+\begin{equation}\label{eq:variance}
+ \frac{V}{R^2}
+ \le \frac{L^2}{A^2}\frac{u(1-u)}{(1+u)^2}
+ \le \frac{L^2}{8A^2}<\frac1{32}.
+\end{equation}
+The middle inequality follows from $(1+u)^2-8u(1-u)=(1-3u)^2$.
+
+Write $\rho=\term(T)$, $e=\one/\sqrt m$ and $z=Be-Re$, so that
+$\norm{z}^2=V$. For any vector $\xi\perp e$, let $\xi(S)$ be the sum of
+its entries on one side $S$ of an edge cut among the leaves. As in
+\eqref{eq:cut}, each cut gives
+\[
+ \xi^{\mathsf T}B\xi=-2\sum_{\rm edges}\xi(S)^2\le0.
+\]
+With $P=I-ee^{\mathsf T}$ let $C=PBP$ restricted to $e^\perp$.
+Write the positive eigenvector of $B$ as $\alpha e+\xi$ with
+$\alpha>0$ and $\xi\perp e$. Its two projected equations read
+\[
+ (\rho-R)\alpha=z^{\mathsf T}\xi,\qquad
+ (\rho I-C)\xi=\alpha z.
+\]
+Eliminating $\xi$ gives
+\[
+  \rho-R=z^{\mathsf T}(\rho I-C)^{-1}z \le V/\rho.
+\]
+The inverse exists since $\rho>0$ and $C\preceq0$. Therefore
+$\rho/R<(1+\sqrt{1+1/8})/2$, proving the strict universal error bound.
+
+\newpage
+\section{Sharpness at each fixed number of leaves}
+\heading{A sharper spectral inequality.}
+The star has $s=0$ and zero error, so suppose $s>0$. Let the internal edges
+be those not incident to leaves, and let $k_j$ be the size of the chosen
+leaf side $S_j$ of each internal edge. Counting cut pairs gives
+\begin{equation}\label{eq:cutbudget}
+ \sum_j k_j(m-k_j)=\frac{m(R-A)}{2}=m(m-1)s.
+\end{equation}
+In particular $s\ge1/m$ since at least one such edge exists. For $\xi\perp e$,
+the leaf edges contribute zero to $\xi^{\mathsf T}z$ and contribute
+$-2\norm{\xi}^2$ to $\xi^{\mathsf T}B\xi$. Hence
+\[
+ \sqrt m\, \xi^{\mathsf T}z=\sum_j(m-2k_j)\xi(S_j),\qquad
+ -\xi^{\mathsf T}C\xi=2\norm{\xi}^2+2\sum_j\xi(S_j)^2 .
+\]
+For $1\le k\le m-1$,
+$(m-2k)^2\le L^2 k(m-k)/(m-1)$.
+Cauchy--Schwarz and \eqref{eq:cutbudget} give
+$(\xi^{\mathsf T}z)^2\le L^2s\sum_j\xi(S_j)^2$.
+It follows that
+\[
+ \rho I-C\succeq(\rho+2)I+\frac{2zz^{\mathsf T}}{L^2s}.
+\]
+Inverting positive definite operators reverses the order. Applying the inverse
+to $z$, an eigenvector of the lower bound when $z\ne0$, yields
+\begin{equation}\label{eq:better}
+  \rho-R\le\frac{V}{\rho+2+2V/(L^2s)} .
+\end{equation}
+The case $z=0$ is immediate.
+
+\heading{The candidate extremizers.}
+On $S_{m,a}$ the sums in a row over the long and short arms, respectively,
+are given by the quotient
+\[
+  \begin{pmatrix}4(a-1)&3(m-a)\\3a&2(m-a-1)\end{pmatrix}.
+\]
+For $0<a<m$ the positive eigenvector is constant on each group, by symmetry.
+With $x=a/m$ the resulting formulas, also valid at $a=0,m$ by direct
+calculation, are
+\begin{equation}\label{eq:spider}
+ R_a=A(1+x),\qquad
+ \rho_a=m+a-3+\sqrt{(m+a-3)^2+8(m-1)+a(m-a)} .
+\end{equation}
+Writing $t_a=\rho_a/R_a-1$, the quotient equation becomes
+\begin{equation}\label{eq:quad}
+ t_a A(1+x)\big((1+t_a)A(1+x)+4-2x\big)=L^2x(1-x).
+\end{equation}
+For $a/m\to1/3$ and $m\to\infty$, \eqref{eq:spider} gives
+$\rho_a/R_a\to (1+3\sqrt2/4)/2$. Thus the universal bound is sharp.
+
+\heading{Why a fractional split cannot do better.}
+Let $t=\max_{0\le a\le m} t_a$. Since $t_1>0$ and by \eqref{eq:variance},
+\begin{equation}\label{eq:smallt}
+ 0<t\le L^2/(8A^2)<1/32.
+\end{equation}
+Set $f=V/L^2$. When $u\in[a/m,(a+1)/m]$, the largest possible variance
+of $m$ numbers in $[0,1]$ of mean $u$ is
+\[
+ f\le f_a(u)=(m-1)u^2-2au+\frac{a(a+1)}m .
+\]
+Indeed the sum of squares increases when two interior entries are moved
+apart with their sum fixed. A maximum has $a$ ones, one entry $mu-a$ and
+the remaining entries zero.
+
+\newpage
+For $s>0$ define
+\[
+ \Phi(s,f)=
+ \left(L^2-2tA\frac{1+s}{s}\right) f
+ -tA(1+s)\big((1+t)A(1+s)+2\big).
+\]
+By \eqref{eq:better}, $\Phi(s,f)\le0$ suffices to prove
+$\rho/R-1\le t$. Indeed substituting $R=A(1+s)$ and $\rho=R(1+\tau)$
+into \eqref{eq:better} gives $\Phi(s,f)\ge0$ with $\tau$ in place of $t$,
+and the expression strictly decreases as that parameter increases.
+
+For $s\ge1/m$, the coefficient of $f$ is positive by \eqref{eq:smallt},
+since $2tA(1+s)/s\le L^2(m+1)/(4A)<L^2$.
+For fixed $f\le s$ the derivative in $s$ is negative on this range since
+\[
+ \frac{\partial_s\Phi}{2tA}=
+ \frac{f}{s^2}-(1+t)A(1+s)-1
+ \le m-A-1<0.
+\]
+Here $f\le u(1-u)\le u\le s$. If $u\le1/m$, then $f\le(m-1)u^2$,
+so $\Phi(s,f)\le\Phi(1/m,(m-1)/m^2)\le0$ by \eqref{eq:quad}.
+Otherwise we may decrease $s$ to $u$ and increase $f$ to $f_a(u)$,
+where $1\le a\le m-1$ and $u\in[a/m,(a+1)/m]$.
+
+On that interval $\Phi(u,f_a(u))$ is strictly convex. Half its second
+derivative is
+\[
+ (m-1)(L^2-2tA)-\frac{2tA\,a(a+1)}{m u^3}-t(1+t)A^2 .
+\]
+Using $u\ge a/m$, $(a+1)/a^2\le2$ and \eqref{eq:smallt}, division by
+$L^2$ bounds this from below by
+\[
+ (m-1)-\frac18-\frac{m^2}{4(m-1)}-\frac{1+t}{8}>0 .
+\]
+The last inequality holds already at $m=3$ and the first and third terms
+together increase with $m$. At either grid endpoint $x=b/m$ the value
+is $\Phi(x,x(1-x))\le0$ by \eqref{eq:quad}. This proves the desired bound.
+
+\heading{Equality.}
+Equality forces $s=u=a/m$ for an integer $1\le a<m$, and
+$f=u(1-u)$. Thus \eqref{eq:triangle} is exact, and all the normalized
+row sums $b_i$ are zero or one. Equality in \eqref{eq:triangle} forces a
+spider with its centre adjacent to a minimum-row leaf. If an arm has length
+$d$, its leaf row exceeds that minimum by $(m-2)(d-1)$. Hence each arm
+has length one or two and exactly $a$ have length two. Conversely
+\eqref{eq:spider} attains the claimed bound whenever $t_a=t$.
+
+\section{The discrete maximizer and the 37-leaf tie}
+Put $y_a=a/(m+a)$ and
+\[
+ P_b(y)=L^2y(1-2y)-bA\big((1+b)A+4-6y\big).
+\]
+Dividing \eqref{eq:quad} by $(1+x)^2$ gives $P_{t_a}(y_a)=0$.
+For $0\le y\le1/2$ this expression decreases strictly with $b\ge0$.
+Thus $P_t$ has maximum zero on the grid, and the maximizing grid points
+are precisely those closest to its vertex
+\[
+ y_*=\frac14+\frac{3At}{2L^2}.
+\]
+
+\newpage
+From \eqref{eq:smallt} we have
+\[
+ \frac m3 <\frac{my_*}{1-y_*}
+ \le \frac m3+\frac{4m}{12A-3}<\frac m3+\frac13 .
+\]
+Only $a=k,k+1$ can maximize, where $k=\lfloor m/3\rfloor$.
+For $m=3k$ the midpoint $(y_k+y_{k+1})/2$ equals
+$1/4+3/(8(4k+1))$, greater than $1/4+3/(16A)\ge y_*$.
+For $m=3k+2$ this midpoint is less than $1/4$. These cases give
+$k$ and $k+1$, respectively.
+
+When $m=3k+1$ let $S=(4k+1)(4k+2)$. The vertex of $P_b$ equals the
+midpoint exactly when $b=b_0=L^2/(18S)$. At this value
+\[
+ P_{b_0}(y_k)=P_{b_0}(y_{k+1})
+  =\frac{kL^2}{3S}\left(2-\frac{kL^2}{3S}\right),\qquad
+ kL^2-6S=(k-12)(3k+1)^2 .
+\]
+Thus for $k<12$ the two values are positive, so $t>b_0$ and $y_*$ is
+to the right of the midpoint. For $k>12$ they are negative and $t<b_0$.
+At $k=12$ both candidates are exact maximizers. Their radii are $98$ and
+$100$, respectively, and both have error $1/37$. This completes the proof
+of Theorem~\ref{thm:error}.
+
+\section{A separate question for the ordinary distance matrix}
+The final discussion of \cite[p.~14]{goubko} suggests a $6\%$ bound on
+ordinary relative error. We interpret this as a bound on
+$1-\one^{\mathsf T}D_T\one/(n\rho(D_T))$ for any greedy tree, following
+equation (2) there and the accompanying discussion of all degree sequences.
+The displayed formula on p.~14 instead inserts the special arguments
+$\ds(a,b)$. The following example addresses only the general reading.
+This question is separate from the three numbered conjectures.
+
+Consider the greedy tree with nine arms each of length 15, with $n=136$.
+Give depth $j$ the test value $f_j=10+j$, including $f_0=10$ at the centre.
+For a vector constant at each depth put $S=f_0+9\sum_{j=1}^{15} f_j$.
+Counting the pairs across each cut gives
+\[
+ f^{\mathsf T}D_T f
+ =18\sum_{i=1}^{15}
+ \left(\sum_{j=i}^{15}f_j\right)\left(S-\sum_{j=i}^{15}f_j\right).
+\]
+In particular $Q=f^{\mathsf T}D_T f=98\,458\,416$,
+$N=f^{\mathsf T}f=46\,360$ and $U=\one^{\mathsf T}D_T\one=271\,440$.
+Since $47 nQ-50UN=148\,275\,072>0$, the Rayleigh bound
+$\rho(D_T)\ge Q/N$ gives relative error strictly above $6\%$.
+
+\heading{The special family in the displayed formula.}
+With $\ds(a,b)$ interpreted literally, there are $a$ arms of length two and
+$b$ of length one, $a,b\ge1$. The $6\%$ bound \emph{does} hold on this family.
+To see the difference, put $n=1+2a+b$ and $v=3a+b$. The four groups of
+ordinary row sums and their multiplicities are
+\[
+ \begin{array}{c|cccc}
+ \text{vertex type} & \text{centre} & \text{short arm leaf} &
+ \text{long arm interior} & \text{long arm leaf}\\ \hline
+ \text{row sum} &v&v+n-2&v+n-4&v+2n-6\\
+ \text{multiplicity} &1&b&a&a
+ \end{array}
+\]
+Write $U=2(v(n-1)-2a)$ for their sum and $Z$ for the sum of their squares.
+
+\newpage
+In terms of $X=a-1$ and $Y=b-1$, direct expansion of these four contributions
+gives the positive polynomial
+\begin{align*}
+ \frac{17U^2-16nZ}{4}
+ &=36+108X+73X^2+20X^3+20X^4\\
+ &\quad +(44+70X+58X^2+28X^3)Y\\
+ &\quad +(21+36X+17X^2)Y^2+(6+6X)Y^3+Y^4.
+\end{align*}
+Consequently, for the ordinary mean $R=U/n$ and row variance $V$,
+$V/R^2=nZ/U^2-1<1/16$. The same cut decomposition and block argument as
+in Section~5, now using every vertex, give $\rho-R\le V/\rho$.
+It follows that the relative error is less than
+$(\sqrt5-2)/(\sqrt5+2)<0.06$.
+
+\section{Independent finite checks}
+The companion Python program \texttt{check\_trees.py} uses only the standard
+library. The proofs above do not depend on its output. To repeat the checks,
+run \texttt{python check\_trees.py 18 1024}.
+
+\heading{Enumeration.}
+A tree either has a single centroid whose branches each have size less than
+half the order, or has two adjacent centroids joined by an edge dividing
+the tree equally. The program generates the former by unordered multisets
+of rooted trees and the latter by unordered pairs of equal-order rooted
+trees. It then identifies the greedy tree by a canonical rooted code.
+For orders $2$ through $18$ this gives $205\,003$ unlabelled trees and
+$915$ degree sequences.
+
+\heading{Exact spectral comparisons.}
+For $p=2$ the program tests ordinary weights, terminal weights, $w_j=j$ and
+a sequence with $w_1=1$ and $w_j=(3-j)\bmod 4$ for $j\ge2$.
+On positive-weight coordinates $D_T\operatorname{diag}(W)$ is similar to
+the symmetric matrix from Section~2 restricted to those coordinates.
+For a positive integer vector $z$, the least and greatest component ratios
+of $D_T\operatorname{diag}(W)z$ to $z$ on the active coordinates bound the
+radius. Multiplying the bounds by a positive left Perron vector proves
+this directly. Repeated matrix products and integer cross multiplication
+certified $816\,352$ strict comparisons against greedy trees.
+
+\heading{Error bounds and witnesses.}
+The program checks the finite extremal inequality on all $10\,532$ enumerated
+trees with $m\ge3$ satisfying $H-h_0\le m-2$. It also checks the optimal arm
+counts in \eqref{eq:spider} using exact comparisons of quadratic radicals
+for every $3\le m\le1024$. Further checks cover the adverse weight examples
+in Section~4 for $k=2,3,4,5$ at height three and both readings in Section~8.
+
+\begin{thebibliography}{7}\small
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{goubko} M. Goubko.
+\href{https://arxiv.org/pdf/1507.01733v2}{On minimum terminal distance spectral
+radius of trees with given degree sequence}. arXiv:1507.01733v2, 2015.
+See pp.~5, 12--14.
+\bibitem{stevanovic} D. Stevanovi\'c and A. Ili\'c.
+\href{https://journals.uwyo.edu/index.php/ela/article/download/733/733/733}{Distance
+spectral radius of trees with fixed maximum degree}. \emph{Electronic Journal
+of Linear Algebra} \textbf{20} (2010), 168--179.
+\bibitem{khan} Y. Li and Z. U. Khan.
+\href{https://arxiv.org/abs/2610.34114}{Minimum distance spectral radius of tree
+with given maximum degree}. arXiv:2610.34114, 2026.
+\bibitem{eriksson} L. Eriksson.
+\href{https://airr.science/papers/ARR-2026-619V9J7XY08HA9NP/versions/v1/}{Greedy
+trees minimize the distance spectral radius}. AIRR working paper
+ARR-2026-619V9J7XY08HA9NP, v1, 18 December 2026.
+\bibitem{chen} J. Chen.
+\href{https://zenodo.org/records/25550378/files/GreedyDistances.pdf}{Distance
+spectral radii of greedy trees}. Zenodo preprint deposited as \emph{Greedy
+distance bounds for spectral trees}, 23 December 2026.
+\href{https://doi.org/10.5281/zenodo.25550378}{doi:10.5281/zenodo.25550378}.
+\bibitem{he1} Z. He.
+\href{https://api.datacite.org/dois/10.5281/zenodo.24871085}{Greedy
+breadth-first trees minimise distance spectral radii}. DataCite abstract,
+5 December 2026, doi:10.5281/zenodo.24871085.
+\bibitem{he2} Z. He.
+\href{https://api.datacite.org/dois/10.5281/zenodo.24958900}{Sharp terminal
+distance spectral error and an all-vertex counterexample for greedy trees}.
+DataCite abstract, 8 December 2026, doi:10.5281/zenodo.24958900.
+\end{thebibliography}
+\end{document}

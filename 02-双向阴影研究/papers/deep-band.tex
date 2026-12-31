@@ -1,0 +1,549 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A simultaneous range of depths}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A simultaneous range of depths}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\raggedbottom
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\pf}{\hfill\(\square\)}
+\newcommand{\wk}{\nu_{kl}}
+\newcommand{\xl}{\mathbf x}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\comp}[1]{\overline{#1}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+One mixture for a range of depths}
+\par\medskip\noindent
+On a middle layer we prove the mixed neighbourhood comparison
+simultaneously whenever at least one depth reaches half the rank.
+The same mixture handles a second region that leaves at most
+\(O(m\log^2(m+1))\) pairs of depths uncovered in total.
+Both assertions allow arbitrary intersecting families.
+
+\head{1}{Statement}
+For \(m\ge1\), write \([m]=\{1,\ldots,m\}\), \([0]=\varnothing\).
+Let \(\G\subseteq\binom{[2m]}m\) be intersecting. Put
+\[
+ \Hh_s=\{A\in\tbinom{[2m]}m:|A\cap[2s-1]|\ge s\},
+ \quad 1\le s\le m,\qquad \Hh_0=\varnothing.
+\]
+For \(0\le k,l\le m\) let
+\[
+ \Gamma_{kl}\G=
+ \left\{B\in\tbinom{[2m]}{m-k+l}:
+       |A\setminus B|\le k\text{ for some }A\in\G\right\}.
+\]
+A binomial coefficient with an infeasible lower index is zero.
+Define \(B_n(j)=\binom{2n}{n-j}\) and \(B_n=B_n(0)\).
+
+\begin{thm}\label{main}
+There exists a random \(S\in\{0,\ldots,m\}\) with
+\(\EE|\Hh_S|=|\G|\) such that
+\[
+                \EE|\Gamma_{kl}\Hh_S|\le|\Gamma_{kl}\G|
+\]
+simultaneously at \((0,0)\) and at every depth satisfying either
+\begin{align}
+           \max(k,l)&\ge m/2,                              \tag{A}\\
+ \min(2k+1,m-l)\min(2l+1,m-k) B_m(k+l)&\le B_m(k-l).                        \tag{B}
+\end{align}
+\end{thm}
+Condition (B) holds in particular if
+\(4kl\ge(m+\tfrac12)\log((2k+1)(2l+1))\), with natural logarithms.
+The theorem leaves some shallow depths open.
+
+\subhead{An example of coverage.}
+For \(m=1000\) the theorem includes \(988\,664\) of the
+\(1\,002\,001\) ordered pairs. The other \(13\,337\) are
+unclassified by these two tests. The same weights serve every
+covered pair. For an increasing intersecting rule on sign words,
+all the nonempty mass can be assigned to one position.
+The reduction to these rules may require averaging different
+positions for an arbitrary family.
+
+The accompanying \texttt{check\_deep\_band.py} verifies the
+polynomial identities, checks small ranks against direct path
+counts and recounts this example. The general proof needs no
+large finite search.
+
+\page{2}{Lifting a walk}
+A shift \(b\to a\), \(a<b\), replaces any member containing \(b\)
+but missing \(a\) by its exchange, unless that exchange is
+already present. Size and intersection are preserved. Indeed,
+two moved members share \(a\). A stationary one newly disjoint
+from a moved one would contain \(b\) alone of the two labels.
+Its exchange would have been present and disjoint from the
+original moving member.
+
+Every new neighbour \(B\) after a shift contains \(a\) alone.
+Its exchange \(B'\) was an old neighbour, by exchanging a moved
+witness back. If \(B'\) still has a moved witness, the original
+witness works for \(B\). If a stationary witness for \(B'\)
+fails for \(B\), it must contain \(b\) alone and its exchange
+was present, witnessing \(B\). Either case contradicts newness.
+Thus exchanges inject new neighbours into lost ones. Repeating
+shifts until stable terminates, because each change reduces the
+sum of all labels. We may assume \(\G\) is shifted.
+
+Identify \(B\in\binom{[2m]}{m-k+l}\) with the path
+\[
+       Z_j=2k+2|B\cap[j]|-j,\qquad 0\le j\le 2m.
+\]
+This is a walk from \(2k\) to \(2l\) with unit steps. Write
+\(\wk\) for the uniform law on these paths and \(\mu=\nu_{00}\)
+for the bridge law. The same symbols denote the induced laws on
+sign words \(X=\{s:Z_{2s-1}>0\}\).
+
+Among all \(m\)-sets \(A\) with \(|A\setminus B|\le k\), the largest
+simultaneous prefix counts equal \(\min(j,m,|B\cap[j]|+k)\).
+Add the first \(k\) missing labels to \(B\) and keep the first
+\(m\) labels of the result. The associated bridge is
+\[
+                   Z'_j=\min(Z_j,j,2m-j).
+\]
+It has sign word \(X\). If any bridge in \(\G\) lies below
+\(Z\), then it lies below \(Z'\). The set for \(Z'\) belongs
+to \(\G\), since increasing ordered prefix counts can be realized
+by successively moving elements left. In particular,
+\[
+                    |\Gamma_{kl}\Hh_s|
+                  = B_m(k-l)\wk(s\in X),\qquad s>0.
+\]
+
+\page{3}{Reducing to increasing intersecting rules}
+For each word \(x\subseteq[m]\), jointly sample bridges \(P^x\)
+uniform on the paths with that word, with
+\[
+            P^x\le P^y\quad(x\subseteq y),\qquad
+            P^{\comp x}=-P^x,\qquad \comp x=[m]\setminus x.
+\]
+Here is an argument for existence. Begin with two-step excursions
+of the prescribed signs. Repeatedly choose a common uniform
+interior time and a common fair bit. Resample that site's height
+uniformly from its legal choices. Order two choices from low
+to high when the sign is positive and from high to low when
+negative. At even times use the sign of the odd neighbours,
+which must agree unless height zero is forced.
+
+These updates preserve reflection. The extreme legal heights
+before imposing signs are the larger neighbour minus one and
+the smaller plus one, both increasing in the neighbours.
+Imposing a fixed odd sign preserves this order, and a negative
+height precedes any positive height. At even times two negative
+neighbours allow only nonpositive heights, while two positive
+neighbours allow only nonnegative ones. Thus order is preserved
+as well.
+
+Each chain is symmetric with holding probability at least
+\(1/2\). For connectivity, two paths with the same signs and
+endpoints have a legal pointwise minimum. From a site above
+that minimum, follow rising steps to a peak, remaining above
+the minimum. Lower the peak by two. Iterating joins either path
+to the minimum. Hence each finite chain converges to uniform,
+and a subsequential limit of the joint laws gives the coupling.
+The same update couples a uniform lifted path of any feasible
+word above a uniform bridge of that word, by starting from a
+lifted path and its bridge \(Z'\) in Section 2.
+
+In each sample let \(f(x)=\ind_{\{P^x\in\G\}}\). It is increasing
+and cannot accept complementary words. Its accepted supports
+therefore intersect pairwise. By Section 2 and the lifted
+coupling, conditioned separately on each word,
+\[
+       \frac{|\G|}{B_m}=\EE_f\,\mu(f=1),\qquad
+       \frac{|\Gamma_{kl}\G|}{B_m(k-l)}\ge\EE_f\,\wk(f=1).
+\]
+
+\page{4}{Completing a rule and choosing one position}
+Fix a nonzero increasing intersecting rule \(f\), and put
+\[
+ \gamma=\mu(f=1), \quad \delta=1-2\gamma,\quad
+ \mathcal M=\{x:f(x)=f(\comp x)=0\}.
+\]
+By symmetry \(\mu(\mathcal M)=\delta\). We will choose a single
+\(s\in[m]\) such that simultaneously on the stated range
+\begin{equation}
+      \wk(f=1)\ \ge\ (1-\delta)\,\wk(s\in X).                  \tag{1}
+\end{equation}
+Afterwards the sample contributes mass \(2\gamma\) at \(s\)
+and the remaining mass at zero. The zero rule contributes
+everything at zero. Averaging over the coupling of Section 3
+gives Theorem~\ref{main} since \(|\Hh_s|=B_m/2\).
+
+Call nonempty \(D\subseteq[m]\) a blocker if \(f(\comp D)=0\).
+These are exactly the sets meeting all accepted words.
+Visit them in increasing order of
+\[
+              t(D)=\min\{\max D,\,m+1-\min D\},
+\]
+breaking ties arbitrarily. Starting with the accepted words,
+add each visited set if it meets every set already present.
+The resulting collection is maximal intersecting. Indeed, any
+omitted set is disjoint from a member, including sets that were
+never blockers. Consequently it is increasing and contains
+exactly one of \(x,\comp x\) from each pair. Write \(f^*\) for
+its indicator. Then
+\[
+      \mathcal E=\{x:f^*(x)=1,\ f(x)=0\}\subseteq\mathcal M,
+              \qquad \mu(\mathcal E)=\delta/2.                  \tag{2}
+\]
+
+Take \(s\) least with \(f^*([s])=1\). Both \([s]\) and
+\([s,m]\) are accepted, the latter by complementing \([s-1]\).
+For a sample under \(\wk\), if there are no zeros the word is
+all positive. Otherwise condition on the first and last zeros
+at times \(2u,2v\). The outside signs are positive. If \(s\)
+lies outside \((u,v]\) the rule \(f^*\) accepts. Otherwise the
+middle path is a uniform bridge. Pair it with its negative.
+The two resulting words cover \([m]\), so at least one is
+accepted by monotonicity and complementary choice. In this
+case \(\Prb(s\in X\mid u,v)=1/2\). Thus
+\begin{equation}
+                  \wk(f^*=1)\ge\wk(s\in X).                    \tag{3}
+\end{equation}
+
+\page{5}{An exact likelihood from the boundary runs}
+Let \(A_n(j)\) count nonnegative paths from \(2j\) to zero in
+\(2n\) steps, for \(j\ge0\). Reflecting at the first visit to
+\(-1\) gives
+\[
+ A_n(j)= B_n(j)-B_n(j+1),\qquad
+ A_n(0)=B_n/(n+1)=\Cat_n .
+\]
+Define \(W_n(j)=B_n(j)/B_n\) and
+\[
+ R_n(j)=\frac{A_n(j)}{\Cat_n}
+       =\frac{(2j+1)(n+1)}{n+1+j}W_n(j).
+\]
+Both functions vanish for \(j>n\).
+
+If \(x\ne[m]\) has initial and terminal positive runs of
+lengths \(a,c\), possibly zero, then \(a+c\le m-1\) and
+\begin{equation}
+       \frac{\wk(X=x)}{\mu(X=x)}
+               = \frac{R_a(k)R_c(l)}{W_m(k-l)}.                 \tag{4}
+\end{equation}
+At each sign change the intermediate even height is zero.
+A run of constant sign between two zeros has \(\Cat_n\)
+possible paths for length \(n\) in sign positions.
+Only the initial and terminal positive runs have changed
+counts. An absent initial run requires \(k=0\), and the
+terminal statement is reversed. This proves (4), including
+the all-negative word.
+
+\subhead{The loss to be paid.}
+Equations (2) and (3) show that (1) follows from
+\begin{equation}
+            \wk(\mathcal E)\ \le\ \delta\,\wk(s\in X).          \tag{5}
+\end{equation}
+For any endpoints \(\wk(s\in X)\ge1/2\), by the same
+conditioning at zeros. The all-positive word never belongs
+to \(\mathcal E\). Thus one sufficient condition is that
+every likelihood in (4) is at most one. This works over a
+large interior region. Near an axis, some individual
+likelihoods can be large. We then charge losses to disjoint
+collections of missing words instead.
+
+\page{6}{Combining the two binomial ratios}
+\begin{lem}\label{merge}
+For \(a,c,k,l\ge0\) and \(a+c\le m-1\),
+\[
+                W_a(k)W_c(l)\le W_m(k+l).
+\]
+\end{lem}
+
+\subhead{Proof.}
+We may assume \(k\le a,\ l\le c\). Since
+\(W_{n-1}(j)/W_n(j)=1-j^2/n^2\) for \(n>j\), telescoping
+from infinity and expanding the logarithm gives
+\[
+   -\log W_{u-1}(j)
+       =\sum_{r\ge1}\frac{j^{2r}}r\sum_{n=u}^\infty n^{-2r},
+                     \qquad 0\le j<u .
+\]
+For any integer \(d\ge2\) the function
+\[
+ h_d(u)=u^{d-1}\sum_{n=u}^\infty n^{-d}
+       =\int_0^\infty \frac{x^{d-1}e^{-x}}{(d-1)!}\,
+                  \frac{dx}{u(1-e^{-x/u})}
+\]
+decreases with positive integer \(u\). Indeed, expand the
+geometric series under the integral and integrate powers
+against exponentials to obtain the identity. For each
+\(x>0\) the denominator increases in \(u\), by
+\(e^{x/u}>1+x/u\).
+
+Put \(u=a+1,\ v=c+1,\ M=m+1\), so \(u+v\le M\).
+For \(d=2r\) we have
+\begin{align*}
+ u h_d(u)(k/u)^d+v h_d(v)(l/v)^d
+ &\ge h_d(M)\big\{u(k/u)^d+v(l/v)^d\big\}\\
+ &\ge M h_d(M)((k+l)/M)^d .
+\end{align*}
+The second line is convexity with the remaining weight
+\(M-u-v\) placed at zero. Summing after division by \(r\)
+and exponentiating proves the lemma.\pf
+
+\subhead{Condition (B).}
+If (4) is positive, \(k\le a\le m-1-l\).
+The factor \((2k+1)(a+1)/(a+1+k)\) is at most
+\(\min(2k+1,a+1)\le\min(2k+1,m-l)\), and likewise
+at the other end. Lemma~\ref{merge} now bounds (4) by one
+under (B), proving (5) in this range.
+
+\page{7}{The size of the interior and the cost at an axis}
+When \(k+l\le m\), the logarithm of \(B_m(k-l)/B_m(k+l)\)
+equals
+\[
+ \sum_{j=|k-l|+1}^{k+l}
+      \log\frac{m+\tfrac12+(j-\tfrac12)}
+                {m+\tfrac12-(j-\tfrac12)}
+ \ \ge\ \frac{(k+l)^2-(k-l)^2}{m+\tfrac12}
+ = \frac{4kl}{m+\tfrac12}.
+\]
+Here \(\log((1+z)/(1-z))\ge2z\) for \(0\le z<1\).
+This gives the sufficient logarithmic condition on page 1.
+When \(k+l>m\), (B) holds automatically.
+For positive \(k,l\), a failure of (B) requires
+\[
+        kl< \tfrac12(m+\tfrac12)\log(2m+1).
+\]
+Summing the resulting upper bounds on \(l\) over \(k\) and
+including the axes gives \(O(m\log^2(m+1))\) remaining pairs.
+
+\subhead{A stronger allowance at the boundary.}
+Suppose now that \(k\ge m/2\), reversing time if necessary.
+The extension has already been chosen. Its definition only
+requires the ordering by \(t(D)\), which is invariant under
+reversal up to ties. Reversing the order of the positions
+takes a valid completion to one obtained by the same procedure.
+For (5) we will use
+\begin{equation}
+              \wk(s\in X)\ge (m+k)/(2m)\ge3/4.                  \tag{6}
+\end{equation}
+
+Indeed, to increase \(l\) from zero simply add \(l\) uniformly
+chosen extra up-steps among the former down-steps. This raises
+the path. At \(l=0\), the probabilities of positive signs
+decrease with their position. To compare consecutive signs at
+\(i,i+1\), changes can only occur through a zero at time \(2i\).
+Given that zero, the sign to its right is positive with
+probability \(1/2\), whereas the sign to its left is positive
+with probability \((i+k)/(2i)\), by exchangeability of the
+steps up to the zero. Thus the minimum is at \(s=m\), where
+the last step is down with probability \((m+k)/(2m)\).
+This proves (6).
+
+We next cover \(\mathcal E\) on the lifted support by
+suffix events. It will suffice for each to cost at most
+\(3/2\) times the mass of a corresponding event under \(\mu\).
+
+\page{8}{Charging losses to disjoint events}
+Take \(x\in\mathcal E\) feasible for \(\wk\) and let \(D=\comp x\).
+Since the first \(k\) signs of the lifted path are positive,
+\(D\) lies among the last \(m-k\le m/2\) positions.
+It is nonempty. Put \(t=m+1-\min D=t(D)\).
+Let \(z\) be the suffix of \(x\) of length \(t\), written
+from left to right. Its first sign is negative. Associate
+the two events
+\[
+      U_z=\{X\text{ ends in }z\},\qquad
+      C_z=U_z\cap\{[t]\subseteq X\}.
+\]
+
+\subhead{Why the whole event \(C_z\) is missing.}
+The set \(D\) is a blocker since \(f(x)=0\), but it was not
+admitted in the construction of \(f^*\), since \(x\) is in
+that completion. It meets every original member, so it was
+skipped because of a disjoint blocker \(E\) admitted earlier.
+Thus \(t(E)\le t\), and \(E\) lies either among the first
+\(t\) positions or among the last \(t\). Every \(y\in C_z\)
+contains \(E\), by the positive prefix in the first case
+and by disjointness from \(D\) in the second. Therefore
+\[
+             f(y)=0\quad(y\subseteq x),\qquad
+             f(\comp y)=0\quad(\comp y\subseteq\comp E).
+\]
+This proves \(C_z\subseteq\mathcal M\).
+
+\subhead{Avoiding repeated use of a missing pair.}
+Keep only the distinct inclusion-maximal events \(U_z\)
+among the suffixes just obtained. Any two suffixes that
+can occur in the same word are nested, so the retained
+events are disjoint and cover the feasible part of
+\(\mathcal E\). The corresponding \(C_z\) are disjoint.
+All have a positive first sign, so none can meet the
+reflection of another. By symmetry
+\begin{equation}
+             \sum_z \mu(C_z)\le\delta/2.                        \tag{7}
+\end{equation}
+The next three sections establish, for all these suffixes,
+\begin{equation}
+             \wk(U_z)\le \tfrac32\,\mu(C_z).                   \tag{8}
+\end{equation}
+Summing (8) and using (6)--(7) gives (5).
+
+\page{9}{Comparing a suffix under the two laws}
+Fix \(1\le t\le m-k\), and a suffix \(z\) of length \(t\)
+beginning with a negative sign. Its last positive run has
+length \(c\le t-1\). If \(l>c\), the event \(U_z\) is
+impossible under \(\wk\). Otherwise (4) gives, for all
+words in \(U_z\) of positive \(\nu_{k0}\)-mass, the same ratio
+\begin{align*}
+ \frac{\wk(X=x)}{\nu_{k0}(X=x)}
+ &= R_c(l)\frac{B_m(k)}{B_m(k-l)}\\
+ &= (2l+1)\prod_{j=1}^l
+      \frac{c+1-j}{c+1+j}\,\frac{m-k+j}{m+k+1-j}\\
+ &\le (2l+1)\prod_{j=1}^l \frac{m-k-j}{m+k+1-j}
+ \ \le\ (2l+1)3^{-l}\le1 .
+\end{align*}
+We used \(c+1\le m-k\) and \(k\ge m/2\).
+Words in \(U_z\) impossible under \(\nu_{k0}\) are impossible
+under \(\wk\) as well. Hence we may work with \(l=0\).
+
+\subhead{Keeping each reversed final path.}
+Read the last \(2t-1\) steps backwards from zero, fixing a
+particular path compatible with \(z\). Its endpoint is
+\(-(2j+1)\) for some \(j\ge0\). The number of completions
+from \(2k\) to this height in \(2m-2t+1\) steps is
+\[
+                  N_j=\binom{2m-2t+1}{m-t-k-j}.
+\]
+The number from zero with first \(t\) signs positive is
+\[
+     L_j=\sum_{h=1}^t \frac ht B_t(h)\, B_{m-2t+1}(h+j).
+\]
+Indeed a nonnegative path reaches \(2h-1\) at time \(2t-1\)
+in \(\frac ht B_t(h)\) ways by reflection, and the following
+\(2m-4t+2\) steps are free.
+
+Whenever \(N_j>0\), \(j\le m-t-k\le m-2t\) and \(L_j>0\).
+Then \(N_j/L_j\le N_0/L_0\). The proof follows.
+
+\page{10}{Two ways of reaching the joining height}
+Put \(u=m-2t+1\). For \(h\ge1\) let
+\[
+    P_h=\frac ht B_t(h),\qquad
+    Q_h=\binom{2t-1}{t+h-1-k}.
+\]
+Since \(k\ge t\), every path starting from \(2k\) still has
+positive height at \(2t-1\). Splitting there gives
+\[
+       L_j=\sum_{h\ge1}P_h B_u(h+j),\qquad
+       N_j=\sum_{h\ge1}Q_h B_u(h+j).
+\]
+
+The sequence \(P\) is supported on \([1,t]\), while
+\(Q\) is supported on \([k-t+1,k+t]\).
+For adjacent indices in the common support,
+\[
+  \frac{Q_{h+1}}{Q_h}=\frac{t+k-h}{t+h-k}
+    \ \ge\ \frac th\ \ge\ \frac{h+1}h\frac{t-h}{t+h+1}
+    =\frac{P_{h+1}}{P_h}.
+\]
+Thus \(Q_b P_a\ge Q_a P_b\) for \(b>a\), including at zeros.
+By the decreasing consecutive ratios of \(B_u\),
+\(B_u(b) B_u(a+j)\ge B_u(a) B_u(b+j)\) for \(b>a\).
+Multiplying these two differences and summing over \(b>a\)
+gives \(N_0 L_j-N_j L_0\ge0\), as required.
+
+\subhead{A closed formula.}
+For \(F_h=(t+h)(u+h)B_t(h)B_u(h)\), one has
+\(F_h-F_{h+1}=2h(t+u)B_t(h)B_u(h)\).
+Summing over \(h\ge1\), and noting \(F_1=tu B_t B_u\), gives
+\[
+             L_0=\frac{u}{2(t+u)} B_t B_u .
+\]
+Consequently, summing over the reversed final paths of
+Section 9 and using \(N_j=0\) if \(L_j=0\),
+\[
+  \frac{\nu_{k0}(U_z)}{\mu(C_z)}
+       \le r_t:=\frac{B_m}{B_m(k)}
+              \frac{2(m-t+1)}{u B_t B_u}
+                   \binom{2m-2t+1}{m-t-k}.
+\]
+This bound is independent of the remaining signs of \(z\).
+
+\page{11}{Bounding the suffix ratio}
+We have \(m\ge2\) whenever a suffix is needed. Initially
+\[
+       r_1=\frac{(m-k)(2m-1)}{m(m-1)}
+          \le\frac{2m-1}{2m-2}\le\frac32 .
+\]
+For \(t+1\le m-k\) put \(x=m-2t-2\ge0\) and \(u=x+3\).
+Taking the ratio of the preceding formula at successive \(t\)
+gives
+\[
+  \frac{r_{t+1}}{r_t}=
+ \frac{(m-t-k)(m-t+k+1)(t+1)(2u-1)(2u-3)}
+      {(2m-2t+1)(m-t+1)(u-1)(u-2)(2t+1)} .
+\]
+The numerator decreases in \(k\), so substitute \(m/2\)
+for \(k\). Write \(D\) for four times the resulting
+denominator minus four times the resulting numerator.
+When \(t=1\), direct expansion yields
+\[
+   D=-48+138x+204\binom x2+72\binom x3.
+\]
+This is nonnegative for \(x\ge1\). If \(x=0\) we have
+\(m=4,\ k=2\), and \(r_2=5/4\).
+
+When \(t\ge2\), put \(y=t-2\). Expanding gives
+\(D=\sum_{i=0}^3\sum_{j=0}^4 d_{ij}\binom yi\binom xj\),
+where the coefficients are as follows.
+\begin{center}
+\begin{tabular}{c@{\qquad}rrrrr}
+\toprule
+\(i\backslash j\)&0&1&2&3&4\\
+\midrule
+0&360&1575&1698&696&96\\
+1&936&2757&2454&816&96\\
+2&720&1704&1152&192&0\\
+3&192&384&192&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These entries can also be obtained by consecutive forward
+differences in \(y\) and \(x\) at the origin. All are
+nonnegative. Thus \(r_t\le3/2\) throughout the required
+range, including the exception handled above. This proves
+(8), hence (5) under (A). Together with Section 6 it
+completes the proof of Theorem~\ref{main}.\pf
+
+\end{document}

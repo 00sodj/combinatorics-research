@@ -1,0 +1,60 @@
+SHA256 (LF)  b28846d4eae1c77aaee4c11015d46c09b03ac8cfd8fd62728f41e2ee2d7a668c  BalanceLaw.lean
+SHA256 (LF)  4772f892be438524175bac4e2bcc05b532d94962afcfed1b9f58530b33024cc2  BalanceStep.lean
+SHA256 (LF)  34b721c9baa6c4312b595d24a149c075e5530133523ede1dffb9c007558e1082  BalanceSort.lean
+SHA256 (LF)  4ea17ee29dcd60ca35b42ea63ab0eaf52004f6ee35091b50d4fcf79b2c61bea4  BalanceHardCore.lean
+SHA256 (LF)  42cbf4198d843f4ee46974add36122c39940c95150782a9140892a145b04778b  BalanceGain.lean
+SHA256 (LF)  90edce0316d60b9453c5f0e7b04d640a772bdfeb3cd179552f74145558370cb0  BalanceMarginal.lean
+SHA256 (LF)  59346afcc60fd6304845a33f3c9ac8b56e0805727fa2e927f2dda8c21e2f8293  BalanceClear.lean
++ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j1 -DwarningAsError=true -o BalanceLaw.olean BalanceLaw.lean
+'Balance.Law.entropy_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.Law.entropy_le_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.Law.entropy_coarsen' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v BalanceLaw
+replaying BalanceLaw
++ lean -j1 -DwarningAsError=true -o BalanceStep.olean BalanceStep.lean
+'Balance.common_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.step_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.step_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.entropy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.step_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.step_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.step_right' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v BalanceStep
+replaying BalanceStep
++ lean -j1 -DwarningAsError=true -o BalanceSort.olean BalanceSort.lean
+'Balance.ordered_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.sorting_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v BalanceSort
+replaying BalanceSort
++ lean -j1 -DwarningAsError=true -o BalanceHardCore.olean BalanceHardCore.lean
+'Balance.mix_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.mix_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.mean_count_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.free_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.hard_core_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v BalanceHardCore
+replaying BalanceHardCore
++ lean -j1 -DwarningAsError=true -o BalanceGain.olean BalanceGain.lean
+'Balance.point_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.availability_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.mean_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v BalanceGain
+replaying BalanceGain
++ lean -j1 -DwarningAsError=true -o BalanceMarginal.olean BalanceMarginal.lean
+'Balance.Law.div_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.marginal_gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.one_side_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v BalanceMarginal
+replaying BalanceMarginal
++ lean -j1 -DwarningAsError=true -o BalanceClear.olean BalanceClear.lean
+'Balance.Law.div_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.clear_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.clear_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.clear_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balance.clear_and_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v BalanceClear
+replaying BalanceClear
+PASS: all modules compiled and replayed. All printed axiom lists checked.

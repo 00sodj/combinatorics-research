@@ -1,0 +1,250 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Slow mixing of local chains on the discrete cube},
+ pdfauthor={OpenAI Codex, research appendix},
+ pdfsubject={A consequence of the proposed balance estimate for the hard-core model}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Probabilistic combinatorics}}
+\fancyhead[R]{\small\color{ink}Local chains on the cube}
+\fancyfoot[L]{\small\color{ink}Research appendix \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\Bal}{\mathsf{Bal}}
+\newcommand{\mix}{t_{\mathrm{mix}}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\linespread{1.08}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Probabilistic combinatorics}\hfill Research appendix \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Slow mixing of local chains\\[3pt]on the discrete cube}
+\par\medskip\noindent
+Moving from a majority of even occupied sites to a majority of odd
+ones requires either a large update or a visit to a rare set.
+We quantify this obstruction for any transition kernel preserving
+the hard-core measure. The only input from the companion draft
+\emph{Balanced independent sets in the discrete cube} is the upper
+probability bound in its theorem~(1), restated on page~2.
+
+\head{1}{The mixing bound}
+Let $\indep$ be the independent sets of $Q_d=\{0,1\}^d$, with
+edges between strings differing in one bit. Write $n=2^d$,
+$\mu(I)=\lambda^{|I|}/Z(\lambda)$ and
+\[
+ p=\frac{\lambda}{1+\lambda},\qquad L=\log(1+\lambda),\qquad
+ s=\min\{p,d^{-1/2}\}.
+\]
+For a discrete-time kernel $K$ on $\indep$ with $\mu K=\mu$, set
+\[
+ \mix(1/4)=\inf\{t\in\mathbb Z_{\ge0}:
+       \max_{I\in\indep}\|K^t(I,\cdot)-\mu\|_{\tv}\le 1/4\},
+\]
+where total variation is the maximum absolute probability difference over
+events and the infimum of the empty set is infinity.
+
+\subhead{Corollary.}
+Fix $0<\gamma<1$. There are $C,d_0,c>0$, depending only on
+$\gamma$, such that for $d\ge d_0$ and $\lambda\ge C/d$, if
+\[
+          K(I,J)>0\quad\Longrightarrow\quad |I\sym J|\le\gamma pn,
+                                                               \tag{M1}
+\]
+then
+\[
+                         \mix(1/4)\ \ge\ \exp(cLsn).           \tag{M2}
+\]
+Reversibility is unnecessary. In particular this holds for
+single-site heat-bath Glauber dynamics and for any family changing
+$o(pn)$ occupation bits per step, with the bound on changes taken
+over all possible transitions.
+
+\subhead{Status.}
+This appendix is conditional on the proposed theorem in the
+companion research draft. Neither has undergone external peer review.
+
+\newpage
+\head{2}{A narrow range of parity differences}
+Write $E,O$ for the even and odd vertices. For $I\in\indep$ put
+\[
+ M(I)=|I\cap E|-|I\cap O|,\qquad
+ S=\{I:|M(I)|\le\gamma pn/2\}.
+\]
+Fix $a=(1-\gamma)/4$ and $\theta=a/2$. The input from the
+companion draft, for sufficiently large $d$ and $d\lambda$, is
+\[
+ \mu(\Bal_\theta)\le\exp(-c_\theta Lsn),\qquad
+ \Bal_\theta=\{I:\min(|I\cap E|,|I\cap O|)>\theta pn\}.            \tag{M3}
+\]
+Since $|I|=|M(I)|+2\min(|I\cap E|,|I\cap O|)$, we have
+\[
+ S\subseteq\Bal_\theta\ \cup\ \{I:|I|\le(1/2-a)pn\}.              \tag{M4}
+\]
+The weak inequality on the right includes all threshold ties.
+For $\gamma=1/5$ one has exactly $\theta=1/10$.
+
+\subhead{A lower tail for the total occupation.}
+For any $u>0$,
+\[
+ 0\le \log Z(u)-\tfrac n2\log(1+u)\le\tfrac{n\log 2}{2d}.
+\]
+The lower bound uses one parity. For the upper bound sample even
+bits independently with parameter $u/(1+u)$, then give each odd
+site a factor $1+u$ if unblocked and $1$ otherwise. The expected
+product is $Z(u)/(1+u)^{n/2}$. Each input enters $d$ factors, so
+integrating inputs successively by H\"older bounds this expectation
+by the product of the $L^d$ norms. Each $d$th moment is
+$2-(1+u)^{-d}$.
+
+Choose $\lambda'$ with $p'=\lambda'/(1+\lambda')=(1-a)p$.
+Set $t=\log(\lambda/\lambda')>0$ and $D=L-\log(1+\lambda')$.
+By concavity $D=\log(1+a\lambda)\ge aL$. Integrating the derivative
+of $x\mapsto\log(1+\ee^x)$ between $\log\lambda'$ and $\log\lambda$
+also gives $D\ge tp'$. Since $\E_\mu\exp(-t|I|)=Z(\lambda')/Z(\lambda)$,
+exponential Markov and the partition bounds give
+\[
+\begin{aligned}
+ \log\mu\big(|I|\le(1/2-a)pn\big)
+ &\le t(1/2-a)pn+\log\frac{Z(\lambda')}{Z(\lambda)}\\
+ &\le -\frac{a}{2(1-a)}\,Dn+\frac{n\log 2}{2d}\\
+ &\le -a^2Ln/4.
+\end{aligned}                                                   \tag{M5}
+\]
+For the last line take $dL\ge 2\log 2/a^2$, possible by increasing
+$C,d_0$ since $dL\ge\min(d\lambda,d)/2$. The factor $L$ keeps
+this estimate useful even for arbitrarily large activities.
+
+\newpage
+\head{3}{Stationary flow across the separator}
+Put $q=\mu(S)$. Equations (M3)--(M5) give, for some $b>0$
+depending only on $\gamma$,
+\[
+ q\le\exp(-c_\theta Lsn)+\exp(-a^2Ln/4)\le\exp(-bLsn).
+\]
+Here $s\le1$ and $Lsn$ tends to infinity uniformly in the stated
+range. Indeed, after taking $C\ge2$, both $L$ and $s$ are at least
+$1/d$ for large $d$. We may require $q\le1/4$.
+
+Let $A_+=\{M>\gamma pn/2\}$ and $A_-=\{M<-\gamma pn/2\}$.
+A coordinate flip of the cube exchanges them and preserves $\mu$,
+so $\mu(A_+)=\mu(A_-)=(1-q)/2\ge3/8$. The kernel need not share
+this symmetry. Since $|M(I)-M(J)|\le|I\sym J|$, (M1) excludes all
+direct transitions from $A_+$ to $A_-$. In particular, writing
+$A=A_+$, the one-step stationary flow satisfies
+\[
+ Q(A,A^c)=\sum_{I\in A}\mu(I)K(I,S)
+       \le\sum_I\mu(I)K(I,S)=q.
+\]
+
+\subhead{Starting in one phase.}
+Run the chain in stationarity and condition on $X_0\in A$.
+This starts the chain from $\nu=\mu(\cdot\mid A)$. Exiting $A$
+by time $t$ requires a crossing at one of $t$ steps. A union bound
+under the original stationary law gives
+\[
+ (\nu K^t)(A^c)
+ \le\frac{\sum_{j=0}^{t-1}\Prb_\mu(X_j\in A,X_{j+1}\notin A)}{\mu(A)}
+ \le\frac{tq}{\mu(A)} .
+\]
+For every integer $t\le1/(16q)$, convexity of total variation yields
+\[
+ \max_I\|K^t(I,\cdot)-\mu\|_{\tv}
+ \ge \|\nu K^t-\mu\|_{\tv}
+ \ge 1-\mu(A)-\frac{tq}{\mu(A)}
+ \ge \frac13.
+\]
+Thus $\mix(1/4)>1/(16q)$, proving (M2) after reducing $c$.\Proof
+
+\subhead{Single-site Glauber dynamics.}
+Each update chooses a uniform vertex, resampling its occupation
+with probability $p$ of a one when unblocked and forcing a zero
+otherwise. This preserves $\mu$ by conditional sampling and changes
+at most one bit. Taking $\gamma=1/5$ gives, in units of updates,
+\[
+ \log\mix(1/4)\ \ge\
+ \begin{cases}
+ c'\lambda^2 2^d,& C/d\le\lambda\le d^{-1/2},\\
+ c'\log(1+\lambda)2^d/\sqrt d,& \lambda\ge d^{-1/2}.
+ \end{cases}
+\]
+
+\subhead{Occasional large jumps.}
+Even without (M1), let $r=\Prb_\mu(|X_1\sym X_0|>\gamma pn)$.
+The direct flow from $A_+$ to $A_-$ is at most $r$, so the same
+proof gives $\mix(1/4)>1/[16(q+r)]$. In particular, the exponential
+lower bound persists if $r\le\exp(-c''Lsn)$ for a fixed $c''>0$.
+
+\newpage
+\head{4}{Relation to earlier work}
+The stationary-flow method is classical. The calculation here
+tracks the exponent furnished by (M3) and allows all jumps up to
+a fixed fraction of $pn$. We make no claim of priority or of a
+matching upper bound on the mixing time.
+
+\subhead{The cube.}
+D.~Galvin and P.~Tetali,
+\href{https://arxiv.org/pdf/1206.3165\#page=6}{\emph{Slow mixing of
+Glauber dynamics for the hard-core model on regular bipartite
+graphs}} (2006), Corollary~1.4 and Remark~1.5, prove slow mixing
+on the cube at activities tending to zero. Their corollary applies
+from $Cd^{-1/4}\log^{3/2}d$, and the remark discusses an improvement.
+M.~Jenssen, A.~Malekshahian and J.~Park,
+\href{https://arxiv.org/pdf/2411.03393\#page=5}{\emph{A refined graph
+container lemma and applications to the hard-core model on bipartite
+expanders}} (2026), explain after Theorem~1.6 how to reach
+$d^{-1/2}$ up to logarithmic factors.
+
+\subhead{Exact ties at unit activity.}
+J.~Park,
+\href{https://arxiv.org/pdf/2103.11198\#page=1}{\emph{Note on the
+number of balanced independent sets in the Hamming cube}} (2022),
+Theorem~1.1, counts sets with $M=0$. At $\lambda=1$ her estimate
+and $Z(1)\ge 2^{n/2}$ already imply the same order of mixing
+lower bound for single-site updates. In that case any change of
+sign must visit $M=0$, so the argument on page~3 works with
+just the exact ties as separator.
+
+\subhead{A previous probability bound.}
+D.~Hadas and R.~Peled,
+\href{https://arxiv.org/pdf/2603.27144\#page=5}{\emph{On the critical
+fugacity of the hard-core model on regular bipartite graphs}} (2026),
+Corollary~1.3, also imply slow mixing for $\lambda>C_1\log d/d$.
+Indeed, take torus side length $2$ and $C_0=2$. Outside their
+exceptional event, $|M|\ge pn/2-6n/d^2>\gamma pn/2$ for large $d$.
+Their bound on $q$ is then $\exp(-Ln/d^{C_2})$ for a constant $C_2$.
+Their \href{https://arxiv.org/pdf/2603.27144\#page=36}{Conjecture~14.5}
+concerns the balanced probability used in (M3) at $\theta=1/10$.
+
+\subhead{Local and global moves.}
+D.~Galvin,
+\href{https://arxiv.org/pdf/1007.4822\#page=5}{\emph{Sampling
+independent sets in the discrete torus}} (2008), Theorem~1.3,
+already treats local chains on even tori of side length at least four.
+A.~Geisler, M.~Kang, M.~Sarantis and R.~Wdowinski,
+\href{https://arxiv.org/pdf/2603.02101\#page=18}{\emph{Sampling from
+the antiferromagnetic Ising model on bipartite, regular expander
+graphs}} (2026), ask in Question~5.2 about the weight of exact ties
+relative to $(1+\lambda)^{n/2}$. Equation (M3) uses the full partition
+function as denominator. Their
+\href{https://arxiv.org/pdf/2603.02101\#page=19}{Question~5.3}
+concerns a global coordinate flip. Such a move can change all $n$
+bits, so (M1) excludes that sampler.
+\end{document}

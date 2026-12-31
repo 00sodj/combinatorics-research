@@ -1,0 +1,14 @@
+Prefix identities and balanced adjacent ratios: 18720 65360
+Conditional classes, paths, ordered, opposite, high-low checks: 534 3873 274876 621734 545208
+Parameter triples, nonzero sign functions, erasures, final signs, deviation comparisons, strict cases: 90 49320 270978 36534 977466 33834
+n= 2 all    :  1 parameter pairs,        3 families,     2 profiles,    3 price rays
+n= 3 all    :  2 parameter pairs,        8 families,     4 profiles,    8 price rays
+n= 4 all    :  4 parameter pairs,       44 families,    11 profiles,   20 price rays
+n= 5 all    :  6 parameter pairs,      186 families,    20 profiles,   38 price rays
+n= 6 all    :  9 parameter pairs,    59761 families,    86 profiles,   65 price rays
+n= 7 all    : 12 parameter pairs,  2559930 families,   297 profiles,  109 price rays
+n= 8 shifted: 10 parameter pairs,     4290 families,  1060 profiles,   89 price rays
+n= 9 shifted: 10 parameter pairs,    37684 families,  2911 profiles,  115 price rays
+n=10 shifted: 10 parameter pairs,   300735 families,  7167 profiles,  121 price rays
+Totals: 64 parameter triples and 2962641 families.
+All finite checks passed.

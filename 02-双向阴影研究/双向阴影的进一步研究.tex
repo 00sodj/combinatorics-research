@@ -1,0 +1,1346 @@
+% !TEX program = xelatex
+% Compile twice. Font fallbacks allow the usual TeX Live + Fandol set.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=23pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{lmodern,fontspec,xeCJK}
+\IfFontExistsTF{Cambria}{\setmainfont{Cambria}}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Latin Modern Mono}}
+\IfFontExistsTF{Microsoft YaHei}{
+  \setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold, ItalicFont=KaiTi]
+  \setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+  \setCJKmonofont{SimSun}
+}{
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \setCJKmonofont{FandolFang-Regular.otf}
+}
+\usepackage{fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{132F48}
+\definecolor{teal}{HTML}{007565}
+\definecolor{light}{HTML}{EAF5F2}
+\definecolor{rulec}{HTML}{B7CED0}
+\definecolor{quiet}{HTML}{50677A}
+\definecolor{ochre}{HTML}{AC531E}
+\definecolor{rice}{HTML}{FBF2E6}
+\definecolor{body}{HTML}{182C38}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={双向阴影的进一步研究},pdfsubject={八点反例、四十四点以内的整数流证明与缺口六百三十六的统一保证},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\small\color{quiet}极值集合论\quad / \quad 双向阴影的进一步研究}
+\rhead{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\lfoot{\sffamily\footnotesize\color{quiet}2026 年 12 月 30 日\quad\textcolor{rulec}{/}\quad 研究稿，未经同行评审}
+\rfoot{\sffamily\color{ink}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.45em plus .03em minus .08em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\sect}[4]{\clearpage\markboth{#2}{#2}\pdfbookmark[1]{#3}{#1}\hypertarget{p-#1}{}%
+  {\parskip=0pt\par{\sffamily\bfseries\fontsize{20}{26}\selectfont\color{ink}#3\par}\vspace{2mm}%
+  {\color{quiet}\sffamily\fontsize{10}{15}\selectfont #4\par}\vspace{2mm}}}
+\newcommand{\pg}[2]{\hyperlink{p-#1}{#2}}
+\newcommand{\sub}[1]{\par\vspace{.25em}{\sffamily\bfseries\color{teal}\fontsize{12.2}{16}\selectfont #1\par}\nobreak}
+\newcommand{\emphb}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\smallnote}[1]{{\par\color{quiet}\fontsize{9.8}{15.2}\selectfont\raggedright #1\par}}
+\newcommand{\evidence}[1]{\vfill\par{\color{rulec}\hrule height .45pt}\vspace{1.5mm}\smallnote{#1}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{%
+ \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\setlength{\parskip}{3pt}#1}}\endgroup\par}
+\newcommand{\tagg}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\bfR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\tfile}[1]{{\ttfamily\small\color{quiet}#1}}
+\newcommand{\mpage}[3]{\noindent\begin{minipage}[t]{.18\linewidth}\sffamily\bfseries\color{teal}\hyperlink{p-#1}{#2}\end{minipage}%
+\begin{minipage}[t]{.81\linewidth}#3\end{minipage}\par\vspace{.5em}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\gam}[2]{\Gamma_{#1,#2}}
+\newcommand{\coverrow}[3]{\noindent\begin{minipage}[t]{.12\linewidth}\sffamily\bfseries\color{teal}\hyperlink{p-#1}{#2}\end{minipage}%
+\begin{minipage}[t]{.86\linewidth}#3\end{minipage}\par\vspace{.42em}}
+\newcommand{\decl}[2]{\par\noindent{\sffamily\bfseries\color{teal}#1}\quad#2\par}
+\newcommand{\lab}[1]{{\footnotesize\sffamily\color{quiet}#1}}
+\renewcommand{\arraystretch}{1.19}
+\begin{document}
+\color{body}\fontsize{11.1pt}{17.7pt}\selectfont
+\thispagestyle{empty}\markboth{研究导读}{研究导读}\pdfbookmark[1]{研究导读}{r-cover}\hypertarget{p-cover}{}
+{\sffamily\bfseries\color{teal}极值集合论\quad / \quad 后续研究\hfill 2026 年 12 月 30 日}
+\vspace{1.3mm}
+{\color{teal}\hrule height 1.1pt}\vspace{7mm}
+{\sffamily\bfseries\fontsize{26}{33}\selectfont\color{ink}双向阴影的进一步研究\par}
+\vspace{1mm}
+{\sffamily\fontsize{13}{20}\selectfont\color{quiet}删去和添入元素时，能否用同一组权重比较所有结果？\par}
+\vspace{4mm}
+\key{\emphb{八个点就能看出为什么要混合。}\quad
+在 70 个四元集中，我们构造出 34 个两两相交的集合。若只挑一种标准族，再按大小缩放，总有一个阴影过大。给两种标准族各分配 $17/35$ 的权重，再把 $1/35$ 给空族，全部 25 项比较都能通过。}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+\foreach \x/\txt/\des/\co in {0/27.2/单一候选至少一侧/ochre,5.28/27/构造的两侧/ink,10.56/25.74/混合后的两侧/teal}{
+\draw[rulec] (\x,0)--++(4.56,0);
+\node[anchor=west,text=quiet,font=\sffamily\small] at (\x,0.38){\des};
+\node[anchor=west,text=\co,font=\bfseries\fontsize{22}{28}\selectfont] at (\x,1.18){\txt};
+}
+\end{tikzpicture}\\[-2pt]
+\lab{比较的是删除两个点与添加两个点所得的集合数。右项为期望，四舍五入到小数点后两位。}
+\end{center}
+\sub{进一步证明了什么}
+在 $2m$ 个点上选 $m$ 元集。\emphb{底集至多 44 个点}（$m\le22$）时，每个相交族都能找到一组权重，同时处理全部删添深度。\emphb{任意 $m$ 下}，只要比最大规模\emphb{少至多 636 个成员}，同一结论也成立。
+
+若把底集分为两块奇数大小的区域，任意两成员在左侧共同选中一点、在右侧共同漏掉一点，一个非空标准族就够了。去掉所有附加条件后，\emphb{双向问题仍未解决}。
+\sub{阅读顺序}
+\coverrow{old}{02--03}{原问题与推广的区别。先看得分公式，再看共同权重的要求。}
+\coverrow{eight}{04--07}{八点反例、最小性及一般构造。这里可以直接手算。}
+\coverrow{near}{08--16}{从集合变成路径，证明接近最大规模时的统一比较。}
+\coverrow{finite}{17--22}{有限层和六个前缀的证书、间距条件、指定候选和方法的边界。}
+\coverrow{prices}{23--26}{统一线性公式的误差、递推、条件分布和固定翻转。}
+\coverrow{rectangle}{27--36}{三块计数、分界点、双侧相交与指数级缺口的常数。}
+\coverrow{flow}{37--40}{从整数流推出 44 点与缺口 636 的结论。大规模时还可同时控制哪些深度？}
+\coverrow{twopiv}{41--43}{只看最短的获准前缀和后缀。它们重叠两至四位时怎样分配权重？}
+\coverrow{stability}{44--46}{双侧相交族的最优扩张、中间层的乘积与\pg{verify}{复算指南}。}
+\evidence{本文是项目研究稿，尚未经外部同行评审。书面论证、有限证书与 Lean 内核复核的覆盖范围各自标出。页码和小节链接可点击。}
+
+\sect{old}{原问题}{01　原题只向下删点}{Li 与 Wu 在原文定理 1.10 之后提出了一个极值问题。}
+记 $[n]=\{1,\ldots,n\}$。从 $n$ 个点中选一批大小为 $R$ 的集合，组成族 $\GG$，要求任意两个成员都有公共点。把每个成员删去 $k$ 个点，再把所得集合去重，得到下阴影 $\partial^k\GG$。原题问
+\[
+                  \max_{\GG}\bigl(|\GG|-|\partial^k\GG|\bigr).
+\]
+原文使用 $R=r+1$，范围是 $2\le k<r,\ n\ge2r+3$。上述最大值是他们计算奇数并集限制下一类极值时留下的修正项。
+\sub{第一期的答案}
+对 $j=1,\ldots,R$，固定前 $2j-1$ 个点，取至少包含其中 $j$ 个点的全部 $R$ 元集，记为 $\HH_j$。两个成员至少共用其中一个点。设
+\[
+   C_j(h)=\sum_{a=\max(0,j-h)}^{R-h}
+              \binom{2j-1}a\binom{n-2j+1}{R-h-a}.
+\]
+超出范围的二项式系数取零。$C_j(0)$ 是候选规模，$C_j(k)$ 是它的下阴影大小。第一期证明了
+\[
+       \boxed{\ \max_{\GG}\bigl(|\GG|-|\partial^k\GG|\bigr)
+           =\max_{1\le j\le R}\{C_j(0)-C_j(k)\}.\ }
+\]
+在原题参数下，所有最优族都可由取到右侧最大值的候选重新标号得到。并列时，全部并列下标都保留。
+\sub{这次重新核对了什么}
+把原文的集合标号、阴影定义和整数减法逐一与原有 Lean 证明对齐，得到直接使用原文参数的 \tfile{LiWu.exact\_g} 和 \tfile{LiWu.best\_iff}。又让内核计算了五个例子。
+\begin{center}\small
+\begin{tabular}{@{}rrrcrl@{}}
+\toprule
+$n$&$r$&$k$&集合大小 $R$&最大得分&最优 $j$\\\midrule
+9&3&2&4&20&1\\
+10&3&2&4&39&1\\
+11&3&2&4&65&1\\
+22&9&2&10&19\,448&9\\
+27&11&2&12&293\,930&10 和 11\\\bottomrule
+\end{tabular}
+\end{center}
+\evidence{原题见 \href{https://arxiv.org/pdf/2612.34910v1\#page=5}{Li 与 Wu 原文第 5 页}。形式证明见 \tfile{lean/LiWu.lean}，数值见 \tfile{LiWuExamples.lean}。这两份文件调用了第一期的 \tfile{DeepShadows.lean}，属于同一条证明路线。}
+
+\sect{mixed}{双向问题}{02　同一组权重能管多少层}{这次把允许的操作扩大到先删除、再添入。}
+先看中间层。设 $n=2m$，每个成员恰有 $m$ 个点。对 $0\le k,l\le m$，定义
+\[
+ \gam{k}{l}\GG=\bigl\{B\in\tbinom{[2m]}{m-k+l}:
+             \text{存在 }A\in\GG,\ |A\setminus B|\le k\bigr\}.
+\]
+也就是先从某个成员删去 $k$ 个点，再添入 $l$ 个点。添回刚删过的点也允许。每个最终集合只计一次。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\node[anchor=east,font=\sffamily\small,text=quiet] at (1.4,1.7){原集合};
+\node[anchor=east,font=\sffamily\small,text=quiet] at (1.4,.85){删两个};
+\node[anchor=east,font=\sffamily\small,text=quiet] at (1.4,0){添一个};
+\foreach \y/\lst in {1.7/{1,2,4,6},.85/{1,4},0/{1,4,7}}{
+ \foreach \x in {1,...,8}{\draw[rulec] (1.52+.8*\x,\y) circle (.267);
+   \node[font=\small,text=quiet] at (1.52+.8*\x,\y) {\x};}
+ \foreach \x in \lst{\fill[teal] (1.52+.8*\x,\y) circle (.267);
+ \node[text=white,font=\small] at (1.52+.8*\x,\y){\x};}}
+\fill[ochre] (7.12,0) circle (.267);\node[text=white,font=\small] at (7.12,0){7};
+\draw[rulec,thick] (8.7,-.33)--(8.7,2.05);
+\node[anchor=west,text=ink] at (9.1,1.7){$A=\{1,2,4,6\}$};
+\node[anchor=west,text=ink] at (9.1,.85){$A\setminus\{2,6\}$};
+\node[anchor=west,text=ink] at (9.1,0){$B=\{1,4,7\}$};
+\end{tikzpicture}
+\end{center}
+当 $l=0$ 时是下阴影，$k=0$ 时是上阴影。若 $k=l$，结果仍在同一层，是最多替换 $k$ 个点能到达的所有集合，即 Johnson 图上的闭邻域。
+
+\sub{为什么要把规模也列为等式}
+每对互补的 $m$ 元集只能选一个。反过来，同层两个集合若不相交，就恰好互补。故最大规模为
+\[
+                           N=\frac12\binom{2m}m .
+\]
+每个标准族 $\HH_j$ 都恰好从每对中选一个。若原族较小，就给空族 $\HH_0$ 留出概率。于是推广问题可以准确写成
+\key{对每个相交族 $\GG$，能否找到 $\lambda_j\ge0$，使
+\[
+ \sum_{j=1}^m\lambda_j=\frac{|\GG|}N,\qquad
+ |\gam{k}{l}\GG|\ge\sum_{j=1}^m\lambda_j|\gam{k}{l}\HH_j|
+                        \quad\text{对全部 }k,l\text{ 成立？}
+\]}
+权重可以因 $\GG$ 而变，选好后不能再随 $k,l$ 改变。右边是期望大小。直接把若干族取并集，通常会得到不同的数值。
+\evidence{这个推广问题由本项目继续研究。下文“一个候选”“两个候选”均只数正权重的非空标准族，另有空族补足概率。}
+
+\sect{eight}{最小反例}{03　八点反例只需比较两个数}{允许按规模缩放，仍然无法只用一个非空标准族。}
+在 $[8]$ 的四元集中，指定 $L=\{1,2\}$ 和 $R_0=\{7,8\}$。取满足以下全部条件的集合 $A$。
+\begin{enumerate}
+\setlength{\itemsep}{1.2pt}
+\item 至少含 $L$ 中一个点。
+\item 不同时含 $7$ 和 $8$。
+\item 以下三件事至少发生一件。取全 $L$，与 $R_0$ 不相交，或含点 $3$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1cm]
+\foreach \x/\col in {1/teal,2/teal,3/ochre,4/quiet,5/quiet,6/quiet,7/ink,8/ink}{
+ \fill[\col] (\x,0) circle (.33cm);
+ \node[text=white,font=\bfseries] at (\x,0){\x};}
+\draw[line width=.8pt,teal] (.72,-.47)--(2.28,-.47);
+\draw[line width=.8pt,ink] (6.72,-.47)--(8.28,-.47);
+\node[text=teal,font=\sffamily\small] at (1.5,-.83){至少取一};
+\node[text=ochre,font=\sffamily\small] at (3.2,-.83){平局取 3};
+\node[text=ink,font=\sffamily\small] at (7.5,-.83){至多取一};
+\end{tikzpicture}
+\end{center}
+\sub{为什么恰好选了 34 个}
+把 70 个四元集分成 35 对互补集。若左右各取一个，第一、二条在两边同时成立，由点 $3$ 决定取哪边。若某边取全左边或完全不取右边，只要满足前两条就入选。只有下面这对两边都落选。
+\[
+                   \{1,2,7,8\}\qquad\longleftrightarrow\qquad
+                   \{3,4,5,6\}.
+\]
+所以 $\GG$ 相交，大小为 34。
+\sub{为什么四个候选都失败}
+下阴影 $\gam{2}{0}\GG$ 漏掉 $\{7,8\}$。上阴影 $\gam{0}{2}\GG$ 漏掉 $[8]\setminus L$。两侧的总容量都是 $\binom82=28$，实际各至多 27。
+
+而 $\HH_1,\HH_2$ 删除两个点后能得到所有二元集，$\HH_3,\HH_4$ 加两个点后能得到所有六元集。单一标准族的权重被规模等式固定为 $34/35$，所以总有一侧的实际计数小于所需下界
+\[
+                  \color{ochre}\boxed{27\ <\ (34/35)\cdot28=27.2 .}
+\]
+这个反例排除了“只用一个非空标准族”这个加强版。
+\evidence{见 \tfile{papers/first-obstruction.pdf} 第 1--2 页。构造和计数均直接在普通集合上完成，无需假设路径表示。}
+
+\sect{two}{全表复算}{04　两个候选如何同时通过 25 项}{行是删除数 $k$，列是添加数 $l$。第一行和第一列从 0 开始。}
+\sub{先算出原族的邻域}
+由定义枚举每个 $B$，只要存在一个证人 $A$ 满足 $|A\setminus B|\le k$ 就计入。对这个八点族得到
+\[
+ \begin{array}{c|rrrrr}
+ k\backslash l &0&1&2&3&4\\\hline
+ 0&34&44&\textcolor{teal}{27}&8&1\\
+ 1&44&67&56&28&8\\
+ 2&\textcolor{teal}{27}&56&70&56&28\\
+ 3&8&28&56&70&56\\
+ 4&1&8&28&56&70
+ \end{array}
+\]
+例如删一个点后，56 个三元集中有 12 个缺失。其中 6 个同时含 $7,8$，另 6 个恰含二者之一且另两点都在 $\{4,5,6\}$。于是得到 44。只替换一个点时，漏掉的四元集是同时含 $7,8$ 且另两点都在 $\{4,5,6\}$ 的 3 个集合。
+\sub{再算两个标准族的平均}
+$B$ 能由 $\HH_j$ 到达，当且仅当 $|B\cap[2j-1]|+k\ge j$。因为可以补进缺失的最小 $k$ 个标签，再保留最小的 $m$ 个标签。将 $j=2,3$ 的邻域大小先做等权平均，得到
+\[
+ \begin{array}{c|rrrrr}
+ k\backslash l&0&1&2&3&4\\\hline
+ 0&35&43&\textcolor{teal}{26.5}&8&1\\
+ 1&43&65&55.5&28&8\\
+ 2&\textcolor{teal}{26.5}&55.5&70&56&28\\
+ 3&8&28&56&70&56\\
+ 4&1&8&28&56&70
+ \end{array}
+\]
+\key{把第二张表每一格乘以 $34/35$。左上角变成 34，其余各格都严格小于第一张表对应数值。因此可取
+\[
+              \lambda_0=1/35,\qquad\lambda_2=\lambda_3=17/35.
+\]}
+由上一页，至少要两个候选。本页给出了两个候选的完整解，故最少恰为两个。
+\evidence{复核命令为 \tfile{python -B checks/check\_first.py}。程序从四元集定义枚举，也用二项式重新计算了所有标准族的邻域，没有用小数来判定不等式。}
+
+\sect{minimal}{最小性}{05　为什么六个点还不够}{“最小”限于在 $2m$ 个点上选择 $m$ 元集的中间层问题。}
+\sub{先排除有公共点或有闲置点的族}
+若每个成员都含同一个点，族包含在重标号后的 $\HH_1$ 里。若某点从未出现，族包含在重标号后的 $\HH_m$ 里。两种情况下，固定这个点，随机排列其余点。候选里的每个集合属于随机化后原族的概率都是 $|\GG|/N$。在候选邻域中为每个 $B$ 固定一个证人，这个证人入选就足够，所以按该比例缩放可行。
+
+这已处理 $m=1,2$。两两相交的边若无公共顶点，只能组成三角形，此时四点中有一个闲置点。
+\sub{剩下的是六点上的三元集}
+设 $s=|\GG|$，假设六个点都用到，而且没有公共点。此时 $N=10$。我们证明只需 $\HH_2$，权重取 $s/10$。
+
+把同在某个三元集内的两点连边。图有 $h$ 条边，即第一层下阴影的大小。最小度至少为 2，三角形数至少为 $s$。若 $h\ge12$ 则 $h\ge 6s/5$。若 $6\le h\le11$，删掉最小度为 $d$ 的顶点，最多少掉 $\binom d2$ 个三角形。对余下五点继续用相同的上界，可得
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+边数 $h$&6&7&8&9&10&11\\\midrule
+三角形数量上界&2&3&5&7&7&8\\\bottomrule
+\end{tabular}
+\end{center}
+于是仍有 $h\ge6s/5$。取补后同理得到上阴影界。这恰好是 $\HH_2$ 的两项计数 12 缩放后的要求。
+\sub{其余邻域}
+两个深度为 2 的单向阴影都已满。把含至少两个指定三元集元素的三元集叫作它的球。每个球有 10 个集合，不同球的交至多有 6 个。若 $2\le s\le6$，并集至少有 14 个。若 $s\ge7$，漏掉两个不同三元集会使全部成员落在其补集的两个球的交内，矛盾。因此球的并集至少有 $19s/10$ 个，达到缩放后的要求。
+
+最后，$(1,2)$ 若漏掉一个四元集，外面的两点必须是所有成员的公共点。$(2,1)$ 若漏掉一对点，这两点都未用到。其余更深的邻域也都已满。
+\evidence{手证的递推细节见 \tfile{first-obstruction.pdf} 第 3 页。另对 $m=1,2,3$ 的全部 $3,27,59\,049$ 个相交族逐一复算，含空族。}
+
+\sect{general}{扩大构造}{06　只少一个成员，也可能需要混合}{八点反例可以扩展到每个 $m\ge4$。}
+设 $a=\lceil m/2\rceil$，$b=m-a$。令 $L$ 为最前的 $a$ 个点，$R_0$ 为最后的 $b$ 个点。再选一个奇数大小的集合 $Q$，使
+\[
+        |Q|\in\{m-1,m\},\qquad |Q\cap L|=|Q\cap R_0|=1.
+\]
+取所有满足以下条件的 $m$ 元集 $A$。
+\[
+ \begin{gathered}
+ A\cap L\ne\varnothing,\qquad R_0\not\subseteq A,\\
+ L\subseteq A\quad\text{或}\quad A\cap R_0=\varnothing
+           \quad\text{或}\quad |A\cap Q|\text{ 为奇数}.
+ \end{gathered}
+\]
+若 $A$ 和补集都通过第一行，双方分别在 $L$ 和 $R_0$ 中选了一部分，且都没有取全，故第二行只由奇偶决定。因为 $|Q|$ 是奇数，恰好一方通过。只有 $L\cup R_0$ 和它的补集这对两边都不通过第一行。族的规模为 $N-1$。
+\sub{单一候选为何失败}
+在 $(a,0)$ 处，结果是 $b$ 元集，原族漏掉了 $R_0$。每个 $j\le a$ 的标准族却能覆盖这一层。在 $(0,b)$ 处，原族漏掉 $[2m]\setminus L$，每个 $j>a$ 的标准族都覆盖这一层。由于
+\[
+                   \binom{2m}{b}\le\binom{2m}{a}<N ,
+\]
+任何一侧漏掉一个集合，都比按 $1-1/N$ 缩放满层所能允许的损失更大。因此每个可行解在 $a$ 的左右两侧都必须有正权重。
+\sub{两个相邻候选就够}
+取 $\lambda_a=\lambda_{a+1}=(N-1)/(2N)$。关键计数是当 $k,l\ge1$ 时，原族的混合邻域已满。在单向层，删点后遗漏的集合必须包含 $R_0$。添加方向可取补后反向计数，至多再有一个例外。按给定层内落入末端区间的点数计数，两侧损失均不超过相应一个标准族损失的一半。
+
+实际可任选 $i\le a<j$，再把非空权重平分给 $\HH_i,\HH_j$。取相邻的一对只是最简做法。
+\evidence{完整的单向计数、奇偶例外和边界情形见 \tfile{first-obstruction.pdf} 第 4--6 页。八点例子使用更便于手算的平局规则，不必与本页的奇偶规则相同。}
+
+\sect{near}{近极值结论}{07　接近最大规模时，统一权重存在}{不要求成员满足指定前缀条件，也不预设候选下标。}
+在中间层记 $N=\tfrac12\binom{2m}m$，$D=N-|\GG|$。每对互补集至少漏掉一方。因此 $D$ 正好是两方都没有入选的互补对数。
+\key{\emphb{统一保证。} 若 $m\le22$，或任意 $m$ 下 $D\le636$，一定有一组共同权重，同时满足第 3 页的全部比较。以下任一条件也足够。\par
+\emphb{一}　写 $m=3z+e$，其中 $0\le e\le2$。有
+\[
+     D\le\min\{4\,095,\,(3+e)2^z-4\}.
+\]
+\emphb{二}　存在整数 $\ell\ge3$，使 $D<2^\ell$ 且
+\[
+ m\ge\min\left\{\left\lfloor\frac{(\ell+3)^2}{2}\right\rfloor-2,\quad
+                   110\ell^{3/2},\quad 400\,000\ell\right\}.
+\]}
+\sub{允许缺多少个成员}
+在 \pg{native}{第 38 页}，整数流检验覆盖到 $m=22$，即 44 个点，完全不限制缺口。再往上，第一条在 $m=23$ 时给出 $5\cdot2^7-4=636$，其后不会减小。两段相接就得到统一保证。
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$m$&点数 $2m$&可保证的缺口上限&所用条件\\\midrule
+22&44&不限&整数流证书\\
+23&46&636&一，$z=7,\ e=2$\\
+32&64&$4\,095$&一，$z=10,\ e=2$\\
+400&800&$2^{25}-1$&二，$\lfloor28^2/2\rfloor-2=390$\\
+10\,000&20\,000&$2^{138}-1$&二，$\lfloor141^2/2\rfloor-2=9\,938$\\
+1\,845\,493\,760&3\,690\,987\,520&$2^{65\,536}-1$&二，$110\ell^{3/2}$\\\bottomrule
+\end{tabular}
+\end{center}
+第二条的最后一个条件给出更强的渐近结论。取 $C=400\,000$，$c=1/(2C)$，则 $m\ge2C$ 时只要 $D\le 2^{cm}$ 即可。$N$ 约为 $4^m/(2\sqrt{\pi m})$，所允许的缺口占比仍很小。第 16 页给出另一种可容许较大缺口的结构条件。
+\sub{证明分工}
+第 9 至 12 页建立符号与切口的表示。第 13 至 15 页解释增长阶。第 27 至 28 页推导小缺口的早期界。第 31 至 32 页说明线性系数如何得到。第 37 至 38 页说明怎样查完有限范围。
+\evidence{见 \tfile{native-flows.pdf}、\tfile{small-deficit.pdf}、\tfile{growing-deficit.pdf} 和 \tfile{averaged-audit.md}。表中列的是充分条件，超过数值不代表结论就会失败。}
+
+
+
+\sect{paths}{集合与路径}{08　把集合画成走回原点的路径}{换一种表示，候选下标就对应可以观察路径的时刻。}
+给 $A\in\binom{[2m]}m$。从高度 0 起，按 $1,\ldots,2m$ 的次序，遇到属于 $A$ 的点走上一步，其他点走下一步。高度是
+\[
+               P_s=2|A\cap[s]|-s,\qquad P_0=P_{2m}=0 .
+\]
+在奇数时刻高度不会是 0。只保留它们的正负号，得到一个长度 $m$ 的词，或等价地，得到正号位置集合 $S$。于是
+\[
+          A\in\HH_j \quad\Longleftrightarrow\quad
+          P_{2j-1}>0 \quad\Longleftrightarrow\quad j\in S.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.73cm]
+\fill[light] (0,0) rectangle (12,2.35);
+\fill[rice] (0,-2.35) rectangle (12,0);
+\foreach \x in {1,3,5,7,9,11}{\draw[white,line width=.7pt] (\x,-2.35)--(\x,2.35);}
+\draw[quiet] (-.25,0)--(12.3,0);
+\foreach \x in {0,1,...,12}{\node[below,text=quiet,font=\scriptsize] at (\x,-2.38){\x};}
+\foreach \x in {0,4,8,10,12}{\fill[ink] (\x,0) circle (1.6pt);}
+\draw[ink,line width=1.05pt] (0,0)--(1,1)--(2,2)--(3,1)--(4,0)--(5,-1)--(6,-2)--(7,-1)--(8,0)--(9,1)--(10,0)--(11,-1)--(12,0);
+\foreach \x in {1,3,9}{\fill[teal] (\x,1) circle (2.1pt);\node[above=.8mm,text=teal,font=\bfseries] at (\x,1){$+$};}
+\foreach \x in {5,7,11}{\fill[ochre] (\x,-1) circle (2.1pt);\node[below=.8mm,text=ochre,font=\bfseries] at (\x,-1){$-$};}
+\node[anchor=west,text=quiet,font=\scriptsize\sffamily] at (12.25,-2.62){时刻};
+\end{tikzpicture}
+\end{center}
+图中 $A=\{1,2,7,8,9,12\}$，正号位置 $S=\{1,2,5\}$。交换“属于”和“不属于”就把整条路径上下翻转，正号位置集合也取补。
+\sub{怎样处理删过又添过的集合}
+对 $|B|=m-k+l$，改从 $2k$ 起步。路径 $Q_s=2k+2|B\cap[s]|-s$ 终止在 $2l$。所有满足 $|A\setminus B|\le k$ 的 $m$ 元集都有
+\[
+              |A\cap[s]|\le\min\{s,m,k+|B\cap[s]|\}.
+\]
+补上最小的 $k$ 个缺失点，再取最小的 $m$ 个点，就能同时取到每个前缀的上界。对应的最高路径为 $\min(Q_s,s,2m-s)$。后两项在所有观察时刻都为正，所以最高路径与 $Q$ 的正负号完全一致。
+\evidence{这是下文能把所有 $(k,l)$ 放进同一问题的原因。完整形式化见 \tfile{MixedLift.lean} 和 \tfile{MixedReduction.lean}。}
+
+\sect{signs}{符号归约}{09　只看符号会不会漏掉反例}{单条路径的符号确实丢失高度信息。用联合抽样可以在比较问题中消除这个损失。}
+\sub{一个方向是精确构造}
+给一条判断规则 $f$。如果某个正号集合被接受，增加正号后仍然接受，就称它为单调规则。若被接受的任意两个正号集合都有交集，就称它为相交规则。
+
+把所有符号通过 $f$ 的 $m$ 元集组成 $\GG_f$。两个被接受的集合一定在某个共同前缀上各自超过一半，因而相交。记 $A_{kl}(f)$ 为从 $2k$ 走到 $2l$ 的 $2m$ 步路径中通过 $f$ 的条数。由上一页的最高路径，
+\[
+      |\gam{k}{l}\GG_f|=A_{kl}(f),\qquad
+      |\gam{k}{l}\HH_j|=A_{kl}(x_j),\quad x_j(S)=\one_{\{j\in S\}}.
+\]
+所以符号问题中的反例可以直接变回集合族反例。
+\sub{另一个方向需要抽样}
+先把集合尽可能向小标号移动。同大小的族若已经含有移动后的集合，就保留原来的成员。这种左移保持相交和规模，也不会增加任何混合邻域。移位后的族对路径逐点升高保持封闭。
+
+给每个符号词 $S$ 选一条代表路径 $P^S$，要求单独看时在该词的所有路径上均匀。还能同时保证
+\[
+          S\subseteq T\ \Longrightarrow\ P^S\le P^T,\qquad
+          P^{[m]\setminus S}=-P^S .
+\]
+例如从每两步回零的路径开始，所有词共用抽中的时刻和随机选择，同步重抽该时刻允许的高度。负号侧将选择顺序翻转，整个过程保持顺序和反射。每个词的有限状态链可逆且连通，取联合分布的极限点即可。
+
+令 $f(S)$ 表示代表路径是否属于移位后的族。每份样本都是单调相交规则。把这些规则分别得到的权重取平均，原族的规模保持相等，邻域只可能更大。
+
+\key{尤其重要的是，若一对互补词均被拒绝，其代表就是一对缺失的互补集合。不同的词对给出不同的集合对。故\emphb{每份样本}的缺失词对数都不超过 $D$。}
+\evidence{一般参数下的双向等价由 \tfile{Mixed.paper\_iff\_signs} 形式化。这里精确反射及缺失对数的传递使用了 $n=2m$，详见 \tfile{near-maximum.pdf} 第 2--3 页。}
+
+\sect{cuts}{一次处理所有深度}{10　从两边切入，给游程改号}{接下来的证明只研究一条固定的非空规则。}
+相邻两次回到 0 之间的路径叫作一次游程。一次游程内的奇数时刻同号。给定所有回零时刻，每次游程都可上下反射，所以各段的正负号独立且等概率。
+\sub{切口的操作}
+从左选前 $i$ 个符号，从右选最后 $h$ 个符号。与这两个区域接触的整段游程都改成正号，称这些位置被激活。其他游程原样保留。下图横向排列符号位置，方块代表整段游程。
+\begin{center}
+\begin{tikzpicture}[x=1.09cm,y=.87cm,font=\sffamily\small]
+\foreach \x in {1,...,10}{\node[text=quiet,font=\scriptsize] at (\x,1.23){\x};}
+\draw[teal,line width=1pt] (.56,1.6)--(2.44,1.6);
+\draw[teal,line width=1pt] (9.56,1.6)--(10.44,1.6);
+\node[anchor=east,text=quiet] at (.27,.5){原词};
+\node[anchor=east,text=quiet] at (.27,-.53){改号后};
+\foreach \a/\b/\c/\sign in {1/3/rice/-,4/5/light/+,6/8/rice/-,9/10/rice/-}{
+ \fill[\c,rounded corners=2pt] (\a-.45,.12) rectangle (\b+.45,.87);
+ \foreach \x in {\a,...,\b}{\node[text=ink] at (\x,.50){$\sign$};}}
+\foreach \a/\b/\c/\sign in {1/3/light/+,4/5/light/+,6/8/rice/-,9/10/light/+}{
+ \fill[\c,rounded corners=2pt] (\a-.45,-.92) rectangle (\b+.45,-.17);
+ \foreach \x in {\a,...,\b}{\node[text=ink] at (\x,-.54){$\sign$};}}
+\end{tikzpicture}\\
+\lab{左切 2 位、右切 1 位。实际被激活的是第 1 至 3 位和第 9 至 10 位。}
+\end{center}
+用 $A_j$ 表示第 $j$ 位被激活的事件，$\Delta$ 表示规则值增加了多少，$\gamma$ 是原路径的接受概率。给定哪些段被激活，未激活位置保持公平。因此第 $j$ 位为正的概率变成 $(1+\Prob(A_j))/2$。只要能找到 $u_j\ge0$ 使
+\[
+     \sum_j u_j=\gamma,\qquad
+     \E\Delta\ge\sum_j u_j\Prob(A_j)\qquad\text{对每个切口都成立},
+\]
+就可以给第 $j$ 个候选分配 $2u_j$ 的权重。
+\sub{切口为何覆盖所有层}
+设 $W_a(k)=\binom{2a}{a-k}/\binom{2a}a$，并设 $W_{-1}(k)=0$。将从 $2k$ 到 $2l$ 的路径按首次和末次回零分解，可以得到非负系数
+\[
+        \binom{2m}m\bigl(W_i(k)-W_{i-1}(k)\bigr)
+                      \bigl(W_h(l)-W_{h-1}(l)\bigr).
+\]
+每个切口的期望乘上相应系数再求和，最后加上一项全正词的非负倍数，恰等于 $A_{kl}(f)$。全正词必通过非空单调规则，所以每个切口都成立就够了。
+\evidence{具体恒等式与系数证明见 \tfile{excursion-cuts.pdf} 第 2 页。切口条件是充分条件，本文未使用它的逆命题。}
+
+\sect{gap}{两个关键位置}{11　缺少的互补对限制了距离}{一对互补词均未入选，叫作一个缺失词对。}
+令 $p$ 为被接受的后缀所能采用的最晚起点，$q$ 为被接受的前缀所能采用的最早终点。即
+\[
+             p=\max_{f(S)=1}\min S,\qquad q=\min_{f(S)=1}\max S.
+\]
+规则单调，所以 $[p,m]$ 和 $[q]$ 都被接受。相交性给出 $p\le q$。若 $p=q$，任一侧激活这个位置都保证通过，单独分给它全部权重即可。
+\sub{用自由选择的中间位计数}
+若 $p<q$，把前 $p$ 位全设为正，把从第 $q$ 位开始的所有位设为负，中间各位任意。这样的词早于 $q$ 就结束了所有正号，不能被接受。它的反号在前 $p$ 位一个正号也没有，同样不能被接受。
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\foreach \x in {1,2,3}{\fill[light] (\x-.46,0) rectangle(\x+.46,.76);\node[text=teal] at (\x,.38){$+$};}
+\foreach \x in {4,5,6}{\draw[quiet,densely dashed] (\x-.46,0) rectangle(\x+.46,.76);\node[text=quiet] at (\x,.38){$?$};}
+\foreach \x in {7,8,9,10}{\fill[rice] (\x-.46,0) rectangle(\x+.46,.76);\node[text=ochre] at (\x,.38){$-$};}
+\node[text=teal] at (3,1.12){$p=3$};
+\node[text=ochre] at (7,1.12){$q=7$};
+\node[text=quiet,font=\sffamily\small] at (5,-.47){3 个自由位给出 8 个不同的缺失词对};
+\end{tikzpicture}
+\end{center}
+因此 $2^{q-p-1}\le D$。若 $D<2^\ell$，就有 $q-p\le\ell$。故 $D\le7$ 时，间距最多为 3。间距为 3 时已有 4 对必缺，额外至多 3 对，可以单独计数。
+\sub{更有用的一条推论}
+若包含 $[p]$ 的词被拒绝，则它在 $[p]$ 之外的正号少于 $\ell$ 个。否则，把这些额外正号任意保留或去掉，每个子词和它的反号仍被拒绝，得到至少 $2^\ell$ 个不同缺失词对。
+\sub{把计数变成概率}
+在均匀的 $2a$ 步回零路径上，正号个数在 $0,\ldots,a$ 上均匀。若切口实际强制了 $r\ge p$ 个前缀位置及 $s$ 个后缀位置，且两段不重叠，剩余部分是均匀回零路径。写 $t=r-p+s$，则切后仍失败的条件概率至多为
+\[
+              \frac{(\ell-t)_+}{m-p+1-t}\ \le\ \frac{\ell}{m-p+1}.
+\]
+\evidence{最后一步假定 $\ell\le m-p+1$。均匀分布见 \tfile{near-maximum.pdf} 第 4 页。早期缺口证明见 \tfile{excursion-cuts.pdf} 和 \tfile{seven-deficit.pdf}。不限制缺口的短间距结果见\pg{twopiv}{第 41 至 43 页}。}
+
+\sect{combine}{增长范围的证明}{12　怎样得到三分之二次幂}{下面给出合并两个引理的推导。引理的完整证明分别在两篇配套英文稿里。}
+必要时把位置次序倒过来，使 $p+q\le m+1$。若 $q\ge9\ell/4$ 而 $m\ge110\ell^{3/2}$，有
+\[
+              \frac{\ell}{m-p+1}+\frac{\ell}{q}\le\frac12 .
+\]
+应用上一页的估计及其反向版本，在只激活 $p$ 或只激活 $q$ 时，平均增益下界分别为 $1/2-\ell/(m-p+1)$ 和 $1/2-\ell/q$。两者之和足以分配 $\gamma\le1/2$。同时激活时必被接受。
+\sub{余下的情况为什么难}
+若 $q<9\ell/4$，两个位置都可能很靠左。改动右侧时能给出的增益可能小得多。对 $p\le r<q$，保留前 $r$ 位，把后面全部改成正号。若前 $r$ 位取原符号、取全反号都能通过，记这个事件为 $\BB_r$。
+
+令 $R_t$ 为不早于 $2t$ 的第一个回零时刻除以 2，$V$ 为不晚于 $2(m-h)$ 的最后一个回零时刻除以 2。切口实际覆盖 $[R_i]$ 和 $[V+1,m]$。令
+\[
+ b_v=\max_{\substack{v\le r<q\\1\le t\le r}}\Prob(\BB_r\mid R_t=r),
+ \qquad Z=\{R_i<p\le V<q\}.
+\]
+\decl{引理一}{把原来的缺失概率按回零时刻分摊后，只需证明
+\[
+                 \E[\Delta\one_Z]\ \ge\
+                    \frac{\ell}{m-p+1}\E[b_V\one_Z] .
+\]
+成立时，在 $v$ 右边分配的总量可取 $\min(\gamma,\ell b_v/(m-p+1))$，相邻两项相减就给出各位置的权重。}
+\decl{引理二}{按左侧是否到达 $p$ 分别比较路径数，得到
+\[
+             \E[\Delta\one_Z]\ \ge\
+               \frac{m-q+1}{72(m-p)\sqrt q}\E[b_V\one_Z] .
+\]}
+由 $q<9\ell/4$ 和 $m\ge110\ell^{3/2}$，可得 $m-q+1\ge108\ell^{3/2}\ge72\ell\sqrt q$。所以引理二的系数至少和引理一要求的一样大，证明完成。
+\evidence{引理一见 \tfile{local-defect.pdf} 第 7 页，含总质量上限的证明。引理二见 \tfile{prefix-ratios.pdf} 定理 1。常数 $4\ell^2$ 的另一条证明见 \tfile{square-deficit.pdf}。}
+
+\sect{free}{指数级缺口}{13　保留路径后段，识别哪些损失真实发生}{本页和下一页解释加强版的关键步骤。整套论证使用同一个切口定义。}
+第 13 页把某个回零点 $r$ 之后的符号全改成正号，检查前缀及其反号能否都被接受。这样容易计算，却可能高估损失。特别是，某些前缀要靠后面很长一段连续的正号才能通过。
+\sub{一次具体的高估}
+用 $x_i$ 表示第 $i$ 位是否为正。取 $m=40q$，考虑规则
+\[
+ \bigl(x_2\land(x_q\lor\cdots\lor x_m)\bigr)
+          \ \lor\ \bigl(x_1\land x_3\land\cdots\land x_m\bigr).
+\]
+两个分支各自相交，跨分支则在第 $q$ 位及以后的某个位置相交。这条规则只需给位置 2 与 3 分配权重，就能通过全部切口。然而若对每组距离都把后段全改正，再统一套用最坏失败率，累积的要求会比右侧所能提供的增益大一个 $\log q$ 量级。
+\sub{保留同一段随机符号}
+设强制前 $r$ 位为正后仍然失败，$p\le r<q$。第 12 页说明实际后段 $X_0$ 的正号少于 $\ell$ 个。判断原词和反号是否都被拒绝时，需要保留这个限制。令 $n'=m-r$。对后段前 $b$ 个符号上的任何事件 $G$，有
+\key{若 $n'\ge37\ell,\ b\le3\ell$，则
+\[
+ \Prob_{\text{回零}}\bigl(|X_0|<\ell,\ G\bigr)
+                 \le 64\frac{\ell}{n'}\,\Prob_{\text{自由}}(G).
+\]
+自由路径从零出发，每一步独立地等概率向上或向下，终点不限。}
+这个界同时保留了失效概率的小因子和事件 $G$ 自己的概率。证明在第 $b$ 个位置之前最后一次回零处拆开路径，按下一次回零的时间求和，再用正号数的均匀分布。
+
+现在让前 $r$ 位的两个互补词都接上\emphb{同一段}自由路径的符号，直到第 $q-1$ 位，随后才全设为正。若它们同时通过，就得到需要估计的重叠事件。极长的连续正号不会再被无条件计作成功。
+\evidence{反例针对的是一种粗略估计，见 \tfile{log-barrier.pdf}。带常数 64 的引理与反射计数见 \tfile{free-continuation.pdf} 第 2--4 页。}
+
+\sect{sum}{指数级缺口}{14　同一个前缀会被计算多少次}{分组后，有两个地方可能多出对数因子。处理它们需要不同的办法。}
+按 $r-p+1$ 的大小分组，取 $d=1,2,4,\ldots$，一组的范围是
+\[
+        p+d-1\le r\le n_d,\qquad n_d=\min(q-1,p+2d-2).
+\]
+\sub{先控制移动的总权重}
+对每一组，用上页的真实后段估计得到系数 $C_d^\#$。它是若干个重叠概率与到达概率之比的最大值。固定左切口后，足够远的回零点合并到最后一组。记
+\[
+             T_d=\max_{b\ge d}C_b^\#,\qquad T_{2d}=0
+                      \ \text{若 $d$ 为最后一组}.
+\]
+从 $p$ 移到 $n_d+1$ 的权重取为 $\beta(T_d-T_{2d})$，其中 $\beta$ 是 $\ell/m$ 的一个固定倍数。所有差分相加只剩 $\beta T_1$，且 $T_1$ 有绝对上界。
+\sub{再控制新位置带来的要求}
+当左侧回零点 $R_i<p$，右侧回零点却有 $p\le V\le n_d$ 时，$p$ 没有激活，而 $n_d+1$ 激活了。要支付增加的权重，需要证明同一份右侧增益不会被反复使用。
+
+在一种最难的情形，固定一个靠近 $p$ 的回零点 $u$ 及其前缀，把接上一段负号仍能通过后续补全的最长距离记为 $D'$。若 $D'\ge4d$，在自由路径上要求一段连续正号，再从后半段随机选时刻，向前找最后一次回零。接回原前缀后，新的路径能唯一确定拼接点 $u$。计入远处合并的各项，系数至多为常数倍的
+\[
+       \sqrt{d/D'}\,\bigl(1+\log(D'/d)\bigr)
+                          \ \le\ C_1(d/D')^{1/4}.
+\]
+当 $d$ 依次减半时，右边按等比数列衰减，因此总量有界。
+\sub{最后一组权重}
+还有两类调整，分别应付早于 $p$ 的位置和靠近它的短区间。两类所需的总量也都至多为 $\ell/m$ 的固定倍数。由于这时原规则的接受概率有正常数下界，取足够大的 $C$，就可在 $m\ge C\ell$ 时一次完成全部分配。
+\evidence{权重表见 \tfile{exponential-deficit.pdf} 第 8 页。重组路径和求和见 \tfile{free-continuation.pdf} 第 9--13 页。另用 7 条规则核对了 327,607 对切口，这项测试不替代一般证明。}
+
+\sect{core}{允许较大缺口}{15　包含一个指定子族时，能走得更远}{指数界限制缺失总数。下面用结构条件换取更大的适用范围。}
+取 $m/2<b\le m$ 的整数 $b$，令 $a=m-b+1$。记 $\mathcal C_b$ 为路径在 $m$ 个奇数时刻中有至少 $b$ 个为正的全部 $m$ 元集。任意两条这样的路径必有共同的正号位置，所以这族相交。由第 12 页的均匀分布，
+\[
+          \frac{|\mathcal C_b|}{\binom{2m}m}=\frac{a}{m+1}.
+\]
+\key{若 $\GG$ 相交且包含 $\mathcal C_b$，并且 $b\le(5m+2)/8$，则存在共同权重。允许先对底集重标号。单独取 $\GG=\mathcal C_b$ 时，所有 $b>m/2$ 都可行。}
+当 $b$ 取接近 $5m/8$ 的整数时，$\mathcal C_b$ 比最大规模少了接近四分之一。这时在它的基础上任意添入成员，只要仍然相交，就有保证。
+\sub{为什么可以统一分配}
+移位保留这个子族，每份抽出的符号规则都接受至少有 $b$ 个正号的词。切口留下长度 $L$ 的未激活区间，若两端交错就取 $L=0$。给定边界，区间内是均匀回零路径，所以改号后通过的概率至少是
+\[
+                          H(L)=\min(1,a/(L+1)).
+\]
+设 $\gamma=|\GG|/\binom{2m}m$。设 $d(L)$ 为 $1-(H(L)-1/2)/\gamma$ 截断到 $[0,1]$ 后的值。由于原条件接受概率至多为 $1/2$，平均增益至少是 $\gamma(1-d(L))$。
+
+函数 $d$ 单调且满足 $d(x+y)\ge d(x)+d(y)$，其中 $x+y\le m$。若一项小于 $a$，对应值为零。否则 $d(x+y)=1$，且
+\[
+     \frac a{x+1}+\frac a{y+1}\ \ge\ \frac{4a}{m+2}\ \ge\ 1+\gamma ,
+\]
+因为 $\gamma\le1/2$。若两项截断前均为正，右边两项之和至多为 1。其余情况直接成立。于是位置 $s$ 的概率取 $2\gamma(d(s)-d(s-1))$，未激活区间分到的概率至少为 $2\gamma d(L)$，第 11 页的增益条件得到满足。
+\evidence{单独的核心可用等权。关键是 $(2m-L)(L+1)\le m(m+1)$，差恰为 $(m-L)(m-L-1)$。更一般的包含条件及缺失区间的判别见 \tfile{defect-width.pdf}。}
+
+\sect{finite}{有限层的证书}{16　早期证书怎样查到二十八个点}{这里保留 $m\le14$ 的线性证书。另一条整数流路线已推进到 $m\le22$，见\pg{flow}{第 37 至 38 页}。}
+把 $m$ 个符号看成 $[m]$ 的子集。若两个非空集合 $A,B$ 不相交，单调相交规则必满足
+\[
+       f(A\cup B)-f(A)-f(B)\ \ge\ 0.
+\]
+因为两项不可能都等于 1，其中任何一项等于 1 都会让并集也被接受。这条简单的不等式可以用来验证规模较小的问题。
+\sub{证书查的是什么}
+先固定一种从 $f$ 的取值表计算候选权重的方法。把“实际邻域数减去候选加权和”当作关于 $f$ 的线性表达式。程序为每组 $(k,l)$ 找到非负系数 $c_{A,B}$，把它写成
+\[
+ \sum_{\substack{A,B\ne\varnothing\\A\cap B=\varnothing}}
+       c_{A,B}\bigl(f(A\cup B)-f(A)-f(B)\bigr).
+\]
+复核时先清分母，再对每一个 $f(S)$ 的系数核等。这样同时覆盖全部单调相交规则。由第 10 页的归约，也同时覆盖全部相交族。
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm}p{6.2cm}p{5.1cm}@{}}
+\toprule
+范围&结论&如何复算\\\midrule
+$m\le8$ & 一组线性权重可同时控制全部深度。 & \tfile{check\_linear.py}\\
+$m\le9$ & 依次从连续正号段的端点删除，得到可行权重。 & \tfile{check\_run.py}\\
+$m=10$ & 该删除规则在 $(1,0)$ 与 $(1,1)$ 均失败。 & \tfile{check\_run.py} 与原稿\\
+$10\le m\le14$ & 重新分配删除边上的权重，全部有序深度同时成立。 & \raggedright\tfile{check\_extended.py} \newline \tfile{check\_moments.py}\tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+\key{两套程序分别用路径递推和反射计数。在 $m=14$ 时，第一套查验 45,470,336 个正系数，第二套在单项式基上复算 1,703,832 条混合恒等式。}
+\sub{有没有无须精心选权的深度}
+在每个非空符号词 $S$ 上放入两倍于它的基准概率的质量。每步删一位正号，质量沿删除边流向空词。将规则由通过变为拒绝那一步的质量记在被删位置上。
+\par
+对于 $(0,0)$ 或 $k+l\ge m-1$，任何这样的流都给出正确比较。其余每个深度，都可构造一条规则和一份失败的分配，即使只删连续正号段的端点也一样。这一分类适用于全部 $m$。
+\evidence{分类证明见 \tfile{universal-depths.pdf}。有限证书见 \tfile{linear-certificates.pdf}、\tfile{linear-limits.pdf} 和 \tfile{extended-ranks.pdf}。原始证书是压缩的整数表。可选的寻找程序使用数值求解器，复核现有证书只需标准库。}
+
+\sect{marks}{少数前缀}{17　只用少数前缀见证交集}{这类条件允许底集大小与交数同时增长。}
+现在允许所有成员都是 $[n]$ 的 $R$ 元集，且任意两个成员至少有 $t$ 个公共点。假定 $1\le t\le R$，$n>2R-t$，写
+\[
+            d=t-1,\quad m=R-t+1,\quad e=n-2R+d.
+\]
+于是 $n=d+2m+e$，中间层对应 $d=e=0$。仍先删 $k$ 个点再添 $l$ 个点，结果为 $R-k+l$ 元集，其中 $0\le k\le R$，$0\le l\le n-R$。
+\sub{标准族怎样改}
+第 $j$ 个标准族要求在前 $s_j=d+2j-1$ 个点中至少取 $d+j$ 个。两个成员在这个前缀里至少共用 $2(d+j)-s_j=d+1=t$ 个点。不同候选的大小现在可以不同，共同权重所需的等式变成
+\[
+     \lambda_j\ge0,\qquad \sum_j\lambda_j\le1,\qquad
+                  |\GG|=\sum_j\lambda_j|\HH_j|.
+\]
+同时仍要在每一个 $(k,l)$ 上满足第 3 页的邻域不等式。
+\sub{什么叫作前缀见证}
+固定若干个允许的长度 $s_{j_1},\ldots,s_{j_r}$。若每对 $A,B\in\GG$，包括 $A=B$，都能在这份清单里找到某个 $s$ 使
+\[
+                         |A\cap[s]|+|B\cap[s]|>s+d,
+\]
+那么这份清单足以见证交集。不同的集合对可以使用不同的前缀。
+\key{当清单中有一至六个位置时，能够把非空权重全部放在这份清单上。位置之间不要求有最小间距，参数 $d,e$ 也不要求有统一上限。}
+例子是 $t=2$，前缀长度为 $4,12,36$。若任意两个成员都能在某个列出的前缀上达到合计至少 $s+2$ 个点，就只需比较相应的三个候选。这里假定三个前缀都在允许范围内。
+
+还有两点可放宽。见证可发生在清单时刻的前后相邻时刻。若 $m\le6$，移位后取全体位置即可，故 $R-t\le5$ 时不再需要额外的前缀假设。
+\evidence{少数前缀见 \tfile{six-marks.pdf} 第 16--18 页。Lean 的 \tfile{SparseReduce.lean} 等文件证明任意指定清单的符号归约，六个位置的最后不等式使用书面论证及整数证书。}
+
+\sect{six}{六个观察位置}{18　怎样查完 3,023 类规则}{这个结论依赖一段有限计算。每个证书都能用整数运算重放。}
+在六个位置只保留正负号。经过集合到路径的归约后，要研究的是单调相交规则。先处理有公共位置或接受某个二元集的规则。剩余规则按六个位置重新编号，分成以下几批。
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+对象&数量\\\midrule
+有标号的剩余规则&1,278,686\\
+忽略位置编号后的类型&3,023\\
+初步分类还不能解决的类型&5\\
+这 5 类对应的有标号规则&522\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{为什么会有证书}
+要让同一组权重同时通过许多项不等式，可以用有限维分离定理改写任务。把各项合成有正负的权重 $Z$，只需证明，若每个单位置指标的 $Z$ 值都非负，那么整条规则的 $Z$ 值也非负。
+
+大多数情形可通过少看几个位置，拆回已经证过的规则。最后几个困难类型需要把不同约束相乘。例如有两个已经确认非负的量，乘积仍然非负。把这些一次和二次不等式按证书给出的非负有理系数相加，目标表达式出现，其他项的系数全部消去。
+\sub{两份程序如何互查}
+第一份程序按同构类处理规则，逐项展开多项式。第二份程序逐个检查带标号规则，又按置换的 11 种循环类型统计固定点。固定点数合计 $2\,176\,560$，除以 $6!=720$，恰得 $3\,023$。它另按单项式在置换下的轨道复核二次证书。
+\key{程序核验分类和有理系数恒等式。为何各基础不等式非负，以及为何符号结论能返回集合族，仍由书面证明负责。}
+\evidence{完整稿为 \tfile{six-marks.pdf}。重放见 \tfile{check\_six.py} 与 \tfile{check\_six\_independent.py}。附记 \tfile{conditioning.pdf} 还说明了六个位置在偏置独立分布和一类正相关分布下的应用。}
+
+\sect{space}{间距条件}{19　观察位置可以挤在一起，也可以相隔很远}{以下回到中间层 $n=2m$。要求所列出的奇数长度能见证每对集合相交。}
+将时刻 $s$ 写成比值 $o(s)=s/(n-s)$，它比较前缀与后缀的长度。用相对变化量
+\[
+           W(a,b)=\frac{o(b)}{o(a)}-1=\frac{n(b-a)}{a(n-b)}
+                     \qquad(1\le a\le b<n)
+\]
+表示一个区间的宽度。下图把横轴按 $\log o(s)$ 等距画出，只表示分布特征。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.96cm,font=\sffamily\small]
+\foreach \y/\t in {2.4/一段窄区间,1.2/两组窄区间,0/相邻比值很大}{
+ \node[anchor=east,text=quiet] at (3,\y){\t};
+ \draw[rulec,line width=.75pt] (3.35,\y)--(14.65,\y);}
+\foreach \x in {7.05,7.3,7.65,8.25,8.65,8.96,9.15,9.51,9.75,10.1}{\fill[teal] (\x,2.4) circle (2pt);}
+\foreach \x in {4,4.21,4.55,4.92,5.17,5.35,12.51,12.86,13.07,13.38,13.64}{\fill[ink] (\x,1.2) circle (2pt);}
+\foreach \x in {3.6,6.3,9,11.7,14.4}{\fill[ochre] (\x,0) circle (2.3pt);}
+\end{tikzpicture}
+\end{center}
+\decl{一段窄区间}{若所有观察时刻都在 $[a,b]$ 内，且 $W(a,b)\le4/\pi^2$，则共同权重存在。在单条符号规则上，可以选一个合适的候选。换回原集合族要对不同规则取平均。}
+\decl{两组窄区间}{把时刻分为先后两组，每组从最早到最晚的宽度不超过 $1/169$，同样能得到共同权重。不要求组内相邻时刻分开，也不要求两组之间隔多远。}
+\decl{间距足够大}{若每对相邻时刻满足 $o(s_{i+1})/o(s_i)\ge2^{18}$，位置数可以任意增长，仍可只用列出的标准族。比如可选 $s_i=(2^{18}+1)^{i-1}<n$。}
+
+以上都是充分条件。介于其间的一般位置清单仍未处理完。间距估计从依赖位置数的条件改进为绝对常数，再由 $2^{40}$ 改到 $2^{18}$。这里没有声称后一个数是最小可用常数。
+\evidence{分别见 \tfile{balanced-window.pdf}、\tfile{two-clusters.pdf} 和 \tfile{fixed-improved.pdf}。较早的 \tfile{fixed-spacing.pdf} 含通用区间分配引理，其有限形式已由 Lean 复核。}
+
+\sect{pivot}{指定一个候选}{20　预先指定候选，哪些深度必定可靠}{本页恢复一般参数 $d=t-1$、$e=n-2R+d$、$m=R-d$。}
+选定一个下标 $j$。要求相交族包含两类成员。一类通过前 $j$ 项标准，另一类通过从第 $j$ 项到最后一项的全部标准。写成集合式为
+\[
+       \left(\bigcap_{i=1}^{j}\HH_i\right)
+          \cup\left(\bigcap_{i=j}^{m}\HH_i\right)\subseteq\GG .
+\]
+这里仍须 $\GG$ 的任意两成员相交至少 $t$ 个点。记 $X_{kl}=|\gam{k}{l}\HH_j|$，$Y_{kl}=|\gam{k}{l}\GG|$。
+\sub{指定候选的精确范围}
+\key{必有 $Y_{00}\le X_{00}$。当下面的两行条件同时成立时，
+\[
+ \frac{Y_{kl}}{X_{kl}}\ge\frac{Y_{00}}{X_{00}},\qquad
+ \begin{cases}
+    k=0\text{ 或 } k\ge d-1,\\
+    l=0\text{ 或 } l\ge e-1 .
+ \end{cases}
+\]
+因此给 $\HH_j$ 权重 $Y_{00}/X_{00}$，其余给空族，就能处理范围内的全部深度。}
+\sub{为什么说范围是精确的}
+固定 $d,e,k,l$，只要违反其中一行，就能在所有充分大的 $m$ 上构造满足前提而违反指定下标比较的族。由此，在这些包含前提下，要对所有 $m,j,\GG$ 和所有合法深度都保证可用，恰好需要 $d,e\le2$。
+\sub{一次具体失败}
+取 $n=101,\ R=59,\ t=18$，对应 $d=17,e=0,m=42$。固定 $j=26$。用 $x_i$ 表示第 $i$ 个标准是否通过。构造规则
+\[
+  (x_1\land x_{42})\ \lor\
+  (x_1\land x_{24}\land x_{25}\land x_{26})\ \lor\
+  \bigl(x_{42}\land(x_{24}\lor x_{25}\lor x_{26})\bigr).
+\]
+它满足包含前提，却在 $(1,0)$ 上破坏指定第 26 个候选的比较。改为混合第 1 与第 42 个候选后，程序用精确算术通过全部 $60\times43=2\,580$ 项。这个例子限定了指定下标方法的适用范围。
+\evidence{见 \tfile{prescribed-block.pdf} 和 \tfile{checks/check\_pivot.py}。正向不等式和最优线性系数以 \tfile{PivotMain.lean} 为入口。反例的一般渐近构造与稳定性估计使用书面证明。}
+
+\sect{support}{方法的边界}{21　候选数能否有一个统一上限}{两个不同的否定结论，分别限制候选数量和选择权重的算法。}
+\sub{需要的候选数量没有常数上限}
+给定任何正整数 $r$，可以找到中间层上的相交族，使得恰好需要 $r$ 个非空候选。空族也有正权重，所以算上空族共需 $r+1$ 个。
+
+证明的两半都很重要。首先构造 $r$ 个相隔足够远的观察位置。给这些位置相等的非空条件概率，就能同时满足所有邻域不等式。再选取有区分力的深度组合，证明任何可行分布都必须在 $r$ 个互不相交的下标区间里各放正质量。这个下界允许在原清单以外自由选择候选。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize]
+\draw[quiet,->,>=Stealth] (.5,.12)--(14.7,.12);
+\foreach \x/\t in {1/1,4.1/2,7.4/3,12.1/r}{
+ \fill[light](\x,.13) rectangle++(2.12,1.36);
+ \draw[teal,line width=.8pt](\x,.14)--++(2.12,0);
+ \node[text=teal] at (\x+1.06,.60){区间 $\t$};
+ \node[text=ink] at (\x+1.06,1.15){质量 $>0$};
+}
+\node[text=quiet] at (10.8,.77){$\cdots$};
+\node[anchor=east,text=quiet] at (14.62,-.24){候选下标};
+\end{tikzpicture}
+\end{center}
+在前缀比值至少相隔 $2^{40}$ 的那一类见证清单上，还有更精细的结论。对固定层数 $m$，这类集合族中最坏情形的最少候选数渐近为 $(\log_2 m)/20$。这个常数属于指定间距的子类。
+\sub{所有输入共用一套线性算法也不行}
+假设把规则的整张真值表看成一个向量，用一张只依赖 $m$ 的矩阵乘它，输出非负权重，并总能满足规模等式。当 $m\ge24$ 时，这样的矩阵无法为每条单调相交规则同时处理所有混合深度。只看上下两个单向问题时，$m\ge31$ 也足以排除这种矩阵。
+\key{这两个限制都允许一种可能性继续存在。给定一个具体输入，可以依据它自身的结构选取数量足够多的权重。所有输入是否都能做到，仍未解决。}
+\evidence{候选数下界见 \tfile{multiscale.pdf} 与 \tfile{height-witnesses.pdf}。统一线性算法的定量障碍见下一页。一般概率分布的近似压缩另见 \tfile{sharp-profiles.pdf}。}
+
+\sect{prices}{统一算法的误差}{22　如果坚持使用同一套线性公式}{把结果除以所在层的集合总数，就能把深度不同的误差放在一起比较。}
+把第 $j$ 位是否为正写成 $x_j$。对从 $2k$ 走到 $2l$ 的均匀路径，用 $\nu_{kl}(f)$ 表示符号规则 $f$ 的接受概率。写 $\mu=\nu_{00}$。对每个 $m$，只考虑同时满足以下两点的线性映射 $\lambda$。对每条单调相交规则 $f$，它的输出非负，且总和等于 $2\mu(f)$。
+
+选定允许的深度清单 $\mathcal L$。一个公式在最坏情况下，把要求抬高了多少？
+\[
+ E(\mathcal L)=\inf_{\lambda}\ 
+    \max_{\substack{f\ \text{单调相交}\\(k,l)\in\mathcal L}}
+ \left(\sum_{j=1}^m\lambda_j(f)\nu_{kl}(x_j)-\nu_{kl}(f)\right).
+\]
+清单包含 $(0,0)$，所以这个量总是非负。
+\begin{center}\small
+\begin{tabular}{@{}p{5.3cm}p{5.0cm}p{3.4cm}@{}}
+\toprule
+允许的深度&已证明的下界&$m\to\infty$ 的极限\\\midrule
+只删或只添，$kl=0$ & $m\ge31$ 时大于 $1/5000$ & $1/4$\\
+所有深度，$0\le k,l\le m$ & $m\ge24$ 时大于 $1/5000$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{为什么只测一小批规则就能排除所有矩阵}
+固定非空位置集 $U$ 和位置 $i\notin U$。只要第 $i$ 位为正，且 $U$ 中至少有一位为正，就接受。这是相交规则。记
+\[
+       V(U)=\sum_{j\in U} x_j-\one_{\{S\cap U\ne\varnothing\}} .
+\]
+刚才的规则恰为 $V(U\cup\{i\})-V(U)$。许多不同的规则共享同一个 $V(U)$。线性要求使它们的输出也必须是相同向量之间的差。这就能用少量不等式的正组合导出矛盾。
+\sub{量词的差别}
+有限证书给出的是保证失败的范围，未必是第一次失败的层数。两个极限说明强行使用同一套公式，最坏误差不会随规模增大而消失。它们允许按输入的具体结构重新求权重。
+\evidence{完整证明见 \tfile{linear-gates.pdf}。整数证书和检查器见 \tfile{gate-duals.json.gz}、\tfile{check\_gate.py}。读者可先查看 \tfile{linear-gates-notes.md}。}
+
+\sect{extend}{递推构造}{23　如何在一条已解的规则前再加两位}{本节研究第 11 页的切口比较。这个条件比所需的混合邻域比较更强。}
+设在 $n$ 个符号上，非空单调相交规则 $a$ 已经有适用于每个切口的解。现在给它加两位，要求新加的两位至少一个为正，且原来的规则通过，即
+\[
+        f(x_1,x_2,X)=(x_1\lor x_2)\land a(X).
+\]
+其中 $X=(x_3,\ldots,x_{n+2})$。
+\key{新规则仍有适用于每个切口的解。可在任意一端重复这项操作。}
+例如，从三位多数规则开始，先在左端加两位，再在右端加两位，得到七位规则。它可以没有任何公共位置。继续重复，就能产生涉及任意多个位置的规则。新添的条件会排除一部分路径，因此也不必满足小缺口的假设。
+
+\sub{为什么不能直接保留原权重}
+一条更长的回零路径中，最后 $n$ 位本身一般不构成一条新的回零路径。即便前两位符号不同，也只会强制在第 2 步回到零。走到第 4 步，位置仍可能不为零。
+\sub{怎样补偿这种偏差}
+记 $m=n+2$。在长桥上令 $\gamma=\E f$，把只检查第 2 位和尾部规则的接受率写成 $\gamma_0=\E[x_2a(X)]$。令
+\[
+ \beta=\binom{2n}{n}\Big/\binom{2m}{m},
+ \qquad \eta=\frac{\gamma-\gamma_0}{\beta},
+ \qquad C_s=\Prob_m(R_2<s+2).
+\]
+这里 $R_2$ 是从第 4 步起第一次回零的步数除以 2。若 $\eta\le0$，只用第 2 位即可。否则，把短桥上已有的权重除以其总和，得到概率向量 $w$。给长桥分配
+\[
+ u_1=0,\qquad u_{s+2}=\frac{2\beta\eta\,w_s}{C_s}\quad(1\le s\le n),
+       \qquad u_2=\gamma-\sum_{s=1}^n u_{s+2}.
+\]
+非负性与同时比较的证明需要把左右切口分别计数。更一般的三种尾部规则允许不同，此时需要额外的不等式。
+\evidence{详见 \tfile{two-sign-extension.pdf}。另对 $m\le6$、最晚起点 $p=2$ 的 312,811 条规则进行分类核算，共检查 15,311,575 对切口。}
+
+\sect{prob}{条件分布}{24　把相交性变成概率比较}{这一节单独讨论随机符号。公平独立的例子有助于理解相关性，桥上的符号通常相互依赖。}
+把正号位置写成随机集合 $X$。令 $F$ 是递增相交事件，概率大于零。对所有递增函数 $g$，希望用同一组非负数 $\alpha_i$ 满足
+\[
+ \sum_i\alpha_i=1,\qquad
+ \E[g(X)\mid F]\ \ge\ \sum_i\alpha_i\,\E[g(X)\mid i\in X].
+\]
+例如可以让 $g$ 检查是否在某一段达到指定的正号数。左边是已知整条规则通过时发生这件事的概率。右边只告诉我们随机选定的一位为正。
+\sub{有依赖时的六位结论}
+假设每一种符号组合都有正概率。给定其他位的正号集合为 $S$，第 $i$ 位为正的概率记作 $p_i(S)$。设它随 $S$ 增大而不减，且
+\[
+          p_i(S)+p_i\bigl(([n]\setminus\{i\})\setminus S\bigr)\le1 .
+\]
+若事件 $F$ 只依赖至多六个位，则可以把全部权重放在这些位上，允许 $g$ 同时观察其他位置。这个结论利用了第 19 页的有限证书。
+\sub{独立时能处理的两类额外参数}
+称每位正号概率为 $1/2$ 时该位公平。下列偏置可以取 $0$ 与 $1$ 之间的任意实数。
+\begin{center}\small
+\begin{tabular}{@{}p{2.2cm}p{5.2cm}p{7cm}@{}}
+\toprule
+总位数 & 偏置位的数量 & 允许的事件\\\midrule
+七位 & 至多一位，其余公平 & 任意非空单调相交事件\\
+八位 & 至多两位，其余公平 & 自对偶的单调事件，即每对互补词恰有一个通过\\
+\bottomrule
+\end{tabular}
+\end{center}
+证明先处理六个公平位的所有 7,828,354 个有标号单调布尔函数。对每个函数，把两个相关性不等式转换成沿包含关系向上搬运质量的问题。再对有偏置的位按取值分情况，把结果拼回去。
+\key{这两个较高维结论要求独立性。它们没有把第 18 页的任意六个前缀直接推广到七个或八个。}
+\evidence{详见 \tfile{conditioning.pdf} 与 \tfile{biased.pdf}。六位的完整复核用 \tfile{check\_tv6.cs}，合计 16,876,539 次整数流计算。命令见 \tfile{biased-guide.md}。}
+
+\sect{flip}{固定翻转}{25　可以只翻转一部分符号吗}{这一页每个符号独立且公平。新的估计对任意固定的翻转清单成立。}
+设 $X$ 均匀取遍 $[n]$ 的子集，$X\triangle T$ 表示只把 $T$ 中各位翻转。对取值在 $[0,1]$ 内的递增函数 $f$ 和任意递增实函数 $g$，记
+\[
+ \widehat f(T)=\E [f(X)(-1)^{|X\cap T|}],\qquad
+ I_T(g)=\E |g(X)-g(X\triangle T)|.
+\]
+前者是沃尔什系数，后者衡量翻转时 $g$ 的变化大小。
+\key{对任意一份固定清单 $J\subseteq[n]$，都有
+\[
+ \operatorname{Cov}(f,g)\ge
+            \sum_{T:\ |T\cap J|\text{ 为奇数}}\widehat f(T)^2 I_T(g).
+\]
+这里甚至不要求 $f$ 是相交规则。}
+\sub{一个能立刻手算的例子}
+只有两位。令 $f=x_1x_2$，$g=x_1$。两位都为正的概率为 $1/4$，所以协方差是 $1/4-1/8=1/8$。四个沃尔什系数的绝对值都是 $1/4$，且只有翻到第一位，$g$ 才会改变。
+\begin{center}\small
+\begin{tabular}{@{}p{4cm}p{7cm}p{3cm}@{}}
+\toprule
+清单 $J$ & 右边有贡献的 $T$ & 下界\\\midrule
+$\{1,2\}$ & $\{1\}$ & $1/16$\\
+$\{1\}$ & $\{1\}$ 与 $\{1,2\}$ & $1/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{不能随阈值任意更换清单}
+能否让 $J$ 随影响力阈值变化，再把这些下界按层累加？考虑最小通过集合分别为下列三组的两条规则。
+\[
+ f:\quad\{1,2,3\},\{1,3,4\},\{1,2,5\},\qquad
+ g:\quad\{2,4\},\{3,5\},\{4,5\}.
+\]
+真协方差为 $5/32-(8/32)(16/32)=4/128$。英文稿式 (6) 给出的逐层加强要求它至少为 $5/128$，所以该加强失败。这个反例保留了 $f$ 的相交性。
+\evidence{矩阵压缩证明和逐层公式见 \tfile{translated-covariance.pdf}。用 \tfile{check\_flip.py} 可以重算两例并检验四位以内的全部布尔配对与翻转。}
+
+\sect{rectangle}{近极值定理的数值界}{26　两端同时拒绝，能数出多少缺失对}{回到第 12 页的 $p,q$。这里解释第 8 页数值界的来源和整数证明的作用。}
+设中间块为 $B=[p+1,q-1]$，两端为 $A=[p]$ 和 $C=[q,m]$。记三个长度分别为 $p,b,c$。直接已解的短间距和有公共位置的情况可以略去，余下 $p,b,c\ge2$。固定采样得到的一条非空规则 $f$，将它的缺失词对数记为 $\delta$，有 $\delta\le D$。
+\sub{为什么出现三等分}
+若 $A\cup C$ 也未被接受，则每个接受的词都必须同时遇到 $A,B,C$。只要某一块全正、另一块全负，这个词和反号词就都不能通过。对三种块对分别计数，扣除三次重复，得到
+\[
+   \delta\ge 2^p+2^b+2^c-3
+        \ge (3+e)2^z-3,\qquad m=3z+e,\quad 0\le e\le2.
+\]
+最后一步把最长块的一位调给最短块，反复操作到三块长度相差至多一。于是第 8 页条件一能保证两端的并集被接受。
+\sub{同一笔缺口如何约束左右两端}
+取 $p\le v\le r<q$。左端前 $r$ 位全正仍未通过的后段取法组成 $K_r$，右端从 $v+1$ 位开始全正仍未通过的前段取法组成 $J_v$。记 $k=|K_r|,\,j=|J_v|$。任取 $X\in K_r$、$Y\in J_v$ 和 $Z\subseteq[v+1,r]$。拼成
+\[
+              ([v]\setminus Y)\cup Z\cup X .
+\]
+该词即使把前 $r$ 位全改为正也不能通过。反号词即使把右端从第 $v+1$ 位起全改为正也不能通过。拼出的词彼此不同。
+\key{这先给出 $2^{r-v}kj\le 2\delta$。如果拼出的词中有一对反号词，两个下闭集都会各含一对互补集，导致它们的规模过大。在第 8 页条件一或平方根指数的适用范围内，$m\ge14$ 时可以排除重复，因此有 $2^{r-v}kj\le\delta$。}
+\sub{怎样走到数值结论}
+在桥上，正号位置数从零到桥的半长等概率分布。用这个事实控制下闭集概率，再用上述乘积约束两侧，得到 $m\ge\lfloor(\ell+3)^2/2\rfloor-2$ 的充分条件。较小参数需要按首尾游程长度精确计数。两套程序分别复核了 $1\,557$ 组情形，共 $18\,351$ 项比较。
+\evidence{证明细节见 \tfile{small-deficit.pdf} 第 4、9--15 页。主检验为 \tfile{check\_small\_deficit.py}，独立复算为 \tfile{check\_window\_budget.py}。}
+
+\sect{three}{缺口与三块证书}{27　从七十六到一百五十九}{这一页回顾早期的三块证明。现在的统一保证是 636，见\pg{native}{第 38 页}。}
+把第 27 页的计数界用在 $m=14$，若三段长度为 $(5,4,5)$，必缺词对数是
+\[
+                     d_0=2^5+2^4+2^5-3=77 .
+\]
+这 77 对确实可以恰好达到。先拒绝不与三块都相交的词，每对中如果只剩一方就接受它。如果双方都剩下，则挑正号多的一方，等大时选含第 1 位的一方。这样得到的规则单调且相交。故仅凭这个计数，能直接排除三块情形的上限是 76。
+\sub{把额外拒绝的代价重新算一遍}
+设要证明的缺口上界为 $D_m$。一个词若与三块都相交，且含有一整块，它的反号词必被拒绝。再拒绝这个词，就产生一对新的缺失。故这样的额外拒绝数至多是 $R=D_m-d_0$。
+\par
+把含完整左端的词放进第一张表，含完整右端但不含完整左端的放进第二张。若第一张中拒绝 $k'$ 个，第二张至多拒绝 $R-k'$ 个。这里的 $k'$ 由规则决定，与切口无关。只对 $p$ 到 $q$ 赋权，激活其中一位必激活一个整端。
+\key{在至少激活一个整端的事件内，记 $g(Y)$ 为改号后落在 $Y$ 的路径数，$h(Y)$ 为原先落在 $Y$ 的路径数的下界。拒绝 $Y$ 造成的净损失至多为 $g(Y)-h(Y)$。原词及其反号词也都被拒绝，所以在计算增益时可以扣回 $h(Y)$。}
+两张表分别取最大的 $k'$ 和 $R-k'$ 项正损失。每个切口允许选不同的最坏项，所有切口必须使用同一份权重。35 组三段长度共有 $1\,265$ 种分配，压缩为 52 个整数向量。独立程序逐项复核了 $139\,299$ 个不等式。
+\sub{当时怎样合成统一保证}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$m$ & $1$ 至 $14$ & 15 &16 &17 &18 至 19 & 20 起 \\\midrule
+保证的 $D$ & 不限 &159 &191 &223 &255 &至少 316\\\bottomrule
+\end{tabular}
+\end{center}
+$m=14$ 的三块论证单独给出 127。加入第 17 页的证书后，这一行不再限制缺口。于是全表统一可取 159，最小值出现在 $m=15$。新整数流证明覆盖了表中所有 $m\le22$ 的情形，统一界因而可以改用 $m=23$ 时的 636。
+\evidence{详见 \tfile{three-blocks.pdf}、\tfile{sharp-omissions.pdf} 与 \tfile{three-audit.md}。77 是符号词对的精确计数，不能直接当成原集合族的缺口。}
+
+\sect{join}{一个分界点}{28　两边各自相交，选哪一个标准族}{不限点数，不限定缺口。分界点可以由规则直接读出。}
+固定一条非空的单调相交符号规则 $f$，仍把通过的词记作它的正号集合。对每对通过的词 $S,T$，允许 $S=T$，算出首次和末次共同为正的位置。令
+\[
+        p_*=\max_{S,T}\min(S\cap T),\qquad
+        q_*=\min_{S,T}\max(S\cap T).
+\]
+\key{\emphb{分界点定理。} 如果 $p_*\le q_*$，取任意整数 $s\in[p_*,q_*]$。令 $\theta=2|\GG_f|/\binom{2m}m$。给 $\HH_s$ 权重 $\theta$，其余全给空族。对所有 $k,l$ 同时有
+\[
+              |\gam{k}{l}\GG_f|\ge \theta\,|\gam{k}{l}\HH_s|.
+\]}
+\sub{为什么这个位置特殊}
+每对通过的词在 $[1,s]$ 和 $[s,m]$ 都有共同正号。把 $s$ 右边各位都设为正，就得到只看左边的相交规则。反向做一次得到右边的规则。原规则通过时必然两边都通过。只要一边全正，反过来也成立。
+\par
+例如令 $m=6r$，要求前 $3r$ 位和后 $3r$ 位各至少有 $2r$ 个正号。两词在每一半都有至少 $r$ 个共同正号，所以 $s=3r$ 或 $3r+1$ 都能用。没有一个位置是所有通过的词都必须取到的。
+\sub{两条证明各用什么}
+第一条把切口是否碰到分界点的游程看成概率事件。给定分界点处的高度，左右路径相互独立。先在此条件下比较接受概率，再对高度平均。第 30 页给出处理两边同时激活的估计。
+\par
+第二条直接对起终高度改变后的路径计数，使用桥的条件下尾概率。写 $B(j)=\binom{2m}{m-j}$，其中无效下标取零。它还给出
+\[
+ |\gam{k}{l}\GG_f|-\theta|\gam{k}{l}\HH_s|
+ \ \ge\ \frac{1-\theta}{2}\left(B(k-l)-\frac{B(k)B(l)}{B(0)}\right).
+\]
+当 $k,l>0$ 且 $\theta<1$ 时，右边严格为正。若 $p_*>q_*$，上述选点条件没有给出结论。
+\evidence{两条证明见 \tfile{join-theorem.pdf} 与 \tfile{join-lifts.pdf}。即便两边的规则都可以拒绝一对互补词中的双方，结论仍然有效。}
+
+\sect{sine}{随机游走}{29　同一段游程里的三个时刻}{这条不等式本身不涉及集合族，对任意长度的简单随机游走桥成立。}
+在从 0 走 $2m$ 步回到 0 的等概率路径上，记 $q(i,j)$ 为时刻 $2i-1$、$2j-1$ 在同一游程的概率。它等于这两个时刻的正负号的相关系数。两个符号相同并不保证中间没有回零。
+\key{令 $\sigma(i,j)=\sin\bigl(\pi q(i,j)/2\bigr)$。只要 $1\le i\le s\le j\le m$，就有
+\[
+                   \sigma(i,j)\le \sigma(i,s)\,\sigma(s,j).
+\]
+三个位置互异时严格成立。如果有重合，相应的一项为 1，等号成立。}
+\sub{一个小例子}
+取 $m=3$，共 20 条桥。前两个位置同一段的有 8 条，后两个位置同一段的也有 8 条，三个位置都在同一段的有 4 条。不等式在这里是
+\[
+               \sin(\pi/10)<\sin^2(\pi/5).
+\]
+原概率本身满足 $1/5>(2/5)^2$，所以这里的正弦变换起了实质作用。
+\sub{怎样证明任意长度}
+令 $U_n=\sqrt{\pi}\,n\binom{2n}{n}/4^n$。对 $i<j$ 使用以下两侧估计。
+\[
+ V_c(i,j)=\frac{U_i U_{m+1-j}}{\sqrt{(j-c)(m+1-i-c)}},\qquad
+       V_{0.39}(i,j)<\sigma(i,j)<V_{0.52}(i,j).
+\]
+两个短区间的下界相乘严格超过长区间的上界。两侧估计用相邻位置的差分证明。清分母并平移三个整数变量之后，最后两项多项式检验分别有 $1\,247$ 和 $2\,555$ 个非零系数，全部为正。也可以在整数格点上用有限差分核查。
+\sub{怎样带回切口}
+记 $a=q(i,s)$、$b=q(s,j)$、$w=q(i,j)$。当 $a,b\le1/2$，由正弦比较再用连续函数估计，可得 $w\le ab(2-a-b)/(1-ab)$。当某一侧超过 $1/2$，改用条件概率的分解。这两种情形合起来足以证明上一页的比较。
+\evidence{独立证明见 \tfile{bridge-sine.pdf}。两种检验为 \tfile{check\_bridge\_sine.py} 和 \tfile{check\_bridge\_differences.py}。与切口的衔接见 \tfile{join-sine.pdf} 及 \tfile{join-theorem.pdf}。}
+
+\sect{linear}{指数级缺口}{30　线性充分条件中的常数}{同样是“点数足够大”，给出常数以后，可以直接核对一个具体参数是否适用。}
+设 $D<2^\ell$，其中 $\ell$ 是正整数。第 15 页说明了为什么可以把要求写成 $m\ge C\ell$。沿用早期证明，把各项取整并放宽，能取 $C=2^{256}$。通过分别处理近端回零和远处回零，可以大幅减小这个系数。
+\key{\emphb{线性界。} 对任意正整数 $\ell$，当 $D<2^\ell$ 且 $m\ge60\,000\,000\ell$ 时，所有深度都能共用一组权重。这个条件无需枚举有限层，也不需要先选定一个分界点。}
+\sub{为什么可以少付几次}
+一个前缀在很多个距离上都能继续延伸。如果每个距离单独取最坏上界，费用就会偏大。证明中把远处回零合成一个选择。固定真实前缀及它能延伸的长度，再把不同距离的费用加起来。第 15 页的衰减因子保证总和有界。
+\par
+记 $\beta=5\ell/m$。在自足英文稿末节的记号中，$Q$ 和 $E^*$ 是可以用来支付两类移动的增益。两张移动表的费用满足
+\[
+ \begin{aligned}
+ C_M &\le 69\,000Q + 1\,530E^*,\\
+ C_T &\le 175\,000Q+46\,000E^*+46S_M+16C_M.
+ \end{aligned}
+\]
+其中 $S_M$ 对应第一张表产生的覆盖。补上 $46\beta$ 倍的第一张表后，合并需要 $4\,453\,000\beta Q+140\,860\beta E^*$。两项独立的充分要求为
+\[
+        m/\ell\ge56\,362\,804,\qquad m/\ell\ge178\,120\,000/3.
+\]
+取六千万就同时满足了。
+\sub{什么时候这个改进有用}
+指数级结果改进的是渐近增长率。对中小参数，第 8 页的二次条件往往好得多。例如 $\ell=25$ 时，二次条件只需要 $m\ge390$。任何一个充分条件不满足，都不能据此判定原猜想失败。
+\evidence{一般证明见 \tfile{linear-bound.pdf}。两项检验分别重算 84 条标量不等式和小阶回零分解，详见 \tfile{linear-bound-notes.md} 与 \tfile{linear-audit.md}。}
+
+\sect{avg}{指数级缺口}{31　从六千万到四十万}{改变对回零位置求和的顺序，可以在同一套权重构造中少算多次重叠的损失。}
+\key{对每个正整数 $\ell$，只要 $D<2^\ell$ 且 $m\ge400\,000\ell$，双向问题就有解。与上一页同样的指数级结论相比，所需的规模系数缩小了 150 倍。}
+\sub{先按每个右边界计数}
+把一张表的费用写成 $C_F=\sum_n \pi_n^*F_n$。这里 $\pi_n^*$ 是右侧回零恰好落在第 $n$ 个位置、左侧还未到 $p$ 的概率。先固定这个位置，再对可能涉及它的距离求和。错开回零位置时，令 $a_j=\binom{2j}j/4^j$，用到
+\[
+     \sum_{n=1}^{J} a_{J-n}a_{n-1}=1.
+\]
+因为两份 $(1-x)^{-1/2}$ 的乘积是 $(1-x)^{-1}$。这个等式保留了两端同时出现的限制，避免把各自的最大值相乘。
+\sub{让两张表分担费用}
+另一处改动是先按前缀终点的高度选择路径朝向。之后的桥仍独立对称，最后用反射不变事件回到原来的分布。按实际位置平均的英文稿先把常数降至五十万。再对第 7 节的两个回返和之比单独估计，可保留
+\[
+ \begin{aligned}
+ C_M &\le 4\,443Q+260E^*,\\
+ C_T &\le11\,330Q+758E^*+2.6S_M+0.35C_M .
+ \end{aligned}
+\]
+在事先选好的权重中多用 $2.6\beta$ 倍的第一张表。合并后 $Q$ 的系数不超过 $11\,330+2.95\cdot 4\,443<24\,437$，$E^*$ 的系数不超过 $758+2.95\cdot260=1\,525$。由于 $\beta=5\ell/m\le1/80\,000$，把可用收益按 $0.615$ 和 $0.385$ 分配，两项分别满足
+\[
+  24\,437\beta<0.615/2,\qquad 2\cdot1\,525\beta<0.385/10.
+\]
+采用这个系数时，线性条件从 $\ell=799\,994$ 起比第 8 页的二次条件更宽松。日常规模下不会用到如此大的 $\ell$。
+\evidence{依次阅读 \tfile{linear-bound.pdf}、\tfile{averaged-costs.pdf} 和 \tfile{averaged-audit.md} 第 5 节。两次改进的数值分别独立复核 83 项和 87 项。概率分解及事件包含仍依赖正文。}
+
+\sect{trace}{双侧相交}{32　直接检查集合，不必先找符号规则}{把 $2m$ 个点分为 $L,R$ 两部分，大小分别为 $2s-1,2r-1$。因此 $m=s+r-1$。}
+在每个成员 $A$ 上只记录两张表。$X(A)=A\cap L$ 是左边选中的点，$Y(A)=R\setminus A$ 是右边漏掉的点。不要求所有成员在同一个点上相交。
+\key{\emphb{双侧相交定理。} 若 $\GG$ 中任意两成员 $A,B$（允许相同）都满足
+\[
+ X(A)\cap X(B)\ne\varnothing,\qquad Y(A)\cap Y(B)\ne\varnothing ,
+\]
+则给左侧过半的标准族分配 $\theta=|\GG|/N$，剩余给空族，就能同时控制全部深度。若 $0<\theta<1$，除 $(0,0)$ 外所有比较都严格成立。}
+\sub{为什么能推广到任意子族}
+先把左侧编号排在前面。组内移位保持各自的相交性。把右侧的元素移到左侧只会让两张表增大。这就把问题变成了路径升高时仍保持通过的检验。再看 $2s-1$ 处的高度。若两条被接受的路径在左半段逐点相反，左侧选中表就互补。右半段相反时，右侧漏掉表互补。两种情况都不会发生。
+
+给定分界处的正高度 $z$，左右半条路径独立。把一侧路径的高度全取绝对值，另一侧只反射跨过分界的那一段。由于不允许相反的半路径同时通过，可把原先两种朝向的成功合到一个正向事件里。按第一次回零分解抬高后的路径，再对 $z$ 平均，即得同一个候选的比较。
+\sub{严格余量}
+令 $a=|L|$、$b=|R|$、$v=\max(a,b)$。抬高后的分界点最高可到 $z_*=\min(a+2k,b+2l)$，能到达这一高度的路径数为
+\[
+ B_*=\binom{a}{(a+z_*)/2-k}\binom{b}{(b+z_*)/2-l}.
+\]
+对 $k+l>0$，原阴影数减去标准族阴影数的 $\theta$ 倍，至少为
+\[
+            \frac{v+1}{m(v-m+2)} B_*\,\theta(1-\theta).
+\]
+这个界来自在最高层对相差一个元素的两条路径作比较，再保留不同高度之间的协方差。
+\evidence{路径归约见 \tfile{path-join.pdf}，任意集合族的证明和余量见 \tfile{two-traces.pdf} 第 1--5 页。第 29 页的符号条件保证这里的两张表各自相交。}
+
+\sect{cost}{精确缺口}{33　偏离左侧过半，至少要少多少个集合}{本页始终假定上页的双侧相交条件。若去掉这一条件，下面的阈值不再适用。}
+令 $s,r\ge2$。如果族中至少有一个成员左侧没过半，它的两张表就分别只有 $s-d$、$r-d$ 个点，其中 $1\le d<\min(s,r)$。
+\key{存在这样的成员时，缺口必满足
+\[
+ D\ \ge\ \binom{2s-1}s+\binom{2r-1}r-2 .
+\]
+下界可以达到。指定一个只差一票的例外成员以后，实现等号的族唯一。}
+\sub{一行和一列}
+取 $s=3,r=4$。这里有 12 个点，每个成员有 6 个点，最大规模是 $N=462$。只差一票的成员 $A_0$ 在左边选 2 个点，在右边漏 3 个点。与它相对，刚好过半的一层有 $\binom53=10$ 种左表、$\binom74=35$ 种右表。
+\begin{center}
+\begin{tikzpicture}[x=.245cm,y=.235cm,font=\small]
+\fill[light] (0,0) rectangle (35,10);
+\fill[ochre!65] (0,6) rectangle (35,7);
+\fill[ochre!65] (11,0) rectangle (12,10);
+\fill[ochre] (11,6) rectangle (12,7);
+\draw[white,step=1] (0,0) grid (35,10);
+\draw[rulec](0,0)rectangle(35,10);
+\node[anchor=east,text=quiet] at (-.5,5){10 行};
+\node[text=quiet] at (17.5,-1.15){35 列};
+\node[anchor=west,text=ochre] at (36,6.55){删去一行一列};
+\node[anchor=west,text=teal] at (36,2.7){其余保留};
+\end{tikzpicture}
+\end{center}
+左表和 $X(A_0)$ 互补的整行必须删掉。右表和 $Y(A_0)$ 互补的整列也得删掉。两者重叠一个格子。删去 $35+10-1$ 个成员，再加回 $A_0$，得到 $419$ 个成员，恰好少 $43$ 个。
+\sub{多个例外能否补回更多}
+在低一层，把投影向上封闭后的两张表数记为 $x,y$，对应总数为 $a,b$。低层至多接受 $xy$ 个，高层至多接受 $(a-x)(b-y)$ 个，所以这两层至少缺 $bx+ay-2xy$ 对。两种投影的密度都严格小于一半，故该式随 $x,y$ 增大而严格增加。取 $x=y=1$ 已是最小情况。更深的例外会强制出更多的低层投影。
+\evidence{任意指定深度 $d$ 的公式与唯一性见 \tfile{two-traces.pdf} 第 6--8 页及 \tfile{TraceDeficit.lean}。小规模例子由 \tfile{check\_two\_traces.py} 复算。指定多个成员的扩张问题见\pg{stability}{第 44 页}。}
+
+\sect{manytraces}{多个例外}{34　有多个例外时怎样数}{保留第 33 页两侧都相交的要求。把左边没有过半的成员称为例外，总数记作 $e$。}
+只差一个点就能过半的例外组成第一层。它的左右表总数分别为
+\[
+  a=\binom{2s-1}{s-1},\qquad b=\binom{2r-1}{r-1}.
+\]
+相交条件使可用的左表数至多为 $c=\binom{2s-2}{s-2}$，右表数至多为 $d=\binom{2r-2}{r-2}$。这些上限分别由所有表都含一个指定点的构造达到。
+\key{给定 $1\le e\le cd$，最小缺口为
+\[
+      D_{\min}(e)=\min_{\lceil e/d\rceil\le x\le c}
+            \bigl(bx+(a-x)\lceil e/x\rceil-e\bigr).
+\]
+每一个取到最小值的族都把所有例外放在第一层。}
+\sub{公式的含义}
+若例外占用 $x$ 行和 $y$ 列，就要从相对的高层删掉 $bx+ay-xy$ 个格子。$xy$ 必须至少为 $e$。给定 $x$ 时，应该取 $y=\lceil e/x\rceil$。最难的步骤是证明只要例外还装得进第一层，挪到更深层就会严格增加缺口，哪怕考虑到向上取整也一样。
+\sub{去掉右边条件会改变什么}
+取 $s=r=4,e=176$。两侧都要求相交时，最小缺口是 587。若只要求左边的选中表相交，例外全放第一层需要缺 34 个，允许使用更深层时只需缺 20 个。单侧当然仍然保证原族相交。
+\sub{超过第一层容量}
+一般公式同时优化每层左右表的数目。某层占用一张表，会把含有它的较大表一起计入，所以相邻层之间有上阴影约束。每侧按字典序选取开头一段可以同时达到这些约束。
+\par
+允许线性插值时，最小缺口的下凸包依次填满各层。真正的整数问题可能跳过前一层的部分位置。英文稿给出了先填满第一层会多损失至少 429 个成员的例子。
+\evidence{见 \tfile{trace-profile.pdf} 和 \tfile{trace-profile-notes.md}。用 \tfile{python -B check\_trace\_profile.py 4 4 176} 可以在 \tfile{checks} 目录复算上例。}
+
+\sect{adjacent}{相邻候选}{35　两个相邻位置与三种检验}{这里需要区分直接用集合条件得到的比较、切口判据和纯符号规则的检查。}
+\sub{当左右各多看一个点}
+把左侧最初的 $2j+1$ 个点和右侧最后的 $2(m-j)+1$ 个点列出。两份名单恰好重叠两个点。若任意两成员都在第一份名单共同选中一点、在第二份名单共同漏掉一点，左移仍保持两条性质。跨过任一条边界的移动只会改善相应的条件。
+\key{这时可选一对相邻的标准族 $\HH_j,\HH_{j+1}$。存在一个固定的 $w\in[0,1]$，所有深度都能使用 $\theta w$ 和 $\theta(1-w)$ 这两个权重。其余给空族。}
+看路径在偶数时刻 $2j$ 的高度。非零时，前后两个奇数位置的符号一样，可以一起处理。等于零时，左右各自成为独立的桥。这时才需要选权重。两点的结论也允许其中一点权重为零。
+\sub{为什么切口条件可能要求更多候选}
+对只看奇数位置符号的非空单调相交规则，下面按所有带标号的规则逐一检查。两列失败数都是问能否只用一个非空位置，且都允许给空族分配多余权重。
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+位数 & 规则总数 & 没有单点通过全部切口 & 没有单点通过全部邻域\\\midrule
+4 &80&6&0\\
+5 &$2\,645$&332&0\\
+6 &$1\,422\,563$&$185\,872$&0\\\bottomrule
+\end{tabular}
+\end{center}
+表中切口单点失败的规则，改用相邻两点等权后都能通过。不能从这个有限事实推断所有位数的结论。第 22 页给出的构造表明所需候选数可以无界增长。
+\sub{八点反例为什么没有出现在表中}
+第 4 页的族接受 $\{1,2,6,8\}$ 而拒绝 $\{1,2,7,8\}$。两者的符号词都是 $1100$。所以该例依赖实际集合，无法由一条四位纯符号规则表达。第 10 页的抽样仍然能处理它，但各次抽样不必选择同一个位置。
+\evidence{相邻位置证明见 \tfile{adjacent-join.pdf}。小规模分类和由一两行判定单点失败的定理见 \tfile{small-joins.pdf}。涉及平均概率的更强判据见 \tfile{join-averages.pdf}。}
+
+\sect{flow}{整数流证书}{36　怎样用一条流证明一批规则}{同一阶可以有很多条单调相交规则。先固定第 12 页的两个位置 $p,q$，再把所有可能的规则放进一次检验。}
+第 17 页预先规定了从真值表计算权重的线性公式。这里换一个问题。给定非空规则 $f$，能否找到一个位置 $s$，使每一行 $v=(k,l)$ 的余量都非负？
+\[
+  D_s(v)=N|\gam{k}{l}\GG_f|-b_s(v)|\GG_f|,\qquad
+  b_s(v)=|\gam{k}{l}\HH_s|,\qquad N=\tfrac12\binom{2m}m.
+\]
+若能，就给 $\HH_s$ 权重 $|\GG_f|/N$，剩下给空族。位置可以随规则改变。
+\sub{互补词对为什么只算一次}
+当 $k+l\ge m$ 时，抬高的路径全是正号。否则，前 $k$ 位和最后 $l$ 位一定为正。设 $z$ 是中间 $m-k-l$ 位的词，记 $x_z=f(1^k z1^l)$。按第 9 页的路径计数，邻域大小是关于 $x_z$ 的线性式。
+\par
+再看原族的规模。一个原词若能通过，把两端全改正后也得通过。互补两词的路径数相同，至多一个能通过。若两个方向都有可能，求上界时只记一次，故要从两项之和中扣掉重叠项。代入 $D_s(v)$ 后，得到下界
+\[
+ L(x)=C+\sum_z c_zx_z+\sum_{\{z,\bar z\}}P_zx_zx_{\bar z},
+ \qquad P_z\ge0 .
+\]
+这里已代入由 $p,q$ 确定的取值。先把各个互补对分开。两个变量都未定时，分别代入 $00,10,01,11$，这一对贡献的最小值为
+\[
+             \min\{0,c_z,c_{\bar z},c_z+c_{\bar z}+P_z\}.
+\]
+若只剩一个未定变量，取 $\min(0,c_z)$。将所有最小值与 $C$ 相加，若非负，这一行就通过。
+\sub{为什么找到可行流就够了}
+否则，用两份布尔格分别表示 $v_z=x_z$ 和 $u_z=1-x_{\bar z}$。两份格都沿包含关系向上连边。把取值 1 的点放在源点一侧，向上边不会从这一侧穿出。容量为 $P_z$ 的边 $v_z\to u_z$ 恰在 $x_z=x_{\bar z}=1$ 时穿出，两个方向合计给出二次项的两倍。
+由 $2c_zx_z=c_z(1+v_z-u_{\bar z})$，分别给 $v_z,u_{\bar z}$ 赋予供给量 $-c_z,c_z$。正数对应从源点连来的边，负数对应连向汇点的边，容量都取绝对值。
+\key{令 $Q=-2(C+\sum_z\min(0,c_z))$。每份合法赋值对应的割容量恰为 $Q+2L(x)$。只要送出 $Q$ 单位流，任何这样的割都容得下它，故 $L(x)\ge0$。}
+程序重新检查边的容量、各点的收支和总流量。流量不够的行留待下一步处理，不能据此判定某条规则失败。
+\evidence{推导见 \tfile{sign-flows.pdf} 第 4--7 节与 \tfile{native-flows.pdf} 第 3--4 节。\tfile{check\_sign\_review.py} 另用逐步游走核对 816 张计数表，并在小网络上直接验算割容量。}
+
+\sect{native}{四十四点以内}{37　从二十二阶推到任意阶的缺口保证}{第 37 页的程序有时只能证明两个位置各自的一部分行。把两份遗漏清单配对，就能补上最后一步。}
+\key{\emphb{有限定理。} 对 $1\le m\le22$，每条非空单调相交符号规则都能选出一个非空候选，按规模缩放后同时通过全部深度。对一般相交族，按\pg{signs}{第 10 页}对不同样本的权重取平均，得到第 3 页所求的一组共同权重。}
+\sub{第 22 阶最后一组怎样通过}
+取 $p=11,q=12$。位置 11 还未通过的行是 $(i,0)$，位置 12 的是 $(0,j)$，这里 $i,j\in\{2,3,4\}$。回到同一份原始真值表，程序对全部九种组合都证出
+\[
+                  D_{11}(i,0)+D_{12}(0,j)\ge0 .
+\]
+若一条规则使两个位置都失败，从两张清单上各取一个负余量就会矛盾。因此至少一个位置管得住所有行。一般情形允许给这两项乘不同的正整数，系数可以逐对改变。
+\sub{两套程序分别做了什么}
+Python 版核对到 $m=16$。C 版另用逐步路径计数和按位编号的网络，从第 1 阶查到第 22 阶。利用时间反演去掉重复后，前 16 阶的 252 组 $(m,p,q)$ 选择完全一致。下表汇总 C 版记录。
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+阶数 & 位置对 & 需两位置择一 & 直接通过 & 尝试求流 & 验过的流\\\midrule
+1 至 16 &252&6&$17\,339$&$1\,064$&$1\,019$\\
+17 至 21 &363&26&$55\,509$&$4\,897$&$4\,603$\\
+22 &100&20&$18\,461$&$1\,839$&$1\,702$\\\bottomrule
+\end{tabular}
+\end{center}
+后三列包括中间尝试。第 22 阶按二的幂缩小网络，将有限容量向下取整、目标流量向上取整。验证时换回原单位复查容量和收支。这样节省内存，仍能排除错误通过。
+\sub{为什么统一结论恰好用到 636}
+前 14 阶配合\pg{three}{第 28 页}给出 159，前 16 阶可把统一界提到 223。现在直到第 22 阶都不限制缺口。对 $m\ge23$，\pg{near}{第 8 页}条件一的上限随 $m$ 不减，起点是
+\[
+            m=23=3\cdot7+2,\qquad (3+2)\,2^7-4=636 .
+\]
+这给出所有阶的充分条件。较大阶的一般族仍可能要混合。即使只看四个符号，也有一条规则从 $m=110$ 起需要两个候选。
+\evidence{完整记录在 \tfile{sign-run.txt} 和 \tfile{native-check.txt}。读取日志与重新求流的区别见\pg{verify}{第 46 页}。四个符号的例子见 \tfile{four-observations.pdf}，110 是该例的临界阶。}
+
+\sect{band}{深度范围}{38　不限制缺口，哪些深度能一起处理}{即使不对 $m$ 或 $D$ 设上限，也能用同一组权重覆盖绝大多数有序深度对。这里的“多数”可以精确计数。}
+设 $B_m(j)=\binom{2m}{m-j}$，下标越界取零。把删除数 $k$ 作为横坐标，添加数 $l$ 作为纵坐标。原点要求规模匹配，另有以下三块区域。
+\key{对任意相交族，有同一组权重同时满足规模等式和以下任一条件下的邻域比较。
+\[
+\begin{array}{rl}
+ \text{两端区域}& \max(k,l)\ge m/2,\\[2pt]
+ \text{内部区域}& \min(2k+1,m-l)\min(2l+1,m-k)B_m(k+l)\le B_m(k-l),\\[2pt]
+ \text{新增范围}& \max(k,l)\ge\max(11,m/4).
+\end{array}
+\]
+$m\ge41$ 时，只要删点数或添点数达到 $m/4$，另一项即使为零也可以。}
+\sub{以一千阶为例}
+这里共有 $1\,001^2=1\,002\,001$ 个有序深度对。按二项式整数值逐对判断，重叠区域只算一次。
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+计入的区域 & 已覆盖 & 尚未覆盖 & 比上一步增加\\\midrule
+原点、两端、内部 &$988\,664$&$13\,337$& ---\\
+再加四分之一深度 &$991\,944$&$10\,057$&$3\,280$\\\bottomrule
+\end{tabular}
+\end{center}
+只要 $4kl\ge(m+\tfrac12)\log((2k+1)(2l+1))$，就满足内部区域的判据。这里取自然对数。由此可知至多有 $O(m\log^2(m+1))$ 对未被覆盖，占比趋向零。留下的浅层仍须单独研究。
+\sub{如何保持权重不变}
+把每条非空符号规则 $f$ 补成每对互补词恰好接受一个的规则 $f^*$。先考虑靠近两端的词，每次只加入与已接受的词都相交的词。取扩充后最短获准前缀的末位 $s$。若 $\mathcal E$ 是扩充时新增的词，$\mu$ 为原桥分布，$\nu_{kl}$ 为抬高后的分布，证明的关键是
+\[
+            \nu_{kl}(\mathcal E)\le 2\nu_{kl}(x_s=1)\,\mu(\mathcal E).
+\]
+这是因为 $\mu(\mathcal E)=1/2-\mu(f=1)$，而 $\nu_{kl}(f^*=1)\ge\nu_{kl}(x_s=1)$。从扩充后的通过率扣去上式的损失，就得到 $\nu_{kl}(f=1)\ge 2\mu(f=1)\nu_{kl}(x_s=1)$。
+\par
+内部区域可以按每个词比较，概率比只依赖开头和结尾的连续正号数。靠近坐标轴时，改按互不重叠的后缀事件比较。降至四分之一深度时，难以直接控制的部分集中在至多四个连续符号上，可以列完相应的单调真值表。
+\evidence{见 \tfile{deep-band.pdf}、\tfile{quarter-band.pdf}。后者的 \tfile{check\_quarter\_band.py} 是证明的一部分。在 $22\le m\le336$ 检查 $573\,198$ 项整数比较，在 $m\ge337$ 检查 23 个比值多项式和 $3\,818$ 个单调表多项式。}
+
+\sect{sharpband}{单个候选的极限}{39　只用一个位置时，深度可以降到多少}{本页先研究非空单调相交符号规则。给定规则以后，只允许选一个非空候选，剩余权重给空族。}
+令 $K_m$ 为最小非负整数，使每条这样的规则都能找到一个位置 $s$，固定它以后可同时处理所有 $\max(k,l)\ge K_m$ 的深度对。允许不同规则选不同位置。
+\sub{精确答案只看两端各五个符号}
+从 0 出发走 $2m$ 步回到 0，每条路径等概率。记 $M_{55}$ 为前五个符号全正且后五个全负的概率。改从 $2k$ 出发，终点保持 0，记后五个符号全负的概率为 $H_5(m,k)$。
+\key{当 $m\ge2\,048$ 时，
+\[
+                 K_m=\min\{k:H_5(m,k)\le2M_{55}\}.
+\]
+找到的位置还能同时处理\pg{band}{上一页}的内部区域。对一般相交族，按样本平均得到的同一组权重也覆盖这两个区域。}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$m$ &$2\,048$&$4\,096$&$8\,192$&$10\,000$&$100\,000$&$1\,000\,000$\\\midrule
+$K_m$ &397&793&$1\,584$&$1\,933$&$19\,317$&$193\,159$\\\bottomrule
+\end{tabular}
+\end{center}
+两项概率可以从每端的九步路径算出。渐近式为
+\[
+ K_m=\left\lceil \alpha m+\beta+O(1/m)\right\rceil,\qquad
+ \alpha\approx0.1931573606,\quad\beta\approx0.92286509 .
+\]
+靠近整数时需代回精确判据。上界证明先比较两端的缺失概率，选定先补哪一端，再按后缀处理其他词。补全次序可以与上一页不同。
+\sub{减一为什么就有障碍}
+取 $I=[5]$、$J=[m-4,m]$。一个正号集合 $S$ 必须同时遇到 $I,J$，还要满足
+\[
+                    I\subseteq S\quad\text{或}\quad J\subseteq S
+                           \quad\text{或}\quad 1\in S .
+\]
+这条规则相交。含整个端块的词与所有通过的词相交，其他通过的词都含 1。它的非空总权重为 $1-2M_{55}$。令 $j=K_m-1$，两行 $(j,0),(0,j)$ 的接受概率都为 $1-H_5(m,j)$。
+\par
+令 $c=\lceil m/2\rceil$。在第一行，前 $c$ 位各自为正的概率都不低于第 $c$ 位。直接计数能证出
+\[
+      H_5(m,j)-2M_{55}>\nu_{j0}(x_c=0).
+\]
+因此前 $c$ 位任取一位，缩放后的要求都过高。时间反演后，第二行同样排除最后 $c$ 位。这个下界只针对单候选限制，允许自由混合时的问题仍然开放。
+\evidence{见 \tfile{sharp-band.pdf} 式 (4)、(5) 和第 13 节。\tfile{check\_sharp\_band.py} 检查端块、临界整数与无界尾部。\tfile{check\_sharp\_review.py} 从九步路径独立复算 $2\,048\le m<10\,000$ 的 $7\,952$ 个阶。}
+
+\sect{twopiv}{重叠两位}{40　相邻位置的权重可以直接算出}{这里回到全部深度。只指定两个必须接受的词，不限制缺口或规则所观察的位数。}
+固定一条单调相交符号规则 $f$。若它接受 $[j+1]$ 和 $[j,m]$，这两个获准区间就有 $j,j+1$ 两个共同位置。第 12 页的 $q=p+1$ 是这样的情形，取 $j=p$ 即可。
+\sub{只需要两个条件概率}
+在均匀回零路径上，把相邻两位的符号分别固定为 $+-$ 和 $-+$。记这两种条件下规则通过的概率为 $b,c$。任一种符号变化都迫使路径在时刻 $2j$ 回零。
+\key{令 $w=(1+b-c)/2$，$D=N-|\GG_f|$，$W_m(k)=\binom{2m}{m-k}/\binom{2m}m$。记两族按 $w$ 和 $1-w$ 加权的邻域数为
+\[
+             H_{kl}=w|\gam{k}{l}\HH_j|+(1-w)|\gam{k}{l}\HH_{j+1}| .
+\]
+对所有 $0\le k,l\le m$ 同时有
+\[
+         |\gam{k}{l}\GG_f|\ge H_{kl}-D\,W_m(k)W_m(l)
+                      \ge (1-D/N)H_{kl}.
+\]
+若 $D>0$ 且 $k+l>0$，第二个不等号严格。给空族 $D/N$ 的权重，其余按上式的比例分配，即可匹配规模。}
+\sub{为什么在回零处选权重}
+若时刻 $2j$ 没有回零，两位在同一游程中。任一侧的切口激活它们，就必定让整个 $[j+1]$ 或 $[j,m]$ 变正，从而通过。改号前，给定所有回零时刻，原词与反号词等概率，通过率至多一半。
+\par
+若此处回零，左右两段是独立的桥。按两边是否激活各自靠近接缝的一位分成四种情况。在只激活一边的两种情形下，比较正向与反向的通过率，分别给出含 $1+b-c$ 和 $1+c-b$ 的下界。两者除以 2 就给出同一对权重。
+\sub{与第 36 页的区别}
+取 $j\ge3$、$m\ge j+2$。接受含有下列任一集合的词
+\[
+             [j+1],\quad [j,m],\quad \{1,j+2\},\quad\{2,j+2\}.
+\]
+这四个集合两两相交，最后两个在 $[j+1]$ 内却没有共同正号。每个获准词都遇到两端，并不能推出任意两个获准词在每一端分别相交。
+\evidence{公式和向移位族的推广见 \tfile{adjacent-pivots.pdf}。辅助脚本 \tfile{check\_adjacent\_pivots.py} 在 $2\le m\le6$ 核对 $1\,500\,614$ 组规则与位置的组合。任意阶由书面证明覆盖。}
+
+\sect{threepiv}{重叠三位}{41　多出中间一位，怎样处理两次回零}{沿用第 12 页的 $p,q$，设 $q=p+2$。前缀 $[q]$ 和后缀 $[p,m]$ 都通过，重叠的三个位置是 $p,c=p+1,q$。}
+\key{对任意 $m$ 及任意缺口，有一组非负数 $\rho_p,\rho_c,\rho_q$，和为 1，使
+\[
+ |\gam{k}{l}\GG_f|\ge \theta\sum_{s=p}^q\rho_s|\gam{k}{l}\HH_s|,
+ \qquad \theta=\frac{|\GG_f|}{N},\qquad 0\le k,l\le m .
+\]
+综上，只要获准的 $[v]$ 与 $[u,m]$ 满足 $0\le v-u\le2$，非空权重就可全放在 $[u,v]$ 内。}
+\sub{三位之间有两个可能的回零时刻}
+记 $r=m+1-q$。若 $p=1$ 或 $r=1$，已有一位是所有通过的词共有的。以下令 $p,r\ge2$。在均匀回零路径上，只记录时刻 $2p$ 与 $2c$ 是否回零。令
+\[
+        a=\frac p{p+1},\qquad b=\frac r{r+1},\qquad
+        \omega=\frac{2\binom{2p}p\binom{2r}r}{\binom{2m}m}.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+回零情况&概率&三个位置的游程关系\\\midrule
+两次都回零&$\omega$&中间一位独占一段两步游程\\
+仅在 $2p$&$\omega b$&$c,q$ 同段\\
+仅在 $2c$&$\omega a$&$p,c$ 同段\\
+两次都未回零&$1-\omega(1+a+b)$&三位同段，概率至少 $1/3$\\\bottomrule
+\end{tabular}
+\end{center}
+第一行来自两条外桥和中间两步的两种走法。在 $2p$ 回零的概率是 $\binom{2p}p\binom{2r+2}{r+1}/\binom{2m}m=\omega(1+b)$，扣掉第一行就得到第二行。
+\sub{哪部分需要额外估计}
+对第 11 页的任一切口，写 $P=\sum_s\rho_s\Prob(A_s)$，$\Delta$ 是规则值的增量。目标可以写成
+\[
+                 P-2\E\Delta\ \le\ (1-\theta)P .
+\]
+三位同段时，一旦激活就强制通过。仅一次回零时，用有序路径耦合选择两端的权重，中间拿剩余部分。这三种情况下，左式的条件版本都不为正。只有两次都回零时可能出现损失。用表中的概率和各部分的条件缺口加权，合起来仍在右式允许的范围内。
+\par
+若一个相交族移位后，包含所有正号集覆盖 $[v]$ 或 $[u,m]$ 的成员，每次抽样的规则都会接受这两个词。对样本取平均后，原族也可以只用该区间内的位置。
+\evidence{见 \tfile{three-pivots.pdf}，权重公式在第 4 页，移位推广在第 11 页。\tfile{check\_three\_pivots.py} 检查两端长度 2 至 100 的比值，并在第 5、6 阶复算条件不等式。}
+
+\sect{fourpiv}{重叠四位}{42　四个位置之间，回零概率多小才够}{取 $q=p+3$，$r=m+1-q$，所以 $m=p+r+2$。单调相交规则接受 $[q]$ 与 $[p,m]$。}
+\key{在均匀回零路径上，记 $H(p,r)$ 为时刻 $2p,2p+2,2p+4$ 中至少有一个回零的概率。若
+\[
+             H(p,r)\le\frac18 ,
+\]
+则在四个位置 $p,p+1,p+2,q$ 上能选出一组权重，同时满足规模与全部邻域比较，余量给空族。特别地，\emphb{两端长度 $p,r$ 都至少为 142} 就足够。这里不限制缺口。}
+\sub{只用二项式系数验算}
+记 $C_t=\binom{2t}t$。按这三个时刻中首次回零的位置分类，得
+\[
+ H(p,r)=
+ \frac{C_p C_{r+2}+(C_{p+1}-2C_p)C_{r+1}
+                  +(C_{p+2}-2C_{p+1}-2C_p)C_r}{C_m}.
+\]
+例如，首次落在第二个时刻，要从所有回到这里的前段中减去在第一个时刻已回零的 $2C_p$ 种。末项同样扣除前两个时刻已回零的情形。
+\begin{center}\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$p$ & $r$ & $H(p,r)$ 近似值 & 与 $1/8$ 比较\\\midrule
+141&141&$0.125086529$&略高，判据没有给出结论\\
+142&142&$0.124651568$&略低，判据成立\\\bottomrule
+\end{tabular}
+\end{center}
+固定一端、延长另一端，从固定端读取绝对值路径。较长桥可与较短桥耦合，使共同时间内前者不低于后者。因此该概率对两端长度分别不增。表中第一行没有提供反例。
+\sub{从两千降到一百四十二}
+没有中间回零时，四位同在一段游程中。其余情形按首次、末次回零拆成三段桥。若从左侧只激活到 $u$，就对累计权重 $\rho_p+\cdots+\rho_u$ 给出上界。右侧同理给出下界。要找到一组固定权重，必须证明这些要求互相相容。
+\par
+主文按每个符号词比较条件概率，得到 $p,r\ge2\,000$ 的充分条件。附录把一份条件分布拆开，先抽出 $1/16$ 的概率质量处理一种朝向，再将余下分布与另一朝向作有序比较。两侧合并后，容许的回零概率从 $1/25$ 增至 $1/8$。
+\evidence{先看 \tfile{four-pivots.pdf}，再看 \tfile{four-pivots-142.pdf}。对应脚本为 \tfile{check\_four\_pivots.py} 和 \tfile{check\_four\_pivots\_142.py}。它们检查常数与有限实例。一般的重叠四位情形仍未完全解决。}
+
+\sect{stability}{双侧相交族的扩张}{43　要加进最优族以外的成员，得少留几个}{沿用第 33 页的双侧相交条件。预先指定一批必须保留的成员 $\K$，要求它们本身满足这一条件。}
+\sub{从一个具体例子看区别}
+第 34 页取 $s=3,r=4$，指定一个左边选 2 个点、右边漏 3 个点的成员。含有它的最大族有 419 个成员，而且唯一，记作 $\GG^*$。如果还想选进一个 $\GG^*$ 以外的成员，最多能留多少个？
+\key{在这个例子里，任何至少有 412 个成员的合格扩张都包含于 $\GG^*$。恰好有 411 个成员时，出现 30 个不包含于 $\GG^*$ 的扩张。}
+第一层有 $10$ 行、$35$ 列，原来只有一行一列用于低层。若再增加一个允许的列，低层多了一个格，高层少了九个格，净少 8 个。新列要与指定的右表相交，又不能等于它，共 $35-\binom43-1=30$ 种。增加一行却要净少 33 个。
+\sub{怎样求任意指定族的最大扩张}
+深度 $i$ 的低层格子由大小 $s-i,r-i$ 的两张表构成，高层成员用它的补集在同一张格子表中表示。设行列数为 $a_i,b_i$。收集包含某个指定成员左表的全部行，记为 $P_i$，同理得到列集 $Q_i$。写 $p_i=|P_i|,q_i=|Q_i|$。
+\par
+最大扩张把 $P_i\times Q_i$ 用于低层，把既不在这些行也不在这些列的格子用于高层。其规模为
+\[
+          |\GG^*|=N-\sum_{i=1}^{\min(s,r)}(b_ip_i+a_iq_i-2p_iq_i).
+\]
+任一合格扩张的实际投影向上封闭后，行列数 $x,y$ 分别至少是 $p_i,q_i$，且每侧投影密度严格小于一半。该层和对面高层总共至多容纳
+\[
+                   xy+(a_i-x)(b_i-y)
+\]
+个成员。每多一行，右式就减少 $b_i-2y>0$。每多一列同理。这也证明了最大扩张的唯一性。
+\sub{只需找一次最便宜的改动}
+要走出这个最优族，只需比较能保持相交、向上封闭和所有指定成员的单层改动。在已有低层行列的深度，新行代价为 $b_i-2q_i$，新列代价为 $a_i-2p_i$。在紧接着的首个空层，必须同时添一行一列，代价为 $a_i+b_i-2$。若无合格改动，所有扩张都包含于最优族。否则，最小代价给出精确界，每个最优改动都产生一个取等族。
+\evidence{见 \tfile{trace-stability.pdf} 第 1--5 页。第 6 页用容斥原理给出按规模统计全部扩张的多项式。\tfile{check\_trace\_stability.py} 对 $3\,378$ 份小规模指定族逐一穷举各规模的扩张。}
+
+\sect{products}{中间层的乘积}{44　每一块都选一半时，可以给各块分权重}{把底集分成若干互不相交的偶数块，要求在每块选一半。每块各自规定删点数、添点数。}
+设第 $i$ 块 $V_i$ 有 $2r_i$ 个点。取非空族
+\[
+               \GG\subseteq\prod_{i=1}^d\binom{V_i}{r_i},
+\]
+要求任意两个成员至少在一块内有公共点。等价地，不允许在所有块上都恰好互补。把原族占整个乘积的比例记为 $\gamma$，所以 $0<\gamma\le1/2$。
+\par
+从同一个成员出发，第 $i$ 块先删 $k_i$ 个点，再添 $l_i$ 个点。所得不同结果在目标乘积中占的比例记为 $\eta$，目标第 $i$ 块的集合大小为 $r_i-k_i+l_i$。
+\key{可以事先选定 $w_i\ge0$，使 $\sum_i w_i=1$，同时对所有删添方案有
+\[
+               \eta\ \ge\ \gamma\left(1+\sum_i w_i\,p_{r_i}(k_i,l_i)\right).
+\]
+对单块写 $b=r-k+l$、$c=r+k-l$、$h=r-k-l$，则
+\[
+        p_r(k,l)=
+           \begin{cases}
+            (bc-h^2)/(bc+h^2),&h>0,\\
+            1,&h\le0 .
+           \end{cases}
+\]}
+\sub{单向操作的系数为什么恰是 $k/r$}
+若只删 $k$ 个点，就有 $p_r(k,0)=k/r$。取原族为第 $i$ 块中不含某个指定点的所有成员。其密度为一半。只改变其他块不会提高密度，因而 $w_i$ 必须是 1。此时在第 $i$ 块删去 $k$ 个点，目标密度恰为 $(1+k/r_i)/2$，达到下界。只添加时改为要求含指定点即可。
+\sub{为什么同一向量能适用于所有深度}
+先算单块中固定交集大小的条件平均算子。$h>0$ 时，它在均值为零的函数上的范数是 $h/\sqrt{bc}$。由此得到每一块的密度比较。再把各块中固定其他坐标后的子族排成初始区间，将区间上互为镜像的两点配成一对。给定每对的位置，选择哪一边就成了独立公平的符号。
+\par
+对符号规则 $f$ 的差 $f(x)-f(-x)$ 作 Walsh 展开。把每项非零系数的平方分给它涉及的一块，再取平均并归一化，便得到 $w_i$。只有一块时，结论给出密度下界，第 3 页的混合问题仍然存在。
+\evidence{见 \tfile{product-shadows.pdf}。辅助脚本 \tfile{check\_product\_shadows.py} 在 $r\le36$ 复算 $312\,132$ 个相关系数平方，并对四种小乘积穷举非空合格族。一般定理的证明不依赖这些计算。}
+
+\sect{verify}{复算与文献}{45　怎样复核这些结论}{所有路径都从解压后的双向阴影研究目录开始。}
+\sub{先看证明，再看计算}
+\decl{八点反例}{阅读 \tfile{papers/first-obstruction.pdf}，然后运行 \tfile{python -B checks/check\_first.py}。两张表的每个数都从集合定义重新生成。}
+\decl{缺口 636}{见 \tfile{native-flows.pdf} 与 \tfile{small-deficit.pdf}。早期证书见 \tfile{three-blocks.pdf}。指数界常数的最后一步见 \tfile{averaged-audit.md} 第 5 节。}
+\decl{Python 联合复算}{在研究目录用 Python 3.10 或更新版本运行 \tfile{python -B verify.py}。只需标准库，须开启断言。程序核对 34 个 Lean 源文件的摘要，并运行 92 个 Python 检查程序。完整记录见 \tfile{verification.txt}。}
+\decl{C 与 C\# 分别重放}{联合复算会重算 16 阶以内的 Python 整数流，并核对 C 版日志的覆盖范围。要重新求出 C 版的流，按 \tfile{native-flows.pdf} 第 6 节编译，在 \tfile{checks} 中分别运行 \tfile{cut 1 21} 和 \tfile{compact 22 22}。第 25 页的六位 C\# 程序按 \tfile{biased-guide.md} 单独运行。}
+\sub{七组 Lean 复核各管哪一步}
+\begin{center}\small
+\begin{tabular}{@{}p{4.6cm}p{9.8cm}@{}}
+\toprule
+主入口&已由内核复核的对象\\\midrule
+\tfile{LiWu.lean} & 原题最大值、所有最优族的判别及与原文下标的一致性。\\
+\tfile{MixedReduction.lean}& 一般集合问题与布尔符号问题的全参数等价。\\
+\tfile{SparseReduce.lean}& 指定前缀清单时的归约。\\
+\tfile{PivotMain.lean}& 指定候选的正向比较及最优线性系数。\\
+\tfile{Walsh.lean}& 独立等概率符号下的系数分配。\\
+\tfile{IntervalAllocation.lean}& 满足给定概率条件时的区间分配引理。\\
+\tfile{TraceDeficit.lean}& 双侧相交下指定例外的精确缺口、取等唯一性与阈值。\\
+\bottomrule
+\end{tabular}
+\end{center}
+按 \tfile{README.md} 配置 Lean 4.36.0 与 mathlib，在 \tfile{lean} 目录分别运行七个核验程序，例如 \tfile{lake env python -B verify\_trace.py}。核对源码摘要无法替代编译和内核重放。上表的形式化范围不含全部书面论证。
+\sub{原题和已有工作}
+\href{https://arxiv.org/pdf/2612.34910v1\#page=5}{Li 与 Wu 的原文，第 5 页}给出单向极值问题的参数。另见 \href{https://itsdavis.com/solved-conjectures/results/deep-intersecting-shadows/proof/}{OpenAI Codex 与 Cinna Davis 的公开证明}，讨论相关的参数范围和最终行为。本文以工作区内可追溯的推导与复算为准，不主张首证或发表优先权。
+\evidence{\pg{cover}{回到研究导读}\quad\textcolor{rulec}{/}\quad 本项目没有向期刊、预印本平台或外部研究者提交文稿。}
+
+\end{document}

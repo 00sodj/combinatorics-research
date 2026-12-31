@@ -1,0 +1,10 @@
+Witness 125 8 5 104 206774948397056
+Witness 150 10 6 130 3660424006144000
+Witness 175 10 7 130 5018470017024000
+Witness 200 10 8 130 10450654060544000
+Witness 230 10 9 130 37611574278144000
+Witness 255 10 10 130 16710266157056000
+Witness 300 10 11 130 5845898070016000
+Window constants and three long-arm table rows verified.
+Small-order log and 175 middle-order table entries independently verified.
+All four transition examples independently verified.

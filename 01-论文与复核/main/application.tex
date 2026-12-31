@@ -1,0 +1,122 @@
+\sect{prices}{所有候选都必要}{能否预先删去一些多数族}{17 \quad 给每个深度标出一组严格正的价格}
+当 $n>2R$ 时，若允许自由选择非负的阴影价格，\emphb{任何一个候选都不能预先删去}。更强地说，任意指定一组非空的候选下标，都可让它们恰好同时最优。这里的候选包括空族。
+
+\sub{先让所有候选同分}
+暂将空族改记为 $\HH_{R+1}$，设 $T=n-2R>0$。取成员奖励 $a=1$，定义
+\[
+    b_1=\frac{T}{n-R-1},\qquad
+    b_{k+1}=b_k\,\frac{R+k}{n-R-k-1}\quad(1\le k<R).
+\]
+它们严格为正。考察相邻差 $D_k=C_k(j)-C_k(j+1)$，其中 $1\le j\le R$。令
+\[
+ A_j=\binom{n-2j-1}{R-j},\qquad \rho=\frac{R-j}{n-R-j},\qquad
+ u_k=\binom{2j-1}{j-k}.
+\]
+从块大小 $2j-1$ 过渡到 $2j+1$ 时，失去的集合有 $j-k$ 个旧块点、无新点。增加的有 $j-k-1$ 个旧块点、两个新点。其余位置的选法数分别为 $A_j$ 和 $\rho A_j$。故
+\[
+                      D_k=A_j(u_k-\rho u_{k+1}).
+\]
+在 $j=R$ 也成立，此时 $\rho=0$。令 $\alpha_k=b_k(n-R-k)/(n-R-j)$，$\alpha_{R+1}=0$。用 $(j-k)u_k=(j+k)u_{k+1}$ 得
+\[
+ \frac{b_kD_k}{A_j}=\alpha_k u_k-\alpha_{k+1}u_{k+1}.
+\]
+逐项相加得 $\sum_{k=1}^R b_kD_k=A_j(1-\rho)u_0=D_0$。再从 $j$ 累加到 $R$，证明所有候选的得分都是零。
+
+\sub{微调价格以指定赢家}
+矩阵 $(D_k)_{j,k=1}^R$ 下三角，对角元为 $A_j>0$，故 $(C_k(j))_{j,k=1}^R$ 可逆。设希望最优的下标集为 $I$。令 $t_j=\ind_{\{j\in I\}}-\ind_{\{R+1\in I\}}$，解出 $c_k$ 使
+$-\sum_k c_k C_k(j)=t_j$。将 $b_k$ 改为 $b_k+\varepsilon c_k$，其中 $\varepsilon>0$ 足够小。价格仍为正，得分恰是 $\varepsilon t_j$，由定理三便得结论。
+\evidence{本页和下页是定理二、三的进一步推论，随附英文稿和整数检验。这里的附加计算没有纳入 Lean 文件。}
+
+\sect{sparse}{不能总用两个下标}{同一分布有时至少需要三个下标}{18 \quad 只匹配大小和一个加权总数，与同时控制所有阴影不同}
+取 $n=27,R=13$，把 $[11]$ 分成 $X=[5]$ 与其余 6 点构成的 $Y$，余下 16 个点组成 $Z$。在 $Z$ 中固定一个 7 元集 $B$。从 $\HH_6$ 出发，删去与 $[11]$ 的交恰为 $Y$ 的成员，又删去所有包含 $B$ 的成员。加入所有
+\[
+            X\cup U,\qquad U\in\binom Z8,\quad B\nsubseteq U.
+\]
+旧成员都与 $X$ 相交，新成员都含 $X$，所以所得 $\GG$ 相交。删去
+$\binom{16}7+\binom{11}6-1=11\,901$ 集，加入 $\binom{16}8-9=12\,861$ 集，得到
+$m=|\GG|=8\,755\,980$。
+
+\sub{精确的阴影}
+在任一深度 $k\ge1$，旧阴影中恰好失去那些包含 $B$ 的集合。其他旧阴影集都可补足块内点并保证与 $X$ 相交，必要时将块内部分 $Y$ 扩成 $Y$ 加一个 $X$ 中的点，同时保留一个缺失的 $B$ 中的点。新成员给旧阴影以外增加的集合必须保留全部 8 个块外点。因此
+\[
+ p_k=|\partial^k\GG|= C_k(6)-\binom{11}{6-k}+12\,861\binom5k.
+\]
+把下标 $(5,6,7)$ 的概率取为 $(27,2966,10)/3003$。代入第 2 页公式，期望大小恰为 $m$，每个深度的期望阴影均不超过 $p_k$。
+
+\sub{为何两个下标不够}
+记 $M_j=C_0(j)$。因 $m>M_6$，至少用一个 $i\le5$。又 $p_6=\binom{27}7-1$，而前六个候选的第六阴影都是满层，所以还得用某个 $\ell\ge7$ 或空族。上页相邻差公式给出
+\[
+ \frac{C_1(j)-C_1(j+1)}{M_j-M_{j+1}}=1+\frac{2(R-j)}{(j+1)T}.
+\]
+按大小递增排列时，斜率递增，折线凸。因此相距最近的 5 和 7 的连线，给出所有可用二点组合中最小的第一阴影期望。直接计算为
+\[
+ \frac{(m-M_7)C_1(5)+(M_5-m)C_1(7)}{M_5-M_7}
+      =\frac{227\,324\,092}{21}>10\,822\,695=p_1.
+\]
+这就证明定理二中的同一个分布，确实可能至少需要三个下标。
+
+\sect{application}{回到原问题}{对含链限制的集合族有什么用}{19 \quad 一致层中的答案决定另一个非一致问题的最大值}
+设 $1\le t<n$，$n+t$ 为奇数，令
+\[
+ r=\frac{n-t-1}{2},\qquad R=r+1,\qquad q=r+t,\qquad 2\le k\le r.
+\]
+一个集合族称为 $t$ 相交，若任意两个成员至少有 $t$ 个公共点。称为 $k$-Sperner，若不含 $k+1$ 个严格依次包含的集合。此处允许各集合大小不同。
+
+\key{\emphb{推论}\quad 结合 Li 与 Wu 的推论 1.9(ii)，$[n]$ 上同时满足这两项限制的集合族的最大大小为
+\[
+     \boxed{\displaystyle \sum_{i=1}^k\binom n{q+i}
+                       +\max_{1\le j\le R}\{B_j(0)-B_j(k)\}.}
+\]
+其中 $B_j$ 是\pg{example}{第 2 页}的二项式和。}
+
+\sub{补集怎样把两个问题联系起来}
+记 $A^c=[n]\setminus A$。若 $|A|=|B|=R$，则
+\[
+    |A^c\cap B^c|=n-2R+|A\cap B|=t-1+|A\cap B|.
+\]
+因此 $\GG$ 相交等价于它的补集族 $\mathcal A$ 在第 $q$ 层上 $t$ 相交。$\partial^k\GG$ 的补集恰构成第 $q+k$ 层中包含某个 $\mathcal A$ 成员的全部集合。原论文已将最优值归结为这些层的大小和再加 $|\GG|-|\partial^k\GG|$ 的最大值。代入定理一即得上界。
+
+\sub{直接构造一个达到上界的族}
+选一个最优下标 $j$，令 $\mathcal A=\{A^c:A\in\HH_j\}$。保留整个第 $q+1$ 到第 $q+k-1$ 层，在第 $q+k$ 层删去所有包含 $\mathcal A$ 成员的集合，再加入 $\mathcal A$。任何长达 $k+1$ 的链都必须用到最下层和最上层，这与删去条件矛盾。除同在第 $q$ 层的情形外，任意两集的大小之和至少为 $2q+1=n+t$，所以也满足 $t$ 相交。
+
+\sub{接续前面的算例}
+$n=22,R=10,k=2$ 给出 $t=3,q=12$。最大的 $3$ 相交、$2$-Sperner 族大小为
+\[
+       \binom{22}{13}+\binom{22}{14}+19\,448
+       =497\,420+319\,770+19\,448=\boldsymbol{836\,638}.
+\]
+\evidence{此推论的上界引用了原论文的归约。对深层阴影的主证明不依赖该归约。要证明非一致问题的所有等号族都按这一方式生成，还需\pg{chaincls}{增补一}的论证。}
+
+\sect{sources}{核验与文献}{怎样复查这份证明}{20 \quad 形式化断言、有限检验与文献范围}
+\fontsize{11.55}{19.0}\selectfont
+\sub{Lean 4 证明}
+单文件 \tfile{DeepShadows.lean} 使用 Lean 4.36.0 及配套 mathlib。在复核包的 \tfile{lean/} 目录完成 \query{lake update} 和 \query{lake exe cache get} 后运行
+\[
+                  \text{\query{lake env lean DeepShadows.lean}} .
+\]
+文件以 $\{0,\dots,n-1\}$ 为底集，代码中的下标 $j$ 从 0 到 $R-1$，块大小为 $2j+1$。正文的下标比代码大 1。下列名称的命名空间均为 \query{Deep}。
+
+\smallskip
+{\fontsize{10.7}{16.8}\selectfont
+\begin{tabular}{@{}l@{\quad}p{8.3cm}@{}}
+\toprule
+\query{explicit\_shadow\_maximum}& 两个整数集合具有同一最大元，右侧只含二项式和。\\
+\query{weighted\_dominance}& 有限多个深度可取非负实权。超出 $R$ 的深度表示只奖励大小。\\
+\query{all\_extremizers}& $n>2R,\ 2\le k\le R$ 时，每个最优族都是一个块上的多数族。\\
+\query{simultaneous\_shadows}& 一组非负权重和不超过 1，匹配原族大小并控制全部阴影。\\
+\query{price\_maximum} & 任意非负阴影价格下，空族与多数族给出最优值。\\
+\query{price\_opt\_iff} & 正的成员奖励下，包含边界例外和并列情形的完整分类。\\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+主要定理只依赖 \query{propext}、\query{Classical.choice}、\query{Quot.sound}。编译后还用 \query{leanchecker} 重放了本文件中的声明。机器检查的是形式化命题，记号翻译和文献优先权仍须独立判断。
+
+\sub{有限交叉检验}
+\tfile{check\_shadow\_all.py} 检查了 $3\,963\,852$ 个相交族，包括 $n\le7$ 时的全部相交族，以及 $8\le n\le11,\ R\le4$ 时的左移稳定族，均限 $1\le R\le n/2$。它还独立核对了 $29\,470$ 组候选计数，逐个测试 $d\le5$ 时的单调相交函数及桥反射。这些数值检查用于发现实现和转写错误。
+
+\sub{问题来源与已公开的进展}
+{\fontsize{10.6}{16.9}\selectfont
+\textbf{[1]}\quad Y. Li 与 Y. Wu，\href{https://arxiv.org/pdf/2612.34910v1\#page=5}{\emph{Proof of Frankl's conjectures on $k$-Sperner families with bounded unions}}。\\
+arXiv:2612.34910v1，见第 4 页推论 1.9、第 5 页定理 1.10 后的问题。\par
+\textbf{[2]}\quad Lluis Eriksson，\href{https://airr.science/papers/ARR-2026-2ZPF8A4YW99NZRJP/}{\emph{Explicit Bounds, Exact Full-Star Regimes, and the Frankl-Ahlswede-Khachatrian Cascade for Deep Intersecting Shadows}}，2026 年 12 月 26 日。给出了若干完整星族区域和候选值之间的比较。\par
+\textbf{[3]}\quad OpenAI Codex 与 Cinna Davis，\href{https://github.com/1337isnot1337/solved-conjectures/blob/1bb01276f6adcc757aa53ff801883af3b0a54c46/results/deep-intersecting-shadows/PROOF.md}{\emph{Two signed levels in the intersecting shadow problem}}，2026 年 12 月 27 日。处理了若干有限范围以及固定 $t,k$ 时充分大的阶数。\par}

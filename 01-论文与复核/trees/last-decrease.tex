@@ -1,0 +1,468 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173654}
+\definecolor{linkink}{HTML}{005D70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdftitle={Exactly 200 decreases in the largest spectral error},
+ pdfauthor={AI-generated research note}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Greedy-tree distance spectra}}
+\fancyhead[R]{\small\color{ink}Research note \enspace\textbar\enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{linkink}\textsc{Spectral graph theory}\hfill
+AI-generated research draft \enspace\textbar\enspace 28 December 2026}
+\par\medskip
+{\noindent\fontsize{22}{27}\selectfont\bfseries\color{ink}
+Exactly 200 decreases in the largest spectral error\par}
+\smallskip
+{\noindent\large The last occurs between greedy trees of orders 3146 and 3147\par}
+\medskip
+\noindent\rule{\linewidth}{0.45pt}
+
+\begin{abstract}
+For each order, maximize the relative error of the mean row sum
+estimate of the ordinary distance spectral radius over all greedy trees.
+This maximum increases strictly except at exactly 200 orders.
+We give the entire list. The proof encloses the spectral ratio of a
+balanced spider by two polynomials agreeing through degree three in
+the reciprocal arm count. For large arm counts a finite interval
+calculation shows that either the ratio increases at the next order
+or a nearby arm count is already better at the current order.
+\end{abstract}
+
+\section{The exact threshold}
+A greedy tree places the prescribed degrees in nonincreasing
+breadth-first order, assigning to each vertex its required number of
+children. For its ordinary distance matrix $D$ on all $n$ vertices
+put $R=\mathbf1^{\mathsf T}D\mathbf1/n$ and
+$\rho=\lambda_{\max}(D)$. Define
+\[
+ E_n=\max\big\{1-R/\rho:\ \text{greedy trees of order }n\big\}
+ \qquad(n\ge2).
+\]
+
+\begin{theorem}\label{thm:last}
+Exactly 200 integers $n\ge2$ satisfy $E_n>E_{n+1}$. The first is
+$84$ and the last is $3146$. For every other $n$ one has
+$E_n<E_{n+1}$. The 200 indices form 104 maximal runs of consecutive
+integers. The only run of length four is $1702$ through $1705$,
+and no run is longer.
+\end{theorem}
+
+Write $N=n-1$. A balanced spider has $m$ arms of total length $N$
+differing in length by at most one. It is a greedy tree. Write $F(N,m)$
+for its ratio $\rho/R$. By \cite{all,unique}, for $n\ge3$ the maximum
+comes from a unique such spider with $2\le m\le N$. Moreover,
+$m<N/11$ if $n\ge300$, and for $n\ge901$ the winner belongs to
+\begin{equation}\label{eq:window}
+ \mathcal W_N=\{m\in\mathbb Z:0.47\sqrt N<m<0.92\sqrt N\}.
+\end{equation}
+We use these results throughout. An asymptotic proof of eventual
+increase appears in \cite{jumps}. Here we determine its exact onset.
+
+The difficulty is that lengthening one of the shorter arms can
+decrease the error, even at large orders. In the proof we compare
+two effects on different scales. Adding one edge changes the ratio
+at scale $m^{-3}$, while changing the arm count by a bounded amount
+at the same order can change it at scale $m^{-2}$. When the first
+comparison is inconclusive, the second often rules out the candidate.
+The ensuing tests use only rational arithmetic and the sign of
+numbers in $\mathbb Q(\sqrt3)$. This AI-assisted draft has not
+undergone external peer review.
+
+\newpage
+\section{A uniform spectral estimate}
+Use the variables
+\[
+ H=N/m,\qquad s=1/m,\qquad g=m^2/N,\qquad t=1/H=sg,
+ \qquad\theta=\{H\}.
+\]
+Here $\theta$ is the fraction of longer arms. For $u\in[0,1]$ set
+$w(u)=u(1-u)$. Define
+\begin{align*}
+ c&=1/\sqrt3, & \Lambda&=\tfrac12+c,
+  & a&=c/4, & b&=\tfrac1{10}-\tfrac{c}{15},\\
+ P&=\tfrac1{10}+\tfrac{37c}{60}, &
+ Q&=-\tfrac{73}{1050}+\tfrac{19c}{225}, &
+ B_0&=-\tfrac{41}{1050}+\tfrac{311c}{4725},&
+ B_1&=-\tfrac16-\tfrac{493c}{2100}.
+\end{align*}
+The coefficients depending on the fraction of longer arms are
+\begin{align*}
+ C(u)&=c\big(\tfrac7{32}+w(u)/2\big),\\
+ B_2(u)&=-\tfrac15-\tfrac{23c}{160}+e w(u),
+       \qquad e=-\tfrac{14}5+\tfrac{13c}6,\\
+ B_3(u)&=-c\big(\tfrac{25}{128}+(u+\tfrac18)w(u)\big).
+\end{align*}
+In particular these functions agree at the two endpoints. Put
+\begin{align*}
+ B(g,u)&=B_0+B_1g+B_2(u)g^2+B_3(u)g^3,\\
+ T(s,g,u)&=\Lambda-s(ag+b)+s^2\big(C(u)g^2+Pg+Q\big)+s^3 B(g,u),\\
+ L(g)&=-\tfrac1{10}-\tfrac{11g}{20},\qquad
+ U(g)=\tfrac1{25}+\tfrac g{10}+\tfrac65 g^4 .
+\end{align*}
+
+\begin{lemma}\label{lem:env}
+For every balanced spider with $s\le1/26$ and $1/5\le g\le9/10$,
+\begin{equation}\label{eq:env}
+ T(s,g,\theta)+s^4 L(g)\ \le\ F(N,m)\ \le\
+ T(s,g,\theta)+s^4 U(g).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $x$ be the depth from the centre divided by $H$. Set
+\[
+ K=stD/H,\qquad \langle u,v\rangle=st\sum_i u_iv_i,\qquad
+ J=\langle\mathbf1,\mathbf1\rangle=1+st.
+\]
+Use the positive vector whose value at normalized depth $x$ is
+\[
+ f(x)=x+c(1+3t/4)
+     +s\left(-\frac4{15}+\frac{12c}{5}
+                   +\frac{cx^2+x^3/3}{\Lambda}\right).
+\]
+The leading profile $x+c$ is an eigenfunction of the
+integral operator on $[0,1]$
+with kernel $x+y$, with eigenvalue $\Lambda$. The cubic term accounts
+for pairs on the same arm. The argument below verifies the bounds
+directly, so no estimate of the eigenvector error is needed.
+
+\newpage
+The edge cuts show that $v^{\mathsf T}Dv\le0$ on
+$\mathbf1^\perp$, since each cut contributes minus twice the
+square of the sum of $v$ on one side. Hence $K$ has just one
+positive eigenvalue $\lambda$ and $K^2-\lambda K$ is positive
+semidefinite. Write
+\[
+ V=\langle\mathbf1,K\mathbf1\rangle,\quad Z=\langle f,f\rangle,
+ \quad X=\langle f,Kf\rangle,\quad Y=\langle Kf,Kf\rangle .
+\]
+Here $V,Z,X$ are positive. Rayleigh's inequality and the
+semidefinite inequality give
+\begin{equation}\label{eq:trial}
+ \frac{JX}{VZ}\ \le\ \frac{J\lambda}{V}=F(N,m)\
+         \le\ \frac{JY}{VX}.
+\end{equation}
+
+\heading{The depth sums.}
+Let $\ell$ be the normalized arm length, taking values
+$1-\theta t$ and $1+(1-\theta)t$ with probabilities $1-\theta$
+and $\theta$, respectively. The sum
+$T_j(y)=t\sum_{1\le i\le y/t}(it)^j$ at grid points is a polynomial.
+Telescoping $(it)^{j+1}-((i-1)t)^{j+1}$ gives
+\[
+ (j+1)T_j(y)=y^{j+1}-
+    \sum_{i=0}^{j-1}(-1)^{j-i}\binom{j+1}{i}t^{j-i}T_i(y).
+\]
+Put $M_j=\mathbb E T_j(\ell)$ and write $f(x)=\sum_{j=0}^3 f_j x^j$.
+For the quantities $A=\langle\mathbf1,f\rangle$ and
+$B_*=\langle x,f\rangle$, we have
+\begin{align*}
+ A&=st f_0+\sum_j f_j M_j, & B_*&=\sum_j f_j M_{j+1},\\
+ Z&=st f_0^2+\sum_{i,j} f_i f_j M_{i+j},&
+ V&=2(JM_1-sM_2).
+\end{align*}
+The expression for $V$ uses the distance as a sum of depths,
+subtracting twice the smaller depth on a common arm. For length $h$
+in edges, $\sum_{i,j=1}^h\min(i,j)=\sum_{i=1}^h i^2$.
+
+\heading{The distance product.}
+On an arm of normalized length $\ell$ the value of $Kf$ at $x$ is
+\[
+ G(x)=B_*+Ax-2s\sum_j f_j\big(xT_j(\ell)-xT_j(x)+T_{j+1}(x)\big)
+\]
+by splitting the common-arm correction at $x$. With
+$G(x)=\sum_{i=0}^5 G_i x^i$ this gives
+\[
+ X=st f_0 B_*+\mathbb E\sum_{i,j}G_i f_j T_{i+j}(\ell),\qquad
+ Y=st B_*^2+\mathbb E\sum_{i,j}G_i G_j T_{i+j}(\ell).
+\]
+In each expectation the coefficients of $G$ depend on the same $\ell$
+as the depth sums. The first terms include the centre.
+
+\newpage
+\heading{Polynomial verification.}
+Substitute $t=sg$. Writing $T=T(s,g,\theta)$, form the polynomials
+\[
+ P_-=JX-VZ(T+s^4L(g)),\qquad P_+=VX(T+s^4U(g))-JY .
+\]
+Test the box $[0,1/26]\times[1/5,9/10]\times[0,1]$, splitting the
+third interval at $1/2$. For each variable of degree $d$ on $[l,r]$,
+substitute $(l+rz)/(1+z)$ and clear $(1+z)^d$, using a fresh
+variable $z$ each time. Thus the monomial of degree $i$ contributes
+$\sum_k\binom ik l^{i-k}r^k\binom{d-i}{j-k}$ to the coefficient
+of $z^j$, summing over $0\le k\le i$ with $0\le j-k\le d-i$.
+The resulting counts on \emph{each} half are
+\begin{center}
+\begin{tabular}{lcrrr}
+\hline
+ & multidegree & positive & zero & negative\\
+\hline
+$P_-$ & $(17,13,13)$ & 2744 & 784 & 0\\
+$P_+$ & $(20,16,15)$ & 4624 & 1088 & 0\\
+\hline
+\end{tabular}
+\end{center}
+All signs are tested in $\mathbb Q(c)$, comparing $3p^2$ with
+$q^2$ for $p+qc$ when $p,q$ have opposite signs. The transformed
+polynomials are nonnegative on the nonnegative orthant. Continuity
+covers the missing endpoints, proving \eqref{eq:env}
+by \eqref{eq:trial}.
+\end{proof}
+
+\section{The two comparisons}
+Take $m\in\mathcal W_N$ with $m\ge110$. We show that either
+$F(N+1,m)>F(N,m)$ or another arm count beats $m$ at $N$.
+
+\heading{Retaining the arm count.}
+Going from $N$ to $N+1$ keeps $s$ fixed and changes the other two
+arguments to $g/r$ and $z=\theta+s$, where $r=1+gs^2$.
+Since $m\theta$ is an integer in $[0,m-1]$, we have $z\le1$.
+At $z=1$ the formulas agree with those at zero. Both $g$ and
+$g/r$ lie in $[1/5,9/10]$. Write $y=1-2\theta-s$. Then
+\[
+ w(z)-w(\theta)=sy,\qquad
+ (z+\tfrac18)w(z)-(\theta+\tfrac18)w(\theta)
+   =s\big((\theta+\tfrac18)y+w(z)\big).
+\]
+The coefficients $B_1,B_2(z),B_3(z)$ are negative, so
+$B(g/r,z)\ge B(g,z)$, and also $L(g/r)\ge L(g)$.
+
+For perspective, the leading terms of \eqref{eq:env} give
+\[
+ F(N+1,m)-F(N,m)=s^3g^2\big(a+cy/2+O(s)\big).
+\]
+Indeed the $C$ term contributes $s^3g^2cy/2+O(s^4)$ and
+the polynomial $B$ changes by $O(s)$. At $N=2m^2-1$ we have
+$\theta=1-s$, so the difference is $-cs^3/16+O(s^4)$.
+This shows why a comparison with other arm counts is necessary.
+
+\newpage
+Subtracting the upper bound at $N$ from the lower bound at $N+1$,
+applying these inequalities and dividing by $s^3 g^2$, we obtain
+\begin{align}
+ \frac{F(N+1,m)-F(N,m)}{s^3g^2}
+ &\ \ge\ I(s,g,\theta),\notag\\
+ I(s,g,\theta)&=\frac ar+\frac{cy}{2r^2}
+             -C(\theta)gs\frac{r+1}{r^2}-\frac{Ps}{r}\notag\\
+ &\quad+s\big[e y-cg((\theta+\tfrac18)y+w(z))\big]
+              +s\frac{L(g)-U(g)}{g^2}.\label{eq:inc}
+\end{align}
+For example the term with $C(\theta)$ comes from
+$1/r^2-1=-gs^2(r+1)/r^2$.
+
+\heading{Changing the arm count.}
+Take $d\in\{\pm1,\ldots,\pm5\}$. Reusing $r,z$ locally, put
+\[
+ r=1+ds,\qquad v=gr^2,\qquad
+ z=\left\{\theta-\frac{d}{gr}\right\}.
+\]
+These give the new variables $(s/r,v,z)$ at $(N,m+d)$, because
+$N/(m+d)-N/m=-d/(gr)$. We have $26\le m+d\le N$ by
+\eqref{eq:window}. Use this test only when $1/5\le v\le9/10$.
+Subtracting the corresponding bounds in \eqref{eq:env} gives
+\begin{align}
+ \frac{F(N,m+d)-F(N,m)}{s^2}&\ \ge\ J_d(s,g,\theta),\notag\\
+ J_d(s,g,\theta)
+ &=d(b/r-ag)+g^2[r^2C(z)-C(\theta)]+Q(r^{-2}-1)\notag\\
+ &\quad+s\big[B_0(r^{-3}-1)+gB_1(r^{-1}-1)\notag\\
+ &\qquad\qquad+g^2(rB_2(z)-B_2(\theta))
+    +g^3(r^3B_3(z)-B_3(\theta))\big]\notag\\
+ &\quad+s^2[L(v)/r^4-U(g)].\label{eq:comp}
+\end{align}
+The $P$ term cancels since $s^2 g=1/N$.
+
+\heading{The interval certificate.}
+We check that either $I>0$ or an allowed $J_d>0$
+throughout a box containing all possible winners with $m\ge110$.
+Use the grid of spacing $1/D_0$ with $D_0=10^{11}$ and start with
+\[
+ \left[0,\frac{\lceil D_0/110\rceil}{D_0}\right]
+       \times[0.22,0.85]\times[0,1].
+\]
+Only the part with $\theta+s\le1$ is needed. The formulas
+\eqref{eq:inc} and \eqref{eq:comp} after division are regular even
+at the extra face $s=0$.
+
+\newpage
+Represent $c$ by the interval $[57735026918,57735026920]/D_0$,
+verified by squaring. Round outwards to the grid after each
+arithmetic operation. Use all four endpoint products for
+multiplication and multiply by the reciprocal interval for division.
+Intersect $w([l,r])$ with $[0,1/4]$ whenever $[l,r]\subseteq[0,1]$.
+For \eqref{eq:inc} cap $z$ at 1. For \eqref{eq:comp} use
+the full interval $[0,1]$ for $z$ if the floors of the two endpoints
+before taking the fractional part differ.
+
+On each box, test \eqref{eq:inc} and then \eqref{eq:comp} for
+$d=1,-1,\ldots,5,-5$ in that order, skipping any $d$ for which the
+computed interval for $v$ extends outside $[1/5,9/10]$. Stop at
+the first strictly positive lower endpoint. If none is positive,
+bisect the variable of largest weighted width, using weights
+$(5,8,1)$ for $(s,g,\theta)$ and the first variable in case of a tie.
+Round the midpoint down to the grid and include it in both children.
+A box wholly above $\theta+s=1$ may be discarded.
+
+The computation reaches depth 22 and certifies 468 boxes, with none
+discarded. The successful tests have the following counts.
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrrr}
+\hline
+test & $J_{-5}$ & $J_{-4}$ & $J_{-3}$ & $J_{-2}$ & $J_{-1}$ & $I$ &
+ $J_1$ & $J_2$ & $J_3$ & $J_4$ & $J_5$\\
+\hline
+boxes & 2 & 6 & 48 & 101 & 1 & 107 & 192 & 7 & 4 & 0 & 0\\
+\hline
+\end{tabular}
+\end{center}
+The tests $J_d>0$ preclude a winner. Thus if the winner has at least
+110 arms, the same number of arms gives a strictly larger ratio at
+the next order. As $1-1/F$ increases with $F$, the maximum error
+also increases.
+
+\section{The remaining orders}
+We first finish the claim of strict increase for $N\ge3146$.
+When a winning arm count satisfies $m<110$, \eqref{eq:window}
+forces $N<109^2/0.47^2$, so we need only
+\[
+                        3146\le N\le53784.
+\]
+For these $N$ and their successors every $m\in\mathcal W_N$
+is at least 27 and satisfies the hypotheses of Lemma~\ref{lem:env}.
+We can therefore apply both bounds throughout the window.
+
+\newpage
+\heading{Integer comparisons of the bounds.}
+Put $M=10^{25}$ and $b_*=\lfloor\sqrt{\lfloor M^2/3\rfloor}\rfloor$.
+Each coefficient $p+qc$ in \eqref{eq:env} is enclosed using
+$b_*\le Mc\le b_*+1$, rounding $M(p+qc)$ down on the lower
+side and up on the upper side. This preserves the bounds since all
+monomials are nonnegative. With $h=N\bmod m$,
+\[
+ m^4N^4s^i g^j\theta^k=m^{4+2j-i-k}N^{4-j}h^k.
+\]
+All exponents on the right are nonnegative in both polynomials.
+Thus each resulting bound has an integer numerator and denominator
+$M m^4N^4$. Comparisons use cross multiplication.
+
+Let $p_N$ be the first $m$ giving the largest rounded lower bound
+among $\mathcal W_N$. For $m<110$ discard any $m$ whose rounded
+upper bound is strictly smaller than this lower bound. On the
+remaining $m$ compare the rounded upper bound at $(N,m)$ with the
+rounded lower bound at $(N+1,p_{N+1})$. Of $3\,689\,206$ spiders
+in the windows at the current $N$, $25\,208$ remain for this
+comparison. All but 363 give strict increase immediately.
+
+\heading{Exact refinement.}
+For the 363 pairs, apply the two spectral inequalities in
+\eqref{eq:trial} with the ordinary inner product, $K=D$, $J=n$ and
+\[
+        f=D^4 u,\qquad u_i=7m\,d_i+4N,
+\]
+where $d_i$ is depth from the centre. Use the respective parameters
+of each spider. In every case the new upper bound for the first
+ratio is strictly below the new lower bound for the second.
+These products need only two lists, one for each arm length.
+The centre value of a product is the sum of input values weighted
+by depth. The change across an edge away from the centre equals
+the total input minus twice the input in the branch beyond the edge.
+The inner products include the arm multiplicities and count the
+centre once. This uses only integers and does not assume any
+convergence rate for the powers of $D$.
+
+Together with the large arm count case, this proves
+$E_n<E_{n+1}$ for all $n\ge3147$.
+
+\heading{The initial segment.}
+For $3\le n\le3147$, take as candidates all $2\le m\le N$
+through order 299, then $2\le m<N/11$ through order 900, and
+then $\mathcal W_N$. These suffice by \cite{all,unique}.
+Apply the preceding integer refinement first with $f=Du$,
+discarding all spiders whose upper bound is strictly below the
+largest lower bound at the same order. This leaves 3360 out of
+$120\,895$ spiders. At $f=D^{16}u$ the largest lower bound at each
+order is at least the previous largest lower bound and exceeds all
+other remaining upper bounds. The winning intervals at adjacent
+orders are disjoint, including the comparison with $E_2=0$.
+
+\newpage
+\section{All decreases}
+The last decrease has $m=38$ on both sides. The exact bounds give
+\begin{align*}
+ 6902199510749963368 &< 10^{20}E_{3146} < 6902199510749963369,\\
+ 6902197222464136853 &< 10^{20}E_{3147} < 6902197222464136854.
+\end{align*}
+The full list below gives the orders $n$ with $E_n>E_{n+1}$.
+Ranges include both endpoints. Read across each row.
+\begin{center}
+\begingroup
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrrr}
+\hline
+
+84 & 112 & 144 & 179--180 & 189 & 199 & 209--210 & 219--220\\
+230--231 & 241--242 & 252--253 & 263--264 & 275 & 287--288 & 299--300 & 311--312\\
+323--324 & 336--337 & 349--351 & 362--364 & 376--377 & 390--391 & 404--405 & 418--420\\
+433--434 & 448--449 & 463--464 & 478--479 & 494--495 & 510--511 & 526--527 & 542--543\\
+558--559 & 575--577 & 592--594 & 609--611 & 626--628 & 645--646 & 663--664 & 681--682\\
+699--701 & 719--720 & 738--739 & 757--758 & 776--777 & 797 & 817--818 & 837--838\\
+857--858 & 878--879 & 899--901 & 920--922 & 941--943 & 962 & 964 & 986--987\\
+1008--1010 & 1030--1032 & 1052--1054 & 1077 & 1100--1101 & 1123--1124 & 1146--1147 & 1171--1172\\
+1195--1196 & 1220--1221 & 1244--1245 & 1270 & 1295--1296 & 1320--1322 & 1345--1347 & 1373\\
+1399 & 1425--1426 & 1451--1453 & 1507 & 1534 & 1561--1563 & 1588 & 1590\\
+1618 & 1646--1647 & 1674--1676 & 1702--1705 & 1734 & 1763 & 1792--1793 & 1821--1823\\
+1914 & 1944--1946 & 2040 & 2071--2072 & 2105 & 2137 & 2169 & 2201--2202\\
+2233 & 2336 & 2369--2370 & 2509--2510 & 2653 & 2800 & 2989 & 3146\\
+\hline
+\end{tabular}
+\endgroup
+\end{center}
+The numbers of runs of lengths one through four are $31,51,21,1$,
+respectively. Exactly 26 of the 200 decreases coincide with a change
+of arm count. This proves Theorem~\ref{thm:last}. \hfill$\square$
+
+\heading{Reproduction.}
+Run \texttt{python check\_last.py} with Python 3.9 or newer.
+The script uses only the standard library. It regenerates the
+polynomials, the interval subdivision and all finite comparisons.
+The inputs from \cite{all,unique} have their own certificates.
+
+\begin{thebibliography}{9}
+\bibitem{all}
+\emph{Balanced spiders maximize the spectral error at every order},
+companion research note (December 2026), Theorem 1 and Proposition 5.
+
+\bibitem{unique}
+\emph{The maximizing arm count is unique at every order},
+companion research note (December 2026), Theorem 1.
+
+\bibitem{jumps}
+\emph{The optimal arm count jumps in both directions},
+companion research note (December 2026), Theorem 2.
+\end{thebibliography}
+\end{document}
+

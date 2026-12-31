@@ -1,0 +1,124 @@
+% !TEX program = xelatex
+% Compile twice. Font fallbacks allow the usual TeX Live + Fandol set.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=23pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{lmodern,fontspec,xeCJK}
+\IfFontExistsTF{Cambria}{\setmainfont{Cambria}}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Latin Modern Mono}}
+\IfFontExistsTF{Microsoft YaHei}{
+  \setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold, ItalicFont=KaiTi]
+  \setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+  \setCJKmonofont{SimSun}
+}{
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \setCJKmonofont{FandolFang-Regular.otf}
+}
+\usepackage{fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{132F48}
+\definecolor{teal}{HTML}{007565}
+\definecolor{light}{HTML}{EAF5F2}
+\definecolor{rulec}{HTML}{B7CED0}
+\definecolor{quiet}{HTML}{50677A}
+\definecolor{ochre}{HTML}{AC531E}
+\definecolor{rice}{HTML}{FBF2E6}
+\definecolor{body}{HTML}{182C38}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={超立方体平衡猜想三篇合订本},pdfsubject={主要结论与三篇证明的关系},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\small\color{quiet}概率组合学\quad / \quad 超立方体上的平衡独立集}
+\rhead{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\lfoot{\sffamily\footnotesize\color{quiet}2026 年 12 月 30 日\quad\textcolor{rulec}{/}\quad 研究稿，未经同行评审}
+\rfoot{\sffamily\color{ink}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.45em plus .03em minus .08em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\sect}[4]{\clearpage\markboth{#2}{#2}\pdfbookmark[1]{#3}{#1}\hypertarget{p-#1}{}%
+  {\parskip=0pt\par{\sffamily\bfseries\fontsize{20}{26}\selectfont\color{ink}#3\par}\vspace{2mm}%
+  {\color{quiet}\sffamily\fontsize{10}{15}\selectfont #4\par}\vspace{2mm}}}
+\newcommand{\pg}[2]{\hyperlink{p-#1}{#2}}
+\newcommand{\sub}[1]{\par\vspace{.25em}{\sffamily\bfseries\color{teal}\fontsize{12.2}{16}\selectfont #1\par}\nobreak}
+\newcommand{\emphb}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\smallnote}[1]{{\par\color{quiet}\fontsize{9.8}{15.2}\selectfont\raggedright #1\par}}
+\newcommand{\evidence}[1]{\vfill\par{\color{rulec}\hrule height .45pt}\vspace{1.5mm}\smallnote{#1}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{%
+ \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\setlength{\parskip}{3pt}#1}}\endgroup\par}
+\newcommand{\tagg}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\bfR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\tfile}[1]{{\ttfamily\small\color{quiet}#1}}
+\newcommand{\mpage}[3]{\noindent\begin{minipage}[t]{.18\linewidth}\sffamily\bfseries\color{teal}\hyperlink{p-#1}{#2}\end{minipage}%
+\begin{minipage}[t]{.81\linewidth}#3\end{minipage}\par\vspace{.5em}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\gam}[2]{\Gamma_{#1,#2}}
+\newcommand{\coverrow}[3]{\noindent\begin{minipage}[t]{.12\linewidth}\sffamily\bfseries\color{teal}\hyperlink{p-#1}{#2}\end{minipage}%
+\begin{minipage}[t]{.86\linewidth}#3\end{minipage}\par\vspace{.42em}}
+\newcommand{\decl}[2]{\par\noindent{\sffamily\bfseries\color{teal}#1}\quad#2\par}
+\newcommand{\lab}[1]{{\footnotesize\sffamily\color{quiet}#1}}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\Bal}{\mathsf{Bal}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\br}{\par\vspace{1mm}}
+\begin{document}
+\color{body}\fontsize{11.4pt}{18.6pt}\selectfont
+\thispagestyle{empty}
+{\sffamily\bfseries\color{teal}概率组合学\quad / \quad 中文合订本\hfill 2026 年 12 月 30 日}
+\vspace{1.6mm}
+{\color{teal}\hrule height 1.1pt}\vspace{6mm}
+{\sffamily\bfseries\fontsize{27}{34}\selectfont\color{ink}超立方体上的平衡独立集\par}
+\vspace{1.7mm}
+{\sffamily\fontsize{13.5}{20}\selectfont\color{quiet}Hadas 与 Peled 猜想 14.5 的候选证明、精确阈值与临界概率\par}
+\vspace{3mm}
+在 $d$ 维立方体上选点，相邻的点不能同时选。选到集合 $I$ 的概率与 $\lambda^{|I|}$ 成正比。按顶点的二进制表示中 1 的个数分为奇点和偶点。若两类各自选中的数量都严格超过 $pn/10$，称这次选择平衡，其中 $n=2^d$、$p=\lambda/(1+\lambda)$。
+
+\key{\emphb{主结论}\quad 记平衡概率为 $P$。存在常数 $C$，使充分大维数下，在下列整个范围内得到一致的双边估计。
+\[
+-\log P=\begin{cases}
+\Theta(\lambda^2\,2^d),&C/d\le\lambda\le d^{-1/2},\\
+\Theta\big(\log(1+\lambda)\,2^d/\sqrt d\big),&\lambda\ge d^{-1/2}.
+\end{cases}
+\]
+这正是\href{https://arxiv.org/pdf/2603.27144\#page=36}{原文猜想 14.5} 要求的量级。第一篇还允许把 $1/10$ 换成任意固定的 $\theta\in(0,1/4)$。}
+
+\sub{常数可以小到什么程度}
+取 $c_*$ 为 $c\exp(-c/5)=\log5$ 在 $(\ee,5)$ 中的根，约为 $2.8405322417$。对原题的 $10\%$ 门槛，允许的固定下限恰为 $C>c_*$。令 $\lambda=c/d$，对固定的 $c>0$，区别如下。
+\begin{center}
+\begin{tabular}{@{}p{.17\linewidth}p{.23\linewidth}p{.50\linewidth}@{}}
+\toprule
+\emphb{参数}&\emphb{平衡概率}&\emphb{衰减速度}\\
+\midrule
+$c<c_*$ & $P\to 1$ & $-\log(1-P)=\Theta(2^d/d)$\\
+$c=c_*$ & $P\to 1$ & $-\log(1-P)=(7.3468304\ldots+o(1))\,2^d/d^3$\\
+$c>c_*$ & $P\to 0$ & $-\log P=\Theta(2^d/d^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{四篇证明怎样衔接}
+\decl{第一篇\quad 原猜想}{从两个概率构造和两次熵比较入手，独立给出原猜想的候选证明。}
+\decl{第二篇\quad 精确阈值}{先证明两类计数如何集中，再确定 $c_*$。只知道 $d\lambda\to c_*$ 时，平衡概率可以有不同极限。}
+\decl{第三篇\quad 临界概率}{精确取 $\lambda=c_*/d$ 时给出上表第二行。设 $\lambda=c_*/d+h/d^2$，分界为 $h_*\approx8.60246849$。}
+\decl{第四篇\quad 临界点两侧}{精确取 $h=h_*$ 时，$P\to1$，且 $-\log(1-P)=(86.42833745\ldots+o(1))\,2^d/d^5$。给出任意固定阶的修正算法与两侧概率的对数估计。}
+\evidence{OpenAI Codex 研究稿。均未经外部同行评审，不主张发表优先权。Lean 核验仅覆盖若干有限概率步骤。各篇保留独立页码和公式编号，可用 PDF 书签跳转。原文定义见\href{https://arxiv.org/pdf/2603.27144\#page=33}{式 (77)}。}
+\end{document}

@@ -1,0 +1,20 @@
+# Private research environment and the overview that links to it
+/work/
+/00-成果总览.html
+
+# Original release assets live on GitHub Releases
+/outputs/*.zip
+
+# Recreated on local verification
+**/.lake/
+**/__pycache__/
+**/my-checks/
+*.py[cod]
+*.olean
+*.ilean
+*.aux
+*.out
+*.synctex.gz
+*.exe
+.DS_Store
+Thumbs.db

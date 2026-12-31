@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two distant indices are necessary for mixed neighbourhoods},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Mixed neighbourhoods}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Two distant indices are necessary\\[3pt]for mixed neighbourhoods}
+\par\medskip
+\noindent
+On the middle layer of a Boolean lattice we give an intersecting family defined by a single increasing rule on path signs. Any size-preserving mixture of block majorities bounding its lower and upper shadows must put substantial mass near \emph{both} ends of the index range. A mixture using the two extreme indices and the empty family works for every mixed neighbourhood. Thus randomization can be necessary even before averaging over different sign rules.
+
+\head{1}{The question and a finite witness}
+Write $[v]=\{1,\ldots,v\}$ and let $\G\subseteq\binom{[2m]}m$. Put
+\[
+ \Gamma_{k,l}(\G)=
+ \{B\in\tbinom{[2m]}{m-k+l}: |A\setminus B|\le k
+                    \text{ for some }A\in\G\},\quad 0\le k,l\le m.
+\]
+This includes lower shadows ($l=0$), upper shadows ($k=0$) and closed Johnson neighbourhoods ($k=l$). The candidates are
+\[
+ \HH_i=\{A\in\tbinom{[2m]}m: |A\cap[2i-1]|\ge i\},
+ \qquad 1\le i\le m,\qquad \HH_0=\varnothing.
+\]
+Every nonempty candidate has size $N=\binom{2m}m/2$ by complementation. A random index $J\in\{0,\ldots,m\}$ is \emph{admissible} if
+\[
+   |\G|=\mathbb E|\HH_J|,\qquad
+   |\Gamma_{k,l}(\G)|\ge \mathbb E|\Gamma_{k,l}(\HH_J)|\quad\text{for all }k,l.
+\]
+For $\G\ne\varnothing$ this fixes $\Prb(J>0)=\theta=|\G|/N$. Denote by $w$ the law of $J$ conditional on $J>0$.
+
+\subhead{Construction.}
+For $1\le b< m/2$, take $L=[b]$, $R=\{m-b+1,\ldots,m\}$ and $c=\lceil m/2\rceil$.
+For $A\in\binom{[2m]}m$ mark $S(A)=\{i:A\in\HH_i\}$. Accept $A$ in $\G_{m,b}$ if its marks $S$ obey
+\[
+ S\cap L\ne\varnothing,\qquad S\cap R\ne\varnothing,\qquad
+ (L\subseteq S\ \text{or}\ R\subseteq S\ \text{or}\ c\in S). \tag{1}
+\]
+Two accepted mark sets meet. Indeed, if one contains $L$ or $R$, the other meets it. Otherwise both contain $c$. Hence the family is intersecting because each $\HH_i$ is intersecting.
+
+\subhead{Results.}
+For $(m,b)=(64,4)$, and also for $b=2$ and every $m\ge1600$, $w$ cannot be a point mass. Equal weights on $1,m$ always work in these cases. For $b=2$ a positive proportion at both ends is unavoidable as $m$ grows.
+
+\newpage
+\head{2}{An exact example on 128 points}
+For $B\in\binom{[2m]}{m-k+l}$ write $P_s=2k+2|B\cap[s]|-s$. This parametrizes all $2m$-step walks from $2k$ to $2l$ in steps $\pm1$. Mark $i$ when $P_{2i-1}>0$. Membership in $\Gamma_{k,l}(\G_{m,b})$ is exactly (1) on these marks. Indeed the greatest prefix counts of any $m$-set $A$ with $|A\setminus B|\le k$ are
+\[
+ \min\{s,m,|B\cap[s]|+k\}.
+\]
+Add the first $k$ missing labels to $B$, then keep its first $m$ labels to realize all these bounds. At $s=2i-1$ the caps $s,m$ are at least $i$, so taking the minimum preserves the test for $i$ or more prefix elements. Monotonicity proves the assertion. Similarly $\Gamma_{k,l}(\HH_i)$ is the event $P_{2i-1}>0$.
+
+Write $A_{k,l}=|\Gamma_{k,l}(\G_{m,b})|$, $C_{k,l}(i)=|\Gamma_{k,l}(\HH_i)|$. Then
+\[
+ C_{k,l}(i)=\sum_{v\ge \max(0,i-k)}
+     \binom{2i-1}v\binom{2m-2i+1}{m-k+l-v},
+\]
+omitting invalid terms. For $l=0$ this decreases weakly in $i$. Conditional on the first visit to zero, all observations before that visit are positive and each observation afterwards is positive with probability $1/2$ by reflection. Reversal gives $C_{0,k}(i)=C_{k,0}(m+1-i)$.
+
+Take $(m,b,c)=(64,4,32)$ and $k=11$. The counts are
+\[
+\begin{aligned}
+ A=A_{0,0}&=10324522138809423482046779486228818152,\\
+ N&=11975573020964041433067793888190275875,\\
+ P=A_{11,0}=A_{0,11}&=3064859162452660835542481582183574156,\\
+ H=C_{11,0}(32)&=3555209866639931134539830993450603682.
+\end{aligned}
+\]
+The two counts $P$ agree because the raised end forces all four marks there. The only remaining condition is a mark at the opposite end. Direct multiplication gives
+{\small\[
+ AH-NP=2398277315133674559679959433639392388072754701918476454436178639349164>0.
+\]}
+Thus every $i\le32$ fails at $(11,0)$, and every $i\ge33$ fails at $(0,11)$, even after the required scaling by $A/N$.
+
+\subhead{Reproduction.}
+The supplied \texttt{check\_one\_block.py} checks these integers and
+\[
+ 2N A_{k,l}\ge A\big(C_{k,l}(1)+C_{k,l}(64)\big)
+\]
+for all $65^2$ pairs, strictly except at $(0,0)$. This gives probabilities $A/(2N)$ on each endpoint and $1-A/N$ on zero. Run \texttt{python check\_one\_block.py} with Python 3.10 or newer. The recurrence advances each height to its two neighbours, counting paths by whether the first four observed signs include a plus or a minus. From each end it stops at time $2c-1$ measured from the left. At a common height multiply the two nonempty counts, subtracting the product of the two mixed-sign counts exactly when the height is negative. This is (1). A separate transfer checks ten cells by retaining all nine observed bits used in (1).
+
+\newpage
+\head{3}{An infinite family with a direct two-index bound}
+Take $b=2$ and $m\ge20$. Let $\Prb_{k,l}$ be uniform probability on walks from $2k$ to $2l$, and write $p_{k,l}$ for the probability of (1). Each of the four possible sign patterns at an edge is read from the three steps nearest that edge, running inward.
+
+\subhead{The size.}
+Complementation negates all signs in the original layer. Exactly one of two opposite mark sets is accepted unless one edge is entirely positive and the other entirely negative. In that case neither is accepted. For a prescribed orientation of this exception its probability $D$ is
+\[
+ D=\frac{4\binom{2m-6}{m-4}+4\binom{2m-6}{m-5}
+                     +\binom{2m-6}{m-6}}{\binom{2m}m}
+  =\frac{(m-3)(m-1)(9m-20)}{8(2m-1)(2m-3)(2m-5)}.
+\]
+Indeed, reading the steps left to right, at each end two triples use two up steps and one uses three. Hence
+\[
+             \frac{23}{32}<\theta=2p_{0,0}=1-2D<\frac34. \tag{2}
+\]
+After clearing denominators the two strict inequalities follow from
+$124m^2-442m+345>0$ and $m^3-20m^2+61m-45>0$.
+
+\subhead{One raised end.}
+For $1\le k\le m$ put $x=k/m$. At $(k,0)$ the mean of the two extreme candidate densities is $(3+x)/4$. The first mark is forced positive, and the last is positive exactly when the last step is down, with probability $(1+x)/2$. The probability $u_k$ that the right edge has at least one positive mark is
+\[
+ u_k=1-\frac{m-k}{2m}
+ \left(1-\frac{(m+k)(m+k-1)}{(2m-1)(2m-2)}\right).        \tag{3}
+\]
+Indeed if the last step is up, the preceding two must both be down to give a positive mark. Thus $u_k\ge u_0=\frac12+\frac m{4(2m-1)}>5/8$ and $u_k\ge(1+x)/2$.
+
+For $k\ge2$ the left edge is entirely positive, so $p_{k,0}=u_k$. If $x\le1/3$ then $\theta(3+x)/4<5/8$, and otherwise $\theta(3+x)/4<(1+x)/2$. For $k=1$ the only additional loss requires both edges to be mixed. The left triple must consist of three down steps. The right triple has two possibilities, one with one up step and one with two. Their joint probability is
+\[
+ \frac{\binom{2m-5}{m-2}}{\binom{2m}{m-1}}
+   =\frac{m^2-1}{8(2m-1)(2m-3)}<\frac1{20}.
+\]
+Hence $p_{1,0}>5/8-1/20>\frac{3}{16}(3+1/m)$. Reversal gives the same bounds at $(0,k)$ because none of these estimates uses the exact position of the middle mark.
+
+\newpage
+\head{4}{Two raised ends and a lower bound on the spread}
+When $k,l\ge1$, both extreme candidates have density one. Every walk has a positive mark on each edge. If either $k$ or $l$ is at least two, the corresponding edge is entirely positive. For $(k,l)=(1,1)$ rejection requires the first three steps all to be down. This has probability less than $1/8$ in a sample of $m$ down steps among $2m$ positions. In every case $p_{k,l}>\theta$. Together with Section 3 this proves admissibility of equal conditional weights on $1,m$ for every $m\ge20$.
+
+\subhead{No single index for $m\ge1600$.}
+Take $k=\lfloor m/10\rfloor$ and the observation time $s=2c-1\le m$. Under $\Prb_{k,0}$ the increments are a sample without replacement. Each has mean $-k/m$, variance $1-k^2/m^2$, and any two have covariance equal to minus this variance divided by $2m-1$, since their total is constant. Consequently
+\[
+ \mathbb E P_s=k(2m-s)/m\ge k,\qquad
+ \operatorname{Var}P_s
+   =\frac{s(2m-s)}{2m-1}(1-k^2/m^2)\le\frac{m^2}{2m-1}.
+\]
+Since $k\ge m/11$, Chebyshev's inequality gives
+$\Prb_{k,0}(P_s\le0)\le121/(2m-1)<1/25$.
+By (2) the scaled central density therefore exceeds
+$(23/32)(24/25)=69/100$.
+On the other hand the fraction in parentheses subtracted from one in (3), namely $(m+k)(m+k-1)/((2m-1)(2m-2))$, is less than $31/100$. Thus
+\[
+ p_{k,0}=p_{0,k}=u_k
+      <1-\frac9{20}\frac{69}{100}<\frac{69}{100}.
+\]
+By monotonicity, all $i\le c$ fail at $(k,0)$ and all $i\ge m+1-c$ fail at $(0,k)$, as claimed.
+
+\subhead{Mass near each end.}
+Let $w^{(m)}$ be any admissible conditional law. For every fixed $0<\eta<1/2$,
+\[
+ \liminf_{m\to\infty} w^{(m)}\{i:i>(1-\eta)m\}\ \ge\ \frac6{23},
+\]
+and the same holds for the reflected index $m+1-i$. Indeed now use $k=\lfloor m^{2/3}\rfloor$. By (2)--(3) the ratio $p_{k,0}/\theta$ tends to $(5/8)/(23/32)=20/23$. For $i\le(1-\eta)m$ the expected height at $2i-1$ is at least $2\eta k$, while its variance is at most $m^2/(2m-1)$. Thus the corresponding candidate densities tend to one uniformly. Every other density is at least $1/2$ by the first-visit argument. If $v_m$ is the displayed tail mass, admissibility requires $1-v_m/2-o(1)\le20/23+o(1)$. This proves the bound and reversal gives the other end. In particular the distance between the least and greatest indices of positive conditional mass is $m-o(m)$.
+
+\smallskip\noindent{\small\color{teal}Scope.} {\small This self-contained note concerns the necessity of mixing for a single sign rule. The exhibited mixtures bound all mixed neighbourhoods for these families. The general existence question is separate. This AI-assisted draft has not been peer reviewed.}
+\end{document}

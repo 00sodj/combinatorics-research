@@ -1,0 +1,2 @@
+mode 0: 874 certified segments and 12 retries
+mode 2: 194 certified segments and 3 retries

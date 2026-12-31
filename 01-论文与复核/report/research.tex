@@ -1,0 +1,78 @@
+% !TEX program = xelatex
+% Compile twice. Font fallbacks allow the usual TeX Live + Fandol set.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=23pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{lmodern,fontspec,xeCJK}
+\IfFontExistsTF{Cambria}{\setmainfont{Cambria}}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Latin Modern Mono}}
+\IfFontExistsTF{Microsoft YaHei}{
+  \setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold, ItalicFont=KaiTi]
+  \setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+  \setCJKmonofont{SimSun}
+}{
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \setCJKmonofont{FandolFang-Regular.otf}
+}
+\usepackage{fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{132F48}
+\definecolor{teal}{HTML}{007565}
+\definecolor{light}{HTML}{EAF5F2}
+\definecolor{rulec}{HTML}{B7CED0}
+\definecolor{quiet}{HTML}{50677A}
+\definecolor{ochre}{HTML}{AC531E}
+\definecolor{rice}{HTML}{FBF2E6}
+\definecolor{body}{HTML}{182C38}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={树上的距离与环上的不等式},pdfsubject={贪心树的尖锐误差界、循环排列猜想及相关组合问题},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\small\color{quiet}数学研究札记\quad / \quad 树上的距离与环上的不等式}
+\rhead{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\lfoot{\sffamily\footnotesize\color{quiet}2026 年 12 月 28 日\quad\textcolor{rulec}{/}\quad 研究稿，未经同行评审}
+\rfoot{\sffamily\color{ink}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.45em plus .03em minus .08em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\sect}[4]{\clearpage\markboth{#2}{#2}\pdfbookmark[1]{#3}{#1}\hypertarget{p-#1}{}%
+  {\parskip=0pt\par{\sffamily\bfseries\fontsize{20}{26}\selectfont\color{ink}#3\par}\vspace{2mm}%
+  {\color{quiet}\sffamily\fontsize{10}{15}\selectfont #4\par}\vspace{2mm}}}
+\newcommand{\pg}[2]{\hyperlink{p-#1}{#2}}
+\newcommand{\sub}[1]{\par\vspace{.25em}{\sffamily\bfseries\color{teal}\fontsize{12.2}{16}\selectfont #1\par}\nobreak}
+\newcommand{\emphb}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\smallnote}[1]{{\par\color{quiet}\fontsize{9.8}{15.2}\selectfont #1\par}}
+\newcommand{\evidence}[1]{\vfill\par{\color{rulec}\hrule height .45pt}\vspace{1.5mm}\smallnote{#1}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{%
+ \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\setlength{\parskip}{3pt}#1}}\endgroup\par}
+\newcommand{\tagg}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\bfR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\tfile}[1]{{\ttfamily\small\color{quiet}#1}}
+\newcommand{\mpage}[3]{\noindent\begin{minipage}[t]{.18\linewidth}\sffamily\bfseries\color{teal}\hyperlink{p-#1}{#2}\end{minipage}%
+\begin{minipage}[t]{.81\linewidth}#3\end{minipage}\par\vspace{.5em}}
+\newcommand{\sourceG}{\href{https://arxiv.org/pdf/1507.01733}{Goubko，arXiv:1507.01733}}
+\newcommand{\sourceJ}{\href{https://arxiv.org/pdf/2610.33653}{Javaheri，arXiv:2610.33653}}
+\newcommand{\beginpart}[2]{\clearpage\pdfbookmark[0]{#2}{part-#1}}
+\begin{document}
+\color{body}
+\fontsize{12.05}{20.1}\selectfont
+\input{front}
+\input{terminal}
+\input{ordinary-cn}
+\input{spider-cn}
+\input{cyclic-cn}
+\input{boundary-cn}
+\input{other-cn}
+\input{notes}
+\end{document}

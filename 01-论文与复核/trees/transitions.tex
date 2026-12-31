@@ -1,0 +1,558 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173654}
+\definecolor{linkink}{HTML}{005D70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdftitle={The optimal arm count jumps in both directions},
+ pdfauthor={AI-generated research note}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Greedy-tree distance spectra}}
+\fancyhead[R]{\small\color{ink}Research note \enspace\textbar\enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{linkink}\textsc{Spectral graph theory}\hfill
+AI-generated research draft \enspace\textbar\enspace 28 December 2026}
+\par\medskip
+{\noindent\fontsize{22}{27}\selectfont\bfseries\color{ink}
+The optimal arm count jumps in both directions\par}
+\smallskip
+{\noindent\large Eventual increase of the largest spectral error and the frequency of changes\par}
+\medskip
+\noindent\rule{\linewidth}{0.45pt}
+
+\begin{abstract}
+For greedy trees the largest relative error of the mean row sum
+estimate of the ordinary distance spectral radius is eventually strictly
+increasing with the order. The number of arms of the unique maximizing
+spider, however, changes in both directions infinitely often. On a
+scale of $X$ edges there are order $X^{5/8}$ changes, each of size
+comparable to $X^{1/8}$. We prove a sharp first difference estimate
+for the maximum. Its second difference is negative at all but order
+$X^{5/8}$ indices, with that many positive exceptions. The proof
+uses a polynomial approximation to the Perron vector and the separation
+of multiples of a quadratic irrational.
+\end{abstract}
+
+\section{Results}
+A greedy tree assigns the degrees in nonincreasing breadth-first
+order, giving each vertex the required number of children. For its
+ordinary distance matrix $D$ put
+\[
+ R=\frac{\mathbf1^{\mathsf T}D\mathbf1}n,\qquad
+ \rho=\lambda_{\max}(D),\qquad F=\frac{\rho}{R},\qquad E=1-\frac1F.
+\]
+In this paper we index by the \emph{number of edges} $N=n-1$.
+Write $F_N$ and $e_N$ for the maxima of $F$ and $E$ among greedy
+trees with $N$ edges. By \cite{all,unique}, for every $N\ge2$ the
+unique maximizing degree sequence gives a balanced spider, consisting
+of $m_N$ paths meeting at their common initial vertex, with lengths
+differing by at most one. Denote the analogous spider with any allowed
+arm count $2\le m\le N$ by $S(N+1,m)$.
+
+We use $A\asymp B$ to mean that the two positive quantities bound
+one another up to constant factors independent of the growing
+parameter. All statements on $[X,2X)$ use integer $X$ sufficiently
+large and count integer indices. Write
+$\Delta u_N=u_{N+1}-u_N$ and
+$\delta^2u_N=u_{N+1}-2u_N+u_{N-1}$.
+
+\begin{theorem}\label{thm:changes}
+In $[X,2X)$ there are $\asymp X^{5/8}$ indices with
+$\Delta m_N>0$ and $\asymp X^{5/8}$ with $\Delta m_N<0$.
+At every index of change, $|\Delta m_N|\asymp N^{1/8}$.
+The longest run of consecutive indices with the same arm count
+in $[X,2X)$ has length $\asymp X^{3/8}$.
+\end{theorem}
+
+\newpage
+Set
+\[
+ c=\frac1{\sqrt3},\quad\Lambda=\frac12+c,\quad
+ a=\frac c4,\quad b=\frac1{10}-\frac c{15},\quad
+ \beta=\sqrt{b/a},\quad A=\frac{\sqrt{ab}}{\Lambda^2}.
+\]
+\begin{theorem}\label{thm:difference}
+The sequence $e_N$ is eventually strictly increasing, with
+\begin{equation}\label{eq:first}
+ \Delta e_N=A N^{-3/2}+O(N^{-13/8}).
+\end{equation}
+There is a constant $\eta>0$ such that on every sufficiently large
+$[X,2X)$ each sign has $\asymp X$ indices satisfying
+\[
+ \pm(\Delta e_N-A N^{-3/2})>\eta X^{-13/8}.
+\]
+Moreover $\delta^2 e_N>0$ at $\asymp X^{5/8}$ indices. Except for
+$O(X^{5/8})$ indices,
+\begin{equation}\label{eq:second}
+ \delta^2 e_N=-\frac{c}{\Lambda^2}N^{-2}+O(N^{-5/2}).
+\end{equation}
+\end{theorem}
+In particular strict increase eventually holds despite the continuing
+changes in the maximizing tree. A separate exact computation
+\cite{last} locates the last decrease between orders 3146 and 3147.
+The following examples give intervals for the maxima scaled by
+$10^{14}$.
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+order $n$ & $m_{n-1}$ & lower bound & upper bound\\
+\hline
+879&21&$6673405254905$&$6673405254906$\\
+880&19&$6673351866659$&$6673351866660$\\
+899&21&$6679092796453$&$6679092796454$\\
+900&21&$6679082612094$&$6679082612095$\\
+\hline
+\end{tabular}
+\end{center}
+The first pair gives a decrease with a change of arm count. The second
+pair gives one without a change.
+
+\heading{Inputs.}
+Besides the shape and uniqueness results, we use the explicit range
+$0.47\sqrt N<m_N<0.92\sqrt N$ for $N\ge900$ proved in \cite{unique}.
+We give the asymptotic argument here, including the estimates for
+the optimal parameters that also appear in \cite{asymptotic}.
+A new feature is a uniform expansion with sufficient accuracy for
+second differences. This AI-assisted research draft has not undergone
+external peer review.
+
+\newpage
+\section{A regular approximation for the spider ratio}
+Let $F(N,m)$ be the ratio for $S(N+1,m)$.
+Put
+\[
+ s=1/m,\quad t=m/N,\quad H=1/t,\quad
+ \theta=\{N/m\},\quad \varepsilon=s+t.
+\]
+For every vertex write $u_i=d_i/H$, where $d_i$ is depth from the
+common centre. Use the scaled inner product
+$\langle f,g\rangle=st\sum_i f_i g_i$, the matrix
+$K=stD/H$ with its usual action, and $J=1+st$.
+Thus $J=\langle\mathbf1,\mathbf1\rangle$ and
+$F(N,m)=J\lambda_{\max}(K)/\langle\mathbf1,K\mathbf1\rangle$.
+
+\begin{lemma}\label{lem:taylor}
+Uniformly as $\varepsilon\to0$,
+\begin{align}
+ F(N,m)&=\Lambda-at-bs+
+ c\left(\frac7{32}+\frac{\theta(1-\theta)}2\right)t^2
+       +Pst+Qs^2\notag\\
+ &\quad +B_3(s,t,\theta)+B_4(s,t,\theta)+O(\varepsilon^5),
+ \label{eq:taylor}\\
+ P&=\frac1{10}+\frac{37c}{60},\qquad
+ Q=-\frac{73}{1050}+\frac{19c}{225}.\notag
+\end{align}
+Here $B_j$ is homogeneous of degree $j$ in $s,t$ with polynomial
+coefficients in $\theta$.
+\end{lemma}
+\begin{proof}
+The rank two matrix $K_0$ with entries $st(u_i+u_j)$ differs from
+$K$ only on pairs in a common arm. The maximum absolute row sum of
+$K-K_0$ is at most $2s(1+t)^2$. With $M_i=\langle\mathbf1,u^i\rangle$
+for componentwise powers, the nonzero eigenvalues of $K_0$ are
+$M_1\pm\sqrt{J M_2}$. We have
+$M_1=1/2+O(\varepsilon)$ and $M_2=1/3+O(\varepsilon)$ by summing
+the depth powers on each arm. Thus the spectrum of $K$ lies within
+$O(\varepsilon)$ of the three values
+$\Lambda$, $\lambda_-^0=1/2-c$ and zero. Exactly one eigenvalue
+lies near $\Lambda$. These assertions follow from the symmetric
+eigenvalue perturbation bound, since the row sum norm bounds the
+operator norm.
+
+Let $v=u+c\mathbf1$ and $p(x)=x(x-\lambda_-^0)$. From the formula
+for $K_0v$ we get $\|(K-\Lambda I)v\|=O(\varepsilon)$, with
+$\|v\|$ bounded above and away from zero.
+On the orthogonal complement of the positive top eigenvector the
+spectrum is separated from $\Lambda$, so the projection of $v$
+there has norm $O(\varepsilon)$. On that same space $p(K)$ has
+operator norm $O(\varepsilon)$.
+
+\newpage
+For $w=p(K)^2v$ the orthogonal projection is therefore
+$O(\varepsilon^3)$, while the component along the top eigenvector
+remains bounded away from zero, since $p(\Lambda)\ne0$. The Rayleigh
+quotient error is quadratic in the relative orthogonal component.
+Indeed expand $w$ in an orthonormal eigenbasis and use the uniform
+bound on all eigenvalues. Since $\langle\mathbf1,K\mathbf1\rangle\to1$,
+\begin{equation}\label{eq:approx}
+ F(N,m)=
+ \frac{J\langle w,Kw\rangle}
+      {\langle\mathbf1,K\mathbf1\rangle\langle w,w\rangle}
+             +O(\varepsilon^6).
+\end{equation}
+
+\heading{Polynomial calculation.}
+An arm has normalized length $\ell=1-\theta t$ or
+$1+(1-\theta)t$, in proportions $1-\theta,\theta$. Write $\mathbb E$
+for this two-point average. For integer $x/t$ define
+\[
+ T_j(x)=t\sum_{r=1}^{x/t}(rt)^j .
+\]
+These are polynomials in $t,x$ by summation of powers. Represent a
+vector on an arm as $f_\ell(x)=\sum_j q_{\ell,j}x^j$ at normalized
+depth $x$, with the common value $f_0$ at the centre. Put
+$A_f=\langle\mathbf1,f\rangle$ and $B_f=\langle u,f\rangle$.
+Then
+\begin{align*}
+ A_f&=st f_0+\mathbb E\sum_j q_{\ell,j}T_j(\ell),\qquad
+ B_f=\mathbb E\sum_j q_{\ell,j}T_{j+1}(\ell),\\
+ (Kf)_\ell(x)&=B_f+A_fx\\
+ &\quad-2s\sum_j q_{\ell,j}
+ \big[xT_j(\ell)-xT_j(x)+T_{j+1}(x)\big].
+\end{align*}
+The bracket sums the correction from the smaller depth for
+pairs on one arm. The formula also gives the centre value $B_f$.
+An inner product is obtained by applying the rule for $A_f$ to the
+componentwise product. The two scalar polynomials in the quotient
+of \eqref{eq:approx} now follow by finitely many such operations.
+
+At $s=t=0$ the denominator has constant term
+$p(\Lambda)^4(2/3+c)>0$, independently of $\theta$. Thus on
+$0\le\theta\le1$ the quotient has a uniform Taylor expansion through
+degree four with remainder $O(\varepsilon^5)$ and polynomial
+coefficients in $\theta$.
+
+\newpage
+To check the coefficients through degree two, use
+\[
+ T_j(x)=\frac{x^{j+1}}{j+1}
+ +\mathbf1_{\{j\ge1\}}\frac{tx^j}{2}
+ +\mathbf1_{\{j\ge2\}}\frac{jt^2x^{j-1}}{12}
+ +O(t^3),
+\]
+omitting terms outside their indicated ranges. This follows by
+telescoping the difference of consecutive $(j+1)$st powers.
+In the recurrence above discard all monomials in $s,t$ of total
+degree at least three. Multiplying the denominator in
+\eqref{eq:approx} by the constant, linear and quadratic terms in
+\eqref{eq:taylor} then gives the numerator through degree two.
+The accompanying script \texttt{check\_transitions.py} verifies this
+identity in $\mathbb Q(c)[s,t,\theta]/(s,t)^3$ using $c^2=1/3$.
+No coefficients of $B_3,B_4$ are needed.
+\end{proof}
+
+\section{Localization and half-integers}\label{sec:local}
+For a fixed arm count $m$ write
+\[
+ D(N,m)=m-\beta\sqrt N,\qquad
+ P(N,m)=m\left(\left\lfloor\frac Nm\right\rfloor+\frac12\right).
+\]
+We will use $P_N=P(N,m_N)$. In particular
+$P(N,m)-N=m(1/2-\theta)$. This is the signed distance to the
+midpoint of the real interval $[m\lfloor N/m\rfloor,\,m(\lfloor N/m\rfloor+1)]$.
+
+\begin{lemma}\label{lem:local}
+As $N\to\infty$,
+\[
+ m_N=\beta\sqrt N+O(N^{1/8}),\qquad
+ P_N=N+O(N^{3/8}),\qquad
+ F_N=\Lambda-2\sqrt{ab/N}+O(N^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+With $x=m/\sqrt N$ in a fixed compact subinterval of $(0,\infty)$,
+put
+\[
+ L_N=\Lambda-2\sqrt{ab/N}+
+      \frac{(11c/32)\beta^2+P+Q/\beta^2}{N}.
+\]
+Since $ax+b/x-2\sqrt{ab}=a(x-\beta)^2/x$ and
+$\theta(1-\theta)=1/4-(1/2-\theta)^2$, Lemma~\ref{lem:taylor} gives
+\begin{align}
+ L_N-F(N,m)
+ &=\frac{aD(N,m)^2}{xN^{3/2}}
+      +\frac{c(P(N,m)-N)^2}{2N^2}
+      +O\left(\frac{1+|D(N,m)|}{N^{3/2}}\right).
+ \label{eq:pen}
+\end{align}
+Indeed the smooth function $(11c/32)x^2+P+Q/x^2$ has bounded derivative
+on any such interval enlarged to contain $\beta$.
+
+\newpage
+\heading{An arm count close to both targets.}
+The number
+\[
+ \alpha=\beta^{-2}=\frac{30+45\sqrt3}{46}
+\]
+is an irrational root of $92z^2-120z-225$. Hence
+\begin{equation}\label{eq:bad}
+ \|q\alpha\|_{\mathbb R/\mathbb Z}\ge c_0/|q|
+                 \quad(0\ne q\in\mathbb Z)
+\end{equation}
+for some $c_0>0$. To see this, evaluate the polynomial at the nearest
+rational with denominator $|q|$ and use its bounded derivative near
+$\alpha$. Its absolute value at that rational is at least $1/q^2$.
+
+For every integer $K\ge2$ the points $t\alpha$, $0\le t<K$, come
+within $O(1/K)$ modulo one of every real number. The pigeonhole
+principle gives $1\le q\le K$ and $|q\alpha-p|\le1/K$.
+After reduction to lowest terms the same bounds hold, and
+\eqref{eq:bad} implies $q\ge c_0 K$. For $0\le t<q$ the points
+$t\alpha$ are within $1/K$ of $tp/q$, which give a full grid modulo
+one of spacing $1/q$.
+
+Take $K=\lfloor N^{1/8}\rfloor$, $m_0=\lfloor\beta\sqrt N\rfloor$.
+For $0\le t<K$ we have
+\[
+ \frac N{m_0+t}=\frac N{m_0}-\alpha t
+                         +O\big((t+t^2)/\sqrt N\big).
+\]
+Choosing $t$ by the grid estimate puts the quotient within
+$O(N^{-1/8})$ of a half-integer. Thus for $m=m_0+t$ we have
+$D(N,m)=O(N^{1/8})$ and $P(N,m)-N=O(N^{3/8})$.
+
+\heading{Comparison with an optimizer.}
+By the explicit arm interval from \cite{unique}, both $m_N/\sqrt N$
+and the trial value $m/\sqrt N$ belong to a common compact interval
+as above. The trial arm count gives $L_N-F_N\le O(N^{-5/4})$
+by \eqref{eq:pen}. For the winner we can absorb the error linear in
+$|D|$ into half of the quadratic term plus $O(N^{-3/2})$.
+Consequently for a constant $c_1>0$,
+\[
+ L_N-F_N\ge c_1\left(
+ \frac{D(N,m_N)^2}{N^{3/2}}+\frac{(P_N-N)^2}{N^2}\right)
+      -O(N^{-3/2}).
+\]
+These bounds give the lemma.
+\end{proof}
+
+\newpage
+\section{Differences at a fixed arm count}\label{sec:diff}
+For fixed $m$, let $\Delta F(N,m)$ and $\delta^2F(N,m)$ denote
+differences in $N$ alone. For $N$ close to an index at which $m$
+wins, the fractional part $\theta$ is close to $1/2$. In particular
+a bounded number of steps in $N$ cannot change $\lfloor N/m\rfloor$
+for large $N$.
+
+\begin{lemma}\label{lem:diff}
+Uniformly for $m\asymp\sqrt N$ and $1/4\le\{N/m\}\le3/4$,
+\begin{align}
+ \Delta F(N,m)&=\frac{am+c(P(N,m)-N)}{N^2}+O(N^{-2}),
+ \label{eq:fixedone}\\
+ \delta^2F(N,m)&=-\frac{c}{N^2}+O(N^{-5/2}).
+ \label{eq:fixedtwo}
+\end{align}
+\end{lemma}
+\begin{proof}
+In the polynomial part of Lemma~\ref{lem:taylor}, regard $N$ as a
+real variable within one unit of the given index. Here $s$ is
+constant, $t=m/N$ and $\theta$ is affine with derivative $1/m$.
+A term $s^i t^j q(\theta)$ with $q$ polynomial and $i+j=d$ has
+first and second derivatives respectively
+$O(N^{-(d+1)/2})$ and $O(N^{-(d+2)/2})$. These bounds apply to its
+finite differences as well. For $d\ge3$ this gives the required error
+orders. The remainder $O(N^{-5/2})$ in \eqref{eq:taylor} is already
+small enough before differencing.
+
+The term $-at$ contributes $am/N^2+O(N^{-5/2})$ to the first
+difference and $O(N^{-5/2})$ to the second. The terms with $s$ alone
+do not change, and the nonperiodic quadratic terms have first
+and second differences $O(N^{-2})$ and $O(N^{-3})$.
+The remaining term is
+\[
+ \frac c2\,t^2\theta(1-\theta)
+   =\frac{c\,m^2}{8N^2}-\frac{c(P(N,m)-N)^2}{2N^2}.
+\]
+Here $P(N,m)$ stays fixed. Since $|P(N,m)-N|\le m/2=O(\sqrt N)$,
+its first difference is $c(P(N,m)-N)/N^2+O(N^{-2})$ and its
+second difference is $-c/N^2+O(N^{-5/2})$. This proves both formulas.
+\end{proof}
+
+\heading{The first difference of the maximum.}
+For $m=m_N$ and $m'=m_{N+1}$, optimality gives
+\begin{equation}\label{eq:sandwich}
+ \Delta F(N,m)\le F_{N+1}-F_N\le\Delta F(N,m').
+\end{equation}
+Both arm counts satisfy Lemma~\ref{lem:diff} by
+Lemma~\ref{lem:local}, and $P(N,m')=P_{N+1}$.
+
+\newpage
+For both bounds in \eqref{eq:sandwich}, the numerator in
+\eqref{eq:fixedone} is $a\beta\sqrt N+O(N^{3/8})$.
+As $a\beta=\sqrt{ab}$, this gives
+\[
+ \Delta F_N=\sqrt{ab}\,N^{-3/2}+O(N^{-13/8}).
+\]
+Now $\Delta e_N=\Delta F_N/(F_N F_{N+1})$, so
+Lemma~\ref{lem:local} implies \eqref{eq:first}. This proves eventual
+strict increase.
+
+\section{Separation of successive optimal choices}
+\begin{lemma}\label{lem:jump}
+For every sufficiently large $N$ either
+$m_{N+1}=m_N$ and $P_{N+1}=P_N$, or
+\[
+ |m_{N+1}-m_N|\asymp N^{1/8},\qquad
+ P_{N+1}-P_N\asymp N^{3/8}.
+\]
+In particular $P_N$ is eventually nondecreasing.
+\end{lemma}
+\begin{proof}
+The case of equal arm counts follows from the fractional parts
+staying away from the ends of a block. Suppose $m=m_N$ and
+$m'=m_{N+1}$ differ and put $d=m'-m$. By Lemma~\ref{lem:local},
+$|d|=O(N^{1/8})$ and $|P_{N+1}-P_N|=O(N^{3/8})$.
+Write $P_N=m(k+1/2)$ and $P_{N+1}=m'(k'+1/2)$ for integers $k,k'$.
+Then
+\begin{align*}
+ \frac{P_{N+1}-P_N}{m}
+   &= k'-k+\frac{k'+1/2}{m}\,d,\\
+ \frac{k'+1/2}{m}
+   &=\frac{N+O(N^{3/8})}{m m'}
+      =\alpha+O(N^{-3/8}).
+\end{align*}
+By \eqref{eq:bad},
+\[
+ \frac{|P_{N+1}-P_N|}{m}
+ \ge\frac{c_0}{|d|}-O(N^{-3/8}|d|)
+ \ge\frac{c_0}{2|d|}
+\]
+for large $N$, since $N^{-3/8}|d|^2=O(N^{-1/8})$.
+The upper bounds on $|d|$ and $|P_{N+1}-P_N|$ now force the matching
+lower bounds for both.
+
+For the sign, subtract the two outer differences in
+\eqref{eq:sandwich}. Equation \eqref{eq:fixedone} gives
+\[
+ 0\le N^2\big(\Delta F(N,m')-\Delta F(N,m)\big)
+         =ad+c(P_{N+1}-P_N)+O(1).
+\]
+The second term on the right dominates the others in absolute
+value. It must be positive.
+\end{proof}
+
+\newpage
+\heading{Proof of Theorem~\ref{thm:changes}.}
+Summing Lemma~\ref{lem:jump} over $X\le N<2X$ gives the total advance
+\[
+ P_{2X}-P_X=X+O(X^{3/8}).
+\]
+Every nonzero step is positive and comparable to $X^{3/8}$.
+There are therefore $\asymp X^{5/8}$ changes. By the other bound
+in the lemma the total variation of the arm count satisfies
+\[
+ \sum_{N=X}^{2X-1}|m_{N+1}-m_N|\asymp X^{3/4}.
+\]
+The net variation $m_{2X}-m_X=O(X^{1/2})$ is smaller. Thus both
+the sum of the positive steps and the sum of absolute values of
+the negative steps are comparable to $X^{3/4}$. Dividing by the
+step size gives both counts in the theorem.
+
+On a run of equal arm counts $P_N$ is constant. As
+$|P_N-N|=O(X^{3/8})$, every run has length $O(X^{3/8})$.
+There are only $O(X^{5/8})$ runs to cover the interval, so at least
+one of them has length bounded below by a constant times $X^{3/8}$.
+\hfill$\square$
+
+\section{Sharpness and second differences}
+Put $b_N=\Delta e_N-A N^{-3/2}$.
+When the winner does not change between $N$ and $N+1$,
+\eqref{eq:fixedone} and Lemma~\ref{lem:local} give
+\begin{equation}\label{eq:deviation}
+ b_N=\frac{c}{\Lambda^2}\frac{P_N-N}{N^2}
+                   +O(N^{-15/8}).
+\end{equation}
+Indeed replacing $am_N$ by $a\beta\sqrt N$ in the numerator costs
+$O(N^{1/8})$, and the factor $1/(F_N F_{N+1})$ differs from
+$1/\Lambda^2$ by $O(N^{-1/2})$.
+
+During a single run at most $2\delta X^{3/8}+1$ indices satisfy
+$|P_N-N|\le\delta X^{3/8}$. Multiplying by the number of runs,
+and choosing a fixed sufficiently small $\delta>0$, leaves at least
+half the indices outside these intervals for large $X$.
+Discarding the $O(X^{5/8})$ changes of winner, we see from
+\eqref{eq:deviation} and \eqref{eq:first} that
+\begin{equation}\label{eq:absolute}
+ \sum_{N=X}^{2X-1}|b_N|\asymp X^{-5/8}.
+\end{equation}
+
+\newpage
+The signed sum is $O(X^{-1})$.
+Indeed Lemma~\ref{lem:local} gives
+\[
+ e_N=1-\frac1\Lambda-\frac{2A}{\sqrt N}+O(N^{-1}),
+\]
+and $\sum_{N=X}^{2X-1}N^{-3/2}=2(X^{-1/2}-(2X)^{-1/2})
++O(X^{-3/2})$. Thus each sign contributes $\asymp X^{-5/8}$
+to \eqref{eq:absolute}. Since every $|b_N|$ is at most a constant
+times $X^{-13/8}$, each sign must occur at $\asymp X$ indices
+with $|b_N|>\eta X^{-13/8}$ for a sufficiently small constant
+$\eta>0$. This proves the sharpness claim in Theorem~\ref{thm:difference}.
+
+\heading{Second differences.}
+Except at indices adjoining changes of winner,
+\eqref{eq:fixedtwo} applies to the same $m$ at all three indices,
+so $\delta^2 F_N=-cN^{-2}+O(N^{-5/2})$. Also
+\begin{equation}\label{eq:transfer}
+ \delta^2 e_N=F_N^{-2}\delta^2 F_N+O(N^{-3})
+\end{equation}
+by Taylor expansion of $1-1/F$ and the first difference estimate.
+This proves \eqref{eq:second} and the upper bound on the number of
+positive second differences.
+
+To obtain the lower bound, suppose $m=m_N\ne m'=m_{N+1}$.
+By testing the two outside maxima at the adjacent inside winners,
+\begin{align*}
+ \delta^2 F_N+\delta^2 F_{N+1}
+ &=\Delta F_{N+1}-\Delta F_{N-1}\\
+ &\ge\Delta F(N+1,m')-\Delta F(N-1,m)\\
+ &=\frac{c(P_{N+1}-P_N)+a(m'-m)}{N^2}+O(N^{-2}).
+\end{align*}
+For the last equality use \eqref{eq:fixedone} and the fact that
+the relevant integer parts do not change over these unit steps.
+By Lemma~\ref{lem:jump}, at least one of the two second differences
+is bounded below by a positive constant times $N^{-13/8}$.
+By \eqref{eq:transfer} this holds for $e_N$ as well. Each positive
+second difference can be counted at most twice. Ignoring the two
+boundaries of the interval leaves $\asymp X^{5/8}$ positive second
+differences, as claimed. \hfill$\square$
+
+\heading{Checks.}
+Run \texttt{python check\_transitions.py} with Python 3.9 or newer.
+The script also checks the examples on page 2. For each order it tests
+all $m$ with $11m<N$, sufficient by \cite{all}. It bounds $\rho$ by
+the minimum and maximum component ratios at $D^{24}\mathbf1$ and
+uses disjoint rational intervals to certify the winner.
+
+\begin{thebibliography}{9}
+\bibitem{all}
+\emph{Balanced spiders maximize the spectral error at every order},
+companion research note (December 2026), Theorem 1 and Proposition 5.
+
+\bibitem{unique}
+\emph{The maximizing arm count is unique at every order},
+companion research note (December 2026), Theorem 1.
+
+\bibitem{asymptotic}
+\emph{Balanced spiders maximize the spectral error for all sufficiently
+large orders}, companion research note (December 2026), Sections 5--6.
+
+\bibitem{last}
+\emph{Exactly 200 decreases in the largest spectral error},
+companion research note (December 2026), Theorem 1.
+\end{thebibliography}
+\end{document}
+

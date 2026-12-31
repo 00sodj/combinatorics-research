@@ -1,0 +1,12 @@
+Row   Power j   Edge intervals    Boxes
+  1         -               15      217
+  2        51                7      253
+  3        49               22      380
+  4        47               57      722
+  5        45               58     1190
+  6        43               24     1535
+  7        41                7      756
+  8        40               11     2701
+  9         -               38     4106
+ 10         -                1     4615
+All 240 edge intervals and 16475 boxes passed.

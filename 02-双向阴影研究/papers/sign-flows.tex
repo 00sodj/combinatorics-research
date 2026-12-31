@@ -1,0 +1,524 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Integer flows for mixed shadows through rank sixteen}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Integer flows for mixed shadows}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\scriptname}{\texttt{check\_sign\_flows.py}}
+\linespread{1.16}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Integer flows for mixed shadows\\[3pt]through rank sixteen}
+\par\medskip\noindent
+One majority block suffices for every increasing intersecting rule on
+the odd signs of a bridge of length at most 32. For general intersecting
+families on the middle layer we obtain a distribution on blocks. We
+give a finite proof using integer inequalities and feasible flows, with
+a separate argument transferring the result to general families.
+
+\head{1}{Two simultaneous comparisons}
+Let \(m\ge1\), \(N=\binom{2m}m\), \(M=N/2\), and
+\(\G\subseteq\binom{[2m]}m\).
+For \(0\le k,l\le m\), let \(\Gamma_{kl}\G\) be the set of all
+\((m-k+l)\)-sets \(B\) with \(|A\setminus B|\le k\) for some \(A\in\G\).
+Write \(w(A)=\{s\in[m]: |A\cap[2s-1]|\ge s\}\). Put
+\[
+ \HH_0=\varnothing,\qquad \HH_s=\{A:s\in w(A)\}
+ \quad (1\le s\le m),\qquad |\HH_s|=M\quad(s>0).
+\]
+Complementing \(A\) complements \(w(A)\). For an increasing Boolean
+function \(f\) on subsets of \([m]\), let
+\(\G_f=\{A:f(w(A))=1\}\). Call \(f\) intersecting if any two accepted
+sets intersect, repetitions allowed. Equivalently, \(f\) never accepts
+both a word and its complement. Then \(\G_f\) is intersecting.
+
+\subhead{Theorem A.}
+For \(1\le m\le16\) and every increasing intersecting \(f\), there
+exists \(s\in[m]\) such that simultaneously
+\[
+  M|\Gamma_{kl}\G_f|\ \ge\ |\G_f|\,|\Gamma_{kl}\HH_s|
+  \qquad(0\le k,l\le m).                                      \tag{1}
+\]
+
+\subhead{Theorem B.}
+For \(1\le m\le16\) and every intersecting \(\G\), there exists a
+single random \(I\in\{0,\ldots,m\}\) with
+\[
+ \E|\HH_I|=|\G|,\qquad
+ \E|\Gamma_{kl}\HH_I|\le |\Gamma_{kl}\G|\quad(0\le k,l\le m).     \tag{2}
+\]
+Together with a companion bound for larger ranks this proves (2) at
+every rank when \(M-|\G|\le223\). See Section~10 for the dependence.
+
+The distinction matters even for \(m=4\). An example with 34
+four-sets requires two nonempty blocks in (2), as shown in the
+companion \emph{The first obstruction to a single block}.
+Theorem~A also has a genuine rank restriction. A sign rule at
+\(m=110\) requiring two indices is given in the companion
+\emph{Four signs can force mixing}.
+
+\page{2}{Walk counts for a comparison row}
+View \(B\) as the up-steps of a walk from \(2k\) to \(2l\) with
+\(2m\) steps of size one. Let \(Z_t=2k+2|B\cap[t]|-t\) be its height.
+Its sign word records \(Z_{2s-1}>0\) at indices \(s\). Call a walk
+from 0 to 0 a base bridge. The greatest base bridge compatible with
+\(B\), in pointwise order, has heights
+\[
+             \min\{Z_t,t,2m-t\}.                                 \tag{3}
+\]
+Indeed, a compatible \(A\) has at most \(|B\cap[t]|+k\), \(t\)
+and \(m\) up-steps through time \(t\). Adjoin the first \(k\) missing
+elements to \(B\) and retain the first \(m\) elements. This realizes
+all three bounds through their minimum and uses at most \(k\)
+elements outside \(B\).
+
+Both caps are positive at odd times. Thus (3) preserves the signs.
+By monotonicity, the number \(A_{kl}(f)\) of such walks accepted by
+\(f\) is exactly \(|\Gamma_{kl}\G_f|\). In particular
+\[
+ b_s(k,l)=|\Gamma_{kl}\HH_s|
+   =\sum_{u\ge\max(0,s-k)}\binom{2s-1}{u}
+                  \binom{2m-2s+1}{m-k+l-u}.
+\]
+All binomial coefficients outside their natural ranges are zero.
+Set \(\Delta_s(k,l)=M A_{kl}(f)-b_s(k,l)A_{00}(f)\).
+
+\subhead{Residual words.}
+The first \(k\) and last \(l\) signs are positive. If
+\(d=m-k-l>0\), write the full word as \(e(z)=1^kz1^l\).
+When \(z\ne1^d\), strip its initial \(a\) and final \(b\) ones.
+Let \(r_i\) be the successive run lengths of the remaining word,
+including every negative run. The count for \(e(z)\) is
+\[
+ \begin{split}
+ T_z(k,l)&=Q_k(a)Q_l(b)\prod_i\Cat_{r_i},\\
+ Q_j(a)&=\binom{2(a+j)}a-\binom{2(a+j)}{a-1},\qquad
+ \Cat_r=\binom{2r}r/(r+1).
+ \end{split}                                                     \tag{4}
+\]
+A change of sign forces height zero at the intervening even time.
+Within each run the walk stays on one side of zero, with returns
+allowed. Reflection at the first visit to \(-1\) gives \(Q_j\) for
+the initial nonnegative segment, and reversal gives the final factor.
+The interior factors are the same count with \(j=0\), after changing
+sign if needed. Reflection for the full walk gives
+\[
+ T_{1^d}(k,l)=\binom{2m}{m-k+l}-\binom{2m}{m-k-l-1}.
+\]
+
+\page{3}{Pivots and the boundary cases}
+The empty rule satisfies (1) for any \(s\). Otherwise set
+\[
+ p=\max_{f(w)=1}\min w,\qquad q=\min_{f(w)=1}\max w.
+\]
+Monotonicity forces acceptance of \([p,m]\) and \([q]\), and by
+definition \([p+1,m]\) and \([q-1]\) are rejected. Intersection now
+gives \(p\le q\). Reversing the time of every walk exchanges \(k,l\)
+and takes the pivots to \(m+1-q,m+1-p\). We may assume
+\(p+q\le m+1\).
+
+The base row is equality. For \(k+l\ge m\), \(k\ge q\), or
+\(l\ge m-p+1\), every lifted word is accepted. Its count dominates
+\(b_s(k,l)\) and \(A_{00}(f)\le M\) by complementation. This proves
+these rows for every \(s\).
+
+\subhead{An endpoint belongs to every accepted word.}
+If \(p=1\), use \(s=1\). A uniform base bridge conditioned on a
+positive first sign starts its remaining segment at height 1 and
+ends at 0. Its conditional probability of acceptance is
+\(A_{00}(f)/M\). Condition a uniform lifted walk on a positive first
+sign and on the first height. The remaining segment starts at
+height at least 1 and ends at \(2l\).
+
+For two uniformly sampled walks of equal length with ordered start
+and end heights of matching parities, a coupling preserves order
+at every time. Use a common uniform permutation of the step indices.
+Take its first \(r\) indices as the up-steps for a walk requiring
+\(r\) such steps. The height gap is monotone in time since the two
+up-step sets are nested. Both endpoint gaps are nonnegative.
+Consequently the lifted conditional probability of acceptance is at
+least \(A_{00}(f)/M\). Multiplication by \(b_1(k,l)\) gives (1).
+If \(q=m\), reverse time.
+
+\subhead{A common pivot.}
+For \(p=q=s\) a word is accepted as soon as all signs through \(s\)
+or all signs from \(s\) to the end are positive. To use both tests
+together, we first make excursions at the ends of a base bridge
+positive and then average over the two cut positions. Section~4
+proves this reduction in full. It applies also when the accepted
+words have no common coordinate.
+
+\page{4}{A decomposition into cuts}
+On a uniform base bridge, an excursion between consecutive zeros
+at times \(2a,2b\) occupies signs \(a+1,\ldots,b\). Given the zero
+set, its sign is a fair coin, independently across excursions.
+For \(0\le i,h\le m\), force every excursion touching the first \(i\)
+or last \(h\) signs to be positive. Let \(C_{ih}(f)\) be the resulting
+acceptance probability. Put \(\gamma=A_{00}(f)/N\le1/2\).
+
+Assume \(p=q=s\), and let \(E\) mean that the excursion of \(s\) is
+forced. On \(E\) the modified word contains \([s]\) or \([s,m]\).
+The initial probability of acceptance given the zero set is at most
+\(1/2\) by reflection, and outside \(E\) forcing cannot hurt. For the
+coordinate rule \(x_s(w)=\ind_{\{s\in w\}}\), this gives
+\[
+ C_{ih}(f)\ge\gamma+\half\Prb(E)
+ \ge 2\gamma C_{ih}(x_s),\qquad
+ C_{ih}(x_s)=\half(1+\Prb(E)).                                   \tag{5}
+\]
+
+\subhead{Transfer identity.}
+Write \(D_r(k)=\binom{2r}{r-k}\) and \(R_r(k)=D_r(k)/D_r(0)\).
+For \(k\ge0\), \(R_r(k)=\prod_{j=0}^{k-1}(r-j)/(r+j+1)\) for
+\(r\ge k\), and is zero for \(r<k\). Hence
+\(z_i(k)=R_i(k)-R_{i-1}(k)\ge0\), with \(R_{-1}=0\). For every rule,
+\[
+ \begin{split}
+ A_{kl}(f)={}&N\sum_{i,h=0}^m z_i(k)z_h(l) C_{ih}(f)\\
+ &+\left(D_m(k-l)-D_m(k)D_m(l)/N\right) f([m]).
+ \end{split}                                                     \tag{6}
+\]
+To see this, let \(c_{iu}\) count base bridges of length \(2u\)
+whose first zero at or after \(2i\) is at \(2u\). Decomposing at
+this zero gives \(D_r(0)=\sum_{u=i}^r c_{iu}D_{r-u}(0)\) for \(i\le r\).
+Multiply by \(z_i(k)\) and sum over \(i\le r\). Comparing with the
+first-zero decomposition of walks from \(2k\) to 0 yields
+\(\sum_{i=0}^u z_i(k)c_{iu}=d_u(k)\), where \(d_u(k)\) counts first
+hits of 0 at time \(2u\). The convolution is triangular with diagonal 1.
+
+On the cut side let \(2u\) be the first zero at or after \(2i\)
+and \(2m-2v\) the last zero at or before \(2m-2h\). If \(u+v\le m\),
+the two outer pieces are disjoint in steps. For each fixed middle
+bridge they admit \(c_{iu}c_{hv}\) choices. Both outer sign words
+become positive. Summing the cut weights gives \(d_u(k)d_v(l)\),
+exactly the count on the lifted side with these first and last
+zeros. If \(u+v>m\), forcing gives the all-positive word, as does
+a lifted walk without zeros. Matching total masses proves (6).
+Its remainder is nonnegative since \(|k-l|\le\max(k,l)\). Now (5)
+and \(f([m])=1\ge2\gamma\) give (1).
+
+The auxiliary verifier \texttt{check\_sign\_review.py} enumerates
+the two sides of (6) for every exact word, including impossible
+ones, through rank six. This gives \(4{,}860\) integer identities.
+
+\page{5}{Exact projection onto a shorter word}
+It remains to consider \(2\le p<q<m\), \(p+q\le m+1\), and rows
+\(0<k+l<m,\ k<q,\ l\le m-p\). Identify words with their supports.
+Define the status of a word by
+\[
+ h(w)=\begin{cases}
+ +1 & [q]\subseteq w\text{ or }[p,m]\subseteq w,\\
+ -1 & w\subseteq[q-1]\text{ or }w\subseteq[p+1,m],\\
+ 0  & \text{otherwise}.
+ \end{cases}
+\]
+Positive and negative statuses force acceptance and rejection,
+respectively. These cases are disjoint and the complement of a
+positive has negative status. Let \(g(w)=\ind_{\{h(w)\ge0\}}\) and
+\(\mu(w)=T_w(0,0)=\mu(\bar w)\).
+
+Delete the end bits to obtain \(\pi w\) of length \(d=m-k-l\).
+The values \(x_z=f(e(z))\) are increasing and respect \(h(e(z))\).
+They need not exclude complementary pairs. Set
+\[
+ B_z=\sum_{\pi w=z}\mu(w)g(w),\qquad
+ C_z=\sum_{\pi w=z}\mu(w)g(w)g(\bar w)=C_{\bar z}.
+\]
+An accepted \(w\) must satisfy \(E(w)=g(w)x_{\pi w}=1\) because
+\(w\subseteq e(\pi w)\). At most one of \(w,\bar w\) is accepted.
+Counting their union of eligibility gives
+\[
+ A_{00}(f)\le U(x)=\sum_z B_zx_z-
+        \sum_{\{z,\bar z\}} C_zx_zx_{\bar z}.                   \tag{7}
+\]
+Every unordered pair occurs once since \(d>0\).
+
+\subhead{Attainment.}
+For any increasing Boolean \(x\) respecting the indicated statuses,
+the bound (7) is sharp. Choose any deleted coordinate \(j\), and put
+\[
+ f^*(w)= E(w)\wedge\big(\neg E(\bar w)\ \vee\ w_j\big).
+\]
+Both \(E(w)\) and \(\neg E(\bar w)\) are increasing in \(w\).
+The rule selects exactly one member of each eligible pair, using
+bit \(j\) to break ties. For a positive \(w\), also \(e(\pi w)\)
+is positive, so \(E(w)=1\) and \(E(\bar w)=0\). For a negative
+\(w\), we have \(E(w)=0\). Thus all fixed statuses hold.
+Since \(e(z)_j=1\), it also gives \(f^*(e(z))=x_z\).
+The fixed statuses ensure the pivots are exactly \(p,q\).
+
+Thus the least possible margin for fixed \(x\) is, with \(b=b_s(k,l)\),
+\[
+ L(x)=\sum_z (M T_z(k,l)-b B_z)x_z+
+          \sum_{\{z,\bar z\}} b C_zx_zx_{\bar z}.                \tag{8}
+\]
+The tables \(B,C\) are obtained by adding the two fibres of each
+deleted bit, whereas its status is taken on the upper fibre alone.
+
+\page{6}{Proving a lower bound by a feasible flow}
+For (8), substitute the fixed bits. Each nonzero pair term with
+one fixed 1 becomes a unary term or a constant. Write the remaining
+expression as
+\[
+ F(x)=c_0+\sum_{z\in V}c_z x_z+
+     \sum_{\{z,\bar z\}\subseteq V}w_zx_zx_{\bar z},
+ \qquad w_z=w_{\bar z}\ge0,                                     \tag{9}
+\]
+where \(V\) consists of free words. We also use a linear version on
+full words where both bits of a complementary pair cannot be 1.
+The positive fixed bits then have fixed negative complements.
+
+\subhead{Direct test.}
+Minimize independently over each free pair, adding
+\(\min(0,c_z,c_{\bar z},c_z+c_{\bar z}+w_z)\), with the last option
+omitted for the linear version. For an unpaired bit add \(\min(0,c_z)\).
+If the result including \(c_0\) is nonnegative we are done. Otherwise
+\[
+               T=-2\left(c_0+\sum_{z\in V}\min(0,c_z)\right)>0.
+\]
+
+\subhead{Network.}
+Use a source \(a\), a sink \(b'\) and two vertices \(v_z,u_z\) for
+each \(z\in V\). Add the following directed arcs.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & Arcs & Capacity of each\\
+\midrule
+\(c_z>0\)&\(v_z\to b',\ a\to u_z\)&\(c_z\)\\
+\(c_z<0\)&\(a\to v_z,\ u_z\to b'\)&\(-c_z\)\\
+\(y\) covers \(z\) in the cube, both free&
+\(v_z\to v_y,\ u_y\to u_z\)&\(T\)\\
+\(\bar z\in V\)&\(v_z\to u_{\bar z}\)&\(w_z\), or \(T\) if linear\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last line is applied in both orders. Given an admissible table,
+place \(v_z\) on the source side if \(x_z=1\), and \(u_z\) there if
+\(x_z=0\). The cover arcs do not cross forward. The unary cost is
+\(2(c_zx_z-\min(0,c_z))\), and the two complement arcs cost
+\(2w_zx_zx_{\bar z}\) in (9) or zero in the linear case. The cut
+therefore has capacity exactly \(T+2F(x)\).
+
+A feasible flow of value \(T\) proves \(F(x)\ge0\) by summing the
+balance equations over the source side. All that matters is this
+implication. A cut with inconsistent copies of a variable need not
+correspond to a rule, so an unsuccessful search remains inconclusive.
+
+\page{7}{Choosing one block for every row}
+For fixed \(m,p,q\) the test in Section~6 is run for each required
+row of a candidate \(s\in[p,q]\). Let \(R_s\) be the rows that pass
+neither test. If \(R_s\) is empty, (1) holds for this \(s\) uniformly
+over all rules with the given pivots. Otherwise try a second candidate
+\(t\). For each \(a\in R_s,\ b\in R_t\) we seek to prove
+\[
+                   \Delta_s(a)+\Delta_t(b)\ge0.                 \tag{10}
+\]
+For (10) use the linear version of Section~6 on the original \(m\)
+bits. Its unary coefficient at \(w\), before substitution, is
+\[
+ M\big(T^a(w)+T^b(w)\big)-
+             \big(b_s(a)+b_t(b)\big)\mu(w),
+\]
+where \(T^a(w)\) is the count (4) or the all-positive count for the
+row \(a\), extended by zero off its required outer bits.
+
+If (10) holds on the whole product, every individual rule admits a
+single choice. Indeed, failure at \(s\) and failure at \(t\) would
+supply two strictly negative summands in one of (10). The choice can
+depend on the rule. The proof uses no average of the two blocks.
+
+\subhead{Coverage and implementation.}
+The finite loop is as follows, with an empty integer interval
+contributing no iterations.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item For \(1\le m\le16\), take \(2\le p\le\lfloor(m+1)/2\rfloor\)
+and \(p+1\le q\le m+1-p\).
+\item Form the list of rows from Section~5. Visit \(s\in[p,q]\)
+in increasing order of \(|(p+m+1-q)s-mp|\), then of \(s\).
+\item Accept the pivot pair on an empty \(R_s\) or a successful
+product test with a previous candidate. Fail if the list ends without
+a certificate.
+\end{enumerate}
+The program \scriptname{} implements this loop. Function
+\texttt{lower\_bound} performs the direct test and lists the arcs.
+Function \texttt{prove\_flow} augments along residual paths until
+value \(T\) is reached or the sink is inaccessible. On success it
+lists the defining arcs afresh and checks their endpoints, each
+integer flow against its capacity, and the balance at every vertex.
+This verifies the sufficient condition independently of the search
+order. No floating-point quantities enter the proof.
+
+\page{8}{Finite certificate totals}
+With assertions enabled, run the following from the directory
+containing the scripts. The optional endpoints \(1,16\) are inclusive.
+\begin{center}
+\texttt{python -I -B -S check\_sign\_flows.py 1 16}
+\end{center}
+All ranks pass. The first numerical column counts pivot pairs after
+reversal, the next counts pairs resolved by (10). Direct successes
+and flow attempts include tests made while searching for candidates.
+The last column includes unsuccessful attempts.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Rank & Pivots & Two choices & Direct successes & Flow attempts\\
+\midrule
+1--3, each &0&0&0&0\\
+4&1&0&7&0\\
+5&2&0&22&0\\
+6&4&0&61&0\\
+7&6&0&121&2\\
+8&9&0&231&4\\
+9&12&0&413&11\\
+10&16&0&654&18\\
+11&20&0&957&38\\
+12&25&1&1424&71\\
+13&30&1&2074&121\\
+14&36&1&2716&171\\
+15&42&1&3806&257\\
+16&49&2&4853&371\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are six uses of the two-choice argument. Each takes
+\((s,t)=(p,q)\). In the table \(L\) denotes \(\{k:(k,0)\in R_p\}\)
+and \(R\) denotes \(\{l:(0,l)\in R_q\}\). No other rows remain.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Rank & \((p,q)\) & \(L\) & \(R\) & Products checked\\
+\midrule
+12 & \((6,7)\)& \(\{2\}\)&\(\{2\}\)&1\\
+13 & \((6,7)\)& \(\{2\}\)&\(\{2,3\}\)&2\\
+14 & \((7,8)\)& \(\{2,3\}\)&\(\{2,3\}\)&4\\
+15 & \((7,8)\)& \(\{2\}\)&\(\{2,3\}\)&2\\
+16 & \((7,8)\)& \(\{2\}\)&\(\{2,3,4\}\)&3\\
+16 & \((8,9)\)& \(\{2,3\}\)&\(\{2,3\}\)&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with Sections~2--7 this completes the computer-assisted
+proof of Theorem~A. The companion \texttt{check\_sign\_review.py}
+checks all 816 rows with \(d>0\) and all 252 status tables.
+It enumerates the 2,745 increasing intersecting rules through rank
+five, tests 381 completions and checks 1,302 cut capacities on small
+trial networks. The full proof still requires \scriptname.
+
+\page{9}{From general families to random sign rules}
+First shift the family toward smaller labels. A shift \(i<j\)
+replaces \(j\) by \(i\) in a set containing \(j\) alone if the new set
+is absent. It preserves size and intersection. Indeed, a new disjoint
+pair must consist of a moved set and an unmoved set containing \(j\)
+alone. The latter could stay only if its replacement was present,
+giving an old disjoint pair with the original moved set.
+
+For any row, partition both layers into fibres by their elements
+outside \(\{i,j\}\). Each fibre has size one or two. The relation
+\(|A\setminus B|\le k\) between two fibres is empty, complete, or
+a matching of like labels between two doubletons. In each target
+fibre, the individual images from source fibres keep their sizes
+and become initial segments in the order favouring \(i\). Their
+union cannot grow. Iterating shifts terminates by the sum of labels.
+The resulting family, still called \(\G\), is increasing in the
+pointwise order on base bridges. Indeed, dominance means the sorted
+up-step positions can be moved individually to the left, in order.
+
+\subhead{Coupled conditional bridges.}
+We claim there exist jointly sampled base bridges \(P^w\), uniform
+given word \(w\), satisfying
+\[
+ w\subseteq w'\ \Longrightarrow\ P^w\le P^{w'},\qquad
+ P^{\bar w}=-P^w.                                                \tag{11}
+\]
+Start with all even heights 0 and odd heights \(\pm1\) according
+to \(w\). Repeatedly choose one common internal time uniformly and
+resample its height uniformly among the allowed values, keeping
+neighbours and signs fixed. Without the sign condition the extreme
+values are the larger neighbour minus 1 and the smaller neighbour
+plus 1. At odd times restrict to the specified half-line.
+
+Use a shared fair bit. For a positive odd sign, bit 1 selects the
+higher choice, and for a negative sign it selects the lower choice.
+At an even time with equal neighbouring signs apply the same rule
+using that sign. With opposite neighbouring signs only 0 is possible.
+This respects reflection. For comparable words at equal signs the
+allowed endpoints are monotone in the neighbours, and at opposite
+odd signs order holds automatically. At an even time positive
+neighbours force a nonnegative height, negative neighbours a
+nonpositive height, and mixed neighbours force zero. This verifies
+order in every case.
+
+\page{10}{Transfer and the range of the result}
+Each marginal chain is symmetric and has a holding probability of
+at least \(1/2\). It is connected. The pointwise minimum of two legal
+walks with the same endpoints and signs is legal. From the upper
+walk, choose a site strictly above the minimum. Follow any ascending
+edge until a local peak is reached. The gap stays positive along that
+edge, so the endpoints cannot be reached. Lowering this peak by 2
+keeps the walk above the minimum and preserves its signs. Repetition
+connects each walk to the minimum. Thus the uniform law is the
+limiting marginal, and a convergent subsequence of the joint laws
+proves (11).
+
+For each \(w\) occurring in row \((k,l)\), a uniform lifted walk
+with word \(w\) dominates a uniform base bridge with that word.
+Start with any such lift and its cap (3), then use the same joint
+updates with the different endpoints fixed. The same order and
+convergence arguments apply. This second coupling is needed only
+separately for each word and row.
+
+\subhead{Averaging.}
+Define \(f(w)=\ind_{\{P^w\in\G\}}\) using (11). Each realization
+is increasing and excludes complements, because reflection
+complements the up-step set. Its mean base count is \(|\G|\).
+If an ordered base bridge belongs to \(\G\), so does the cap of
+the lift above it. Consequently
+\[
+              \E A_{00}(f)=|\G|,\qquad
+              \E A_{kl}(f)\le |\Gamma_{kl}\G|.
+\]
+Choose a witness \(s(f)\) from Theorem~A and assign mass
+\(\E[\ind_{\{s(f)=s\}}A_{00}(f)/M]\) to each \(s>0\). Give the
+remaining mass to 0. Taking expectations of (1) proves (2) for
+the shifted family, hence for the original one. This proves
+Theorem~B. Only for a sign rule does the argument guarantee one
+positive index, with any unused mass at 0.
+
+\subhead{Corollary for all ranks.}
+Put \(D=M-|\G|\). For \(m\le16\) no bound on \(D\) is needed.
+For \(m\ge17\), Section~1 of the companion paper
+\emph{Three mandatory blocks and 127 missing pairs}
+(\texttt{three-blocks.pdf}) gives (2) through \(D=223\), with
+\(255\) available from rank 18 and \(316\) from rank 20.
+Combining the two ranges gives (2) whenever \(D\le223\), without
+a rank restriction. This last step invokes the companion theorem.
+It asserts a sufficient range and makes no claim of sharpness.
+\end{document}

@@ -1,0 +1,881 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The sharp balance threshold on the discrete cube},pdfauthor={OpenAI Codex, research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Probabilistic combinatorics}}
+\fancyhead[R]{\small\color{ink}The sharp balance threshold}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\linespread{1.16}
+\setlength{\parskip}{5pt}
+\newcommand{\mU}{U}
+\newcommand{\sg}{\sigma}
+\newcommand{\asin}{\arcsin}
+\newcommand{\Del}{\Delta}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\pdfbookmark[1]{#1. #2}{sect-#1}\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\Ga}{\Gamma_{kl}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\subt}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+
+\newcommand{\Bal}{\mathsf{Bal}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cut}{\partial}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\av}{\mathfrak a}
+\newcommand{\az}{\underline a}
+\newcommand{\bd}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dlt}{\delta}
+\newcommand{\pp}{\mathop{+}}
+\newcommand{\Ex}{\mathsf X}
+\newcommand{\Win}{\mathcal W}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\LS}{\ell}
+\newcommand{\Bbal}{\mathsf{Bal}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{1. Two scales of concentration}{sect-1}
+\noindent{\small\color{teal}\textsc{Probabilistic combinatorics}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+The sharp balance threshold\\[3pt]on the discrete cube}
+\par\medskip\noindent
+For the hard-core model on the $d$-cube with $d\lambda\to c>0$,
+we propose a proof of concentration near the two alternating
+solutions of a scalar equation. Deviations along the segment
+between the solutions have a different cost from deviations away
+from it. The argument uses the field estimate and the entropy
+comparison of the companion paper [1]. A one-parity free energy
+comparison separates the two preferred values at fixed $c$.
+
+\head{1}{Two scales of concentration}
+Let $V=\{0,1\}^d$, $n=2^d$, with even and odd classes $E,O$.
+Sample an independent set $I$ with probability proportional to
+$\lambda^{|I|}$. Put $p=\lambda/(1+\lambda)$, $L=\log(1+\lambda)$,
+and
+\[
+       Z_I=\frac1{pn}(|I\cap E|,|I\cap O|),\qquad f(x)=\exp(-cx).
+\]
+Write $\ell,u$ for the smallest and largest fixed points of
+$f\circ f$ on $[0,1]$. They satisfy $f(\ell)=u,\ f(u)=\ell$.
+Set
+\[
+ \mathcal P_c=\{(\ell/2,u/2),(u/2,\ell/2)\},\qquad
+ \mathcal S_c=\operatorname{conv}\mathcal P_c.
+\]
+
+\subhead{Theorem 1.}
+For every sequence $d\to\infty$, $d\lambda\to c\in(0,\infty)$
+and every fixed $\varepsilon>0$,
+\[
+ \begin{aligned}
+  \mu(\dist_\infty(Z_I,\mathcal S_c)>\eps)
+     &\le \exp(-\Omega_{c,\eps}(n/d)),\\
+  \mu(\dist_\infty(Z_I,\mathcal P_c)>\eps)
+     &\le \exp(-\Omega_{c,\eps}(n/d^2)).
+ \end{aligned}                                                     \tag{1}
+\]
+The segment is a point for $c\le\ee$ and is nondegenerate for
+$c>\ee$. In the latter case any fixed open ball centred in the
+relative interior whose closure avoids the endpoints has
+probability $\exp(-\Theta(n/d^2))$.
+
+The implications include a sharp constant for the event of
+Hadas and Peled [2] and an exponential lower bound on the mixing
+time of local dynamics throughout $c>\ee$.
+
+\subhead{Status.}
+This is an AI-generated research draft. It has not undergone
+external peer review. The finite checks and partial formalizations
+in the archive are not a verification of Theorem 1.
+
+\page{2}{The balance threshold}
+For $\theta>0$ let $\Bal_\theta$ be the event that both coordinates
+of $Z_I$ are strictly larger than $\theta$. The original question
+uses $\theta=1/10$.
+
+\subhead{Theorem 2.}
+For $0<\theta<1/(2\ee)$ let $c_\theta$ be the unique solution of
+\[
+          c_\theta\exp(-2\theta c_\theta)=\log(1/(2\theta)),
+          \qquad \ee<c_\theta<1/(2\theta).
+\]
+For any sequence with $d\lambda\to c\in(0,\infty)$ one has
+\[
+ \begin{array}{rll}
+  c<c_\theta:&\mu(\Bal_\theta^c)=\exp(-\Theta(n/d)),\\
+  c=c_\theta:&-\log\mu(\Bal_\theta)=o(n/d^2),\\
+  c>c_\theta:&\mu(\Bal_\theta)=\exp(-\Theta(n/d^2)).
+ \end{array}                                                       \tag{2}
+\]
+The middle line does not assert convergence of the probability.
+Combined with [1], for each fixed $\eps>0$ this gives
+\[
+ -\log\mu(\Bal_\theta)=
+ \Theta_{\theta,\eps}\!\left(n\log(1+\lambda)\min(p,d^{-1/2})\right)
+ \quad\text{uniformly for}\quad\lambda\ge(c_\theta+\eps)/d .       \tag{3}
+\]
+Thus $c_{1/10}=2.8405322417\ldots$ is the infimum of the admissible
+lower cutoffs in Conjecture 14.5 of [2]. The infimum is not attained.
+
+\subhead{Plan.}
+Suppose that a forbidden count profile has too much mass. After
+conditioning on its two counts and on a small spectral record,
+we obtain a near-optimal law. Its next-bit probabilities on one
+parity are close to deterministic numbers, with a total tail error
+small enough to see individual edges. Sorting two translated
+samples then bounds the number of edges between two near-low or
+two near-high sites.
+
+The remaining issue is to exclude too many intermediate sites.
+The leading free energy admits an upper bound by a sum of scalar
+functions with two equal maxima. The error in this comparison is
+too large to count individual edges, but small enough to bound the
+number of intermediate sites on the scale required by the cube
+boundary inequality. This combination yields the second line of
+(1). Once the edge and vertex estimates are available, degree
+counting suffices for the first line.
+
+\page{3}{The scalar landscape}
+The decreasing map $f(x)=e^{-cx}$ has a unique fixed point $w$.
+Any nonconstant pair $\ell=f(u)<u=f(\ell)$ is determined by
+$t=\tfrac12\log(u/\ell)>0$. Indeed $c(u-\ell)=2t$, and
+\[
+ c\ell=\frac{t e^{-t}}{\sinh t},\qquad
+ cu=\frac{t e^{t}}{\sinh t},\qquad
+ c=\frac{t}{\sinh t}\exp(t\coth t).                               \tag{4}
+\]
+Conversely these expressions give a pair for every $t>0$. The
+logarithmic derivative of $c$ in (4) is
+$1/t-t/\sinh^2t>0$, and $c$ increases from $\ee$ to infinity.
+Thus the pair exists precisely for $c>\ee$, is unique, and
+$\ell<w<u$. For $c\le\ee$ put $\ell=u=w$.
+Starting from $[0,1]$ and iterating the decreasing map gives
+nested intervals shrinking to $[\ell,u]$. Their limiting endpoints
+are interchanged and they contain all fixed points of $f\circ f$.
+
+For $c>\ee$, $\ell=e^{-cu}$ decreases strictly from $1/\ee$
+to zero, since $cu=2t/(1-e^{-2t})$ increases. Also $c\ell<1$ and
+\[
+ \log((\ell+u)/2)=\log\cosh t-t\coth t,\qquad
+ \frac{d}{dt}\log((\ell+u)/2)=\frac{t-\tanh t}{\sinh^2 t}>0 .
+\]
+In particular $(\ell+u)/2\ge1/\ee$ for all $c>0$.
+At $\ell=2\theta$ the equations for the pair give precisely the
+root on page 2. The function $c e^{-2\theta c}$ is strictly
+increasing up to $1/(2\theta)$.
+
+\subhead{A double maximum.}
+Put $g(t)=t(1-\log t)$ for $t>0$, $g(0)=0$, and $G=g+f$.
+Then
+\[
+                  G'(t)=\log\big(f(f(t))/t\big).
+\]
+This scalar function is twice the trial function $\Psi_s$
+of Keevash [5, pp.\ 6 and 27] with $c=2s$. We use it here
+both as a lower bound and to control a sitewise loss.
+When $c>\ee$ the critical points are $\ell,w,u$.
+At $w$ the derivative of $f\circ f$ is $c^2w^2>1$, since
+$cw>1$. Thus $G$ increases, decreases, increases and decreases
+on the four successive intervals. Its equal maxima satisfy
+$G(\ell)=G(u)=\ell+u+c\ell u$.
+
+We write $f_d(x)=e^{-dLx}$, $G_d=g+f_d$ and use
+$\ell_d,u_d$ for the endpoints at parameter $dL$. They converge
+to $\ell,u$ by (4). The maxima of $G_d$ on $[0,\infty)$ lie at
+these endpoints, also when they coincide. Indeed the derivative
+is negative above one. Retaining $dL$ in the variational estimate
+avoids imposing any rate on $d\lambda\to c$.
+
+\page{4}{Conditioning and two error scales}
+Write $r=1$ to prove the segment estimate, and $r=1/d$ for the
+endpoint estimate in (1). Suppose along a sequence $d\lambda\to c$
+that a count event under consideration has probability
+$\exp(-o(prn))$. We will show that a pair of counts within the
+event is within $o(1)$ of the claimed set after normalization.
+This suffices: if the exponential bound fails arbitrarily close
+to $c$, take $d\ge j$, $|d\lambda-c|\le 1/j$ and a ratio of
+negative log probability to $prn$ below $1/j$. Here $dp\to c$
+and $dL\to c$.
+
+Let $P$ be normalized adjacency and, for a sample $X$, put
+\[
+ A_v=\ind_{\{N(v)\cap X=\varnothing\}},\quad h=PA,\quad
+ a_v=\E A_v,\quad r_v=\Prb(v\in X),\quad t_v=r_v/p .
+\]
+Expectations refer to the conditioned law $\nu$ specified next.
+
+\subhead{A small record.}
+Let $\rho=\sqrt{40\log d/d}$ and let $Q$ project onto eigenvectors
+of $P$ of absolute eigenvalue greater than $\rho$. The eigenvalues
+are $1-2|J|/d$ on the characters $\chi_J(x)=(-1)^{\sum_{j\in J}x_j}$.
+The binomial tail bound gives $\operatorname{rank}Q\le 2n d^{-20}$.
+Record $QA$ in an orthonormal basis of this subspace to mesh
+$d^{-6}$, rounding down. Each coefficient has absolute value
+at most $\sqrt n$. Including both counts the logarithm of the
+number of records is $O(d+d\operatorname{rank}Q)=o(prn)$.
+
+Condition $\mu$ on the most probable record in the event. This
+fixes the two counts exactly and gives
+\[
+  D=\KL(\nu\Vert\mu)=o(prn),\qquad
+  \|h-Pa\|_2\le(\rho+d^{-6})\sqrt n .                            \tag{5}
+\]
+The latter uses $\|QA-Qa\|_2\le d^{-6}\sqrt n$ and
+$\|(1-Q)P\|_{\rm op}\le\rho$. All norms are unnormalized.
+
+\subhead{Information on either parity.}
+Conditioning on one parity, the reference law on the other is
+product with parameters $p A_v$. The mean conditional divergence
+from this product is at most $D$ by the chain rule. Summing
+single-site divergences costs at most $2D$ over both parities.
+Convexity and $J(b,q)=\KL(\Ber(b)\Vert\Ber(q))
+\ge(b-q)^2/(2\max(b,q))$ give
+\[
+             \sum_v|t_v-a_v|=o(\sqrt r\,n).                      \tag{6}
+\]
+Indeed the divergence at $v$ is at least
+$a_v J(r_v/a_v,p)\ge p(t_v-a_v)^2/(2\max(t_v,a_v))$.
+If $R$ is the left side, Cauchy gives $R^2\le (4D/p)(n+R)$.
+Zero denominators contribute zero.
+
+\page{5}{Conditional means and the field}
+For $v$ on a specified parity $U$, let $m_v=\E[A_v\mid X_U]$.
+Under the reference conditional product on the opposite parity
+$W$, the mean of this indicator is $f_d(h_v)$. We have
+\[
+            \sum_{v\in V}\E|m_v-f_d(h_v)|^2\le dD=o(rn).         \tag{7}
+\]
+Indeed for a law $\pi$ compared to a product $\pi_0$ on $W$, the
+sum of divergences of its restrictions to the neighbour sets
+$N(v)$, $v\in U$, is at most $d\KL(\pi\Vert\pi_0)$.
+Expand each restricted divergence in the same order of inputs,
+then enlarge each history to the full preceding history. Convexity
+can only increase each averaged term, and each input occurs $d$
+times. Project each restriction onto the event of no occupied
+neighbour and use $J(b,q)\ge2(b-q)^2$, by the second derivative
+bound $1/(b(1-b))\ge4$. Apply this to the conditional laws, then
+add the two parities. Here and below $X_U=X\cap U$.
+
+\subhead{A tail estimate needed at the scale $r=1/d$.}
+For every fixed $\eta>0$ we claim
+\[
+ \sum_v\nu(|h_v-(Pa)_v|>\eta,\ v\notin X)=o(rn).                 \tag{8}
+\]
+For $r=1$ this follows from (5). For $r=1/d$ we reproduce the
+conditional resampling argument of [1, Sections 8--9] to verify
+it at bounded $d\lambda$. Keep $X_W$ and couple $X_U$ to a fresh
+reference product on $U$ given $X_W$. Use a fresh common uniform
+at each step in any fixed order, generating each bit at its own
+conditional probability. Write $X'$ for the resulting second set.
+
+The reference parameter $q=pA_v$ is fixed given $X_W$, regardless
+of the histories. For the other next-bit probability $b$, the
+chance of disagreement is $|b-q|\le\sqrt{2pJ(b,q)}+2J(b,q)$
+by the binary estimate on page 4. The chain rule and Cauchy give
+\[
+        \E|X\mathbin{\triangle} X'|\le\sqrt{2pnD}+2D
+                           =o(n/d^{3/2}).                        \tag{9}
+\]
+Let $A'$ denote availability for $X'$ and put $R'_w=A'_w-f_d(h_w)$
+on $W$, zero elsewhere. Its conditional mean is zero. The conditional
+covariance has at most $1+d^2$ entries per row that can be nonzero,
+each of absolute value at most one, by independence of disjoint
+neighbourhoods. Thus
+\[
+            \E\|QPR'\|_2^2\le(1+d^2)\operatorname{rank}Q=o(n/d).
+\]
+
+\page{6}{Empty centres and predictable probabilities}
+For $v\in U$, force $v$ empty under the conditional product.
+This shifts each mean at a neighbour by at most $p$. Any remaining
+input enters at most two of the $d$ terms, since two distinct
+vertices have at most two common neighbours. A centered binary
+variable has log moment generating function at most $t^2/8$ by
+integrating the tilted variance bound. Applying H\"older in each
+independent input with exponent two bounds the log moment of the
+recentered sum by $dt^2/4$. Use $t=\pm\eta$ for a deviation of at
+least $\eta d/2$ and then drop the conditioning. This gives
+\[
+       \Prb(|(PR')_v|>\eta,\ v\notin X')\le2\exp(-\eta^2 d/4).
+\]
+
+Let $Y^\circ=Y-\E Y$. Write $M_U,M_W$ for the coordinate projections
+and $P_0=(1-Q)P$. Since $Q$ is spectral for $P^2$, it preserves
+the parity subspaces. Hence $M_U P_0=M_U P_0 M_W$.
+Substitute $M_W A'=M_W f_d(h)+R'$ and use $\E R'=0$ to get
+\[
+ \begin{split}
+ M_U h^\circ={}&M_U QP A^\circ+M_U P_0 f_d(h)^\circ\\
+   &+M_U P_0 M_W(A-A')^\circ-M_U QP R'+M_U PR'.
+ \end{split}
+\]
+The first term has norm at most $d^{-6}\sqrt n$.
+The next two mean squared norms are at most
+\[
+  \rho^2(dL)^2(\rho+d^{-6})^2 n,\qquad
+  \rho^2 d\,\E|X\mathbin{\triangle} X'|,
+\]
+respectively, both $o(n/d)$. Use (5), the Lipschitz bound $dL$
+and the fact that each changed bit affects at most $d$ indicators.
+The fourth term was bounded on page 5. Count deviations above
+$\eta/5$ in each term. For the last term the displayed tail plus
+(9) allows replacing $X'$ by $X$ in the vacancy condition.
+Sum over both choices of $U$ to obtain (8).
+
+\subhead{Consequence for the mean field.}
+For every fixed $\eta>0$,
+\[
+        |\{v:|a_v-f((Pa)_v)|>\eta\}|=o(rn).                     \tag{10}
+\]
+To see this, replace $a_v=\E m_v$ by $\E f_d(h_v)$ using (7).
+The Lipschitz bound and (8) then suffice apart from the term
+$r_v$. There are only $o(rn)$ sites with $r_v$ larger than any
+fixed positive constant: at such sites the divergence estimate on
+page 4 is at least a positive constant for large $d$. Finally
+$f_d\to f$ uniformly on $[0,1]$.
+Iterating (10) puts $a_v$ in $[\ell-\eta,u+\eta]$ off $o(rn)$
+sites. At each fixed step the fraction of exceptional neighbours
+exceeds a fixed tolerance at only $o(rn)$ sites by regularity.
+Use the nested intervals of page 3 and arbitrarily small fixed
+tolerances in the finitely many steps.
+
+\page{7}{Predicting one parity before it is revealed}
+Fix one parity $U$ and any deterministic order on it. At $x\in U$
+let $\mathcal H_x$ be its own preceding history, and put
+$s_x=\nu(x\in X\mid\mathcal H_x)$. For every fixed $\eta>0$ we
+claim
+\[
+ \sum_{x\in U}\E\left[(1+s_x/p)
+       \ind_{\{|s_x/p-a_x|>\eta\}}\right]=o(rn).                \tag{11}
+\]
+The estimate is uniform in the order. This is a tail bound, not
+a claim that the total mean absolute deviation is $o(rn)$.
+
+\subhead{Revealing the opposite parity first.}
+Put $b_x=\E[A_x\mid\mathcal H_x]$. Apply the chain rule by first
+conditioning on the opposite parity and then revealing $U$ in
+the given order. The reference parameter at $x$ is $pA_x$.
+Given $\mathcal H_x$, average over the opposite parity under
+$\nu$. Joint convexity of binary divergence yields
+\[
+               \sum_{x\in U}\E J(s_x,p b_x)\le D.
+\]
+Writing $t=s_x/p$, $b=b_x\le1$, on $|t-b|>\delta$ we have
+\[
+  J(pt,pb)\ge \frac{p(t-b)^2}{2\max(t,b)}
+       \ge \frac{p(1+t)\delta^2}{2(1+\delta)(2+\delta)}.
+\]
+Use $\max(t,b)\le1+|t-b|$ and $1+t\le2+|t-b|$.
+This proves (11) with $b_x$ in place of $a_x$.
+
+\subhead{Replacing the random centre.}
+By the tower property $b_x=\E[m_x\mid\mathcal H_x]$.
+Fix a small tolerance $\delta>0$ and put
+$C_x=\{|h_x-(Pa)_x|>\delta,\ x\notin X\}$.
+Since $0\le f_d\le1$, for $K$ bounding $dL$,
+\[
+ \begin{split}
+ |b_x-f_d((Pa)_x)|\le{}&
+   \E[|m_x-f_d(h_x)|\mid\mathcal H_x]+K\delta\\
+   &+\nu(C_x\mid\mathcal H_x)+s_x .
+ \end{split}
+\]
+The first term exceeds $\delta$ with summed probability $o(rn)$
+by conditional Jensen and (7). The same holds for the conditional
+probability term by (8). On the good histories from the first
+step, $s_x\le p(1+\delta)$ and $1+s_x/p\le2+\delta$.
+Use (10) and $f_d\to f$ to finish (11) by taking $\delta$
+sufficiently small compared with $\eta$.
+The last $s_x$ is essential. Merely counting all occupied centres
+could cost order $n/d$, too much when $r=1/d$.
+
+\page{8}{A cost for oppositely ordered neighbours}
+For a coordinate flip $\sigma$ couple the even marginals of
+$\nu,\sigma\nu$ by revealing both in the same order. With a fresh
+uniform random variable $U_x$ at each site, each bit is one when
+$U_x$ is less than its own next-bit probability. For odd $y$ write
+$G_y$ for the probability that both even sets hit $N(y)$ while
+their intersection misses it. As in [1, equation (17)],
+\[
+                         L\sum_{y\in O}G_y\le2D.                \tag{12}
+\]
+Indeed given both pasts, intersection and union just sort the two
+conditional probabilities. Conditioning each output on its own
+past can only increase the sum of conditional entropies. Expected
+total size is conserved. Optimal completion of an even marginal
+adds $L$ times the expected number of available odd sites to its
+free energy. This number, summed over the two outputs, increases
+by $\sum_y G_y$. Input free energies after optimal completion
+sum to at least $2(\log Z-D)$, and output free energies sum to
+at most $2\log Z$. Here $Z$ is the partition function.
+
+Fix $\eta>0$ and let $n_y^+$ and $n_y^-$ count, respectively,
+neighbours $x$ of $y$ with $a_x-a_{\sigma x}>\eta$ and with
+$a_{\sigma x}-a_x>\eta$. We claim uniformly in $\sigma$ that
+\[
+                     \sum_{y\in O} n_y^+ n_y^-=o(rd^2n).        \tag{13}
+\]
+
+\subhead{Truncate the thresholds, retaining the true histories.}
+Replace each first-input threshold by its projection onto
+$[p(a_x-\eta/4),p(a_x+\eta/4)]\cap[0,1]$ and likewise for
+the second using $a_{\sigma x}$. Form auxiliary bits with the
+same uniforms, evaluating thresholds along the original histories.
+By (11), the expected total number of changed bits is $o(prn)$.
+Thus the sum of the new gain probabilities differs from the
+original sum by at most $d\,o(prn)=o(rn)$.
+
+For every ordered pair of opposite types at $y$ require the first
+uniform to be in the gap between the two threshold intervals at
+the positive site, the second in the reversed gap at the negative
+site, and every other uniform in $N(y)$ above $p(1+\eta/4)$.
+These requirements involve independent uniforms and deterministic
+intervals. They force the gain and are disjoint for distinct pairs
+at the same $y$. Each has probability at least
+$(p\eta/2)^2(1-p(1+\eta/4))^{d-2}$, a positive constant times
+$p^2$ for fixed $c,\eta$. Together with (12) this proves (13).
+
+\page{9}{Edges joining two near-extreme sites}
+Assume $c>\ee$. For some fixed $\gamma>0$ we will have
+\[
+ H=\{v:|a_v-u|\le\gamma\},\qquad
+ B=\{v:|a_v-\ell|\le\gamma\},\qquad
+                  e(H)+e(B)=o(rdn),                            \tag{14}
+\]
+where $e$ counts internal edges. Any smaller fixed $\gamma$
+then also works.
+
+\subhead{A two-step choice of neighbourhoods.}
+For any fixed $\delta,\xi>0$ there is a fixed $\alpha>0$ such
+that, outside an exceptional set of $o(rn)$ vertices, the
+following holds. Every vertex within $\alpha$ of one endpoint
+in its $a$-value has at least $(1-\xi)d$ neighbours within
+$\delta$ of the other endpoint.
+
+Indeed by (10) and the strict monotonicity of $f$, the mean
+of the neighbouring values at such a site can be made arbitrarily
+close to the other endpoint. All but an arbitrarily small fixed
+fraction of its neighbours have values in
+$[\ell-\varepsilon,u+\varepsilon]$, by the interval conclusion
+on page 6 and regularity, again off $o(rn)$ sites.
+For a mean close to $u$, for example, a fraction $\xi$ outside
+the $\delta$-neighbourhood of $u$ would decrease the mean by at
+least $(\xi-o_\varepsilon(1))\delta-O(\varepsilon)$ if the
+exceptional neighbour fraction is at most $\varepsilon$.
+Take $\varepsilon$ small first and then the required tolerances.
+The lower endpoint is identical with inequalities reversed.
+
+Put $\delta=(u-\ell)/8$ and $\xi=1/10$. Choose a radius
+$\alpha\le\delta$ guaranteeing this assertion. Apply it again
+with target radius $\alpha$ and the same $\xi$, giving the
+input radius $\gamma\le\alpha$. Combine the two exceptional sets
+into $J$.
+
+\subhead{Counting bad edges.}
+Ignore edges touching $J$, at most $o(rdn)$ of them.
+For each remaining edge $xy$, $x$ even, with both ends near
+the same endpoint to radius $\gamma$, at least $1-2\xi$ of the
+flips send both ends within $\alpha$ of the opposite endpoint.
+For each flip exclude also edges with $\sigma y\in J$, at most
+$d|J|$ edges. For a surviving edge the difference at $x$ has
+absolute value greater than $\eta=(u-\ell)/2$.
+At least $(1-2\xi)d$ neighbours of $y$ have a difference of
+the opposite sign and magnitude above $\eta$, by applying the
+first radius assertion to $y$ and $\sigma y$.
+If $T$ counts the original edges avoiding $J$ and $T_\sigma$
+counts the surviving ones, this gives
+\[
+ \E_\sigma T_\sigma\ge (1-2\xi)T-d|J|,\qquad
+ (1-2\xi)d\,T_\sigma\le 2\sum_{y\in O} n_y^+n_y^- .
+\]
+The factor two allows either member of a pair to be the charged
+neighbour of $y$. Average the second inequality over $\sigma$
+and use (13) to get (14).
+
+\page{10}{The number of intermediate sites}
+The stronger error scale in (14) was needed for edges. For
+vertices it suffices to show that, for any fixed $\gamma>0$,
+\[
+     |\{v:\dist(a_v,\{\ell,u\})>\gamma\}|=o(\sqrt r\,n).         \tag{15}
+\]
+Here we keep the exact parameter $dL$ in the scalar functions.
+Write $H_2$ for binary entropy and $h_p(t)=H_2(pt)+pt\log\lambda$,
+for $0\le pt\le1$.
+
+\subhead{Upper estimate from one parity.}
+Complete the marginal on $E$ optimally, then use subadditivity
+of entropy on $E$. This gives
+\[
+   \log Z-D\le\sum_{x\in E}h_p(t_x)+L\sum_{y\in O}a_y .
+\]
+Since $-(1-b)\log(1-b)\le b$, $h_p(t)\le p g(t)+p L t$.
+We have $\sum t_v=O(n)$ by (6). On the other parity (7), Cauchy,
+Taylor expansion and (5) give
+\[
+ \begin{split}
+  \sum_{y\in O} a_y
+   &\le \sum_{y\in O}\E f_d(h_y)+o(\sqrt r\,n)\\
+   &\le \sum_{y\in O}f_d((Pa)_y)+O(n\log d/d)+o(\sqrt r\,n)\\
+   &\le \sum_{x\in E}f_d(t_x)+o(\sqrt r\,n).
+ \end{split}
+\]
+The linear Taylor terms vanish in expectation and $f_d''$ is
+uniformly bounded on the nonnegative axis. The last line uses
+convexity, regularity, (6) and bounded $dL$. As $L/p=1+O(p)$,
+\[
+              p^{-1}\log Z\le\sum_{x\in E}G_d(t_x)+o(\sqrt r\,n).
+                                                                    \tag{16}
+\]
+
+\subhead{Matching the scalar maximum.}
+Take the trial law independent with parameter $p u_d$ on $E$
+and complete it optimally on $O$. The Gibbs variational principle
+gives
+\[
+ \log Z\ge(n/2)\big(h_p(u_d)+L(1-pu_d)^d\big)
+          =(pn/2)\big(G_d(u_d)+O(1/d)\big).
+\]
+Here $h_p(u_d)=p g(u_d)+O(p^2)$ and
+$d\log(1-pu_d)=-dL u_d+O(1/d)$.
+Together with (16) this yields
+\[
+ 0\le\sum_{x\in E}\big(G_d(u_d)-G_d(t_x)\big)=o(\sqrt r\,n).
+\]
+Away from fixed neighbourhoods of the endpoints
+the loss from the scalar maximum is uniformly positive, by page 3,
+compact convergence and monotonicity beyond one.
+Thus all but $o(\sqrt r\,n)$ of the $t_x$ on $E$ lie near the
+endpoints. Use (6) and repeat on $O$ to get (15).
+
+\page{11}{From few internal edges to concentration}
+If $c\le\ee$ the interval on page 6 is a point in the limit.
+By (6) the two normalized counts are within $o(1)$ of
+$(w/2,w/2)$. Thus let $c>\ee$.
+Fix a sufficiently small radius $\gamma$ as in (14). Write
+$M=V\setminus(H\cup B)$. Equation (15) gives
+$|M|=o(\sqrt r\, n)$. By regularity
+\[
+ \left||H|-n/2\right|
+  =\frac{|e(H)-e(V\setminus H)|}{d}
+  \le \frac{e(H)+e(B)}d+|M|=o(\sqrt r\,n).                       \tag{17}
+\]
+The same holds for $B$. On each of $H,B$, the mean absolute
+distance to the respective endpoint tends to zero, by applying
+(15) also with every smaller fixed radius.
+
+Put $q=2|H\cap E|/n$. Since the record fixed the counts, their
+normalized values are exactly $n^{-1}\sum_{v\in E}t_v$ and
+$n^{-1}\sum_{v\in O}t_v$. By (6), (15) and (17),
+\[
+ Z_X=q(u/2,\ell/2)+(1-q)(\ell/2,u/2)+o(1).                       \tag{18}
+\]
+For $r=1$ this proves the desired segment conclusion.
+
+\subhead{When $r=1/d$.}
+Here $e(H)=o(n)$ and $|H|\ge n/2-o(n/\sqrt d)$. These imply
+$\min(q,1-q)\to0$. We recall the argument to exhibit the scales.
+Assume the contrary along a subsequence. Write
+$A=H\cap E$, $W=H\cap O$ and $k_y=|N(y)\cap A|$ for $y\in O$.
+Drop one coordinate to identify $E$ with a $(d-1)$-cube.
+An even vertex outside $A$ matched to $y$ along that coordinate
+has $k_y$ neighbours in $A$ in the smaller cube.
+
+The one-sided boundary inequality [1, (3)] says that a set of
+density $q$ in a sign cube satisfies
+$q(1-q)\le(\pi/4)\E[\ind_{\rm outside}\sqrt{k}]$, where $k$
+is its local neighbour count. Average over the dropped coordinate:
+\[
+ \begin{split}
+ \frac{2n}{\pi}q(1-q)
+ &\le\sum_{y\in O}(1-k_y/d)\sqrt{k_y}\\
+ &\le e(H)+\sqrt d\big(n/2-|H|+e(H)/d\big)=o(n).
+ \end{split}
+\]
+The second line uses $\sqrt{k_y}\le k_y$ on $W$ and
+$\sqrt{k_y}\le\sqrt d$ elsewhere. This is a contradiction.
+Now (18) proves the endpoint assertion and completes both upper
+bounds in (1).
+
+\page{12}{Interior profiles and the two open ranges}
+Let $c>\ee$. Fix a target in the relative interior of
+$\mathcal S_c$ and a ball as in Theorem 1. The endpoint estimate
+gives the upper bound. We give a lower bound by assembling faces.
+
+\subhead{Gluing finitely many faces.}
+Approximate the target by a convex combination of the two
+endpoints with dyadic coefficients, within one third of the ball
+radius. Cut the cube by the first $k$ coordinates into $m=2^k$
+equal faces so that the chosen coefficients are multiples of
+$1/m$. Take independent samples on the faces at activity $\lambda$.
+Here $k$ is fixed and $(d-k)\lambda\to c$.
+
+Orient each face, in terms of global parity, towards one of the
+two profiles in the corresponding proportions. By the endpoint
+estimate and parity symmetry on that face, the probability of
+being within any sufficiently small fixed distance of the selected
+profile tends to $1/2$. Distances are in units $p n/m$ on each
+face. Thus with probability bounded below, the assembled counts
+are within two thirds of the ball radius and the total size is
+at most $2pn$.
+
+The expected number of occupied cross edges is at most
+$knp^2/2$, since a site in any face has marginal at most $p$.
+Therefore we may also require that losing one site per conflict
+does not leave the ball, at a cost $o(1)$ in probability.
+
+Delete only the conflicting sites in faces whose $k$-bit prefix
+has odd weight. Cross edges always connect opposite prefix
+parities. Every deleted site was adjacent to a retained site in
+a face of even prefix parity. For a fixed output there are at
+most $2kpn$ possible restoration sites, so the total preimage
+weight is at most its weight times $(1+\lambda)^{2kpn}$. The
+partition function of the full cube is at most the product of
+the face partition functions. The probability of the ball is
+therefore at least $\exp(-O_k(pLn))=\exp(-O_k(n/d^2))$.
+This proves the remaining part of Theorem 1.
+
+\subhead{Applying this to balance.}
+If $c<c_\theta$, then $\ell/2>\theta$. The complement of balance
+stays a positive distance from the segment. Use (1) and the
+empty configuration, of probability at least $(1+\lambda)^{-n}$.
+If $c>c_\theta$, then $\ell/2<\theta$, so balance stays a positive
+distance from either endpoint. The midpoint has both coordinates
+at least $1/(2\ee)>\theta$ by page 3. A small interior ball gives
+the matching lower bound. These are the two strict cases of (2).
+
+\page{13}{The critical value}
+Assume $d\lambda\to c_\theta$. We show that for every fixed
+sufficiently large $k$, with $m=2^k$,
+\[
+  \limsup \frac{d^2}{n}\big(-\log\mu(\Bal_\theta)\big)
+                         \le 2kc_\theta^2/m.                     \tag{19}
+\]
+This time we start with one sample from the full cube, rather
+than paying for all cuts between independent samples.
+
+\subhead{Selecting a face.}
+Put $\Delta=(u-\ell)/2>0$, so the smaller profile coordinate
+is $\theta$. Fix $m\ge16/\Delta$. With probability tending to one,
+the larger count exceeds the smaller by at least $\Delta pn/2$
+and the smaller is at least $(\theta-\Delta/(8m))pn$, by (1).
+Each of the $m$ faces cut out by the first $k$ bits has at most
+$2pn/m$ occupied sites with high probability. This follows by
+domination by independent bits of probability $p$: the conditional
+occupation given any past is at most $p$, by averaging over the
+remaining sites.
+
+On each face consider the operation of flipping the bit $k+1$
+of every occupied vertex there. This permutes the face, preserving
+its internal independence and exchanging its parity counts.
+For each fixed choice of face the expected number of occupied
+cross edges created is at most $knp^2/m$. Indeed any two distinct
+specified sites are both occupied with probability at most $p^2$,
+by the same conditional bound. Thus with high probability every
+one of the $m$ possible flips creates at most $\Delta pn/(8m)$
+such conflicts. We hold $m$ fixed as $d$ grows.
+
+\subhead{Flipping and restoring.}
+Choose the face with largest signed excess in favour of the
+globally larger class, breaking ties deterministically. Its
+excess is at least $\Delta pn/(2m)$, by averaging, and at most
+$2pn/m$. Apply its flip and delete outside endpoints of conflicts.
+The formerly smaller count is now at least
+$(\theta+\Delta/(4m))pn$. The formerly larger one is at least
+$(\theta+\Delta/2-2/m-\Delta/(4m))pn>\theta pn$.
+
+For each output, once the chosen face is specified the flip can
+be inverted there. The deleted sites belong to the external
+neighbourhood of the retained flipped sites, of size at most
+$2kpn/m$. The ratio of total preimage weight to output weight
+is at most $m(1+\lambda)^{2kpn/m}$. Since the input event has
+probability tending to one and $d^2pL\to c_\theta^2$, this proves
+(19). Let $k\to\infty$ to obtain the middle line of (2).
+
+\page{14}{Uniformity and the critical window}
+For $\lambda\ge(c_\theta+\eps)/d$ the large-$d\lambda$ range is
+covered by [1, (1)]. On any remaining compact range of $d\lambda$
+the upper and lower bounds follow uniformly by (2). Otherwise a
+subsequence with $d\lambda$ converging inside the compact interval
+would contradict one of them, since $pLn\asymp n/d^2$ there.
+This proves (3). Taking $\lambda=c_\theta/d$ in (19) rules out
+any cutoff at or below $c_\theta$.
+
+\subhead{Numerical identification.}
+For $\theta=1/10$ the equation becomes $x e^{-x/5}=\log 5$ with
+$\ee<x<5$. One obtains the rigorous bracket
+\[
+        2.84053224172356047116<c_{1/10}<2.84053224172356047117.
+\]
+For example, evaluate the alternating exponential series at
+$-x/5$ through degrees 31 and 30 for lower and upper bounds.
+With $z=2/3$, the sum $2\sum_{j=0}^{90}z^{2j+1}/(2j+1)$
+underestimates $\log5$ by at most $2z^{183}/(183(1-z^2))$.
+Rational arithmetic gives opposite signs at the two endpoints.
+The decimal evaluation is not needed for either theorem.
+
+\subhead{Possible limits of the probability.}
+There is no unique limiting probability under just
+$d\lambda\to c_\theta$. In fact every value in $[0,1]$ occurs.
+For each sufficiently large integer $j$, take the interval
+$[(c_\theta-1/j)/d,(c_\theta+1/j)/d]$. By (2) the endpoint
+probabilities, for all sufficiently large $d$, are respectively
+above $1-1/j$ and below $1/j$. The probability is continuous
+except where $\theta pn$ passes an integer $m$.
+
+The jump there is at most the sum of the probabilities that
+either count equals $m$. Each count, conditional on the other
+parity, is binomial with some number $N$ of available sites.
+For $Y\sim\operatorname{Bin}(N,p)$ with $Np<m/2$,
+$\Prb(Y=m)\le 2^{-m}\E 2^Y\le e^{-(\log 2-1/2)m}$.
+Otherwise Fourier inversion gives
+\[
+ \Prb(Y=m)\le\frac1{2\pi}\int_{-\pi}^{\pi}
+ e^{-2Np(1-p)t^2/\pi^2}\,dt=O(m^{-1/2}),
+\]
+using $\sin(|t|/2)\ge |t|/\pi$ on this interval.
+As $m\asymp n/d$, the jumps are uniformly $o(1)$.
+Taking $j$ to infinity sufficiently slowly, the intermediate
+value property on each continuous piece gives the desired
+sequences. The separate note [6] treats the particular
+sequence $\lambda=c_\theta/d$ using an occupation-ratio bound.
+
+\page{15}{Local dynamics}
+For $d\lambda\to c>\ee$ let $0<\gamma<u(c)-\ell(c)$.
+Take any discrete-time Markov kernel with stationary law $\mu$
+which changes at most $\gamma pn$ occupancy bits at each step.
+Its worst-case total variation mixing time to accuracy $1/4$
+satisfies
+\[
+                        t_{\rm mix}(1/4)\ge\exp(\Omega(n/d^2)).
+                                                                    \tag{20}
+\]
+No reversibility is needed. We use the convention of infinite
+mixing time if the specified accuracy is never reached.
+
+\subhead{Proof.}
+Write $M(I)=|I\cap E|-|I\cap O|$ and
+$S=\{|M(I)|\le\gamma pn/2\}$.
+Each count profile in $S$ is at distance at least
+$(u-\ell-\gamma)/4$ from the two endpoints. Apply Theorem 1 at half this tolerance to get
+$q=\mu(S)\le\exp(-\Omega(n/d^2))$.
+The sets $A=\{M(I)>\gamma pn/2\}$ and $B=\{M(I)<-\gamma pn/2\}$
+have mass $(1-q)/2$ each by symmetry. There are no direct
+transitions from $A$ to $B$. Start the chain in stationarity
+conditioned on $A$ at time zero. Its chance of exiting $A$ by
+time $t$ is at most $tq/\mu(A)$, by a union bound on visits to
+$S$ in the unconditioned stationary chain. Thus for
+$t\le1/(16q)$ and large $d$ its probability of $A$ exceeds
+$\mu(A)+1/4$. Some deterministic initial state does at least
+as well, proving (20).
+
+\subhead{The heat-bath threshold.}
+For the single-site heat-bath chain, (20) holds uniformly on
+compact intervals of $d\lambda$ inside $(\ee,\infty)$ by
+subsequence compactness. For large $d\lambda$ apply [3], which
+uses [1]. Hence for each $\eps>0$, uniformly when
+$\lambda\ge(\ee+\eps)/d$,
+\[
+ \log t_{\rm mix}(1/4)
+      =\Omega_\eps\big(n\log(1+\lambda)\min(p,d^{-1/2})\big).
+\]
+Conversely, for $\lambda\le(\ee-\eps)/d$, the established
+result [4, Corollary 1.5] gives $O_\eps(n\log n)$ mixing,
+since $d\lambda_{\rm tree}(d)=d(d-1)^{d-1}/(d-2)^d\to\ee$.
+
+Thus the separating constant for these two mixing regimes is
+$\ee$, whereas the constant for the particular balance event
+with $\theta=1/10$ is strictly larger. Nothing here gives a
+matching mixing upper bound above the transition or determines
+the whole window $d\lambda\to\ee$.
+
+\page{16}{Dependencies and references}
+\subhead{Scope of the argument.}
+The finite-$c$ concentration theorem uses the elementary cube
+boundary estimate proved in [1, Section 4]. The resampling estimate
+and the one-parity comparison were adapted from [1] and proved
+again here because the scales differ. Theorem 1 does not assume
+the large-activity theorem in [1]. That result enters (3) when
+$d\lambda$ is large, and also the corresponding large-activity
+mixing statement via [3].
+
+The two estimates in (1) have different tasks. The segment
+estimate suffices to give the sharp order for failure of balance
+below $c_\theta$. The stronger geometric input is needed for the
+endpoint estimate, which gives an upper bound on balance above
+$c_\theta$. The critical estimate (19) uses a single flipped
+face and the endpoint conclusion. No assertion on the leading
+constant in a large-deviation rate is intended.
+
+\subhead{Background.}
+The event in [2] requires both parity counts to exceed a fixed
+positive fraction of $pn$. Exact equality of the two counts
+gives a different problem. The alternating fixed point equations
+are also relevant to work on the infinite lattice [5]. Our
+concentration argument concerns a sequence of finite hypercubes
+and does not invoke infinite-volume coexistence.
+
+\smalltitle{References}
+\noindent [1] \emph{Balanced independent sets in the discrete cube},
+companion research draft, 30 December 2026. See Sections 4,
+8--9 and 11. File \texttt{balanced-cube.pdf}.
+
+\noindent [2] Daniel Hadas and Ron Peled, \emph{On the critical
+fugacity of the hard-core model on regular bipartite graphs},
+\href{https://arxiv.org/abs/2603.27144}{arXiv:2603.27144}.
+See \href{https://arxiv.org/pdf/2603.27144\#page=33}{(77)}
+and \href{https://arxiv.org/pdf/2603.27144\#page=36}{Conjecture 14.5}.
+
+\noindent [3] \emph{Slow mixing of local chains on the discrete cube},
+companion appendix, 30 December 2026. File \texttt{mixing.pdf}.
+
+\noindent [4] Xiaoyu Chen, Weiming Feng, Yitong Yin and Xinyuan
+Zhang, \emph{Optimal mixing for two-state anti-ferromagnetic spin
+systems}, \href{https://arxiv.org/pdf/2203.07771\#page=4}{arXiv:2203.07771,
+Corollary 1.5}.
+
+\noindent [5] Peter Keevash, \emph{The critical activity of the
+lattice hard-core model},
+\href{https://arxiv.org/abs/2612.37337}{arXiv:2612.37337}.
+See the discussion of the scalar equations on
+\href{https://arxiv.org/pdf/2612.37337\#page=27}{pages 27--28}.
+
+\noindent [6] \emph{At the exact balance cutoff}, companion
+research note, 30 December 2026. File \texttt{endpoint.pdf}.
+\end{document}

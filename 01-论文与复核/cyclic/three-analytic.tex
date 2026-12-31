@@ -1,0 +1,586 @@
+% Self-contained source. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{162937}
+\definecolor{teal}{HTML}{04635E}
+\definecolor{muted}{HTML}{4C6372}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={The analytic three-variable threshold},
+  pdfsubject={Uniqueness and nondegeneracy of nonconstant contacts}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textit{Javaheri's cyclic inequality}}
+\fancyhead[R]{\small\color{muted}The three-variable threshold}
+\fancyfoot[L]{\footnotesize\color{muted}Research note \enspace\textperiodcentered\enspace 28 December 2026}
+\fancyfoot[R]{\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead[L,R]{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.0pt}
+\linespread{1.10}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Nstar}{N^{*}}
+\newcommand{\sinp}{\sin(\pi/n)}
+\newcommand{\cosp}{\cos(\pi/n)}
+\newcommand{\pheading}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{\(\square\)}
+\allowdisplaybreaks[1]
+\begin{document}
+
+
+\thispagestyle{opening}
+\noindent\textcolor{teal}{\small\textsc{Classical inequalities}\hfill Research draft}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.65pt}}\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} The analytic three-variable threshold}\par
+\medskip\noindent{\large\color{muted}Uniqueness and nondegeneracy of nonconstant contacts}\par
+\bigskip
+\noindent
+In dimension three, the threshold for Javaheri's cyclic inequality has
+one real analytic family of nonconstant extremizers up to cyclic shifts.
+A system of three smooth equations specifies the boundary uniquely in
+an explicit bounded region. We prove this by continuation and a finite
+integer interval check. The sharp sufficient and necessary coefficients
+in the quadratic test appear in Section 7. At equal exponents the boundary has a square-root
+expansion in the normalized sum parameter. This supplement relies on
+the companion studies~\cite{boundary,sym}. It is an AI-assisted research
+draft without external peer review or a priority claim.
+
+\sect{Statement}
+For \(a\ge b>0\), write \(s=a+b\) and \(c=(1+s)/2\).
+The inequality of interest~\cite{J} is
+\[
+ \left(\sum_i x_i\right)\left(\sum_i x_i^a x_{i+1}^b\right)
+       \le\left(\sum_i x_i^c\right)^2
+ \qquad (x_i\ge0,\ \text{indices modulo }3).
+\]
+Omit the zero input. With
+\[
+ P_i=\frac{x_i^c}{\sum_j x_j^c},\quad
+ u=\frac{1-s}{1+s},\quad d=\frac{2(a-b)}{1+s},\quad
+ R=1+u,\quad T=\frac{1-u+d}{2},\quad V=\frac{1-u-d}{2},
+\]
+the test becomes \(F(u,d;P)\le1\) for all probability vectors, where
+\[
+ A=\sum_i P_i^R,\qquad B=\sum_i P_i^T P_{i+1}^V,\qquad F=AB.
+\]
+Set \(u_*=(p_3-1)/(p_3+1)\), with \(p_3=2.188686930773\ldots\) from
+\cite[Theorem 1]{sym}. For \(-1<u\le u_*,\ u\ne0\), let \(d_3(u)\)
+be the largest admissible \(d\). Extend by \(d_3(0)=d_3(-1)=1\).
+Then \(d_3(u_*)=0\). No admissible \(d\) exists for \(u>u_*\).
+
+\begin{theorem}\label{main}
+The function \(d_3\) is real analytic on \([-1,u_*)\), with
+\(d_3''(u)<0\) throughout. For each \(-1<u\le u_*,\ u\ne0\), at
+\(d=d_3(u)\) there is exactly one nonuniform equality probability
+up to cyclic shifts. It is positive and the Hessian of \(F\) on the
+simplex there is negative definite. Choosing \(P_1>P_2\ge P_3\),
+the contact probability extends real analytically in \(u\) on
+\([-1,u_*)\). At \(u_*\) the inverse function \(u(d)\) extends to an
+even analytic function with \(u''(0)<0\).
+\end{theorem}
+
+
+\newpage
+\sect{Smooth equations}
+Use the normalized product of exponents at the threshold
+\begin{equation}\label{zdef}
+ z_*(u)=\frac{(1-u)^2-d_3(u)^2}{4u^2}=\frac{TV}{u^2}.
+\end{equation}
+At \(u=0\) use the continuous value \(\Gamma_3=0.708296587635\ldots\)
+from~\cite[Sections 7 and 11]{boundary}. The critical parameter \(d\)
+can be recovered by taking the nonnegative square root of
+\((1-u)^2-4u^2z_*(u)\).
+
+\begin{theorem}\label{box}
+For each \(-1\le u\le u_*\), equations~\eqref{eqs} below have exactly
+one solution in
+\[
+ 0<L<12,\qquad 0.70\le z\le0.78,\qquad 0\le t\le1,\qquad
+ d=\sqrt{(1-u)^2-4u^2z}\ge0 .
+\]
+The solution has \(z=z_*(u)\) and \(0.70<z<0.78\).
+At \(u\ne0\) it specifies the ordered nonuniform contact, with the
+limiting interpretation at \(u=-1\).
+\end{theorem}
+
+Set \(y=(0,t,1)\), \(P_i=e^{-Ly_i}/\sum_j e^{-Ly_j}\),
+\(\rho_i=P_i^R/A\), \(x_{ij}=y_i-y_j\), and define
+\[
+ E(v)=\int_0^1e^{rv}\,dr,\qquad
+ H_i=-\sum_j\rho_j x_{ij} E(-uLx_{ij}).
+\]
+Use cyclic neighbours \(a=i+1,\ b=i-1\) locally in each row. Put
+\[
+ D_i=x_{ia}E(VLx_{ia})+x_{ib}E(TLx_{ib}).
+\]
+The system is
+\begin{equation}\label{eqs}
+ f_i=H_i(2+RLH_i)+zD_i=0,\qquad i=1,2,3 .
+\end{equation}
+When \(u\ne0\) and \(L>0\), put \(Q_i=P_i^u/A=1+uLH_i\).
+The identity follows by summing \(\rho_j e^{-uLx_{ij}}\).
+Then direct expansion gives
+\begin{equation}\label{row}
+ u^2L f_i=R Q_i^2-2Q_i+T e^{VLx_{ia}}+V e^{TLx_{ib}} .
+\end{equation}
+Dividing by \(Q_i\) yields
+\[
+ g_i:=u^2L f_i/Q_i= RQ_i-2+A\,\partial_i B
+       =\partial_i F-2-RQ_i(F-1),
+\]
+where the derivatives are ambient. Thus
+\(\sum_i P_i g_i=(1-u)(F-1)\). Consequently~\eqref{eqs}
+is equivalent to \(F=1,\ \nabla_{\!\Delta}F=0\), with derivatives
+in any two simplex coordinates. The transformation of equations has
+invertible differential at a root, by taking the weighted mean and
+two independent differences of the \(g_i\).
+
+
+\newpage
+\pheading{The removable point.}
+At \(u=0\) we have \(T=1,\ V=0,\ H_i=\sum_j P_j y_j-y_i\).
+Equation~\eqref{eqs} is precisely the system in
+\cite[Sections 8--9]{boundary} for the stationary value \(z\) of
+varentropy divided by directed relative entropy. There is a unique
+root in the stated strip at \(u=0\). Indeed the certificate there
+isolates it for \(L\le3.4,\ z\in[0.70,8]\), and the bound below
+gives \(L\le1/0.70\) in our strip.
+
+\sect{Bounds on the chart}
+We record elementary estimates valid at all roots in the strip and
+also when testing its edges \(z=0.70,0.78\) without a bound on \(L\).
+First, at \(L=0\) the equations reduce to
+\[
+ (3z-2)(y_i-\bar y)=0,\qquad\bar y=(y_1+y_2+y_3)/3 .
+\]
+The strip excludes \(2/3\), and \(y_1\ne y_3\), so no such root exists.
+At \(L>0\), the last row has \(D_3\ge1\), since \(x_{31}=1\),
+\(x_{32}\ge0\) and \(E(v)\ge1\) for \(v\ge0\). If \(R>0\),
+completion of the square in \(H_3\) therefore gives
+\begin{equation}\label{fast}
+ RLz\le1 .
+\end{equation}
+Thus \(L\le80/7<12\) for \(u\ge-7/8\).
+
+For \(-1\le u\le-7/8\) the strip gives
+\[
+ 0.93<d<1.2,\qquad T<1.6,\qquad V=zu^2/T>1/3 .
+\]
+Indeed \(1-2u-2.12u^2\le d^2\le1-2u-1.8u^2\), giving
+\(0.88\le d^2<1.44\) on this interval.
+Suppose \(L\ge12\). Put \(Z=\sum_j e^{-Ly_j}\). Then
+\[
+ Q_i=e^{-uLy_i}\frac{Z}{\sum_j e^{-RLy_j}}\le e^{-uLy_i},
+ \qquad V e^{TL(y_i-y_{i-1})}\le2Q_i
+\]
+by \(R\le1\) and~\eqref{row}. If \(tL\le2\), use \(i=3\) to get
+\((T+u)L\le\log(2/V)+2T<2+3.2\), impossible since \(T+u\ge d/2\).
+
+If \(tL>2\), then \(Z<1+e^{-2}+e^{-12}<1.14\).
+For \(i=2,3\), AM--GM on the first and \(i\)-th terms in the
+denominator gives \(2Q_i\le Z e^{(1-u)Ly_i/2}\).
+With \(h=\log(Z/V)<\log(3.42)<1.25\) we obtain
+\[
+ \tfrac d2 tL\le h,\qquad \tfrac d2 L\le h+TtL,\qquad
+ L\le\left(\frac{4}{d}+\frac{2(1-u)}{d^2}\right)h<12 .
+\]
+This final contradiction proves the bound in all cases.
+The decimal comparisons here follow, for example, by truncating the
+positive exponential series after degree seven.
+
+
+\newpage
+\sect{The finite check}
+To avoid a singular square root near \(d=0\), use two overlapping
+parameter charts. The unknowns are \(X=(L,z,t)\) in the closed box
+\([0,12]\times[0.70,0.78]\times[0,1]\). The free parameter is \(p\).
+\[
+\begin{array}{c|c|c}
+\text{mode}&p\text{ interval}&\text{other coordinate}\\ \hline
+0 & u\in[-1,0]&d=\sqrt{1-2u+(1-4z)u^2}\\
+1 & u\in[0,0.28]&d=\sqrt{1-2u+(1-4z)u^2}\\
+2 & d\in[0,0.56]&u=(1-d^2)/(1+\sqrt{1+(4z-1)(1-d^2)})
+\end{array}
+\]
+All radicals are positive. In modes 0 and 1 use \(V=zu^2/T\).
+
+\begin{lemma}\label{certificate}
+In each chart, every root of~\eqref{eqs} in the closed box satisfies
+\(0.70<z<0.78,\ L<12\), and the Jacobian \(f_X\) is nonsingular.
+\end{lemma}
+\begin{proof}
+The verification is in \texttt{verify\_unique.py}, which imports
+\texttt{verify\_information.py}. Both use only integer arithmetic for
+all enclosures and decisions. We give the derivative and checking details.
+
+\pheading{Differentials.}
+For each row \(i\), write \(x=x_{ia},\ h=x_{ib},\ m_j=-x_{ij}E(-uLx_{ij})\),
+\(\mu=\sum_j\rho_j y_j\). Set
+\[
+ M_i=\sum_j\rho_j m_j(y_j-\mu),\qquad
+ N_i=\sum_j\rho_j x_{ij}^2 E'(-uLx_{ij}).
+\]
+With dots denoting differentiation in any direction, we have
+\begin{align*}
+ \dot H_i={}&(-R M_i+u N_i)\dot L+L(N_i-M_i)\dot u\\
+   &-\sum_j\rho_j e^{-uLx_{ij}}\dot x_{ij}
+        -RL\rho_2(m_2-H_i)\dot t ,\\
+ \dot D_i={}&e^{VLx}\dot x+e^{TLh}\dot h\\
+   &+x^2 E'(VLx)(V\dot L+L\dot V)
+     +h^2 E'(TLh)(T\dot L+L\dot T),\\
+ \dot f_i={}&2(1+RLH_i)\dot H_i+(R\dot L+L\dot u)H_i^2
+                 + D_i\dot z+z\dot D_i .
+\end{align*}
+For \(p=u\), use \(d\dot d=(u-1-4zu)\dot u-2u^2\dot z\).
+For \(p=d\), use
+\[
+ \dot u=-\frac{d\dot d+2u^2\dot z}{\sqrt{1+(4z-1)(1-d^2)}} .
+\]
+The formulas for \(T,V\) can then be differentiated directly.
+
+
+\newpage
+\pheading{Enclosures.}
+The grid has step \(10^{-42}\), with both endpoints rounded outwards
+after every operation. Square roots use integer square root.
+As in~\cite[Section 9]{boundary}, evaluate \(e^{v/8}\) on \(|v|\le4\)
+to degree 32 and enlarge both sides by one grid unit, then square
+three times. For larger arguments halve repeatedly with outward rounding,
+then square back. Monotonicity of \(E,E'\) permits endpoint evaluation
+using \(E(v)=(e^v-1)/v\) and
+\(E'(v)=((v-1)e^v+1)/v^2\). For \(|v|<10^{-10}\), bound \(E\)
+between the extrema of \(1,e^v\), and \(E'\) between half these extrema.
+
+\pheading{Subdivision.}
+Use~\eqref{fast} to exclude boxes, with \(R\ge1\) in mode 2.
+If the interval lower bound on \(d^2\) in modes 0 and 1 is at most
+\(0.1\), bisect \(z\) or \(p\) first. Otherwise discard a box when a
+residual interval excludes zero. Write \(c\) for the vector of grid
+midpoints rounded down, \(r\) for the coordinate radii about \(c\),
+and \([J]\) for the interval Jacobian in all four variables. Exclude
+the box if any row satisfies
+\[
+ \operatorname{dist}(0,[f_i(c)])>\sum_j \sup |[J_{ij}]|\,r_j .
+\]
+If the grid midpoint of the first three columns \([J_X]\) is
+invertible, use its exact rational inverse \(K\).
+Every possible root satisfies
+\[
+ X\in c_X-K[f(c)]
+     +\big([I_3\ \ 0]-K[J]\big)\prod_{j=1}^4[-r_j,r_j].
+\]
+This follows by integrating the derivative on the line from \(c\) to
+the root. Intersect with the resulting enclosure and discard empty
+intersections. Set a box aside as regular only if its contracted bounds
+give \(L<12,\ 0.70<z<0.78\) and
+\(\max_i\sum_j\sup |(I_3-K[J_X])_{ij}|<1\).
+The latter inequality gives nonsingularity throughout the box.
+
+Weight the radii by \((2,4,3,w)\), with \(w=5,2,1\) respectively.
+Retry a contraction when the sum of the first three weighted radii drops
+to at most \(18/25\) of its positive previous value. Otherwise bisect a
+largest permitted weighted radius, retaining both closed halves.
+The check fails at depth 80. It finishes with the following counts.
+\[
+ \begin{array}{c|r|r|r|r}
+ \text{mode}&\text{boxes tested}&\text{regular}&\text{retries}&
+      \text{maximum depth}\\ \hline
+ 0&64\,034&2\,102&6\,137&33\\
+ 1&20\,741&579&2\,288&36\\
+ 2&18\,423&503&2\,124&36
+ \end{array}
+\]
+Only exclusions and regularity are certified at this stage.
+Existence and uniqueness follow separately below.
+\end{proof}
+
+
+\newpage
+\sect{Continuation}
+The results of~\cite[Sections 2--5, 11 and 14]{boundary} provide a
+continuous threshold \(d_3(u)\) and a continuous \(z_*(u)\) on
+\([-1,u_*]\), with \(z_*(-1)=3/4\). They give positive nonuniform
+contacts at every interior threshold with \(u\ne0\), ordered after
+rotation as \(P_1>P_2>P_3\). At the endpoints use the limiting
+three-variable quartic from~\cite[Section 14]{boundary} and the
+symmetric classification from~\cite[Theorem 1]{sym}. At \(u=0\)
+use the information-theoretic contact.
+
+\pheading{Keeping the threshold in the strip.}
+If \(z_*(u)\) reached \(0.70\) or \(0.78\), an ordered nonuniform
+contact at that parameter would satisfy~\eqref{eqs}, with \(L<12\)
+by Section 3. At \(u\le0.28\) it is covered by mode 0 or 1. At
+\(u\ge0.28\) one has
+\[
+ d^2=(1-u)^2-4zu^2\le(0.72)^2-4(0.70)(0.28)^2<0.56^2 ,
+\]
+so mode 2 applies. Both alternatives contradict Lemma~\ref{certificate}.
+Since the threshold starts inside the strip, it stays there.
+All its nonuniform contacts now satisfy the same bounds.
+
+\pheading{Counting roots.}
+For either parameter chart on a connected interval, if every root is
+interior to the fixed closed box for \(X\), the number of roots is
+constant. Indeed the roots at each parameter are isolated by
+Lemma~\ref{certificate} and hence finite by compactness. The implicit
+function theorem preserves these roots locally and compactness excludes
+any additional ones approaching from outside their neighborhoods.
+
+For \(-1\le u\le0.28\), the only possible boundary faces left are
+\(t=0,1\). At \(u=0\) these are excluded by the unique strict ordering
+of the information-theoretic root. Otherwise \(T>V>0\). A nonuniform
+stationary point with two equal entries would have, after rotation,
+the form \((q,q,rq)\), \(r\ne1\). But
+\[
+ (\partial_1-\partial_2)B=q^{T+V-1}
+   \left[V(r^T-1)-T(r^V-1)\right]>0
+\]
+by strict convexity of \(v\mapsto r^v\), while
+\((\partial_1-\partial_2)A=0\). Thus the number of roots is constant.
+The unique root at \(u=0\) supplies the count one.
+
+For \(0<d\le0.56\), mode 2 has \(u>0,\ T>V>0\), so the same
+boundary exclusion applies. At \(d=0.56\) all points of the strip
+have \(0<u<0.28\). Every root there is therefore a true threshold
+contact by the preceding count. Since \(d_3\) decreases strictly from
+one to zero for \(0\le u\le u_*\), exactly one such contact occurs.
+The strict decrease follows from concavity and \(d_3'(0)=-1\).
+
+
+\newpage
+It follows that mode 2 has one root for each \(0<d\le0.56\).
+Each is the true threshold contact at the corresponding inverse
+parameter, since that contact exists and lies in the strip. At \(d=0\)
+and \(u\le u_*\), the strict inequality below the symmetric threshold
+and its unique nonuniform contact at the threshold give exactly the
+claimed result. This proves Theorem~\ref{box}.
+
+\sect{Analyticity and curvature}
+For fixed \(u\ne0\) in modes 0 and 1 the coordinate change from
+\((L,z,t)\) to \((P_1,P_2,d)\) is locally invertible, since
+\(L>0,\ d_z=-2u^2/d\ne0\). In mode 2 the analogous change to
+\((P_1,P_2,u)\) is locally invertible, including \(d=0\), since
+\(u_z=-2u^2/\sqrt{1+(4z-1)(1-d^2)}\ne0\). Thus the Jacobian of
+\[
+ F-1=0,\qquad \nabla_{\!\Delta} F=0
+\]
+is nonsingular in the indicated variables by Section 2 and
+Lemma~\ref{certificate}. Its first row has both simplex entries zero.
+Consequently the simplex Hessian \(H\) of \(F\) is nonsingular.
+The contact is a maximum, hence \(H\) is negative definite.
+
+For \(u<u_*,\ u\ne0\), the derivative \(F_d\) at a nonuniform
+contact is positive by strictness at \(d=0\) and convexity. Thus the
+implicit function theorem with variables \((P_1,P_2,d)\) gives
+analyticity in \(u\). At \(u=0\) use mode 1 extended across zero, or
+\cite[Section 11]{boundary}. Along the branch let \(v=(1,d_3'(u))\).
+Differentiating the stationary equations and the identity \(F=1\)
+twice gives
+\[
+ F_d d_3''(u)=-v^\top F_{(u,d)(u,d)}v + (P')^\top H P' <0 ,
+\]
+where \(P'\) consists of the first two coordinates. The parameter
+Hessian is positive definite on each fixed positive nonuniform input,
+since the exponential terms of \(F\) have linear parts spanning the
+parameter plane. At zero use \(d_3''(0)=-4\Gamma_3<0\).
+
+At \(u_*,d=0\) one has \(F_u>0\) by strictness at \(u=0,d=0\)
+and convexity. The inverse branch \(u(d)\) is analytic. Reversal of
+the cycle fixes the contact with two equal smaller entries and takes
+\(d\) to \(-d\). Local uniqueness implies \(u(-d)=u(d)\).
+Hence \(u'(0)=0\), and as above
+\[
+ F_u u''(0)=-F_{dd}+(P')^\top H P'<0
+\]
+with derivatives in \(d\). Thus
+\(d_3(u)=\sqrt{2/(-u''(0))}\sqrt{u_*-u}+O((u_*-u)^{3/2})\).
+This completes Theorem~\ref{main}.\hfill\(\square\)
+
+
+\newpage
+\sect{Best constants in the quadratic test}
+The normalized product~\eqref{zdef} turns out to be strictly monotone.
+This gives two sharp replacements for the spectral bound
+\((s-1)^2\le6ab\) in dimension three.
+
+\begin{theorem}\label{rates}
+On \([-1,u_*]\) the function \(z_*(u)\) is analytic with strictly
+negative derivative, using analytic extension at the endpoints.
+Its three reference values are
+\[
+ z_*(-1)=\tfrac34,\qquad z_*(0)=\Gamma_3,\qquad
+ z_*(u_*)=\frac{1}{(p_3-1)^2}.
+\]
+On \([-1,u_*)\), the ordered contact has strictly decreasing
+\(L=\log(P_1/P_3)\) and strictly increasing
+\(t=\log(P_1/P_2)/L\) as \(u\) increases.
+\end{theorem}
+
+\begin{cor}\label{sharp}
+For \(a,b>0\), the sharp universal sufficient and necessary quadratic
+tests are
+\[
+ (s-1)^2\le\frac{16}{3}ab
+ \quad\Longrightarrow\quad \text{validity}
+ \quad\Longrightarrow\quad (s-1)^2\le4(p_3-1)^2ab .
+\]
+The table gives the best coefficients of \(ab\) separately on either
+side of \(s=1\).
+\[
+ \begin{array}{c|cc}
+    &\text{sufficient}&\text{necessary}\\ \hline
+ 0<s<1&4/\Gamma_3&4(p_3-1)^2\\
+ s>1&16/3&4/\Gamma_3
+ \end{array}
+\]
+\end{cor}
+\begin{proof}
+Reverse the order of the cycle if needed. At \(s\ne1\) the input
+product is \(z=4ab/(s-1)^2\).
+For \(u\le u_*\), validity is equivalent to \(z\ge z_*(u)\).
+For \(u>u_*\) all exponent pairs fail and
+\(z\le(1-u)^2/(4u^2)<z_*(u_*)\).
+Theorem~\ref{rates} gives both implications. At \(s=1\), validity
+follows from weighted AM--GM.
+
+At each interior threshold, holding \(s\ne1\) fixed and increasing
+\(d\) slightly decreases \(z\) and gives a strict violation. This
+observation and approach along the valid threshold itself show that
+each endpoint value in the table is sharp, including the limiting
+ones as \(s\to1^\pm\) and \(s\to\infty\).
+\end{proof}
+
+\pheading{Proof of Theorem~\ref{rates}.}
+The three reference values follow from~\eqref{zdef} and
+Section 2. Analyticity at \(u_*\) follows by writing \(u(d)\)
+as an analytic function of \(d^2\) and inverting, since \(u''(0)<0\).
+For the derivative signs, the next two pages give a second integer
+certificate. It uses the uniqueness already established.
+
+
+\newpage
+\sect{Derivative certificate}
+We verify the following signs. In the first row take the union of
+modes 0 and 1 of Section 4. In the second row take mode 2.
+\[
+\begin{array}{c|ccc}
+ p & dL/dp&dz/dp&dt/dp\\ \hline
+ u\in[-1,0.28]&-&-&+\\
+ d\in(0,0.56]&+&+&-
+\end{array}
+\]
+On the initial \(d\)-segment \([0,2\cdot10^{-7}]\) the middle sign
+is proved by \(d^2z/dd^2>0\) and the evenness of \(z\) near zero.
+Since \(d_3'(u)<0\) for \(0<u<u_*\), the two rows give the desired
+signs for all \(u<u_*\). At \(u_*\) use
+\(z_*'(u_*)=(d^2 z/dd^2)(0)/u''(0)<0\).
+
+\pheading{Existence inside a narrow box.}
+On each segment \(p=p_0+q,\ |q|\le r\), use a degree-six vector
+polynomial \(X(q)\) approximating \((L,z,t)\).
+Take \(\epsilon=10^{-15}\) and the maximum norm.
+Let \(K\) be a nonsingular rational approximation to the inverse of
+\(f_X(X(0),p_0)\). Enclose the three quantities
+\begin{align*}
+ \kappa &\ge\sup\|I-K f_X(X(q)+\eta,p_0+q)\|_\infty ,\\
+ B_0 &\ge\sup\|K f(X(q),p_0+q)\|_\infty ,\\
+ B_1 &\ge\sup\left\| K\frac{d}{dq}f(X(q)+\eta,p_0+q)\right\|_\infty ,
+\end{align*}
+where \(\|\eta\|_\infty\le\epsilon\) and in the derivative \(\eta\)
+is held fixed. Require \(\kappa<1\) and
+\(B_0<(1-\kappa)\epsilon\). For each \(q\), the map
+\[
+ \eta\ \longmapsto\ \eta-K f(X(q)+\eta,p_0+q)
+\]
+then contracts the closed box of radius \(\epsilon\) strictly into
+itself. Its unique fixed point gives an analytic root
+\(Y(q)=X(q)+\eta(q)\) by the implicit function theorem.
+The boxes are checked to have \(0<L<12,\ 0.70<z<0.78\)
+throughout and \(0<t<1\) at their centres, including the error
+allowance. The root cannot cross \(t=0,1\) at an interior parameter
+by the tie exclusion in Section 5, including the separate check at
+\(u=0\). Thus it coincides with the unique contact branch. At \(d=0\)
+use continuity from the right.
+
+\pheading{Derivative error.}
+Differentiate \(f(Y(q),p_0+q)=0\). Subtract the derivative with
+\(\eta\) held fixed at its current value. Then
+\[
+ \|Y'-X'\|_\infty\le B_1/(1-\kappa).
+\]
+The code adds this symmetric error to each polynomial derivative.
+
+
+\newpage
+For the initial \(d\)-segment let
+\(h=D^2 f(Y,p)[(Y',1),(Y',1)]\). Then \(f_XY''=-h\).
+Writing \(b=\sup\|Kh\|_\infty\), we have
+\[
+ \|Y''+Kh\|_\infty\le \kappa b/(1-\kappa).
+\]
+The program verifies that the lower bound for \(-(Kh)_2\) exceeds
+the right side. This proves the initial second derivative assertion.
+
+\pheading{Computing the bounds.}
+The implementation is \texttt{verify\_profile.py}, using the same
+grid as before. It takes \(\kappa\) from the interval Jacobian over
+the whole enclosing box of the segment. For \(B_0,B_1\), write
+\(G(q)=f(X(q)+\eta,p_0+q)\). Enclose the normalized derivatives
+\(G^{(j)}(0)/j!\) for \(0\le j\le6\), taking \(\eta=0\) for \(B_0\)
+and the error interval for \(B_1\). Enclose \(G^{(7)}(q)/7!\)
+over the whole segment and error box. Appending this last interval as
+the seventh coefficient gives Taylor enclosures of \(G\) and, after
+formal differentiation, \(G'\). The two remainder bounds follow
+separately from Taylor's theorem at orders six and five.
+Evaluate by interval Horner arithmetic. For \(h\), use twice the
+second coefficient on a straight line in direction \((Y',1)\).
+
+Normalized derivatives are propagated by polynomial arithmetic.
+Use the product identities for division and square root. For
+exponentials and the functions \(E_j(v)=\int_0^1 x^j e^{vx}\,dx\),
+use the chain rule and \(E_j'=E_{j+1}\). Each \(E_j\) increases, so
+endpoint evaluation suffices. At \(|v|>1/4\) use
+\(vE_j(v)=e^v-jE_{j-1}(v)\) for \(j\ge1\), starting with \(E_0=E\).
+At smaller arguments use
+\(\sum_{k=0}^{34}v^k/[k!(j+k+1)]\) with error at most
+\(2/(4^{35}35!)<10^{-42}\).
+
+\pheading{Covering the two intervals.}
+Ordinary Newton steps at the centre, followed by successive cancellation
+of the Taylor coefficients to order six, supply trial polynomials.
+Only the rigorous checks above are used to accept a trial.
+Starting at the left endpoint of each row, the program tests contiguous
+segments, halving a failed radius and increasing the trial radius
+after runs of successful tests. It stops only at the right endpoint.
+The first row uses 874 accepted segments with 12 retries, and the
+second 194 with 3 retries. This completes the proof of
+Theorem~\ref{rates}.\hfill\(\square\)
+
+
+\begin{thebibliography}{3}\small
+\bibitem{J}
+M. Javaheri, \emph{A new arrangement inequality (revised and extended
+version)}, \href{https://arxiv.org/abs/2610.33653v1}{arXiv:2610.33653v1}.
+\bibitem{boundary}
+\emph{The two exceptional dimensions in Javaheri's cyclic inequality}.
+Companion research draft, 28 December 2026.
+\bibitem{sym}
+\emph{Two sharp cyclic thresholds}. Companion research draft,
+28 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,198 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Conditioning on an intersecting event},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Conditioning on an intersecting event}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\Ps}{\mathcal P}
+\newcommand{\prf}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.025}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Conditioning on an intersecting event}
+\par\medskip\noindent
+We extract a stochastic comparison from the finite argument in \emph{Common mixtures from at most six prescribed prefixes} [S]. The event can involve up to six coordinates in a much larger system. One mixture of single-coordinate conditionings works for all increasing tests on the entire system. For independent coordinates, composition extends the result to a class with arbitrarily many inputs.
+
+\head{1}{Statement}
+Let $\mu$ have full support on $2^V$ for a nonempty finite set $V$. Write $X\sim\mu$, $x_i=\ind_{\{i\in X\}}$, and $V_i=V\setminus\{i\}$. For $S\subseteq V_i$ put
+\[
+ p_i(S)=\PP(i\in X\mid X\cap V_i=S)
+       =\frac{\mu(S\cup\{i\})}{\mu(S)+\mu(S\cup\{i\})}.
+\]
+Assume, for each $i\in V$,
+\begin{align}
+ p_i(S)&\le p_i(T) \qquad (S\subseteq T\subseteq V_i), \tag{1}\\
+ p_i(S)+p_i(V_i\setminus S)&\le1 \qquad(S\subseteq V_i). \tag{2}
+\end{align}
+For $J\subseteq V$, let $f$ be an increasing Boolean function on $2^J$ whose accepted sets form a nonempty intersecting family. Any two accepted sets, including two copies of one set, must intersect. Write $F=\{f(X\cap J)=1\}$ and $X_i^+=\{i\in X\}$.
+
+\subhead{Theorem.}
+If $1\le |J|\le6$, there are numbers $\alpha_i\ge0$ on $J$ of sum one such that
+\begin{equation}
+       \E[g(X)\mid F]\ \ge\
+            \sum_{i\in J}\alpha_i\E[g(X)\mid X_i^+]               \tag{3}
+\end{equation}
+simultaneously for all increasing real functions $g$ on $2^V$.
+
+\subhead{Examples.}
+Independent coordinates with $0<\PP(X_i^+)\le1/2$ satisfy (1)--(2). So does a ferromagnetic Ising distribution
+\[
+ \mu(X)\propto\exp\left(\sum_{i\in V}h_i\sigma_i+
+            \sum_{\{i,j\}\subseteq V}J_{ij}\sigma_i\sigma_j\right),
+ \qquad \sigma_i=2x_i-1,\quad h_i\le0,\quad J_{ij}\ge0 .
+\]
+Indeed the conditional log odds are $2h_i+2\sum_{j\ne i}J_{ij}\sigma_j$. These increase in the other signs and their sum for complementary patterns is $4h_i\le0$.
+
+\page{2}{The two conditional orders}
+Order subsets by inclusion. Stochastic domination here means comparison of expectations for all increasing real functions. We write $\mu^\dagger$ for the law of $V\setminus X$ and $X_A=X\cap A$. If $S\subseteq T\subseteq A\subseteq V$, then
+\begin{align}
+ \mu(\,\cdot\mid X_A=S)&\preceq\mu(\,\cdot\mid X_A=T),\tag{4}\\
+ \mu(\,\cdot\mid X_A=S)&\preceq\mu^\dagger(\,\cdot\mid X_A=T).
+                                                               \tag{5}
+\end{align}
+In (5) the higher law is equivalently that of $V\setminus X$ given $X_A=A\setminus T$ under the original measure.
+
+\subhead{Proof.}
+Pin $A$ to the two indicated patterns. In both systems, visit the other sites repeatedly in the same fixed order. At a visit to $i$ use a common uniform random number in $(0,1)$, refreshed at each visit. Include $i$ if this number is below the current conditional probability. The lower probability is $p_i(B)$, where $B$ is its present configuration off $i$. For the higher system the probability at configuration $C$ off $i$ is either $p_i(C)$ or $1-p_i(V_i\setminus C)$. Both are at least $p_i(B)$ when $B\subseteq C$, by (1)--(2). Start with all unpinned sites empty. The order persists.
+
+Each conditional resampling preserves its prescribed law. Full support gives positive probability of every final configuration on unpinned sites in one sweep, from every initial state. The finite transition matrix therefore converges to its stationary law. For example, subtracting a common positive mass at one configuration from each row gives a strict contraction of total variation. Passing the comparison through this limit proves (4)--(5). With no unpinned sites the result is immediate.\prf
+
+\subhead{Association after pinning.}
+Under any of the conditionings in (4), two increasing real functions $a,b$ have nonnegative covariance. Induct on the number of unpinned sites. In the decomposition
+\[
+ \cov(a,b)=\E[\cov(a,b\mid x_i)]
+        +\cov\big(\E[a\mid x_i],\E[b\mid x_i]\big)
+\]
+the first term is nonnegative by induction. The two conditional means in the second term increase in the single bit $x_i$ by (4). Its covariance is therefore nonnegative. The case of no remaining site starts the induction.
+
+\subhead{Marginalization.}
+Every marginal has full support and inherits (4)--(5) by using functions of the retained coordinates. In particular (1) follows by pinning all but one retained site and (2) follows from (5) with the same pattern in both laws. This allows repeated projections to smaller lists.
+\page{3}{The signed test on six coordinates}
+We detail the dependence on [S, Sections 3--15], including its finite certificates. Fix an increasing real function $w$ on $2^V$ and put
+\[
+         Z[a]=\E[w(X)a(X)],\qquad Z[x_i]\ge0 \quad(i\in J).
+\]
+We claim
+\begin{equation}
+                         Z[\ind_F]\ge0 .                           \tag{6}
+\end{equation}
+For $A\subseteq J$ let $m(S)=\mu(X_A=S)$, $w_A(S)=\E[w\mid X_A=S]$ and $z_S=m(S)w_A(S)$ for $S\subseteq A$. Then $w_A$ is increasing by (4). We list the inputs of the signed argument.
+
+\subhead{Projections.}
+For increasing $a$, put $a_A(S)=\E[a\mid X_A=S]$. This is increasing, and conditional association gives
+\[
+ Z[a]-Z[a_A(X_A)]=\E[\cov(w,a\mid X_A)]\ge0 .                      \tag{7}
+\]
+If $a$ indicates an intersecting upset, $a_A(S)+a_A(A\setminus S)\le1$. Indeed (5) bounds the first probability by acceptance on the complement of a sample with the second pattern. The two complementary samples cannot both be accepted. Likewise the conditional inclusion probabilities of any omitted site given disjoint patterns $S,T$ on $A$ have sum at most one, using $S\subseteq A\setminus T$ in (5). For an increasing event contained in $X_i^+$ with $i\in J$, (7) with $A=\{i\}$ gives nonnegative signed mass.
+
+\subhead{Two products.}
+For $S,T\subseteq A$ we have
+\[
+ m(S\cap T)m(S\cup T)\ge m(S)m(T),\qquad
+ m(S\setminus T)m(T\setminus S)\ge m(S)m(T).
+\]
+For the first, insert the elements of $S\setminus T$ one at a time into $S\cap T$ and into $T$, multiplying the ordered conditional odds from (1). For the second, put $D=S\cap T$ and pin $A\setminus D$ to $S\setminus T$. By (5), the conditional probability that all of $D$ occurs is at most the probability that none occurs with the exterior pinned to $T\setminus S$. Reverse the roles and multiply to cancel the conditioning denominators.
+
+Writing $U_S=(z_S)_+$ and $N_S=(-z_S)_+$, monotonicity of $w_A$ now yields
+\[
+ N_{S\cap T}U_{S\cup T}\ge N_SU_T,\qquad
+ N_{S\setminus T}N_{T\setminus S}\ge N_SN_T,\qquad
+ U_SN_T=0\quad(S\subseteq T)
+\]
+where the containment condition applies only to the last identity.
+
+\page{4}{From the signed inequality to one mixture}
+\subhead{Using the finite reduction.}
+Here is how the hypotheses above enter [S].
+\begin{itemize}
+\item The projections, common-coordinate test and disjoint-pattern inequalities give the reductions in Sections 3--5 and 8--9. Nonnegative combinations preserve nonnegative signed mass, so the reductions apply directly to the signed test.
+\item The two product inequalities and the increasing ratio $w_A$ give the four-variable argument in Sections 6--7 and all polynomial factors of Sections 10--13. The signed masses on a sublist are precisely the marginals of the same signed measure. In particular $Z[x_i]\ge0$ continues to hold on every retained coordinate.
+\item The quantitative projection in Sections 14--15 uses the actual difference in (7). On dropping $i$, a flexible entry $S$ of a Boolean table is one with values $0,1$ at $S,Si$, where $Si=S\cup\{i\}$. With $p=m(Si)/(m(S)+m(Si))$ its contribution to that difference is
+\[
+ (1-p)z_{Si}-p z_S
+   =\frac{m(S)m(Si)}{m(S)+m(Si)}\big(w_A(Si)-w_A(S)\big).
+\]
+Here $A$ is the list before dropping $i$. If $z_S\le0\le z_{Si}$ and the all-half table receives mass $\theta$, then $\min(p,1-p)\ge\theta/2$. Thus the same lower bound $\theta(N_S+U_{Si})/2$ holds.
+\end{itemize}
+This supplies the signed argument with every comparison used there. The remaining steps are the finite decompositions and integer identities of [S]. Hence (6) follows for $|J|\le6$.
+
+\subhead{Simultaneity.}
+For each $i\in J$ let $v_i$ be indexed by the finitely many upsets $B\subseteq 2^V$, with entries $\PP(B\mid X_i^+)-\PP(B\mid F)$. If their convex hull misses the nonpositive orthant, choose $v$ in the hull minimizing $\|v_+\|^2>0$. Differentiating toward each $v_i$ gives $v_+\cdot v_i\ge\|v_+\|^2>0$. Put
+\[
+             g=\sum_B(v_+)_B\ind_B,\qquad
+             w=g-\min_{i\in J}\E[g\mid X_i^+].
+\]
+Then $w$ increases and $Z[x_i]\ge0$ for every $i\in J$, but $Z[\ind_F]<0$. This contradicts (6). A point of the hull in the nonpositive orthant supplies the desired weights for every upset. Every increasing real function is a constant plus a nonnegative linear combination of upset indicators by cutting at its distinct values. This proves (3).\prf
+\page{5}{Composition and decreasing weights}
+\subhead{Composition lemma.}
+Let $Y=(Y_1,\ldots,Y_b)$ be Boolean outputs on a finite ordered sample space, with every pattern possible. Suppose the conditional mean $\E[g\mid Y=y]$ increases in $y$ for every increasing $g$. Assume that the law of $Y$ satisfies (3) for a rule $a$ with weights $\beta_j$. For each $j$, suppose that on the original space
+\[
+       \E[g\mid Y_j=1]\ge\sum_i\gamma_{ji}\E[g\mid X_i^+]
+\]
+holds for all increasing $g$, with $\gamma_{ji}\ge0$ and each row summing to one. Then (3) holds for $F=\{a(Y)=1\}$ with weights $\alpha_i=\sum_j\beta_j\gamma_{ji}$. Indeed apply the comparison for $a$ to the increasing function $y\mapsto\E[g\mid Y=y]$ and then apply the row inequalities. This lemma has no bound on $b$.
+
+\subhead{Independent blocks.}
+Consider a finite rooted tree with distinct independent Bernoulli variables at its leaves, each with parameter in $(0,1/2]$. At every internal node apply any increasing Boolean rule with a nonempty intersecting accepted family on at most six children. There is no bound on the number of leaves or the depth. The root output satisfies (3) with weights on the leaves, obtained by multiplying the successive weights down each root-to-leaf path.
+
+To prove this, note first that an increasing intersecting event under independent biases at most $1/2$ has probability at most $1/2$. Couple to fair bits by common uniform variables, then count complementary pairs. Every child can have either sign, by full support and the all-zero and all-one inputs. Disjoint subtrees give independent child outputs. Consequently the theorem applies at each internal node.
+
+Given the child outputs, the child blocks are still independent. In any one block, conditioning on output one dominates conditioning on output zero by association, since its output is increasing. Hence the conditional mean of any increasing function of all leaves increases in the child outputs, by changing one output at a time. A comparison on a single block also applies to tests involving other independent blocks by integrating them out first. The composition lemma now proves the assertion by induction.
+
+\subhead{One upper estimate for every decreasing weight.}
+Put $\lambda_i=\PP(F)\alpha_i/\PP(X_i^+)$. Using $g=\ind_{\{X=V\}}$ in (3) gives $\sum_i\lambda_i\le1$. Applying (3) to $-b$ for any nonnegative decreasing weight $b$ gives
+\begin{equation}
+  \E[b\ind_F]\le\sum_i\lambda_i\E[b x_i]\le\max_i\E[b x_i].       \tag{8}
+\end{equation}
+For the uniform law, taking $b$ to indicate a downset bounds the number of accepted members in that downset by the size of its largest star.
+
+\page{6}{Limits of the assumptions and independent checks}
+\subhead{The bias threshold.}
+For three independent bits of common bias $p\in(1/2,1)$, take $F$ to be majority and $g$ to indicate three plus signs. The event is increasing and intersecting, and
+\[
+ \PP(F)=3p^2-2p^3>p,\qquad
+ \E[g\mid F]=p^3/\PP(F)<p^2=\E[g\mid X_i^+]
+\]
+for every $i$. Thus the common upper bound $1/2$ on independent biases cannot be increased in a statement covering all such rules.
+
+\subhead{The ordering assumption.}
+On three sites take $\mu(S)$ proportional to $2^{-\binom{|S|}{2}}$. Every one-site conditional probability $1/(1+2^{|S|})$ is at most $1/2$, giving (2), but these probabilities decrease. With $F=\{x_1=x_2=1\}$ and $g=x_3$,
+\[
+  \E[g\mid F]=1/5<5/17=\E[g\mid X_1^+]=\E[g\mid X_2^+]
+                 <\E[g\mid X_3^+]=1 .
+\]
+So (2) alone does not suffice.
+
+\subhead{Exact flow checks.}
+The script \texttt{check\_conditioning.py} uses no polynomial certificates. For a proposed mixture on the right of (3), subtract the conditional law on the left and clear denominators. Assign this integer difference as the net supply at each subset. A flow transferring surplus upward along single inclusions gives (3), since the total change in the integral of any increasing test along these edges is nonnegative. The program checks the divergence at every vertex. If a flow fails, vertices reachable from the source in the residual graph form an upset with excess supply. This gives a violated linear inequality in the mixture weights. The script intersects its polytope of candidate weights with that inequality and tries again.
+
+The examples use the five exceptional rules from [S, Section 9] under three laws. These are fair independent bits, independent bits of biases $1/2,1/3,\ldots,1/7$, and an eight-site ferromagnetic model with two sites outside the rule. The flow for this last example is on the full eight-site cube. A sixteenth test uses a majority of three disjoint three-bit majorities. These tests illustrate the comparison. The proof for all laws satisfying (1)--(2) depends on the exact certificates of [S].
+
+\subhead{Reference.}
+[S] \emph{Common mixtures from at most six prescribed prefixes}, companion research manuscript, Sections 3--15. The verifier \texttt{check\_six.py} uses \texttt{six-certs.json}, \texttt{nine.json} and \texttt{pasch.json}. All scripts run with Python 3.10 or later and assertions enabled.
+
+\smallskip\noindent{\small\textcolor{teal}{Scope.} This extension makes no claim for general rules on seven or more coordinates. The manuscript has not been externally peer reviewed.}
+\end{document}

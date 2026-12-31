@@ -1,0 +1,452 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{sea}{HTML}{006F70}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Research draft},pdftitle={A sharp spectral error bound for greedy trees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A sharp spectral error bound for greedy trees}
+\fancyhead[R]{\small\color{ink}Distance matrices}
+\fancyfoot[L]{\footnotesize\color{ink}Research draft \enspace / \enspace 28 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{sea}{\small\bfseries SPECTRAL GRAPH THEORY}\hfill
+{\small Research draft \enspace / \enspace 28 December 2026}
+\par\medskip\hrule\bigskip
+{\LARGE\bfseries\color{ink} A sharp spectral error bound for greedy trees\par}
+\medskip
+{\large Random edge subdivision and a majorization of distance row sums\par}
+\bigskip
+\noindent\textbf{Abstract.}
+For a greedy tree, the relative gap between its ordinary distance
+spectral radius and its average distance row sum is strictly below
+$7-4\sqrt3$. This constant is best possible. In particular a proposed
+$6\%$ bound, interpreted over all degree sequences, fails.
+We prove that the distance row sums, after normalization, are majorized
+by evenly spaced points in $[1/2,3/2]$. The proof uses a random edge
+subdivision and an identity for the first $k$ vertices of a breadth-first
+traversal. The same argument gives a sharp constant for each
+$\ell^p$ distance quadratic form, $1<p<\infty$.
+All proofs are included. This is an AI-assisted research draft, without
+external peer review or any claim of priority.
+
+\section{Problem and result}
+The greedy tree for a tree degree sequence $d_1\ge\cdots\ge d_n$ is
+built in breadth-first order. Give the root $d_1$ children, then give
+each subsequent vertex $i$ exactly $d_i-1$ children in that order.
+For any tree $T$ of order $n\ge2$ put
+\[
+ D=(d_T(i,j))_{i,j=1}^n,\quad r_i=\sum_{j=1}^n D_{ij},\quad
+ W=\sum_{i<j}D_{ij},\quad R=\frac{2W}{n},\quad
+ \rho=\lambda_{\max}(D).
+\]
+Here $W$ is the Wiener index. The all-ones test vector gives $\rho\ge R$.
+For a greedy tree the gap $E=1-R/\rho$ is the relative error of the
+bounds in Goubko \cite[eq.~(2)]{G}. We treat his discussion
+on p.~14 as a question about ordinary distances over all degree
+sequences. Its displayed notation also admits a narrower reading,
+restricted to stars with arms of lengths one and two. That reading is
+addressed separately below. The three numbered conjectures of
+\cite{G} are distinct from this question.
+An earlier public abstract by He \cite{He} already gives a
+201-vertex counterexample to the general reading. We determine the
+supremum and give a smaller integer certificate.
+\begin{thm}\label{main}
+Every greedy tree satisfies
+\[
+  \frac{\rho}{R} \le \frac12+\sqrt{\frac13-\frac{1}{12n^2}}
+  <\frac12+\frac{1}{\sqrt3},\qquad
+  E<7-4\sqrt3=0.0717967697\ldots .
+\]
+The supremum of $E$ is $7-4\sqrt3$. Stars with $m$ disjoint arms
+each of length $h$ approach it whenever $m,h\to\infty$.
+\end{thm}
+
+\noindent A stronger statement controls the whole vector of row sums. In
+increasing order they dominate the partial sums of the arithmetic progression
+\[
+  R\left(\frac12+\frac{2i-1}{2n}\right),\qquad i=1,\ldots,n,
+\]
+with equality of totals. Section~\ref{sec:quantiles} proves this fact.
+The spectral result follows from a single quadratic estimate.
+
+\newpage
+\section{A comparison for breadth-first prefixes}
+We recall a known comparison for the Wiener index, see e.g.\
+\cite[Sections 2 and 4]{ARW}. We use a quadratic potential as in
+Chen's spectral argument \cite{Chen}. Here is a proof to make the argument
+independent of any external extremal result. Write $b\preceq d$ for
+two nonincreasing degree sequences of the same length if their totals
+agree and the first $k$ entries of $b$ sum to at most those of $d$
+for each $k$.
+
+\begin{lem}\label{min}
+Among all trees with degree sequence $b\preceq d$, the greedy tree
+with degree sequence $d$ uniquely minimizes $W$ up to isomorphism.
+\end{lem}
+\begin{proof}
+Root a tree at $o$ and write $s_v$ for the fraction of vertices in the
+subtree at $v$. With $y_i=r_i/n$, counting pairs across edges gives
+\[
+ \frac{2W}{n^2}=2\sum_{v\ne o}s_v(1-s_v),\qquad
+ y_v-y_u=1-2s_v\quad(u\to v).
+\]
+For any real vector $z$ define
+\[
+ F_T(z)=\frac12\sum_{u\to v}(z_v-z_u-1)^2+
+           \frac2n\sum_i z_i-2z_o.
+\]
+Since $\sum_{u\to v}s_v(z_v-z_u)=n^{-1}\sum_i z_i-z_o$,
+\begin{equation}\label{pot}
+ F_T(z)=\frac{2W}{n^2}+
+      \frac12\sum_{u\to v}(z_v-z_u-1+2s_v)^2.
+\end{equation}
+Thus $y$ minimizes $F_T$. If $T$ is a minimizing tree in the stated
+class, no admissible tree at any potential can reduce its value.
+Equality for any such tree requires every square on the right to vanish.
+
+Root a minimizer at a minimum of $y$. Each root branch then has
+$s_v\le1/2$, as does every subtree below it, so $y$ is nondecreasing
+along each downward path. Order siblings by nondecreasing $y$.
+If the breadth-first list has a first adjacent descent $a,b$, their
+parents $u,v$ occur in that order with $y_u\le y_v$. Neither parent
+lies in either of the two child branches, since $a$ cannot be the
+parent of $b$. Swapping the branches preserves all degrees and changes
+$F_T(y)$ by $(y_v-y_u)(y_b-y_a)\le0$. In a tie the derivative with
+respect to $z_u$ changes by $y_a-y_b>0$, which is impossible at a
+minimum. This proves the ordering.
+
+Whenever $u$ precedes $v$, moving a nonempty collection of child
+branches from $v$ to $u$ would strictly improve $W$ if admissible.
+Indeed translate the potentials of all moved vertices by $y_u-y_v$.
+This leaves the edge terms fixed and reduces the linear sum if
+$y_u<y_v$. If $y_u=y_v$, the equality test in \eqref{pot} fails on
+the edge into $v$, whose subtree lost vertices. Hence degrees are
+nonincreasing: an inversion can be corrected by moving the difference
+in degrees as a number of branches.
+
+Finally suppose this sorted sequence $b$ differs from $d$. Take the
+first $i$ with $b_i<d_i$ and the first $j>i$ at which the prefix sums
+agree again. Then $b_j>d_j\ge1$. Increasing $b_i$ and decreasing $b_j$
+by one preserves the order and the prefix inequalities. Indeed if
+$j<n$, equality $b_j=b_{j+1}$ would violate the next prefix inequality.
+This is an admissible single-branch move, a contradiction. The
+breadth-first degree list now determines the tree.
+\end{proof}
+
+\newpage
+\begin{lem}[Random subdivision]\label{growth}
+Let $T_k$ be the subtree induced by the first $k$ vertices of a greedy
+tree on $n$ vertices, and let $W_k=W(T_k)$. Then
+\begin{equation}\label{scale}
+           (n^3-n)W_k\ \ge\ (k^3-k)W_n\qquad(1\le k\le n).
+\end{equation}
+\end{lem}
+\begin{proof}
+Every prefix is itself greedy. The last parent with children may have
+a truncated set of children, and every vertex after it is a leaf.
+When a vertex is added to a prefix of size $m\ge2$, the new degree
+sequence majorizes the old one with an extra entry $2$.
+Indeed, attaching to a leaf has precisely this effect. Attaching to
+a vertex of degree $a\ge2$ replaces the pair $(a,2)$ by $(a+1,1)$.
+
+For each of the $m-1$ edges of $T_m$, insert one vertex into that
+edge. Summed over all choices, the increments in distances between
+old pairs total $W_m$, because each pair is charged once per edge of
+its path. For a fixed old vertex $v$, orient every edge away from $v$.
+The distance from $v$ to the inserted vertex equals the old distance
+to the farther endpoint. These endpoints run through all vertices
+other than $v$. Hence distances involving the inserted vertex contribute
+another $2W_m$ over all choices. Lemma~\ref{min} gives
+\[
+ W_{m+1}\le W_m+\frac{3W_m}{m-1}=
+                \frac{m+2}{m-1}W_m .
+\]
+This is \eqref{scale} for adjacent indices, and iteration proves the
+result for $k\ge2$. For $k=1$ both sides are zero.
+\end{proof}
+
+\section{A majorization of all distance row sums}\label{sec:quantiles}
+For every vertex $v$ let $a_v$ be the size of its rooted subtree,
+and $b_v$ the number of its vertices among the first $k$ vertices.
+In formulas summing over edges, the index $v$ denotes the child, so
+the root is excluded.
+
+\begin{lem}\label{order}
+The $a_v$ are nonincreasing in breadth-first order, every nonroot
+$a_v$ is at most $n/2$, and $r_1\le\cdots\le r_n$ in that order.
+\end{lem}
+\begin{proof}
+Child counts are nonincreasing. Match the children of a later vertex
+to the first children of an earlier one. Each matched pair is in
+the same order as its parents. Backward induction gives monotonicity
+of the subtree sizes. If the root has degree $d$, the first root child
+has at most $d-1$ children, each with subtree size at most that of the
+last root child. Thus the first root branch has size at most one plus
+the sum of all other branch sizes, which proves $a_v\le n/2$.
+
+On an edge $u\to v$ one has $r_v=r_u+n-2a_v$. The increment is
+nonnegative, and increments in order of the children are
+nondecreasing. As parents occur in order, forward induction proves
+the last assertion.
+\end{proof}
+
+\newpage
+\begin{thm}[Row sums]\label{major}
+For every $1\le k<n$, with $x=k/n$,
+\begin{equation}\label{cum}
+ \sum_{i=1}^k r_i>x(1+x)W_n
+    =\sum_{i=1}^k\frac{W_n}{n}\left(1+\frac{2i-1}{n}\right).
+\end{equation}
+At $k=n$ there is equality. Thus the progression on the right
+majorizes $(r_i)$.
+\end{thm}
+\begin{proof}
+An edge separates $b_v$ prefix vertices from $k-b_v$ others in the
+prefix and separates $a_v$ vertices from $n-a_v$ in the full tree.
+Consequently
+\[
+ W_n=\sum_v a_v(n-a_v),\quad W_k=\sum_v b_v(k-b_v),\quad
+ \sum_{i=1}^k r_i=\sum_v(k a_v+n b_v-2a_v b_v).
+\]
+Completing a square gives the identity
+\begin{equation}\label{id}
+ x\left(\sum_{i=1}^k r_i-x(1+x)W_n\right)
+    = W_k-x^3W_n+\sum_v(b_v-xa_v)^2 .
+\end{equation}
+The first two terms on the right are at least
+$-x(1-x^2)W_n/(n^2-1)$ by Lemma~\ref{growth}.
+
+Put $A=\sum_{v>k}a_v^2\ge n-k$. All those vertices have $b_v=0$,
+so the sum of squares is at least $x^2A$. By Lemma~\ref{order},
+\[
+ W_n<n\sum_v a_v\le n\left(\frac{(k-1)n}{2}+A\right)
+ \le n A\left(1+\frac{(k-1)n}{2(n-k)}\right)
+ \le \frac{x(n^2-1)}{1-x^2}\, A .
+\]
+The last step follows from
+\[
+ 2k(n^2-1)-(n+k)((k+1)n-2k)=(k-1)(n(n-k)+2k)\ge0.
+\]
+This makes the right side of \eqref{id} strictly positive.
+\end{proof}
+
+\heading{Consequences for transmissions.}
+For a uniform random vertex, the normalized row sum $r_i/R$ has
+mean one and is bounded in convex order by a uniform random variable
+on $[1/2,3/2]$. Indeed Theorem~\ref{major} gives the comparison with
+the $n$ midpoints, and Jensen's inequality compares these with the
+uniform distribution. In particular
+\[
+ \frac{1}{n}\sum_{i=1}^n (r_i/R-1)^2
+     \le \frac{1-1/n^2}{12}.
+\]
+The convex comparison is asymptotically sharp for every continuous
+convex function, as the construction in Section~\ref{sec:sharp} shows.
+
+\heading{Why the prefix normalization matters.}
+The factor $m^3-m$ in Lemma~\ref{growth} is exact for paths.
+Replacing it with $m^3$ would give the wrong direction on paths.
+The nonnegative square in \eqref{id} pays for precisely this
+discretization term, uniformly over the whole tree.
+
+\newpage
+\section{Quadratic forms and a sharp family of constants}
+Write $\langle f\rangle=n^{-1}\sum_i f_i$, $t_i=(2i-1)/(2n)$,
+and $f^\uparrow$ for the increasing rearrangement of $f$.
+For every nonnegative $f$ we have
+\begin{equation}\label{master}
+  \frac{f^{\T}D f}{2W_n}
+       \le 2\langle f\rangle\langle t f^\uparrow\rangle .
+\end{equation}
+For $\xi=f-\langle f\rangle\one$, the edge cuts give
+$\xi^{\T}D\xi=-2\sum_v(\sum_{i\in T_v'}\xi_i)^2\le0$,
+where $T_v'$ is the rooted branch below $v$. The rearrangement
+inequality, then summation by parts in Theorem~\ref{major}, give
+\[
+ \sum_i r_i f_i\le \sum_i r_i f^\uparrow_i
+ \le W_n\left(\langle f\rangle+2\langle t f^\uparrow\rangle\right).
+\]
+Expanding $f^{\T}D f$ around $\langle f\rangle\one$ proves
+\eqref{master}.
+
+\begin{thm}\label{power}
+Let $1<p<\infty$, $q=p/(p-1)$, and put
+\[
+ B_p(T)=\max_{f\ge0,\ f\ne0}
+     \frac{f^{\T}D f}{2W_n\langle f^p\rangle^{2/p}},\qquad
+ C_p=\min_{c>0}\frac{1}{2c}
+          \left(\int_0^1(t+c)^q\,dt\right)^{2/q}.
+\]
+Every greedy tree satisfies
+\[
+ B_p(T)\le \min_{c>0}\frac{\langle(t+c)^q\rangle^{2/q}}{2c}
+            < C_p.
+\]
+The supremum over all greedy trees is $C_p$.
+In particular $B_2(T)=\rho/R$ and $C_2=1/2+1/\sqrt3$.
+\end{thm}
+
+\begin{proof}[Proof of the upper bound]
+For any $c>0$, the arithmetic-geometric mean inequality and
+H\"older's inequality applied to \eqref{master} give
+\[
+  2\langle f\rangle\langle t f^\uparrow\rangle
+   \le \frac{\langle(t+c) f^\uparrow\rangle^2}{2c}
+   \le \frac{\langle(t+c)^q\rangle^{2/q}}{2c}
+             \langle f^p\rangle^{2/p}.
+\]
+Both functions being minimized tend to infinity at zero and at
+infinity. Evaluating at a continuous minimizer and using strict
+convexity on every subinterval gives the strict comparison.
+For $p=2$ the discrete expression is
+\[
+    \frac12+\frac c2+\frac{1/3-1/(12n^2)}{2c}.
+\]
+Its minimum is the bound in Theorem~\ref{main}. The characterization
+of $B_2$ follows from the Rayleigh principle since entrywise absolute
+values cannot decrease the quadratic form. Finally,
+$1-(1/2+1/\sqrt3)^{-1}=7-4\sqrt3$.
+\end{proof}
+
+\newpage
+\section{Sharpness and a finite counterexample}\label{sec:sharp}
+\begin{proof}[Proof of sharpness in Theorems~\ref{main} and \ref{power}]
+Take a star with $m$ arms, each subdivided to length $h$.
+It is greedy. Let $u_i$ be depth divided by $h$. For two vertices
+in distinct arms $D_{ij}/h=u_i+u_j$. The discrepancy for any one
+row is supported on at most $h$ entries and bounded in absolute
+value by $2$. As $m,h\to\infty$ the $u_i$ become uniformly distributed
+on $[0,1]$, so
+\[
+ \frac{r_i}{nh}=u_i+\frac12+o(1)\ \text{uniformly in }i,
+ \qquad \frac{2W_n}{n^2h}\longrightarrow1 .
+\]
+This gives the asserted sharpness for convex functions of normalized
+row sums. For any fixed nonnegative continuous $g\not\equiv0$ set
+$f_i=g(u_i)$. Then the quotient in $B_p$ tends to
+\[
+ \frac{2\left(\int_0^1 g(t)\,dt\right)
+         \left(\int_0^1 t g(t)\,dt\right)}
+      {\left(\int_0^1g(t)^p\,dt\right)^{2/p}} .
+\]
+If $c$ minimizes $C_p$, differentiation gives
+$\int_0^1(t-c)(t+c)^{q-1}\,dt=0$.
+Thus $g(t)=(t+c)^{q-1}$ gives equality in both inequalities of
+the preceding proof in integral form. This proves the claim.
+\end{proof}
+
+\heading{An integer certificate on 125 vertices.}
+Take four arms of length $15$ and four of length $16$ at a common centre.
+The tree is greedy, with degree sequence $(8,2^{116},1^8)$, where
+exponents denote multiplicities. At depth $j$ on an arm of length $l$
+take
+\[
+             f_{l,j}=1100+(115-2l)j+j^2,\qquad f_0=1100 .
+\]
+Write $s_{l,i}=\sum_{j=i}^l f_{l,j}$ and $S=f_0+4s_{15,1}+4s_{16,1}$.
+Counting across edge cuts gives the integer identities
+\begin{align*}
+ Q=f^{\T}Df
+   &=8\sum_{l\in\{15,16\}}\sum_{i=1}^l s_{l,i}(S-s_{l,i})
+     =926\,981\,416\,192,\\
+ N=f^{\T}f&=465\,242\,960,\qquad U=\one^{\T}D\one=234\,112,\\
+ 47nQ-50UN&=67\,827\,552\,000>0.
+\end{align*}
+Since $\rho\ge Q/N$, this gives $E\ge1-UN/(nQ)>3/50$.
+The companion study \texttt{minimal-order.pdf} proves minimality. The simple choice $f_j=10+j$ on
+nine equal arms of length $15$ also works, with $n=136$ and
+$47nQ-50UN=148\,275\,072$.
+
+\heading{Scope of the counterexample.}
+The construction refutes the general $6\%$ reading suggested by the
+discussion and plotted data in \cite[p.~14]{G}. The notation in the
+display on that page uses a two-parameter subfamily. The following
+calculation confirms the bound within that subfamily.
+
+\newpage
+\section{The two-length family in the original display}
+Suppose $a$ arms have length two and $b$ have length one, with
+$a,b\ge1$. Set $n=1+2a+b$ and $v=3a+b$.
+The ordinary row sums are as follows.
+\[
+ \begin{array}{lcc}
+ \toprule
+ \text{Vertex} & \text{Row sum} & \text{Count}\\
+ \midrule
+ \text{Centre}&v&1\\
+ \text{Short arm leaf}&v+n-2&b\\
+ \text{Long arm interior}&v+n-4&a\\
+ \text{Long arm leaf}&v+2n-6&a\\
+ \bottomrule
+ \end{array}
+\]
+Write $U=\sum_i r_i=2(v(n-1)-2a)$ and $Z=\sum_i r_i^2$.
+Substituting $X=a-1$, $Y=b-1$ gives
+\begin{align*}
+ \frac{17U^2-16nZ}{4}
+  &=36+108X+73X^2+20X^3+20X^4\\
+  &\quad +(44+70X+58X^2+28X^3)Y\\
+  &\quad +(21+36X+17X^2)Y^2+(6+6X)Y^3+Y^4>0.
+\end{align*}
+Thus the variance $V$ of the row sums satisfies $V/R^2<1/16$.
+For completeness write a unit top eigenvector as
+$\alpha\one/\sqrt n+\xi$ with $\sum_i\xi_i=0$.
+The cut identity used in \eqref{master} and Cauchy--Schwarz give
+\[
+ \rho\le R\alpha^2+2|\alpha|\sqrt V\,\|\xi\|_2
+ \le \frac{R+\sqrt{R^2+4V}}{2},
+\]
+the latter being the largest eigenvalue of the symmetric two-by-two
+matrix with diagonal $R,0$ and off-diagonal $\sqrt V$. Consequently
+\[
+ E<\frac{\sqrt5-2}{\sqrt5+2}<0.06 .
+\]
+
+\heading{Reproducibility.}
+The companion file \texttt{check\_ordinary.py} uses exact integers
+to verify the displayed witnesses, the family polynomial, the
+subdivision identity and the row-sum comparison on finite examples.
+Through order 45 this gives $376\,326$ degree sequences and
+$14\,806\,760$ strict prefix comparisons. The file
+\texttt{Distance.lean} also verifies the 125-vertex quadratic-form
+certificate directly from the distance matrix in Lean 4.
+The proof for arbitrary orders is independent of these computations.
+
+\begin{thebibliography}{9}\small
+\bibitem{G}
+M. Goubko.
+\href{https://arxiv.org/pdf/1507.01733v2}{On minimum terminal distance
+spectral radius of trees with given degree sequence}.
+arXiv:1507.01733v2 (2015), especially eq.~(2) and p.~14.
+\bibitem{He}
+Z. He.
+\href{https://api.datacite.org/dois/10.5281/zenodo.24958900}{Sharp
+terminal distance spectral error and an all-vertex counterexample for
+greedy trees}. DataCite abstract, 8 December 2026. The associated full
+text was unavailable.
+\bibitem{Chen}
+J. Chen.
+\href{https://doi.org/10.5281/zenodo.25550378}{Distance spectral radii of
+greedy trees}. Manuscript dated 22 December 2026, deposited under
+\emph{Greedy distance bounds for spectral trees}.
+\bibitem{ARW}
+E. O. D. Andriantiana, V. Razanajatovo Misanantenaina and S. Wagner.
+\href{https://arxiv.org/pdf/2008.00722}{Extremal trees with fixed
+degree sequence}. arXiv:2008.00722.
+\end{thebibliography}
+\end{document}

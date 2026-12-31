@@ -1,0 +1,7 @@
+section 11: polynomial identities verified by forward differences
+merging: m=a+c+1 <= 40 cases 123410
+boundary ratios: m <= 96 triples 38024
+paths: m <= 8 pairs 284 words 33504 suffixes 450
+truth tables: m <= 5 nonempty intersecting rules 2740 comparisons in two tie orders 157278
+m=1000: covered 988664 uncovered 13337
+PASS: all integer checks for the simultaneous range of depths.

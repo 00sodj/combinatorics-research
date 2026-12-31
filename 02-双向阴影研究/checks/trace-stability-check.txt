@@ -1,0 +1,16 @@
+General case: 3378 exhaustive prescriptions with all sizes, 242 other prescriptions and two deep examples.
+s=2 r=2 d=1 optimum=6 extra=None outside_optima=0
+s=2 r=3 d=1 optimum=24 extra=1 outside_optima=6
+s=2 r=4 d=1 optimum=90 extra=1 outside_optima=30
+s=3 r=2 d=1 optimum=24 extra=1 outside_optima=6
+s=3 r=3 d=1 optimum=108 extra=8 outside_optima=12
+s=3 r=3 d=2 optimum=70 extra=None outside_optima=0
+s=3 r=4 d=1 optimum=419 extra=8 outside_optima=30
+s=3 r=4 d=2 optimum=288 extra=2 outside_optima=20
+s=4 r=2 d=1 optimum=90 extra=1 outside_optima=30
+s=4 r=3 d=1 optimum=419 extra=8 outside_optima=30
+s=4 r=3 d=2 optimum=288 extra=2 outside_optima=20
+s=4 r=4 d=1 optimum=1648 extra=33 outside_optima=60
+s=4 r=4 d=2 optimum=1376 extra=25 outside_optima=40
+s=4 r=4 d=3 optimum=924 extra=None outside_optima=0
+PASS: 396900 scalar cases, 296 modifications, 442 projection products in 5 exhaustive parameter cases.

@@ -1,0 +1,15 @@
+1 bits: 3 monotone tables, 2 intersecting
+   [('empty', 1), ('one common bit', 1)]
+2 bits: 6 monotone tables, 4 intersecting
+   [('empty', 1), ('one common bit', 3)]
+3 bits: 20 monotone tables, 12 intersecting
+   [('accepted pair', 1), ('empty', 1), ('one common bit', 10)]
+4 bits: 168 monotone tables, 81 intersecting
+   [('accepted pair', 26), ('empty', 1), ('one common bit', 53), ('three-bit threshold', 1)]
+5 bits: 7581 monotone tables, 2646 intersecting
+   [('accepted pair', 935), ('empty', 1), ('five-cycle', 12), ('one common bit', 686), ('one exceptional triple', 66), ('one projected singleton', 945), ('three-bit threshold', 1)]
+Grids with denominators 1 through 12
+  Feasible parameter tuples, counted per grid: 130388
+  Tuples requiring a positive h coefficient: 4900
+  Four-bit residual rules checked: 1349539
+PASS: classification and fractional projection decomposition.

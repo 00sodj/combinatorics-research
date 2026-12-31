@@ -1,0 +1,309 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Averaging the right boundary costs},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Averaging the right boundary costs}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Bstar}{\widetilde{\mathcal B}}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\Xcal}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\free}{\mathbb P_{\rm free}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\early}{s_*}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\cmp}[1]{\mathrel{\asymp_{#1}}}
+\linespread{1.07}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Averaging the right boundary costs}
+\par\medskip\noindent
+This note sharpens the coefficient in \emph{A smaller linear threshold for mixed neighbourhoods}, denoted by [L] and supplied as \nolinkurl{linear-bound.pdf}. We use its notation and reductions. Direct summation against the right boundary law removes the largest loss in the estimate for a mismatch between two left returns. A wider range of intermediate prefixes is essential.
+
+\head{1}{Statement and payment}
+Let $m\ge1$ be an integer and $\G\subseteq\binom{[2m]}m$ be intersecting. Let $\ell$ be a positive integer. Write $D=\binom{2m}m/2-|\G|$. Put $\HH_0=\varnothing$ and $\HH_s=\{A\in\binom{[2m]}m:|A\cap[2s-1]|\ge s\}$ for $1\le s\le m$. Use $\Gamma_{kl}$ for deletion of $k$ and addition of $l$ elements, allowing reinsertion.
+
+\subhead{Theorem.}
+If $D<2^\ell$ and $m\ge500\,000\,\ell$, there is one random $I\in\{0,\ldots,m\}$ such that
+\[
+ \E|\HH_I|=|\G|,\qquad
+ \E|\Gamma_{kl}\HH_I|\le|\Gamma_{kl}\G|\qquad(0\le k,l\le m).
+\]
+
+\subhead{Proof plan.}
+Keep the sequence $T$ of [L, Section 10]. For $1\le x\le g=q-p$ replace the intermediate sequence of [L] by
+\[
+           M_x=\max_{0\le u\le p-\lceil x/32\rceil} X_{u,p+x-1},
+   \qquad X_{u,z}=\Prb_u(Y_z(W_u)=1),
+\]
+with empty maxima zero. This is still decreasing in the weak sense, and $M_1$ is unchanged. We prove the following bounds in the notation of [L, Section 11].
+\begin{align}
+ C_M&\le4\,500 Q+260 E^*, \label{M}\\
+ C_T&\le12\,000 Q+760 E^*+3S_M+0.4C_M. \label{T}
+\end{align}
+With $\beta=5\ell/m$, move $\beta\nabla T_x+3\beta\nabla M_x$ from $p$ to $p+x$ and $w=1\,644\beta$ to $\early$. The additional cost after using the savings $\beta S_T$ against the original loss is at most
+\[
+ \beta(C_T-3S_M+3C_M)\le27\,300\beta Q+wE^*\le0.3Q+wE^*.
+\]
+The total moved is at most $(1\,644+3+1.01)\beta<1/50$. Section 2 verifies the available gain. All moves are fixed before specifying a cut.
+\page{2}{Estimates carried over from the earlier argument}
+Sections 3--7 of [L] apply as written. In particular every sampled sign rule separately has fewer than $2^\ell$ missing complementary word pairs, before weighting by bridge counts. Write $\eps=\ell/m\le1/500\,000$. The only range requiring new estimates has $1\le p<q\le3\ell$ and $q-p\le\ell$.
+
+\subhead{Acceptance and savings.}
+The binomial estimates, the factors $1.001$ and $\gamma\ge1/5$ of [L, Section 8] still hold, since $m/(m-4\ell)<1.001$ and $2\sqrt{\eps/3}<0.2$. For [L, Section 12] the residual length $N'$ is at least $499\,997$. The four bounds there still give
+\[
+  \Prb_n(|W_n|<\ell,\ G)
+       \le (1.02+2.13+73\sqrt\eps)\eps\,\free(G)
+       \le 3.27\eps\,\free(G).
+\]
+For clarity, with $R_0'=(1-3\eps)^{-1}$ the first and last intervals of $s$ contribute factors at most $(R_0'/0.99)^{3/2}$ and $0.294\cdot4\cdot1.8(R_0')^{3/2}$. In the two middle intervals the factors multiplying $\sqrt\eps$ are bounded by $5.8\cdot4\sqrt2(R_0')^2$ and $0.82\cdot4\cdot11.6(R_0')^2$. Thus the coefficient $1.6$ of [L, (10)] becomes $1.635$, and [L, Section 14] gives the original loss bound $\beta S_T$ since $1.5\cdot3.27/0.99<5$. The bound $T_1\le1.01$ is unchanged.
+
+\subhead{Earlier position.}
+As in [L, Section 9], take the threshold $H_b\ge4/5$ defining $s_*$. The gain off $A_p$ is at least $Q/2$ and also at least $\Prb(\mathcal E_1)/10$. Use three fifths of the first bound and two fifths of the second. Then
+\[
+ \E[\Delta\ind_{A_p^c}]-w(\Prb(A_{\early})-\Prb(A_p))
+     \ge0.3Q+wE^* \qquad(0\le w\le1/50).
+\]
+This supplies the payment in Section 1. The moved mass is below $\gamma$.
+
+\subhead{Right boundary.}
+It remains to prove \eqref{M} and \eqref{T}. We may assume $i<p$, $h>0$ and $J=m-h-p+1>0$. All the normalizations of [L, Section 15] apply. In particular $K=h a_h a_{J-1}/(m a_m)\le a_{J-1}$. We retain the notation $R=p-i$, $H=\sum_{z=i}^{p-1}c_i(z)$ and $A=p-\early$.
+\page{3}{Exact summation against the boundary}
+For $1\le n\le J$ define
+\[
+ \pi_n^*=\Prb(V=p+n-1,R_i<p),\qquad W(n)=\frac{a_{J-n}}{a_{J-1}} .
+\]
+For $F=M,T$, summation by parts gives
+\begin{equation}\label{parts}
+      C_F=\sum_{n=1}^{\min(g,J)}\pi_n^*F_n,\quad
+      \pi_n^*\le1.001K W(n)\min(a_{p+n-1},H a_{n-1})
+\end{equation}
+on this range, by [L, (11)] and its joint version. Three bounds will be useful.
+\begin{enumerate}\setlength{\itemsep}{4pt}
+ \item For $n<128$ the total is at most $1\,022Q$ for $M$ and $520Q$ for $T$. Indeed $\sum\pi_n^*\le2.01\cdot127\,\pi_p$ here, with $\pi_p=\Prb(V=p)$. Use $\pi_p M_1\le4Q$ and $\pi_p T_1\le2.02Q$ by [L, Section 17].
+ \item For $n\ge128$ and $A\ge n/128$ the total is at most $260 E^*$ for $M$ and $263 E^*$ for $T$. Take the largest such $n$. Summing $\pi_{p-j}$ over $1\le j\le\lceil n/128\rceil$ just before $p$ gives $E^-\ge0.99K a_p\,n/128$ since $a_{J-1+j}/a_{J-1}\ge\sqrt{127/129}$. As $P_n\le2.01K n a_p$, [L, (15)] gives $P_n^*\le260E^*$.
+ \item For $n\ge128$ choose any integers $d(n)$ with $n\le d(n)\le J$. At fixed $v\ge p$ sum over those $n$ satisfying
+ \[
+             p+\lfloor d(n)/256\rfloor\le v<p+d(n).
+ \]
+ Then, writing $d=d(n)$,
+ \begin{equation}\label{weight}
+   \sum_n\frac{W(n)}{n^{1-\alpha}d^\alpha}
+                 \le7+1/\alpha\quad(\alpha=1,\tfrac12).
+ \end{equation}
+ If $d=n$ throughout, the upper bound is $7$.
+\end{enumerate}
+Indeed put $j=v-p+1$. Then $j\le d<256j$. With $W(n)$ replaced by one, terms with $n<j$ sum to at most $1/\alpha$ by integrating $x^{\alpha-1}/j^\alpha$ over $(0,j)$. They are absent if $d=n$. Terms with $n\ge j$ sum to at most $\log256+1/128$. The additional cost of $W(n)-1$ is at most
+\[
+ \sum_{n=1}^J\frac{W(n)-1}{n}
+ =\frac{a_J}{a_{J-1}}(2H_{2J}'-H_J')-H_J'\le\log4,
+\]
+where $H_j'=\sum_{k=1}^j1/k$. For the identity, differentiate the series of $(1-z)^{-s}$ in $s$ at $1/2$. The coefficient of $z^J$ is both $\sum_{n=1}^J a_{J-n}/n$ and $a_J\sum_{j=0}^{J-1}1/(j+1/2)$. This proves \eqref{weight}.
+\page{4}{A local estimate with an oriented prefix}
+Suppose $128\le d\le\min(g,J)$ and $A<d/128$. Take $\sigma=1$ or $7/8$ and write
+\[
+ z=p+\lfloor\sigma d\rfloor-1,\qquad c=p+\lfloor d/256\rfloor,\qquad I_d=[c,z].
+\]
+For $1\le u<\early$, $i<\early$ put
+\[
+ k=\min(\early-u,\early-i,\lfloor d/64\rfloor),\qquad s=\early-k.
+\]
+We claim
+\begin{equation}\label{local}
+     X_{u,z}\sqrt{k/\early}\le \frac{Q(I_d)}{K\sqrt d}
+       \begin{cases}
+        86&\sigma=1,\ s\ge9,\ k\le3s,\\
+        111&\sigma=1\text{ in general},\\
+        140&\sigma=7/8.
+       \end{cases}
+\end{equation}
+Only these cases will be used. At $u=0$ the left side is zero.
+
+\subhead{First zero and orientation.}
+Use the experiment in [L, Sections 18--19] with $w=\early-1$, so $w\ge s\ge1$. The probability $Z(w)$ that a new bridge from $w$ passes $Y_z$ using only signs from $w+1$ through $z$ is at least $1/5-4\ell/(m-3\ell)\ge0.199$.
+
+On a size-$m$ bridge retain the first zero $\tau=R_s$ with $s\le\tau<\early$. Its probability is at least $b\sqrt{k/\early}$, with $b=0.433$ in general and $b=1/1.8$ if $s\ge9$ and $k\le3s$. Indeed [L, Section 18] with $n=\min(3s,k)$ bounds the probability below by $\frac12\sqrt{n/(s+n)}$. For $k>3s$ this is $\sqrt3/4$. In the special case replace $a_s\ge1/(2\sqrt s)$ there by $a_s\ge1/(1.8\sqrt s)$.
+
+Given $\tau$, orient the entire walk by reflection so its height at $2u$ is nonnegative, using a fair bit at zero. Given the chosen height the past has unrestricted fixed endpoints since $u\le s$. Its success probability for $Y_z$ is at least $X_{u,z}$ by domination. The continuation from $\tau$ is still an independent bridge, since its orientation was chosen entirely from the past and reflection preserves its law. The joint success is contained in an event involving only $R_i<p$, $U_\xi=v$ and $\Bstar_v$ for the zero chosen next. This containing event is invariant under full reflection, so we may estimate its probability under the original unoriented law.
+
+On the opposite continuation keep positive height at $2w$ and half the zero case. This has probability $1/2$, and success from $w$ then has conditional chance at least $Z(w)$. We next restrict a later zero.
+\page{5}{The later zero and the cost of the intermediate moves}
+Choose $\xi$ uniformly in $[p+\lfloor2d/5\rfloor,z]$ and put $v=U_\xi$. Given $\tau$, the probability that $v<c$ is at most
+\begin{equation}\label{fail}
+ \delta_\sigma=
+ \frac{1.001\cdot(4/3)\sqrt{1/128+1/64+1/256}}
+    {\sqrt{\sigma-1/256-1/128}+\sqrt{2/5-1/256-1/128}}.
+\end{equation}
+Indeed average the reversed weights of [L, Section 19]. For a possible zero $j\in[\tau,c-1]$ the variable $\xi-j$ runs from $l=p+\lfloor2d/5\rfloor-j$ through $r-1=z-j$, with $l\ge2$. The average of $a_{\xi-j}$ is at most
+\[
+        \frac{2/\sqrt3}{\sqrt{r-1}+\sqrt{l-1}}
+\]
+by integrating $1/\sqrt{3x}$. Sum $a_{j-\tau}$ over $j$ to get at most $2\sqrt{(c-\tau)/3}$, and use $c-\tau\le d(1/128+1/64+1/256)$. This gives \eqref{fail}.
+
+For each $j$ the indices above satisfy $r-1\ge d(\sigma-1/256-1/128)$ and $l-1\ge d(2/5-1/256-1/128)$. The excluded event is reflection invariant, so at most $\delta_\sigma/2$ is lost from the retained half. The joint probability is thus at least $b\sqrt{k/\early}\, X_{u,z}(0.199-\delta_\sigma)/2$. At $v\ge c$ this implies the event in $Q(I_d)$ with right boundary $v$, since $R_i\le\tau<p$. The unconditioned weight of $U_\xi=v$ is at most $2.002 a_v/\sqrt{3d h_\sigma}$, where $h_1=3/5$, $h_{7/8}=7/8-2/5-1/128$. As in [L, Section 19], $\pi_v\ge K a_v$. Therefore the coefficient in \eqref{local} can be taken to be
+\[
+               \frac{4.004}{\sqrt{3h_\sigma}\,b(0.199-\delta_\sigma)},
+\]
+at most $86$, $111$ and $140$ in the respective cases.
+
+\subhead{Summing $M$.}
+After the first two bounds of Section 3 take $\sigma=1$, $d=n$. If $M_n>0$ and $i\ge p-\lceil n/32\rceil$, then $Y_{p+n-1}([i])=1$. Use $P_n^*\le Q$ at the largest such index. Otherwise for any maximizing $u$ with $M_n>0$ we have $k=\lfloor n/64\rfloor\ge n/96$ and $s\ge p-3n/128$. If $p\ge n$ use $86$ in \eqref{local}. If $p<n$ use $111$ together with $\sqrt{\early}\,a_{p+n-1}\le1/\sqrt6$, since $n\ge p+1$. In either case the coefficient times $\sqrt{\early}\,a_{p+n-1}$ is at most $86/\sqrt3$.
+\page{6}{A mismatch with a wider range of prefixes}
+From \eqref{parts} and \eqref{local}, each remaining term satisfies
+\[
+           \pi_n^*M_n\le 1.001\cdot86\sqrt{96/3}\, W(n)Q(I_n)/n.
+\]
+Expand $Q(I_n)$ over its possible boundaries $v$, then sum over $n$ at each $v$. By \eqref{weight} with $d=n$ the total local contribution for $M$ is at most
+\[
+          1.001\cdot86\sqrt{96/3}\cdot 7 Q\le3\,420Q .
+\]
+Including the forced indices and Section 3 gives $C_M\le(3\,420+1+1\,022)Q+260E^*$, proving \eqref{M}.
+
+\subhead{Choosing a score for $T_n$.}
+Work with remaining terms of \eqref{parts}, so $n\ge128$ and $A<n/128$. Take $X_*$ as in [L, Section 20], the largest $x\le\min(g,J)$ passing $Y_{p+x-1}([i])$, or zero. Terms with $n\le256 X_*$ together cost at most $520Q$ by $P_{X_*}^*\le Q$ if $X_*>0$, [L, (13)] and $T_1\le1.01$.
+
+For each remaining $n$ fix a maximizing choice for $T_n$ of index $x_0\ge n$, with parameters $t,\mu$. Put $d=d(n)=\min(x_0,J)$. Then $n\le d\le\min(g,J)$ and on the support of $\mu$ we have $r\ge p+d-1$. Use the conditional law given $R_t=r$.
+
+\subhead{When $R_i\ge p$.}
+As in [L, Section 20] this requires $i\ge1$. On success $R_i=p+x-1=w$ with $1\le x\le X_*<n/256$ and $w<t$. The exact Markov ratio is bounded by
+\[
+ \frac{c_{t-w}(r-w)}{c_t(r)}\le \sqrt{r/(r-w)}\le1.002D_n,\qquad
+                 D_n=\sqrt{(p+n)/n}.
+\]
+In the orientation negative from $i$ through $w$, conditional success has probability at most $X_{i-1,w}\le M_{\min(32R,x)}$ by our wider range. Hence the mismatch costs at most
+\begin{equation}\label{mismatch}
+        1.01\cdot1.002\sum_n \pi_n^*D_n
+              \sum_{x=1}^{X_*} c_i(p+x-1) M_{\min(32R,x)} .
+\end{equation}
+Write $B_j=\sum_{x=0}^{j-1}a_{R+x}/(p+x)$ and $L'_j=i a_i B_j$. By [L, Section 21] we have $H\le\sqrt{R/p}$ and $H B_j/B_R\le4.2\sqrt{j/p}$. We need a sharper absolute bound with $B_{32R}$ as denominator.
+\page{7}{The price of the mismatch}
+We claim $H B_j/B_{32R}\le1.45$ for all $j$. If $R/p\le1/32$, convexity as in [L, Section 21] gives
+\[
+  B_{32R}\ge\frac{2(\sqrt{33}-1) R a_R}{p+16R},
+  \qquad H B_j/B_{32R}\le\frac3{\sqrt{33}-1}
+\]
+using $B_j\le2/\sqrt p$. Otherwise the tail past $32R$ is at most $2a_{33R}$ and
+\[
+ B_{32R}\ge B_{6R}\ge\frac{2(7-\sqrt7)R a_{7R}}{p+3R}.
+\]
+As $a_{33R}/a_{7R}\le\sqrt{15/67}$, with $s=\sqrt{R/p}$ the ratio in the claim is at most $s+0.11(1/s+3s)$. Here $\sqrt{15/67}/(7-\sqrt7)<0.11$. Check the endpoints $1/\sqrt{32}$ and $1$ by convexity.
+
+\subhead{Expanding in differences $\nabla M_y$.}
+For $2y\le J$, the contributing return masses in \eqref{mismatch} sum to at most $L'_y$ if $y<32R$, and to at most $L'_y B_{X_*}/B_{32R}$ otherwise. From $X_*<n/256$,
+\[
+ D_n H B_{X_*}/B_{32R}
+       \le\sqrt{1.45^2+4.2^2/256}\le1.48.
+\]
+Also $D_n a_{p+n-1}\le a_{n-1}$ since $\sqrt n\,a_{n-1}$ decreases. Apply \eqref{parts} to get
+\[
+ \sum_n\pi_n^*D_n\max(1,B_{X_*}/B_{32R})
+ \le 1.001\cdot1.48K\sum_{n=1}^J W(n)a_{n-1}\le1.001\cdot1.48
+\]
+since $\sum_{n=1}^J a_{J-n}a_{n-1}=1$ and $K\le a_{J-1}$. Now $L'_y\le2L_y$ by [L, Section 22]. These terms cost at most $3S_M$ since $2\cdot1.01\cdot1.002\cdot1.001\cdot1.48<3$.
+
+For $2y>J$ and $\nabla M_y>0$, we must have $y<32R$. Otherwise the maximizing prefix lies in $[i]$, so $X_*\ge\min(y,J)>J/2$, impossible if a term remains. Hence $R>J/64$. Using $L'_{X_*}\le i a_i X_* a_R/p$ yields
+\[
+ D_n L'_{X_*}\le\frac{\sqrt{(1+n/p)n/R}}{3\cdot256}
+                 \le\frac{\sqrt{65\cdot64}}{768}<0.085.
+\]
+Since $\sum_n\pi_n^*\le P_{\min(g,J)}^*\le4.02P_y^*$ by [L, (13)], these terms cost at most $0.4 C_M$. This proves the last two terms of \eqref{T}.
+\page{8}{Auxiliary prefixes before the earlier position}
+For $R_i<p$, at each remaining $n$ choose $y$ uniformly on
+\[
+ [p+\lfloor7d/8\rfloor-1,p+\lfloor15d/16\rfloor-1]=[z,b_d].
+\]
+Take $u=U_y<t$. As in [L, Section 23], fix $u,r,y$, orient the next excursion negatively, and integrate over the full oriented size-$u$ path $P$ with positive set $T'$. Keep the condition $R_i<p$ inside this integral, so only $i\le u$ contributes. Success requires
+\[
+                 Y_y(T')=Y_u([u]\setminus T')=1.
+\]
+For $t\ge p/2$ the marginal $\lambda_u$ of $u$, given $R_t=r$ and averaged over $y$, satisfies
+\[
+  \lambda_u\le a_u\Lambda_d
+       \begin{cases}5.65& u<p+d/8,\\ 90& u\ge p+d/8,\end{cases}
+       \qquad \Lambda_d=\sqrt{p+d}/d.
+\]
+Indeed in [L, Section 23] we have $p+d\le18t$ and $d\ge128$ here. In the first case $r/(r-u)\le b'(p+d)/d$ with $b'=1/(7/8-1/128)$ and $a_{y-u}\le 1/\sqrt{(9/4-5/128)d}$. This gives $b'\sqrt{18}+\sqrt{b'/(9/4-5/128)}<5.65$. In the second case the averaging interval has length at least $(1/16-1/128)d$, giving $16\sqrt{18}+8/\sqrt{3(1/16-1/128)}<90$.
+
+\subhead{For $u<\early$.}
+Set $j=\early-u$. The conditional test costs at most $X_{u,z}$, so use \eqref{local} with $k=\min(j,\lfloor d/64\rfloor)$ since $i\le u$. For $j\ge\lfloor d/64\rfloor$ we have $k\ge d/96$. Multiply by $\pi_n^*$ and sum using the mass bound $1.01$ and \eqref{weight} with $\alpha=1$. The result is at most
+\[
+                 1.01\cdot140\cdot1.001\sqrt{96/3}\cdot8Q\le6\,500Q .
+\]
+This covers $t<p/2$, since then $u<t<p/2$, $d\le8p$ and $\early-u>p/2-d/128\ge7d/128$.
+
+For $j<\lfloor d/64\rfloor$ we have $k=j$ and $\pi_n^*\lambda_u\le3.3 K W(n)a_u/\sqrt{dn}$ by $\sqrt{p+n}\,a_{p+n-1}\le0.58$ and $n\le d$. Furthermore
+\[
+  \sqrt{\early/d}\sum_{1\le j<d/64,\ j\le\early}
+         a_{\early-j}/\sqrt j\le2\sqrt{2/64}.
+\]
+If $\early\le2d/64$ use $1/\sqrt j\le2a_j$ and convolution. Otherwise use $a_{\early-j}\le1/\sqrt{\early}$. After summing in $u$ the remaining factor for $n$ is $W(n)Q(I_d)/\sqrt{dn}$. Thus \eqref{weight} with $\alpha=1/2$ gives at most $1.01\cdot140\cdot3.3\cdot2\sqrt{2/64}\cdot9Q\le1\,500Q$.
+\page{9}{Grouping only the remaining prefixes}
+For $u\ge\early$ group the indices $n$ by the largest power of two $D_0\le d(n)$. Put $b=\min(2D_0-1,g,J)$. The weights $\pi_n^*$ of this group sum to at most $P_b^*$ because $n\le d(n)\le b$. Select a single index from the group with largest remaining success mass under its auxiliary measure, including the sampling of $y$ and the restriction $u\ge\early$. It suffices to bound that mass times $P_b^*$. The selection takes place after integration over the prefix and the return, so all estimates below use only one choice per group. We retain its $d$ with $D_0\le d<2D_0$. At most one terminal group has $D_0\le J<2D_0$. In all other groups $d=x_0<2D_0$.
+
+Here $t\ge p/2$ by the preceding page. For $u\ge p+d/8$, $P_b^*\lambda_u\le315\,\pi_u$ by [L, (14)] since $\Lambda_d\le\Lambda_{D_0}$. The two tests imply $\BB_u$ with $R_i<p$. For each $u$ the range $D_0/8\le u-p<15D_0/8$ has multiplicity at most four. This costs at most $4\cdot1.01\cdot315Q\le1\,280Q$.
+
+\subhead{One integral.}
+For $\early\le u<p+d/8$ put $\eta_b=P_b^*/P_b$. Now $P_b^*\lambda_u\le20 K\eta_b a_u$ by $3.5\cdot5.65<20$. At fixed $u$, call $P$ eligible in a group if it satisfies these remaining restrictions, has $R_i<p$ in the prefix and passes the two tests for some admissible $r,y$. As in [L, Section 25], let $\alpha(P)$ be the maximum of $\eta_b$ on such groups or zero if none. With $j_*=\min(q-1,p+J-1)$ we have
+\[
+        \mathcal I=K\sum_{u=0}^{j_*} a_u\E_u\alpha(P)\le Q+E^*/0.99.
+\]
+For $u\ge p$ use $\pi_u\ge K a_u$ as before. If $u<p$, then $1\le p-u\le A<d/128$. Hence
+$0.99K\sum_{j=1}^A a_{p-j}\le E^-\le2.002K A a_p\le P_b$, using $P_b\ge Kd/(2\sqrt{p+d})$ and $A<\min(p,d/128)$. Indeed $A\sqrt{p+d}/(d\sqrt p)\le\sqrt{128^{-2}+128^{-1}}$. This gives $\eta_b\le E^*/E^-$ by [L, (15)].
+
+At an eligible $P$ take $L=\max\{v\in[u,j_*]:Y_v(T')=1\}$ and $D'=L-u\ge d/2$. Both are fixed independently of the group. Treat directly the terminal group and those with $D'<2^{18}D_0$. Since $D'/2^{18}<D_0\le2D'$ allows at most 19 powers, this costs at most $20\cdot20\cdot1.01\,\mathcal I=404\mathcal I$.
+\page{10}{Long continuations and the final sums}
+For remaining groups use [L, Sections 26--27] with scale $D_0$ and replace the no-return threshold by $b'=p+D_0-1$. Indeed
+\[
+        p-D_0/64<u<p+D_0/4,\qquad u<b'\le r,\qquad D'\ge2^{18}D_0 .
+\]
+The first inequality uses $u\ge\early$ and $A<d/128$. Individual options have $r\le p+2D_0-2<L$. For tail options $9a-p=x_0<2D_0$ still gives $a\le D_0/4$ and $\mu_r\le5\sqrt{D_0}\,r^{-3/2}$. Thus the part $r>L$ costs at most $200(2+\sqrt2)\mathcal I/512\le2\mathcal I$.
+
+For $r\le L$ the free walk strictly positive through $r$ already has no return through $b'$, including at $r=b'$. The sum of $\mu_r\sqrt{r-u}$ is bounded as in [L, Section 26], since $L\le p+D_0/4+D'$. Hence [L, (24)] applies with coefficient $400$ and $D_0$ replacing the scale there. The last zero $v$ of [L, Section 27] is $u$ or exceeds $b'$. In the latter case joining the two bridges determines $u=U_{b'}$ uniquely at each $D_0$, and $v-p\ge D_0$ gives $D'\ge3(v-p)/4$. Thus the coefficient $800$ there applies to both costs, with factor
+\[
+           \rho=\sqrt{D_0/D'}(1+\log(D'/D_0)).
+\]
+At fixed $D'$ the sum over $D_0\le D'/2^{18}$ is at most
+\[
+    \frac{(1+18\log2)G+2^{-1/2}G^2\log2}{512}<0.103,
+               \qquad G=2+\sqrt2,
+\]
+by geometric summation and monotonicity. For joined paths at fixed $v$ use the same sum up to $3(v-p)/(4\cdot2^{18})$, replacing $D'$ by its lower bound $3(v-p)/4$. At most 20 larger powers up to $v-p$ contribute at most $0.027$ each. Thus the joined cost is at most $800\cdot0.65 Q=520Q$.
+
+\subhead{Total.}
+The integral costs have coefficient at most $404+2+800\cdot0.103\le490$. Together with Sections 3 and 6--9, the coefficients in \eqref{T} are bounded by
+\[
+    520+520+6\,500+1\,500+1\,280+490+520<12\,000,\qquad
+    263+490/0.99<760 .
+\]
+This completes the proof by Section 1.\done
+
+This research draft relies on [L] as specified. The accompanying \nolinkurl{check_averaged.py} verifies 80 scalar comparisons with rational bounds. The argument does not rely on finite rank enumeration.
+\end{document}

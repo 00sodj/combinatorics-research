@@ -1,0 +1,10 @@
+mode 0 min 2: 10380 boxes, 0 regular, 181 retries, 44 overflow splits, depth 19
+mode 0 min 3: 2987162 boxes, 25196 regular, 91157 retries, 111 overflow splits, depth 59
+mode 0 min 4: 3033811 boxes, 100505 regular, 69658 retries, 102 overflow splits, depth 57
+mode 2 min 2: 4622 boxes, 0 regular, 86 retries, 0 overflow splits, depth 18
+mode 2 min 3: 486421 boxes, 1778 regular, 17331 retries, 18 overflow splits, depth 38
+mode 2 min 4: 5804 boxes, 0 regular, 118 retries, 0 overflow splits, depth 18
+mode 3 min 2: 147058 boxes, 0 regular, 6 retries, 84 overflow splits, depth 17
+mode 3 min 3: 1949206 boxes, 13335 regular, 32646 retries, 603 overflow splits, depth 49
+mode 3 min 4: 539826 boxes, 871 regular, 3332 retries, 189 overflow splits, depth 49
+all requested charts passed

@@ -1,0 +1,20 @@
+B0 = (13/30) + (3/5) c
+B2 = (-1/350) + (1/25) c
+P = (1/10) + (37/60) c
+Q = (-73/1050) + (19/225) c
+beta^2 = (-4/15) + (6/5) c
+Gamma = (3539/12880) + (1453/3864) c
+1/N coefficient of E = (-262009/3220) + (228009/1610) c
+T(8,2) E in [0.026820892849217, 0.026820892849218]
+T(9,1) E in [0.026547026512612, 0.026547026512613]
+S(125+8j,8) Rayleigh certificate: smallest positive coefficient 206774948397056
+S(126+8j,8) Rayleigh certificate: smallest positive coefficient 206774948397056
+S(127+8j,8) Rayleigh certificate: smallest positive coefficient 206774948397056
+S(128+8j,8) Rayleigh certificate: smallest positive coefficient 206774948397056
+S(129+8j,8) Rayleigh certificate: smallest positive coefficient 206774948397056
+S(130+8j,8) Rayleigh certificate: smallest positive coefficient 206774948397056
+S(131+8j,8) Rayleigh certificate: smallest positive coefficient 206774948397056
+S(132+8j,8) Rayleigh certificate: smallest positive coefficient 206774948397056
+S(124,8) E in [0.059971330307644, 0.059971330307645]
+S(125,8) E in [0.060013680668136, 0.060013680668137]
+All exact checks passed.

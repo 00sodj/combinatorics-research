@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two boundary estimates for a short initial interval}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Short initial intervals}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Two boundary estimates for a short initial interval}
+\par\medskip\noindent
+These lemmas concern the first and last zeros adjacent to two
+cuts of a uniform simple random walk bridge. The first estimate
+controls a whole initial interval in one step. It also gives the
+corresponding bound for any one dyadic group.
+
+\head{1}{Setup and statement}
+Use a uniform bridge of \(2m\) steps from zero to zero, with time
+\(2u\) indexed by \(u\). Write \(R_i\) for the first zero index at
+or after \(i\) and \(V\) for the last at or before \(j-1=m-h\).
+Assume
+\[
+  1\le i<p<q\le3\ell,\quad m\ge40\ell,\quad
+  p<j\le m,\quad 1\le d\le q-p,\quad e=\min(d,j-p)\ge64 .
+\]
+Let \(N=\min(q-1,p+2d-2)\), \(D=p-i\), \(A=\min(p,e)\) and put
+\[
+ P=\Prb(p\le V\le N),\quad
+ P^*=\Prb(R_i<p,\ p\le V\le N),\quad
+ W=\sqrt{(p+e)/e}.
+\]
+Thus \(W=L\sqrt e\) in the notation \(L=\sqrt{p+e}/e\).
+Let \(c_i(w)\) denote the probability of \(R_i=w\) for a free
+fair walk. For \(n\ge1\) set \(S_n=\sum_{x=0}^{n-1}c_i(p+x)\).
+
+\begin{thm}\label{bounds}
+Under these assumptions
+\[
+ PW\le2,\qquad \frac{P^*}{P}\le 5\sqrt{D/A},\qquad
+                         P^*W\le\frac52\sqrt{D/A}.
+\]
+For \(1\le n\le\lfloor e/16\rfloor\), with \(c=\min(n,D)\),
+\begin{equation}\label{prefix}
+  P^*W S_n\le80\,\Prb(p\le R_i<p+c\le V).
+\end{equation}
+If a group consists of any \(w=p+x\) with
+\(1\le x+1\le e/16\) and \(c\le\min(x+1,D)<2c\), then
+\begin{equation}\label{group}
+ \frac{P^*}{P} W\sum_{\rm group}c_i(w)
+       \le160\,\frac{\Prb(p\le R_i<p+c\le V)}P .
+\end{equation}
+Finally, for any \(w\ge p+\lfloor e/16\rfloor\),
+\begin{equation}\label{force}
+       \Prb(R_i<p,\ p\le V\le\min(w,N))\ \ge\ P^*/70.
+\end{equation}
+\end{thm}
+For instance, let \(f\) be an increasing Boolean rule on subsets
+of \([m]\). If \(f([i]\cup[w+1,m])=1\), then forcing all positions
+through \(R_i\) and after \(V\) makes the rule accept on the event
+in \eqref{force}, whatever the original signs.
+
+\newpage
+\head{2}{Arcsine weights}
+Write \(a_s=4^{-s}\binom{2s}s\).
+As in Section 2 of \emph{Prefix overlap under two excursion cuts},
+\[
+ \frac{1}{2\sqrt s}\le a_s\le\frac1{\sqrt{3s+1}}\quad(s\ge1),
+ \qquad \sum_{x=0}^{s-1}a_x=2s a_s,\qquad
+ c_i(w)=\frac{i}{w}a_i a_{w-i}\quad(w\ge i).
+\]
+The first two follow from \(a_{s+1}/a_s=(2s+1)/(2s+2)\).
+For the third split before the final excursion of the prefix
+ending at \(2w\). The resulting sum
+\(\sum_{u=0}^{i-1}a_u a_{w-u-1}/(2(w-u))\) telescopes by the
+same recursion, since a first return after \(2z\) steps has
+probability \(a_{z-1}/(2z)\) by reflection. The low law of \(R_i=w\)
+is \(c_i(w)a_{m-w}/a_m\).
+
+Set \(J=j-p\), \(b=\min(N-p+1,J)\), so \(e\le b\le2e\).
+Reversing the first-zero formula, for \(0\le x<b\),
+\[
+ \Prb(V=p+x)
+ = \frac{h a_h}{a_m}\frac{a_{p+x}a_{J-x-1}}{m-p-x}.
+\]
+If \(e\ge p\) then \(PW\le\sqrt2\).
+Otherwise, using \(m-N\ge37m/40\) and \(h\le m\), we obtain
+\[
+ P\le \frac{80}{37\sqrt3}\,a_p\, 2b a_b
+  \le\frac{160}{111\sqrt3}\sqrt{2e/p}.
+\]
+This gives \(PW<2\).
+
+The free probability \(F=\sum_{u=i}^{p-1}c_i(u)\) is at most
+\(\sqrt{2D/p}\). This is immediate if \(i<p/2\), and otherwise
+\(F\le a_i\,2D a_D\le(2/3)\sqrt{D/i}\).
+Consequently
+\[
+ P^* W\le\Prb(R_i<p)W
+ \le\frac2{\sqrt3}\sqrt{\frac{40}{37}}\,F\sqrt{\frac{2p}A}
+ \le\frac52\sqrt{D/A}.
+\]
+
+For fixed \(u<p\), the joint weights with \(R_i=u\) replace
+\(a_{p+x}\) in the formula for \(V\) by \(c_i(u)a_{p+x-u}\), by
+splitting at \(2u\). The weights \(a_{J-x-1}/(m-p-x)\) increase
+with \(x\), so their weighted mean of \(a_{p+x-u}\) is at most
+the ordinary mean of \(a_x\), namely \(2a_b\).
+This follows by cross multiplication since \(a_{p+x-u}\le a_x\)
+and \(a_x\) decreases. The corresponding mean of \(a_{p+x}\)
+is at least \(a_{p+b-1}\). Thus
+\[
+ \frac{P^*}{P}\le F\frac{2a_b}{a_{p+b-1}}
+   \le\frac4{\sqrt3}\sqrt{\frac{2D}p}\sqrt{\frac{p+b}{b}}
+   \le\frac8{\sqrt3}\sqrt{D/A}<5\sqrt{D/A}.
+\]
+
+\newpage
+\head{3}{The first interval and the forced words}
+For \(n\le e\), the formula for \(c_i\) gives
+\(S_n\le(i a_i/p)\,2n a_n\le(2/3)\sqrt{in}/p\).
+We also have \(S_n\le\sqrt{2i/p}\): this is automatic for
+\(i\ge p/2\), and otherwise the free probability of no zero
+with index in \([i,p-1]\) is
+\[
+ \sum_{s=0}^{i-1}a_s a_{p-1-s}
+       \le 2i a_i a_{p-i}\le\frac23\sqrt{\frac i{p-i}}.
+\]
+The sum splits at the last zero through \(p-1\), using the free
+no-return probability \(a_k\) through \(2k\) steps. The latter
+follows by summing \(a_{z-1}-a_z=a_{z-1}/(2z)\).
+Combining the bounds and keeping the first \(D\) terms gives
+\[
+ S_n\le\frac{\sqrt{2iA}}p,\qquad
+ S_D\ge\frac{D i}{2p}a_i a_{2D}
+       \ge\frac{\sqrt{iD}}{8\sqrt2\,p}.
+\]
+If \(n>D\), these inequalities give \(P^* W S_n\le40 S_D\).
+If \(n\le D\), use \(P^* W\le2\) instead.
+Thus \(P^*W S_n\le40 S_{\min(n,D)}\) throughout.
+
+Given \(R_i=p+x\) for \(0\le x<c\le e/16\), the conditional
+weights of \(V=p+x+y\) are proportional to
+\[
+             \frac{a_y a_{J-x-1-y}}{m-p-x-y},
+                     \qquad 0\le y\le J-x-1 .
+\]
+The numerator is symmetric and the reciprocal denominator
+increases. At least half the weight has \(V\ge p+c\), since
+\(2c\le J\). Also \(a_{m-p-x}/a_m\ge1\). Hence
+\[
+       \Prb(p\le R_i<p+c\le V)\ge S_c/2,
+\]
+which proves \eqref{prefix}. For a nonempty group take \(n\)
+to be its largest \(x+1\). Then \(c\le\min(n,D)<2c\), so
+\(S_{\min(n,D)}\le2S_c\) by the decreasing summands of \(S\).
+This proves \eqref{group}.
+
+Finally fix \(R_i=u<p\) and \(p\le V\le N\).
+The conditional weights of \(x=V-p\) are proportional to
+\(a_{p+x-u}a_{J-x-1}/(m-p-x)\). Removing the first, decreasing,
+factor cannot increase an initial fraction. Removing the reciprocal
+denominator costs at most a factor \(40/37\).
+The ratio \(a_{J-x-1}/a_{b-x-1}\) decreases in \(x\) by the
+consecutive ratios. Therefore the first \(k=\lfloor e/16\rfloor+1\)
+positions carry at least
+\[
+ \frac{37}{40}\frac{k a_b}{2b a_b}
+       \ge\frac{37}{40\cdot64}>\frac1{70}
+\]
+of the weight. Averaging over \(u\) gives \eqref{force}.\hfill\(\square\)
+
+The auxiliary program \texttt{check\_interval.py} checks the
+boundary laws and the inequalities by exact arithmetic.
+\end{document}

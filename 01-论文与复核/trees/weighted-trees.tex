@@ -1,0 +1,973 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173654}
+\definecolor{linkink}{HTML}{005D70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdftitle={Weighted distances on trees with prescribed degrees},
+ pdfauthor={AI-generated research note}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Weighted distances on trees}}
+\fancyhead[R]{\small\color{ink}Research note \enspace\textbar\enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ds}{\mathbf d}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\Rpw}{\mathcal R_p}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{linkink}\textsc{Spectral graph theory}\hfill
+AI-generated research draft \enspace\textbar\enspace 28 December 2026}
+\par\medskip
+{\noindent\fontsize{22}{27}\selectfont\bfseries\color{ink}
+Weighted distances on trees\\with prescribed degrees\par}
+\smallskip
+{\noindent\large Greedy order, second minima and a sharp terminal spectral gap\par}
+\medskip
+\noindent\rule{\linewidth}{0.45pt}
+
+\begin{abstract}
+We study the largest distance quadratic form on a weighted $\ell^p$ sphere
+for $1<p<\infty$. When masses are prescribed together with degrees, we give
+a necessary and sufficient condition on the allowed mass intervals for
+the greedy order to be optimal for every instance. When the masses can be
+assigned freely, we characterize all minimizers, including those with
+zero masses. Under our ordering hypotheses every second minimizer occurs
+in a list of at most $(n-1)(3n-2)/2$ local modifications of one greedy
+tree. For the terminal distance spectral radius we show that each unit of
+degree concentration at fixed leaf count $m$ reduces the minimum by at
+least $(3m-\sqrt{9m^2-20})/2$. A pair of double stars attains equality
+for every even $m\ge4$.
+\end{abstract}
+
+\section{Two ways to prescribe masses}
+All trees have $n\ge2$ vertices and unit edge lengths. Their degree multisets
+consist of positive integers with sum $2n-2$. Give vertex $i$ a finite
+mass $w_i\ge0$, with at least two masses positive. Write $D_T$ for the
+distance matrix, and define
+\begin{equation}\label{eq:objective}
+ \Rpw(T,w)=
+ \max_{\substack{x\ne0,\ x\ge0\\x_i=0\ \text{if }w_i=0}}
+ \frac{x^{\mathsf T}D_Tx}{L_w(x)^2},
+ \qquad L_w(x)=\left(\sum_{i:w_i>0}\frac{x_i^p}{w_i^{p-1}}\right)^{1/p}.
+\end{equation}
+When $p=2$ this is the largest eigenvalue of
+$\operatorname{diag}(\sqrt w)D_T\operatorname{diag}(\sqrt w)$.
+Unit mass on the leaves and zero elsewhere gives the terminal spectral
+radius. Two realizations count as the same if there is a tree isomorphism
+preserving all masses.
+
+In the \emph{paired} problem the multiset of pairs $(d_i,w_i)$ is given
+and all degree-one vertices must have positive mass. The \emph{paired
+greedy tree} sorts the pairs by decreasing degree, breaking ties by
+decreasing mass. Make the first vertex the root and attach the next $d_1$
+vertices to it. In breadth-first order, give each later vertex $i$ the
+next $d_i-1$ unused vertices as children. The child counts are nonincreasing
+and sum to $n-1$, so every proper initial segment of length $k$ has sum
+at least $k$. The process reaches every vertex.
+
+In the \emph{free} problem the two multisets of degrees and masses are
+given separately. The \emph{free greedy tree} uses the same construction
+with both lists sorted independently in decreasing order.
+
+\begin{theorem}[Prescribed pairs]\label{thm:paired}
+Let $\mu_1\le\cdots\le\mu_m$ be the leaf masses, and put
+$H(d)=\sum_{k=1}^{d-1}\mu_k$. If
+\begin{equation}\label{eq:compatible}
+ w_u-w_v\le H(d_v)-H(d_u)
+ \qquad\text{whenever }d_u<d_v,
+\end{equation}
+then the paired greedy tree uniquely minimizes \eqref{eq:objective}.
+For general data, each minimizer has a breadth-first order which is a
+linear extension of the following partial order on distinct pair types.
+Place $(d,w)$ before $(e,z)$ whenever
+\[
+ d\ge e,\qquad w+H(d)\ge z+H(e),
+ \qquad (d,w)\ne(e,z).
+\]
+\end{theorem}
+
+\noindent
+Every degree is at most $m$, since each branch at a vertex contains a
+leaf. For zero internal masses, every minimizer is an interleaving of two
+sorted lists, one for internal degrees and one for leaf masses. If the
+minimum internal degree is $D$, condition~\eqref{eq:compatible} now says
+exactly $\mu_m\le\mu_1+\cdots+\mu_{D-1}$. A linear extension alone need
+not give an optimum.
+
+\begin{theorem}[Universal interval criterion]\label{thm:interval}
+Fix a set $I$ of allowed degrees containing $1$ and at least one integer
+$\ge3$. At each occurrence of degree $i\in I$, allow an independent choice
+of mass in $[L_i,U_i]$, with $0\le L_i\le U_i<\infty$ and $L_1>0$.
+For each fixed $p\in(1,\infty)$, the following statements are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item The paired greedy tree is optimal for every permitted multiset of pairs.
+\item It is uniquely optimal for every such multiset.
+\item For all $i,j\in I$ with $i<j$,
+\begin{equation}\label{eq:interval}
+ U_i-L_j\le (j-i)L_1 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The criterion is uniform over all tree orders. Failure of
+\eqref{eq:compatible} on an individual input does not settle that input.
+When all internal masses vanish, the universal condition is
+$U_1/L_1\le D-1$, where $D=\min(I\setminus\{1\})$.
+For mass depending only on degree and all positive degrees allowed, it
+reduces by telescoping to $w_j-w_{j+1}\le w_1$ for $j\ge2$, with subscripts
+now denoting degrees.
+
+\begin{theorem}[Free masses]\label{thm:free}
+Suppose exactly $t\ge2$ masses are positive. The minimizers of the free
+problem are precisely the realizations in which the positive vertices
+induce a connected tree isomorphic, with its masses, to the first $t$
+vertices of the free greedy tree. The other vertices may be arranged in
+any way consistent with the data. In particular all-positive data have
+a unique minimizer.
+\end{theorem}
+
+\heading{Further conclusions.}
+Section~\ref{sec:runner} gives a quadratic-size list containing every
+second minimizer for positive free masses and for compatible pairs.
+Sections~\ref{sec:gap}--\ref{sec:adjacent} treat the sharp change under
+degree majorization for the terminal matrix.
+
+\heading{Related results.}
+Goubko's questions on ordinary and terminal spectra \cite{goubko} provide
+the starting point. Chen \cite[Theorem~1.1 and Proposition~4.1]{chen}
+proves the greedy minimum and uniqueness when $p=2$, masses depend on
+degree, leaves have mass one and internal masses lie in $[0,1]$.
+His quadratic potential and translations agree with the corresponding
+special case below. Eriksson \cite{eriksson} treats ordinary distances,
+including the unweighted $\ell^p$ objective and a quantitative degree
+transfer estimate. Goubko \cite[Theorem~1]{wiener} studies a different
+objective, the Wiener index for prescribed vertex masses and degrees,
+with a Huffman construction under monotonicity of internal masses.
+The present note is self-contained. It is an unrefereed research draft
+and makes no priority claim.
+
+\section{A comparison by vertex potentials}\label{sec:potential}
+Choose a maximizer $x$ in \eqref{eq:objective}, normalized by
+$\sum_i x_i=1$. Compactness at $L_w(x)=1$ gives existence. Every
+positive-mass coordinate has $x_i>0$, since adding $\varepsilon$ at
+a missing one increases the numerator to first order and the denominator
+by $O(\varepsilon^p)$. Put $\lambda=\Rpw(T,w)$,
+$q=p/(p-1)$, $y=D_Tx$ and
+\[
+ M_w(z)=\left(\sum_i w_i|z_i|^q\right)^{1/q}.
+\]
+All $y_i$ are positive. Where $w_i>0$, differentiation gives
+$y_i=\lambda L_w(x)^{2-p}(x_i/w_i)^{p-1}$. Hence
+\begin{equation}\label{eq:euler}
+ x_i=Cw_i y_i^{q-1},\qquad
+ C=\left(\sum_j w_j y_j^{q-1}\right)^{-1},\qquad
+ M_w(y)=\lambda L_w(x).
+\end{equation}
+For any root $r$, let $s_v$ be the $x$-mass of the branch at each
+nonroot $v$, including $v$. For each parent-child edge $u\to v$,
+\begin{equation}\label{eq:cuts}
+ y_v-y_u=1-2s_v,\qquad x^{\mathsf T}D_Tx=2\sum_{v\ne r}s_v(1-s_v).
+\end{equation}
+These identities count the separated pairs at an edge.
+
+For a positive parameter $\tau$ set
+\[
+ F_{T,w,\tau}(z)=\frac12\sum_{u\to v}(z_v-z_u-1)^2
+       +\frac{M_w(z)^2}{\tau}-2z_r .
+\]
+In Chen's notation \cite[eqs.~(2.1), (3.1)]{chen}, at $p=2$ this equals
+$(n-1-Q_{T,2/\tau}(z))/2$.
+
+\begin{lemma}\label{lem:certificate}
+For all $z$, $F_{T,w,\tau}(z)\ge(\lambda-\tau)L_w(x)^2$.
+At $\tau=\lambda$, its minimum is zero, attained at $y$.
+Suppose $(T',w')$ is a competitor. To certify $\Rpw(T',w')<\lambda$ it
+suffices to find a positive $z$ with $F_{T',w',\lambda}(z)<0$ or with
+$F_{T',w',\lambda}(z)=0$ and nonzero gradient there.
+\end{lemma}
+
+\begin{proof}
+The identity $\sum s_v(z_v-z_u)=x^{\mathsf T}z-z_r$ gives
+\begin{align*}
+ F_{T,w,\tau}(z)
+ &=\tfrac12\sum_{u\to v}(z_v-z_u-1+2s_v)^2
+ +x^{\mathsf T}D_Tx-2x^{\mathsf T}z+M_w(z)^2/\tau\\
+ &\ge(\lambda-\tau)L_w(x)^2+
+ (M_w(z)/\sqrt\tau-\sqrt\tau L_w(x))^2 .
+\end{align*}
+The inequality is weighted H\"older. At $z=y$ and $\tau=\lambda$ the
+squares vanish and equality holds by \eqref{eq:euler}--\eqref{eq:cuts}.
+If a gradient is nonzero at a zero, a small step gives a negative value.
+Applying the bound to the competitor gives the conclusion.
+\end{proof}
+
+At $y$ the gradient of $M_w(z)^2/\lambda$ is $2x$. This follows by
+differentiation using \eqref{eq:euler}. In a comparison preserving the
+value of $M_w$, each new coordinate of this gradient equals
+$2Cw'_i z_i^{q-1}$.
+
+\section{Strict local improvements}\label{sec:local}
+Root the current tree at a minimum of $y$. Each branch out of the root
+has $x$-mass at most $1/2$, and all deeper branches are nested in these.
+Thus $y$ is nondecreasing down every path out of the root. The root can
+be a leaf for unequal masses.
+
+\heading{Exchanging branches.}
+Traverse the tree in breadth-first order, listing each group of children by
+nondecreasing $y$. If there is any descent, take the first adjacent one,
+say $a,b$ with $y_a>y_b$. Their parents $u,v$ are distinct, occur in that
+order and satisfy $y_u\le y_v$. Indeed, $v=a$ would contradict monotonicity
+on an edge, so both parents precede $a$. The two child branches are disjoint
+because $a,b$ are consecutive and $a$ is not the parent of $b$.
+Replacing $ua,vb$ by $ub,va$ changes $F$ evaluated at $y$, at the old
+parameter $\lambda$, by
+\[
+ (y_v-y_u)(y_b-y_a)\le0.
+\]
+In a tie the derivative at $u$ changes by $y_a-y_b>0$.
+Lemma~\ref{lem:certificate} gives strict improvement in either case.
+Henceforth suppose the entire list is nondecreasing in $y$.
+
+\heading{Exchanging masses.}
+Suppose $u$ precedes $v$ and $w_u<w_v$. When the two masses can be
+interchanged, doing so reduces $M_w(y)^q$ by
+$(w_v-w_u)(y_v^q-y_u^q)$. In a tie the derivative of the vertex term at
+$u$ increases by $2C(w_v-w_u)y_u^{q-1}>0$. This again gives strict
+improvement. The move is available for all pairs in the free problem and
+for equal degrees in the paired problem.
+
+\heading{Transferring children.}
+Let $u$ precede $v$ and move a nonempty set of child branches from $v$
+to $u$. Their union $U$ does not contain $u$. Write $\delta=y_v-y_u\ge0$.
+Set $z_t=y_t-\delta$ on $U$ and $z_t=y_t$ elsewhere. The entries remain
+positive. Every oriented edge increment and the root value stay unchanged.
+If masses stay put and $U$ has positive mass, the move strictly improves
+the objective whenever the new degrees are allowed. For $\delta>0$ this
+follows from the vertex term. For $\delta=0$ the derivative at $u$
+increases by $2\sum_{t\in U}x_t>0$ from the reattached edges.
+
+For prescribed pairs assume $d_u=i<j=d_v$. Move any $\ell=j-i$ children
+of $v$ and exchange the two endpoint masses, thus exchanging the pairs.
+Vertex $v$ has $j-1\ge\ell$ children. The change in the vertex sum is
+\begin{equation}\label{eq:exchange}
+ M_{w'}(z)^q-M_w(y)^q=(w_u-w_v)(y_v^q-y_u^q)
+   -\sum_{t\in U}w_t\big(y_t^q-(y_t-\delta)^q\big).
+\end{equation}
+Order the $j-1$ children of $v$ by increasing total prescribed mass of
+their branches. The $k$th branch has mass at least $\mu_k$, since the
+first $k$ branches contain $k$ distinct leaves. Choose the $\ell$ largest
+branches by mass. Then
+\begin{equation}\label{eq:large}
+ \sum_{t\in U}w_t\ge\sum_{k=i}^{j-1}\mu_k=H(j)-H(i).
+\end{equation}
+
+Suppose $w_u-w_v\le H(j)-H(i)$. We exclude the path with two equal
+positive leaf masses and all other masses zero. It has only one
+isomorphism class and its required order is realized by rooting at
+the middle. In all other cases, if $\sum_{t\in U}w_t=w_u-w_v$,
+some leaf $a$ in $U$ has $y_a>y_v$. Indeed, if $y_a=y_v$, the last
+edge has zero increment, hence $x_a=1/2$. Every branch on the path
+to $a$ therefore has $x$-mass exactly $1/2$, so $y_a=y_v=y_u$ is
+minimal. Since $w_u\ge w_a$, \eqref{eq:euler} gives $x_u\ge x_a$,
+forcing exactly the excluded case.
+
+For $\delta>0$, the function $s^q-(s-\delta)^q$ is strictly increasing
+on $s\ge y_v$. By \eqref{eq:large}, the right side of
+\eqref{eq:exchange} is negative, including the equality case just
+discussed. For $\delta=0$, the derivative at $u$ changes by
+\[
+ 2C\left(\sum_{t\in U}w_t y_t^{q-1}-(w_u-w_v)y_u^{q-1}\right)>0
+\]
+for the same reasons. The chosen transfer strictly improves the objective.
+
+\heading{Proof of Theorem~\ref{thm:paired}.}
+A minimizer admits none of these improvements. The last two comparisons
+exclude all inversions of the stated partial order. Under
+\eqref{eq:compatible}, that order sorts by decreasing degree and then
+by decreasing mass. The breadth-first construction determines a single
+weighted isomorphism class, as claimed. \hfill$\square$
+
+\section{Sharpness for independent mass intervals}\label{sec:interval}
+Condition~\eqref{eq:interval} implies \eqref{eq:compatible}, since
+every $\mu_k\ge L_1$. To prove the converse in
+Theorem~\ref{thm:interval}, fix
+allowed degrees $i<j$ such that
+\[
+ U_i-L_j>(j-i)L_1 .
+\]
+We exhibit permitted instances of increasing order. The masses at all
+vertices are specified in the construction. Take $h\ge3$ and number
+levels starting with zero at the root.
+
+\heading{Case $j\ge3$.}
+Start with a tree of height $h$ in which all internal vertices have degree
+$j$ and mass $L_j$. The root has $j$ children and the other internal
+vertices have $j-1$. Give the first vertex $u$ on level $h$ mass $U_i$
+and $i-1$ children, possibly none. Give all leaves other than $u$ mass
+$L_1$. If $i=1$, $u$ is first among the leaves by mass. If $i>1$, it is
+the only degree-$i$ vertex and precedes all leaves. Thus the tree is
+paired greedy. Put $D=j$.
+
+\heading{Case $j=2$.}
+Here $i=1$. Fix an allowed $D\ge3$. Through level $h-2$, take all
+vertices of degree $D$ and mass $L_D$. Give every vertex at level $h-1$
+degree $2$ and mass $L_2$, with a single leaf child. On level $h$ give
+the first leaf $u$ mass $U_1$ and all others mass $L_1$.
+This is again paired greedy.
+
+In either case let $b$ be the parent of $u$ and let $v$ be a sibling
+of $b$. Then $v$ has degree $j$, mass $L_j$ and $j-1$ leaf children of
+mass $L_1$. Transfer $\ell=j-i$ of these leaves to $u$ and interchange
+the masses at $u,v$. This preserves every prescribed pair.
+
+For the original maximizer we claim
+\begin{equation}\label{eq:growth}
+ \max_t x_t=O((D-1)^{-h}),\qquad
+ y_v\longrightarrow\infty,\qquad \delta=y_u-y_v=1+o(1).
+\end{equation}
+Indeed $y_t\le2(h+1)$ everywhere. Any two leaves in different root
+branches have distance at least $2h$, so the sum of their potentials
+is at least $2h$ by the triangle inequality. Thus in all but at most
+one root branch every leaf has potential at least $h$. Each root branch
+has at least $(D-1)^{h-2}$ leaves. The masses used are a fixed finite
+set with leaf masses bounded below by $L_1>0$. Equation~\eqref{eq:euler}
+proves the first bound. Every ball of fixed radius about $v$ contains
+a bounded number of vertices, hence has $x$-mass tending to zero.
+This gives the second bound. All three branches below the edges into
+$b,v,u$ have bounded sizes, so \eqref{eq:cuts} gives the final assertion
+along the path from $v$ to $u$. Each moved leaf $a$ similarly satisfies
+$y_a=y_v+1+o(1)$.
+
+Increase the old potential by $\delta$ on each moved leaf and leave it
+unchanged elsewhere. All edge increments and the root value are
+preserved. Dividing the change in the $q$th power of the vertex seminorm
+by $q\delta y_v^{q-1}$ gives
+\[
+ \frac{(L_j-U_i)(y_u^q-y_v^q)+
+ L_1\sum_{a\text{ moved}}\big((y_a+\delta)^q-y_a^q\big)}
+ {q\delta y_v^{q-1}}
+ \ \longrightarrow\ L_j-U_i+(j-i)L_1<0
+\]
+by \eqref{eq:growth} and the mean value theorem.
+Lemma~\ref{lem:certificate} gives strict improvement for every sufficiently
+large $h$. This proves Theorem~\ref{thm:interval}. \hfill$\square$
+
+\section{Freely assigned masses and degree concentration}\label{sec:free}
+For nonincreasing degree lists of the same order, say that $\ds'$ majorizes
+$\ds$ if its prefix sums are at least those of $\ds$. Write
+$\ds'\succeq\ds$. The total sums agree. We use the following integer
+version of the transfer rule.
+
+\begin{lemma}\label{lem:units}
+If $\ds'\succeq\ds$, we can pass from $\ds$ to $\ds'$ by exactly
+$\norm{\ds'-\ds}_1/2$ steps, each adding one to an earlier entry and
+subtracting one from a later entry. Each intermediate list remains
+nonincreasing. If the two lists have the same number of leaves,
+each donating degree is at least three before the step.
+\end{lemma}
+
+\begin{proof}
+Take the first index $u$ where the current list differs from the target.
+It has $d_u<d'_u$. Find the first later index $j$ with $d_j>d'_j$ and
+let $v$ end its block of equal current entries. All indices from $j$
+through $v$ have a surplus over their targets. Thus prefix sums of the
+target exceed those of the current list by at least one from $u$ through
+$v-1$, using dominance at $v$ on the decreasing part of this difference.
+Increasing $d_u$ and decreasing $d_v$ respects order, preserves dominance
+and reduces the $\ell^1$ distance by two. With the same leaf count the
+common suffix of ones never changes, and $d_v>d'_v\ge2$.
+\end{proof}
+
+\heading{Positive free masses.}
+The mass exchanges of Section~\ref{sec:local} force the masses to be
+nonincreasing in the chosen breadth-first order. If degrees are out
+of order, say $d_u<d_v$ with $u$ earlier, move $d_v-d_u$ child branches
+from $v$ to $u$ without changing masses. Positivity gives strict
+improvement. The free greedy tree is therefore the unique minimizer.
+
+Moreover, for fixed positive masses the free minimum strictly decreases
+under each step of Lemma~\ref{lem:units}. Start from a minimizing tree
+with its ordered traversal. Move one child branch from the donor to the
+earlier recipient. This strictly reduces the value, and the new minimum
+can only be smaller still or equal to the value of the resulting tree.
+
+\heading{Zero masses.}
+By the mass exchanges all positive vertices of an optimal tree form a
+breadth-first prefix, and hence a connected induced subtree. Only this
+subtree and its masses enter \eqref{eq:objective}. Write $e_1\ge\cdots
+\ge e_t$ for its degrees within the subtree. Then $e_i\le d_i$ for
+the original sorted degrees. This follows by counting vertices of degree
+at least $e_i$.
+
+Write $g_1,\ldots,g_t$ for the degrees within the first $t$ vertices
+of the unweighted greedy tree. They are nonincreasing. The child counts
+are filled in order until $t-1$ edges have been used, possibly stopping
+partway through one group. Equivalently, start with $t$ ones and use
+$t-2$ extra units to increase each entry in order up to its cap $d_i$.
+Consequently
+\[
+ \sum_{i\le k}(g_i-1)=\min\left(t-2,\ \sum_{i\le k}(d_i-1)\right)
+ \ \ge\ \sum_{i\le k}(e_i-1).
+\]
+Thus $g$ majorizes $e$. The positive case proves that the minimum for
+$g$ is no greater than that for $e$, strictly so if the lists differ.
+The free greedy tree realizes the former value on its positive prefix.
+Uniqueness on that prefix and invariance under all legal zero-mass
+attachments prove Theorem~\ref{thm:free}. \hfill$\square$
+
+\heading{A related monotonicity for prescribed leaf masses.}
+Fix $m$ positive masses on the leaves, zero on internal vertices, and
+allow any permutation of the leaf masses. For two degree lists with
+the same order and $m$ leaves, strict majorization again strictly
+decreases the minimum. Indeed Theorem~\ref{thm:paired} puts the internal
+vertices in decreasing degree order, even if leaves occur between them.
+The donor of a unit has degree at least three, so a single child transfer
+preserves the leaf set and moves a positive mass. This proves the claim
+without any bound on the ratio of leaf masses.
+
+\section{All second minimizers from a quadratic list}\label{sec:runner}
+Assume either paired data satisfying \eqref{eq:compatible} or free data
+with all masses positive. Write $G$ for the corresponding unique
+minimizer. A second minimizer has least objective value among realizations
+not isomorphic to $G$, with all ties included. All trees in this section
+are considered without a prescribed root. Use the breadth-first labels
+from the greedy construction of $G$ to list its neighbours in order.
+Thus a parent, when present, comes before all children.
+
+\begin{theorem}\label{thm:runner}
+Every second minimizer occurs among the following modifications of $G$.
+Discard any results isomorphic to $G$ and ignore duplicates.
+\begin{enumerate}
+\item Choose two vertex-disjoint edges. Remove them and pair their four
+endpoints in the other way that gives a tree.
+\item Exchange the masses at two vertices, restricting to equal degrees
+in the paired problem.
+\item Choose two vertices $u,v$ with degrees $j>i$ respectively. At each
+vertex consider the branches off the path between them.
+Move the last $j-i$ such branches of $u$ in neighbour order to $v$.
+Interchange the endpoint masses in the paired problem only.
+\end{enumerate}
+The number of candidates before removing duplicates is at most
+$\binom{n-1}{2}+2\binom n2$. An empty list after discarding copies of
+$G$ means that the class contains no second realization.
+\end{theorem}
+
+\heading{Comparing branches by levels.}
+In any breadth-first traversal, suppose $u$ precedes $v$.
+Take a branch at $u$ off the $u$--$v$ path and one at $v$ off that
+path. At each distance $k\ge1$ from their respective hosts, all vertices
+of the former branch precede all vertices of the latter. Indeed, at $v$
+the path leads toward its parent, leaving only child branches. For a
+child branch of $u$ the comparison follows successively by the order
+of parents. For its parent branch the depths at distance $k$ are at
+most $\operatorname{depth}(u)+k-2$. The same reasoning orders the
+branches at a single host by the breadth-first labels of their neighbours.
+
+Consider now a tree $T$ with a traversal as in Section~\ref{sec:local},
+nondecreasing in $y$. Suppose $u$ precedes $v$, and take off-path
+branches $A$ at $u$ and $B$ at $v$. Assume that at every distance
+from the hosts the pairs in $B$ precede the pairs in $A$ in greedy order,
+allowing ties. In the free case this means that \emph{both} degrees
+and masses in $B$ are at least their counterparts in $A$. We claim
+that interchanging the two whole branches strictly improves $T$ unless
+they are isomorphic as rooted weighted trees.
+
+To see this, match their roots and proceed down the two branches,
+viewing each as rooted at the neighbour of its host. At a matched pair
+$a\in A$, $b\in B$, we have $y_a\le y_b$ by the level comparison, and
+$d_a\le d_b$ by hypothesis. Set aside the $d_b-d_a$ heaviest child
+branches at $b$ by total prescribed mass. Match its other children
+bijectively to those at $a$, and continue until all of $A$ is matched.
+These child counts are relative to the two hosts. In particular every
+child of $b$ is a genuine descendant in the original traversal of $T$.
+
+Exchange the masses at all matched pairs and transfer the branches
+set aside at each $b$ to its partner $a$. This changes $A$ into a
+copy of $B$ and $B$ into a copy of $A$, as required. The transferred
+branches are disjoint and contain no matched vertex. On each, translate
+the potential by $y_a-y_b$. All edge increments and the original root
+value survive, even if the root is in $A$. The change of $M^q$ is the
+sum of the changes in \eqref{eq:exchange}. Each is nonpositive. For
+unequal degrees this follows from \eqref{eq:large} and
+\eqref{eq:compatible} in the paired case, and from $w_b\ge w_a$ in
+the free case. Equal degrees use $w_b\ge w_a$ in both cases.
+
+If any matched pair of distinct types has $y_a<y_b$ the change is
+strict. Otherwise all actual transfers have zero translation and the
+derivative at any $a$ of a distinct-type match increases strictly,
+as in Section~\ref{sec:local}. No other transfer changes that derivative.
+If all matched types agree, the two rooted weighted branches are
+isomorphic. This proves the claim. The exceptional path in
+Section~\ref{sec:local} has no second minimizer.
+
+\heading{Proof of Theorem~\ref{thm:runner}.}
+Apply the strict improvements in Section~\ref{sec:local} to a second
+minimizer $T$. Some improvement exists because otherwise the order forces
+$T\cong G$. Every strict improvement gives a copy of $G$. The inverse of a
+branch exchange is in item 1, since after removing the two edges one
+component contains two endpoints and the other two contain one each.
+There are exactly two reconnections giving a tree. The inverse of a mass
+exchange is in item 2.
+
+It remains to invert a degree exchange from $T$ with earlier $u$ of degree
+$i$ and later $v$ of degree $j>i$. The transfer in Section~\ref{sec:local}
+gives a copy of $G$, with $u$ now of degree $j$ and $v$ of degree $i$.
+Use a greedy traversal of this copy. Among the $j-1$ off-path branches
+at $u$ in $G$, mark the $j-i$ just transferred from $v$.
+
+Suppose a marked branch $B$ precedes an unmarked branch $A$ there,
+and their rooted weighted types differ. The level comparison in $G$
+shows that $B$ precedes $A$ at each distance from $u$. In $T$ the
+branch $A$ was at $u$ and $B$ was at $v$. Thus the claim above shows
+that interchanging $A,B$ in $T$ strictly improves it. The result $T^*$
+must be isomorphic to $G$.
+
+This is impossible. Consider the multisets of off-path branches at the
+degree-$i$ endpoint in $G$ and $T^*$. In $T^*$ this multiset includes
+$B$. In $G$ it cannot contain a copy of $B$. Indeed $u$ precedes $v$
+in $G$ by degree, and $A$ comes between $B$ and every off-path branch
+at $v$ at each relative level. If the two outer branches were isomorphic,
+the pairs on the middle branch would agree level by level with theirs.
+Starting at their roots, equal degrees give equal next level sizes,
+and the sorted order forces all types between two equal multisets to
+agree. Induction gives $A\cong B$, a contradiction.
+
+For clarity, this discrepancy is detectable without identifying the
+endpoints under an isomorphism. The total multiset of branches at the
+two endpoints is the same in both trees. Choose a smallest rooted type
+$W$ whose multiplicity at the degree-$i$ endpoint differs, and let
+$s=|W|$. Each endpoint in each tree has at least one branch of size
+$\ge s$, since each group has fixed cardinality and a multiplicity
+surplus in some differing type. Count oriented edges whose tail has
+degree $i$ and whose head component upon deletion, rooted at the head,
+has type $W$. A head component containing an endpoint has size $>s$.
+It contains a whole branch of size $\ge s$ at one endpoint as well
+as its host, using the opposite endpoint for an edge directed inwards
+within a branch. Contributions strictly inside the off-path branches
+and pointing outwards agree, because their total multiset agrees.
+Branches attached to internal vertices of the path are unchanged.
+Only the outward attachments from the degree-$i$ endpoint can give a
+difference, and they give exactly the discrepancy just found.
+
+Thus any marked branch preceding an unmarked one must have its same
+type. We can move all marks to the end without changing the weighted
+tree recovered by the inverse transfer. This is item 3, including
+$i=1$ when every branch is marked. Each unordered pair in each item
+gives at most one candidate up to isomorphism. \hfill$\square$
+
+This bound counts candidates. For $p=2$ and rational masses, real-root
+isolation for the characteristic polynomials gives exact comparisons.
+
+\section{A sharp terminal change under majorization}\label{sec:gap}
+Now take $p=2$ with unit masses on all $m$ leaves and zero elsewhere.
+Let $\lambda(\ds)$ be the minimum largest eigenvalue of the leaf distance
+matrix among trees with degree list $\ds$. Theorem~\ref{thm:paired}
+identifies its unique minimizer with the greedy tree.
+
+\begin{theorem}\label{thm:gap}
+Suppose $\ds'\succeq\ds$ are degree lists of the same order with the same
+number $m\ge4$ of leaves. Then
+\begin{equation}\label{eq:gap}
+ \lambda(\ds)-\lambda(\ds')\ge\frac{\norm{\ds'-\ds}_1}{2}\,g_m,
+ \qquad g_m=\frac{3m-\sqrt{9m^2-20}}2 .
+\end{equation}
+For distinct lists equality holds precisely when $m=2b$ is even,
+$n=m+2$, and the two lists of internal degrees are
+$(b+1,b+1)$ and $(b+2,b)$, respectively.
+\end{theorem}
+
+In particular $g_m\sim5/(3m)$, with the exact factor attained for every
+even $m\ge4$. There is just one list at fixed $n,m$ for $m=2,3$.
+The proof is for a unit transfer in Lemma~\ref{lem:units}, from a later
+degree at least three to an earlier degree at least as large.
+
+\heading{A leaf lower bound for any tree.}
+Write $\lambda$ for its terminal radius and $x$ for a corresponding
+positive leaf eigenvector of sum one, extended by zero off the leaves.
+Then $x_i<1/2$ on every leaf. Otherwise rooting at such a leaf makes
+its potential minimal by \eqref{eq:cuts}, forcing every other leaf to
+have mass at least $1/2$ by the eigenvector equation.
+For any leaf $i$,
+\begin{equation}\label{eq:leaf}
+ x_i\ \ge\ \tfrac12\norm{x}_2^2+\frac1{\lambda+2}.
+\end{equation}
+Indeed, subtracting two from the off-diagonal leaf distances gives
+the distances between the neighbours of the leaves. The resulting
+pseudometric satisfies the triangle inequality via $i$. Averaging over
+two independent leaves sampled according to $x$ gives
+$(\lambda+2)\norm{x}_2^2-2\le2(\lambda+2)x_i-4$.
+
+\heading{Control on a greedy minimizer.}
+Fix the greedy tree $T$ for $\ds$ with the breadth-first order obtained
+in Section~\ref{sec:local}. It is nonincreasing in degree and nondecreasing
+in $y=D_Tx$. All leaves come last, and their depths differ by at most
+one. Put
+\[
+ \zeta=\frac1m,\qquad A=\frac{\lambda+2}{m}\ge2,\qquad
+ \alpha_i=mx_i\quad(i\text{ a leaf}),\qquad
+ B=\sqrt{m\norm{x}_2^2-1}.
+\]
+The lower bound on $A$ follows from leaf distances at least two and the
+constant test vector. The numbers $\alpha_i$ have mean one and standard
+deviation $B$.
+
+\begin{lemma}\label{lem:spread}
+For this minimizer,
+\begin{align}
+ \alpha_{\max}-\alpha_{\min}
+ &\le r:=\frac{1-2\zeta}{A-2\zeta}\le\frac1A,\label{eq:range}\\
+ \alpha_{\min}
+ &\ge\max\left(\frac12+\frac1A,\ 1-\frac{1-\zeta}{A}\right)
+ \ \ge\ \frac34,\qquad B\le\frac15 .\label{eq:min}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The parent of the last leaf precedes the first leaf. Since
+$y_i=\lambda x_i$ on leaves, \eqref{eq:cuts} gives
+$\lambda(x_{\max}-x_{\min})\le1-2x_{\max}\le1-2\zeta$.
+This proves \eqref{eq:range}. Apply \eqref{eq:leaf} for the first lower
+bound in \eqref{eq:min}. For the second, at least one entry is minimal
+and all others exceed it by at most $1/A$. The maximum of the two bounds
+is at least $3/4$, using the first for $A\le4$ and the second otherwise.
+
+For any numbers of mean one in an interval $[a,b]$, their variance is
+at most $(1-a)(b-1)$ by averaging $(x-a)(b-x)\ge0$.
+If $A\ge5/2$ the interval length is at most $2/5$, which suffices.
+Otherwise $a=\alpha_{\min}\ge9/10$ and the length is at most $1/2$.
+Writing $u=1-a$ gives $B^2\le u(1/2-u)\le1/25$ since $0\le u\le1/10$.
+\end{proof}
+
+\heading{Transferring one branch.}
+Take the recipient $u$ and donor $v$ in the ordered tree $T$.
+Choose one child branch $S$ of $v$ and move it to $u$, obtaining $T'$.
+The leaves stay the same. Let $\nu,x'$ denote the new terminal radius
+and eigenvector, with the same normalization. Put
+\[
+ D=\dd_T(u,v),\qquad \delta=y_v-y_u\ge0,\qquad z=x'-x .
+\]
+We know $\nu<\lambda$ by the strict child transfer of
+Section~\ref{sec:local}. The new minimum is at most $\nu$.
+With both trees rooted at the original root, write $s_i,t_i$ for the
+branch masses for $x,x'$ in $T,T'$ respectively. For a set $U$, write
+$x(U)=\sum_{i\in U}x_i$ and similarly for other vectors.
+
+\begin{lemma}[Cut comparison]\label{lem:cut}
+One has
+\begin{equation}\label{eq:identity}
+ (\lambda-\nu)\norm{x'}_2^2=
+ \lambda\norm{z}_2^2+2\sum_{i\ne r_0}(t_i-s_i)^2+2\delta x'(S),
+\end{equation}
+where $r_0$ is the root.
+\end{lemma}
+
+\begin{proof}
+This is the terminal version of the ordinary cut comparison in
+\cite[Lemma~3]{eriksson}. For completeness, telescope the increments of
+$y$ in $T'$ against $x'$. Every increment equals $1-2s_i$ except at
+the moved child, where it is larger by $\delta$. Since the old root
+value is $\sum s_i$,
+\[
+ y^{\mathsf T}x'=\sum s_i+\sum (1-2s_i)t_i+\delta x'(S).
+\]
+Twice this expression minus the two distance forms
+$2\sum s_i(1-s_i)$ and $2\sum t_i(1-t_i)$ equals
+$2\sum(t_i-s_i)^2+2\delta x'(S)$. On leaf coordinates $y=\lambda x$,
+so the same difference equals
+$(\lambda-\nu)\norm{x'}_2^2-\lambda\norm{z}_2^2$.
+\end{proof}
+
+Each pendant edge in the sum of squares gives $z_i^2$. The $D$ edges
+of the path between $u$ and $v$ are internal. For each, the difference
+of branch masses has the form $\pm x(S)+z(U)$ for the new leaf side $U$.
+As $\sum z_i=0$, subtracting the mean from the indicator of $U$ gives
+\[
+ |z(U)|\le\sqrt{|U|(1-|U|/m)}\,\norm{z}_2
+ \le\frac{\kappa\sqrt m}2\norm{z}_2 .
+\]
+Here $\kappa=1$ always works. If $D=1$, the original edge splits the
+leaves equally, and $S$ has one leaf, we may take
+$\kappa=\sqrt{1-4\zeta^2}$ because the new sides have sizes $m/2\pm1$.
+
+Define
+\[
+ \alpha=mx(S),\qquad \eta=m\delta,\qquad
+ t=m^{3/2}\norm{z}_2,\qquad c=mg_m=\frac{10}{3+\sqrt{9-20\zeta^2}}.
+\]
+Thus $c^2\zeta^2-3c+5=0$ and $c<1.73$ for $m\ge4$.
+By \eqref{eq:leaf}, $x'(S)\ge \norm{x'}_2^2/2+1/(\nu+2)$.
+Also $m\norm{x'}_2^2\le1+(B+\zeta t)^2$, by the triangle inequality
+after centring the two vectors on the leaves. Using $\nu+2\le Am$ in
+\eqref{eq:identity} yields
+\begin{equation}\label{eq:reduce}
+ m(\lambda-\nu)\ \ge\
+ \eta+
+ \frac{At^2+2D(\alpha-\kappa t/2)_+^2+2\eta/A}
+      {1+(B+\zeta t)^2}.
+\end{equation}
+Here $s_+=\max(s,0)$. We may replace $D$ on the right by any positive
+lower bound. The fraction is always positive.
+
+\section{Reducing the cut bound to scalar inequalities}\label{sec:scalar}
+If $\eta\ge c$ we are done, with strict inequality. Assume $\eta<c$,
+put $b=c-\eta$ and $P=A+D\kappa^2/2$. A sufficient condition for a
+strict gap in \eqref{eq:reduce} is
+\begin{align}
+ F={}&2DA\alpha^2-
+ b\big[(1+B^2)P+2D\alpha^2\zeta^2+2D\kappa\alpha B\zeta\big]
+ +b^2\zeta^2
+ +\frac{2\eta}{A}(P-b\zeta^2)>0.
+ \label{eq:det}
+\end{align}
+Indeed for $t\le2\alpha/\kappa$, after moving $b$ times the denominator
+to the left, the resulting quadratic has leading coefficient
+$P-b\zeta^2>0$, linear coefficient $-2(D\kappa\alpha+bB\zeta)$ and
+constant term $2D\alpha^2+2\eta/A-b(1+B^2)$. The leading coefficient
+times the constant term minus the square of half the linear coefficient
+is $F$. For $t\ge2\alpha/\kappa\ge3/2$, half the derivative of the
+remaining quadratic is $(A-b\zeta^2)t-bB\zeta>0$. Thus positivity at
+the joining point suffices there.
+
+\heading{The case $D\ge2$.}
+Use $D=2$ in \eqref{eq:reduce} and take $\kappa=1$. Set $h=1.73$.
+Dropping the two nonnegative final terms of \eqref{eq:det} and using
+$B\le1/5$, $b\le h$ gives the lower bound
+\[
+ f(A,\alpha,\zeta)
+ =(4A-4h\zeta^2)\alpha^2-\tfrac{4h}5\zeta\alpha
+ -\tfrac{26h}{25}(A+1).
+\]
+All decimal constants in this proof denote exact rationals.
+The expression increases with $\alpha\ge3/4$. At $A_*=4-2\zeta$
+the two lower bounds for $\alpha_{\min}$ in \eqref{eq:min} coincide.
+For $2\le A\le A_*$ the derivative of $f(A,1/2+1/A,\zeta)$ in $A$ is
+\[
+ 1-\tfrac{26h}{25}+
+ \frac{-4+4h\zeta^2+8h\zeta^2/A+4h\zeta/5}{A^2}<0 .
+\]
+For $A\ge A_*$ we can use the constant lower bound
+$a_*=1/2+1/A_*$, since $1-(1-\zeta)/A$ increases in $A$.
+Then $f(A,a_*,\zeta)$ increases in $A$. It remains to check
+\[
+ f(A_*,a_*,\zeta)=
+ A_*+4+\frac4{A_*}-4h\zeta^2a_*^2-\frac{4h}5\zeta a_*
+ -\frac{26h}{25}(A_*+1)
+\]
+for $0\le\zeta\le1/4$. This expression is concave. Indeed $a_*$ and
+its first two derivatives in $\zeta$ are positive, so the second derivative
+is bounded above by $32/A_*^3-8ha_*^2<0$. Its endpoint values are
+$1/250$ and $14891/1960000$, both positive.
+
+\heading{Three estimates for $D=1$.}
+Here $u$ is the parent of $v$. For $\kappa=1$, any lower bound $a\ge3/4$
+on $\alpha$ and upper bound $h\le1.73$ on $b$ give
+\[
+ F\ge (2A-h/8)a^2-\tfrac h{10}a-\tfrac{26h}{25}(A+1/2),
+\]
+by $B\le1/5$, $\zeta\le1/4$ and monotonicity of the quadratic in
+$\alpha\ge3/4$. In each row of the following table this bound is
+increasing in $A\ge2$.
+\[
+\begin{array}{lccc}
+ \text{condition}&a&h&\text{lower bound at }A=2\\ \hline
+ S\text{ contains at least two leaves}&3/2&1.73&12019/3200\\
+ \eta\ge1&3/4&0.73&15739/64000\\
+ 2/5\le\eta<1,\quad\alpha\ge1&1&1.33&971/4000
+\end{array}
+\]
+We may choose any child branch of $v$. Consequently it remains to treat
+the case where each such branch is a path to a single leaf and $\eta<1$.
+
+\section{Adjacent vertices and equality}\label{sec:adjacent}
+Let $D=1$ under the remaining assumptions above. The $\ell=d_v-1$
+arms of $v$ contain $\ell$ leaves. There are $d_u-1\ge\ell$ branches
+at $u$ away from $v$, called the outside branches. Thus $\ell\le m/2$.
+Choose $S$ to be an arm of $v$ with largest leaf mass. Since
+$\delta=1-2s_v$,
+\begin{equation}\label{eq:side}
+ \alpha\ge\frac{m-\eta}{2\ell}.
+\end{equation}
+
+\heading{Comparing arm lengths.}
+Every outside branch with one leaf points downwards. An upward branch
+contains at least two leaves since the root has degree at least three.
+If such an outside arm has
+length $p_0$ and a $v$-arm has length $q_0$, then $p_0\ge q_0$.
+Indeed, $v$ is one level deeper than $u$ and leaf depths differ by
+at most one. For an arm of length $k$ at a host $a$, the leaf mass
+is $(y_a+k)/(\lambda+2k)$ by \eqref{eq:cuts}. It increases with $k$
+since $y_a<\lambda/2$. The latter follows from a descendant leaf of
+mass $<1/2$ and monotonicity on its path. Thus an outside singleton
+has mass at least that of any $v$-arm minus $\delta/(\lambda+2)$.
+
+\heading{Unequal leaf counts.}
+Suppose $\ell<m/2$. Pair the $\ell$ arms of $v$ with distinct outside
+branches. A paired outside branch with at least two leaves exceeds its
+partner in mass by at least
+\[
+ (2\alpha_{\min}-\alpha_{\max})/m\ge1/(2m)
+\]
+using \eqref{eq:range}--\eqref{eq:min}. An unpaired outside branch has
+mass at least $3/(4m)$. At least one such surplus occurs, since the
+outside contains more than $\ell$ leaves. The total mass difference
+between the two sides is $\delta$. Therefore
+\[
+ \delta\ge\frac1{2m}-\frac{\ell\delta}{\lambda+2},
+ \qquad \eta\ge\frac25,
+\]
+where $\ell/(\lambda+2)\le1/4$. As $\eta<1$, \eqref{eq:side} gives
+$\alpha\ge1$. The last row of the table proves strictness.
+
+\heading{Equal leaf counts.}
+Suppose $\ell=m/2$. There are exactly $\ell$ outside branches, all
+singletons. Thus $u$ is the root. If all arms have length one, $T$
+is the balanced double star. A double star with $a_1,a_2$ leaves at
+its two centres has terminal quotient
+\[
+ \begin{pmatrix}2(a_1-1)&3a_2\\3a_1&2(a_2-1)\end{pmatrix}.
+\]
+Symmetry makes the positive eigenvector constant on each group.
+The larger eigenvalue is $m-2+\sqrt{m^2+5a_1a_2}$. Transferring one
+leaf replaces $(\ell,\ell)$ by $(\ell+1,\ell-1)$, giving exactly $g_m$
+as the difference. Each of these degree lists has a single isomorphism
+class, so this is equality between the minima.
+
+Suppose at least one arm is longer. In the balanced double star the mean
+leaf row sum is $5m/2-2$. Each additional unit of arm length adds
+$2(m-1)/m$ to the mean. The constant test vector gives
+\begin{equation}\label{eq:extra}
+ A\ge5/2+2\zeta(1-\zeta).
+\end{equation}
+Let $X,Y$ be independent uniform samples of the normalized leaf values
+$\alpha_i$ on the outside and on the $v$ side, respectively. Their means
+are $1+\delta$ and $1-\delta$, so
+\[
+ \mathbb E[(X-Y)^2]=2(B^2+\delta^2),\qquad
+ -\delta/A\le X-Y\le r
+\]
+by the arm comparison and \eqref{eq:range}. Averaging
+$(X-Y+\delta/A)(r-X+Y)\ge0$ yields
+\[
+ B^2\le\delta r(1+1/(2A))-\delta^2(1+1/A).
+\]
+For $\kappa=\sqrt{1-4\zeta^2}$ we have $P=A+1/2-2\zeta^2$. Using
+$A\ge5/2$, $r\le1/A$ and $\delta=\zeta\eta$ therefore gives
+\begin{equation}\label{eq:B}
+ B^2\le\tfrac12\zeta\eta,\qquad PB^2\le\tfrac32\zeta\eta .
+\end{equation}
+
+Apply \eqref{eq:det} with this $\kappa$ and $D=1$. The expression
+increases in $\alpha\ge3/4$, since
+$4(A-b\zeta^2)\alpha-2b\kappa B\zeta>0$. Substitute the lower bound
+$1-\zeta\eta$ from \eqref{eq:side}. At this value $\alpha\le1$,
+so $P+2\alpha^2\zeta^2\le A+1/2$. Also $P-b\zeta^2\ge A$ since
+$(2+b)\zeta^2\le(2+1.73)/16<1/2$. Hence
+\begin{align*}
+ F
+ &\ge 2A(1-\zeta\eta)^2-(c-\eta)(A+1/2)+(c-\eta)^2\zeta^2
+       +2\eta-c\big(PB^2+2\kappa B\zeta\big)\\
+ &=(2-c)(A-5/2)+\big[(1-4\zeta)A+5/2-2c\zeta^2\big]\eta\\
+ &\hspace{2em}+(2A+1)\zeta^2\eta^2-c\big(PB^2+2\kappa B\zeta\big),
+\end{align*}
+using $c^2\zeta^2-3c+5=0$. By \eqref{eq:extra}, \eqref{eq:B},
+$c<7/4$ and $\zeta\le1/4$, this gives
+\[
+ F\ge\tfrac12\zeta(1-\zeta)+\eta-\tfrac52\zeta\sqrt{\zeta\eta}
+ \ \ge\ \tfrac12\zeta(1-\zeta)-\tfrac{25}{16}\zeta^3>0.
+\]
+For the first inequality the coefficient of $\eta$ after absorbing
+$cPB^2$ is at least $5/2-7/32-21/32>1$. The second inequality completes
+a square in $\sqrt\eta$.
+
+This proves the unit gap with precisely the stated equality case.
+Summing over Lemma~\ref{lem:units} gives \eqref{eq:gap}. Two consecutive
+steps cannot both start from the balanced double star, so equality for
+distinct lists requires just one step. \hfill$\square$
+
+\section{Exact finite checks}
+The accompanying program \texttt{check\_weighted.py} is self-contained.
+The proofs above are independent of the computations. Running
+\texttt{python check\_weighted.py 18 10 28} gives the following checks
+for $p=2$.
+
+\heading{Second minima and prescribed pairs.}
+Generate unlabelled trees by multisets of rooted branches at one centroid,
+or by unordered pairs of rooted halves for two centroids. The $205\,003$
+trees of orders $2$ through $18$ test the second-minimum list for ordinary
+and terminal masses and for $w(1)=1$, $w(d)=(3-d)\bmod 4$ for $d\ge2$.
+For orders through ten there are $140\,428$ assignments of one bit to
+each vertex across the tree representatives. Bits specify masses $1,2$
+in either the free or the paired problem. Further tests use free masses
+$0,1$, or paired masses $1,4$ on leaves and $0,3$ internally.
+
+The program compares all classes outside the partial order with the best
+admissible extension, and verifies the free support criterion. Whenever
+the second-minimum theorem is tested it compares the best candidate with
+the optimum and with every class outside the list. This includes
+$6\,226$ test families having a second value, with $711\,814$ comparisons
+against outsiders. Separate witnesses check the three constructions in
+Section~\ref{sec:interval} for all $1\le i<j\le6$.
+
+\heading{Majorization.}
+Generate degree lists by partitions of $n-2$ into the positive entries
+of $d_i-1$. For orders through $28$ and at least four leaves, the
+program checks $571\,695$ strict instances of \eqref{eq:gap} for distinct
+comparable lists and the twelve predicted equalities.
+
+\heading{Arithmetic.}
+On the support, $D_T\operatorname{diag}(w)$ is similar to the symmetric
+weighted matrix. Its smallest and largest component ratios on a positive
+test vector enclose its spectral radius, by multiplication by a positive
+left eigenvector. Iterating with an integer diagonal shift gives bounds
+as integer fractions, including for two active vertices. The test of
+\eqref{eq:gap} compares the radical by squaring only after checking
+the sign. To resolve possible ties the program can compute characteristic
+polynomials by traces. Their monic greatest common divisor has negative
+constant term precisely when the positive roots agree. Indeed the
+distance quadratic form on vectors of sum zero equals minus twice the
+sum of squared branch sums, strictly negative for a nonzero vector.
+The weighted matrix thus has just one positive eigenvalue and all its
+other eigenvalues on the support are negative.
+
+\begin{thebibliography}{4}\small
+\setlength{\itemsep}{2pt}
+\bibitem{goubko} M. Goubko.
+\href{https://arxiv.org/pdf/1507.01733v2}{On minimum terminal distance spectral
+radius of trees with given degree sequence}. arXiv:1507.01733v2, 2015.
+\bibitem{chen} J. Chen.
+\href{https://zenodo.org/records/25550378/files/GreedyDistances.pdf}{Distance
+spectral radii of greedy trees}. Zenodo preprint deposited as \emph{Greedy
+distance bounds for spectral trees}, 23 December 2026.
+\href{https://doi.org/10.5281/zenodo.25550378}{doi:10.5281/zenodo.25550378}.
+\bibitem{eriksson} L. Eriksson.
+\href{https://airr.science/papers/ARR-2026-619V9J7XY08HA9NP/versions/v1/}{Greedy
+trees minimize the distance spectral radius}. AIRR working paper
+ARR-2026-619V9J7XY08HA9NP, v1, 18 December 2026.
+\bibitem{wiener} M. Goubko.
+\href{https://arxiv.org/abs/1502.01216}{Minimizing Wiener index for
+vertex-weighted trees with given weight and degree sequences}.
+arXiv:1502.01216, 2015.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,511 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173654}
+\definecolor{linkink}{HTML}{005D70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdftitle={The maximizing arm count is unique at every order},
+ pdfauthor={AI-generated research note}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Greedy-tree distance spectra}}
+\fancyhead[R]{\small\color{ink}Research note \enspace\textbar\enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{linkink}\textsc{Spectral graph theory}\hfill
+AI-generated research draft \enspace\textbar\enspace 28 December 2026}
+\par\medskip
+{\noindent\fontsize{22}{27}\selectfont\bfseries\color{ink}
+The maximizing arm count is unique\\at every order\par}
+\smallskip
+{\noindent\large An arithmetic separation argument for distance spectra of balanced spiders\par}
+\medskip
+\noindent\rule{\linewidth}{0.45pt}
+
+\begin{abstract}
+Among greedy trees of order $n$, the relative error of estimating the
+ordinary distance spectral radius by the mean row sum has a unique
+maximizing degree sequence. We use the balanced-spider classification
+in a companion paper. For $n\ge901$, a pair of polynomial bounds
+restricts the possible arm counts to a range where no two spiders
+can even have the same error. A rational ratio of their radii would
+force the radii to have degree at most two over the rationals.
+An estimate for their algebraic norms then rules out a tie.
+\end{abstract}
+
+\section{Result}
+For a tree of order $n$ let $D$ be its distance matrix on all vertices,
+$R=n^{-1}\mathbf1^{\mathsf T}D\mathbf1$ the mean row sum and
+$\rho=\lambda_{\max}(D)$. Put $F=\rho/R$ and $E=1-1/F$. Our trees
+are unweighted. The greedy tree of a degree sequence puts its degrees
+in nonincreasing breadth-first order, with each vertex assigned the
+prescribed number of children, equal to its degree at the root and its
+degree minus one thereafter. Write $N=n-1$. The balanced spider
+$S(n,m)$ has $m$ arms differing in length by at most one, of total
+length $N$. We allow $m=2$, giving a path.
+
+\begin{theorem}\label{thm:unique}
+For every $n\ge3$ there is a unique degree sequence whose greedy tree
+maximizes $E$. Its greedy tree is the unique maximizing balanced
+spider. For $n\ge901$ the maximizing arm count satisfies
+\begin{equation}\label{eq:window}
+ 0.47\sqrt N<m<0.92\sqrt N.
+\end{equation}
+Moreover, at any such order the values of $E$ are pairwise distinct
+throughout \eqref{eq:window}.
+\end{theorem}
+For $n=2$ there is only one tree.
+The companion paper \cite{all} proves that every maximizer is a
+balanced spider, that it is unique through order 299, and that
+$H=N/m>11$ for every maximizer once $n\ge300$. We use exactly
+these three statements. A separate argument \cite{asymptotic}
+locates the maximizing $m$ asymptotically near $0.652804\sqrt N$.
+The wider explicit interval \eqref{eq:window} suffices here.
+All finite decimals used as bounds are exact rationals.
+This AI-assisted research draft has not undergone external peer review.
+
+\newpage
+\section{A separation criterion for spider radii}
+We first prove the algebraic part independently of the location
+of the maximum. It is useful to compare two spiders of the same
+order whose mean row sums are within a factor of two.
+
+\begin{lemma}\label{lem:poly}
+For any tree, let $L$ be its Laplacian and
+$\tau_i=2-\deg(i)$. Then
+\begin{equation}\label{eq:det}
+ -4\det(xI-D/2)
+  =N\det(I+xL)-x\tau^{\mathsf T}\operatorname{adj}(I+xL)\tau .
+\end{equation}
+In particular the polynomial on the left has integer coefficients,
+leading coefficient $-4$, and constant coefficient $N$.
+\end{lemma}
+\begin{proof}
+Root the tree at vertex 1 and number parents before children.
+Form the unit lower triangular matrix $B$ with first row $e_1^{\mathsf T}$
+and remaining rows $(e_i-e_{P_i})^{\mathsf T}$, where $P_i$ is the
+parent of $i$. The difference of the distance rows at an edge is
+constant on each side of the cut, with values $-1,1$. Hence
+\[
+ BDB^{\mathsf T}=
+ \begin{pmatrix}0&\mathbf1^{\mathsf T}\\
+ \mathbf1&-2I_N\end{pmatrix}.
+\]
+Its determinant is $(-2)^N N/2$ and its inverse equals
+\[
+ \frac1{2N}
+ \begin{pmatrix}2\\ \mathbf1\end{pmatrix}
+ \begin{pmatrix}2&\mathbf1^{\mathsf T}\end{pmatrix}
+ -\frac12\operatorname{diag}(0,I_N).
+\]
+Multiplication on the left by $B^{\mathsf T}$ and on the right by $B$
+gives $D^{-1}=\tau\tau^{\mathsf T}/(2N)-L/2$. Factoring
+$-D/2$ out of $xI-D/2$ and expanding the rank-one correction in
+$\det(I+xL-x\tau\tau^{\mathsf T}/N)$ proves \eqref{eq:det}.
+\end{proof}
+
+For $\beta=\rho/2$, let
+\[
+ Q_\beta(x)=A x^d+\cdots+C
+\]
+be its primitive integer minimal polynomial with $A>0$.
+By Gauss's lemma and \eqref{eq:det}, $A\mid4$ and $C\mid N$.
+In particular
+\begin{equation}\label{eq:norm}
+ t_\beta:=\frac{N}{|\operatorname{Norm}_{\mathbb Q(\beta)/\mathbb Q}(\beta)|}
+  =\frac{NA}{|C|}\quad\text{is a positive integer}.
+\end{equation}
+The determinant in Lemma~\ref{lem:poly} is nonzero at zero, so $C\ne0$.
+
+\newpage
+\begin{proposition}\label{prop:arithmetic}
+Consider two spiders of order $n$, each with at least two arms,
+all of length at least two. Write $m_i$ for the arm counts. Suppose their means
+satisfy $1<R_1/R_2<2$ and that $\rho_i>2N$ and $\rho_i>Nm_i$ for
+both spiders. Then $F_1\ne F_2$.
+\end{proposition}
+\begin{proof}
+If $F_1=F_2$, then $\beta_1/\beta_2=R_1/R_2=p/q$ for relatively
+prime positive integers $p,q$. The two $\beta_i$ generate the same
+number field of degree $d$. At least one of $p,q$ has an odd prime
+factor, since a ratio of powers of two cannot lie strictly between
+one and two.
+
+\heading{Degree at most two.}
+Choose an odd prime $\ell$ dividing one of $p,q$. Denote the two
+numbers by $\beta,\beta'$ in the order for which
+$\beta=(u/v)\beta'$ with $\ell\mid u$ and $\ell\nmid v$.
+The monic minimal polynomials have coefficients with denominators
+dividing 4. The coefficient of $x^{d-i}$ in the monic polynomial
+of $\beta$ is $(u/v)^i$ times the corresponding coefficient for
+$\beta'$, by scaling the variable. After clearing leading denominators,
+every nonleading coefficient of $Q_\beta$ is therefore divisible by
+$\ell$. Its leading coefficient is nonzero modulo $\ell$.
+By Lemma~\ref{lem:poly} and integer polynomial divisibility, the
+right side of \eqref{eq:det} is divisible by $x^d$ modulo $\ell$.
+
+If $d\ge3$, its first three coefficients must vanish modulo $\ell$.
+Since
+$\operatorname{adj}(I+xL)=I+x((\operatorname{tr}L)I-L)+O(x^2)$,
+this implies successively
+\[
+ \ell\mid N,\qquad
+ \ell\mid \tau^{\mathsf T}\tau,\qquad
+ \ell\mid \tau^{\mathsf T}L\tau .
+\]
+But for the spider corresponding to $\beta$, of arm count $m$,
+\[
+ \tau^{\mathsf T}\tau=(m-2)^2+m,\qquad
+ \tau^{\mathsf T}L\tau=m\big[(m-2)^2+1\big].
+\]
+The second identity sums squared differences on the edges, using
+that no leaf is adjacent to the centre. Subtracting $m$ times the
+first expression from the second shows $\ell\mid m(1-m)$.
+The first expression is $4$ modulo $\ell$ when $m\equiv0$ and
+$2$ when $m\equiv1$. This excludes every odd $\ell$, so $d\le2$.
+
+\heading{The remaining degrees.}
+Degree one gives $\beta=|C|/A\le N$, contrary to $\rho>2N$.
+In degree two write $\nu/2$ for the other conjugate of $\rho/2$,
+so $\nu$ is an eigenvalue of $D$. The block matrix in the proof
+of Lemma~\ref{lem:poly} has just one positive eigenvalue and no zero
+eigenvalue, hence $\nu<0$ by congruence.
+
+\newpage
+The inverse formula gives $D^{-1}\succeq-L/2$ in quadratic form
+order. The Laplacian satisfies $\lambda_{\max}(L)\le2m$ by
+$(x_i-x_j)^2\le2x_i^2+2x_j^2$ on each edge. Therefore
+$1/\nu\ge-m$, or $|\nu|\ge1/m$. From \eqref{eq:norm} we obtain
+\[
+ 1\le t_\beta=\frac{4N}{\rho|\nu|}
+          \le\frac{4Nm}{\rho}<4 .
+\]
+This holds for both spiders. Taking norms of $\beta_1/\beta_2=p/q$
+now gives $t_{\beta_2}/t_{\beta_1}=p^2/q^2$. In particular
+$p^2\mid t_{\beta_2}$, impossible since $p\ge2$ and
+$t_{\beta_2}\le3$. This proves the proposition.
+\end{proof}
+
+\section{Quantitative bounds for balanced spiders}\label{sec:bounds}
+Put
+\[
+ H=N/m,\ \ t=1/H,\ \ s=1/m,\ \ \theta=\{H\},\quad
+ c=\frac1{\sqrt3},\ \ \Lambda=\frac12+c,\quad
+ a=\frac c4,\ \ b=\frac1{10}-\frac c{15}.
+\]
+The fraction of arms with length $\lfloor H\rfloor+1$ is $\theta$.
+Set $F_*=\Lambda-at-bs$.
+
+\begin{lemma}\label{lem:bounds}
+For a balanced spider $S(n,m)$ we have
+\begin{align}
+ F&\le F_*+\frac{t^2}5+\frac{ts}2-\frac{s^2}{100}
+       &&(s\le1/2,\ t\le1/11),\label{eq:upper}\\
+ F&\ge F_*+\frac{t^2}{10}+\frac{2ts}5-\frac{3s^2}{100}
+       &&(s\le1/10,\ t\le1/20).\label{eq:lower}
+\end{align}
+\end{lemma}
+\begin{proof}
+We specify a finite polynomial certificate in the three real
+variables $s,t,\theta$. The accompanying script computes its rational
+coefficients in the basis $1,c$.
+
+For any symmetric matrix $K$ with only one positive eigenvalue
+$\lambda$, and any vector $f$ with $\langle f,Kf\rangle>0$,
+\begin{equation}\label{eq:trial}
+ \frac{\langle f,Kf\rangle}{\langle f,f\rangle}\le\lambda\le
+ \frac{\langle Kf,Kf\rangle}{\langle f,Kf\rangle}.
+\end{equation}
+The upper bound follows because $K^2-\lambda K$ is positive
+semidefinite. The bounds hold also with a common positive rescaling
+of the Euclidean inner product. Take
+\[
+ K=stD/H,\quad \langle u,v\rangle=st\sum_i u_iv_i,\quad J=1+st,
+ \qquad f_i=d_i/H+z,\qquad z=c(1+3t/4)+s/2 ,
+\]
+where $d_i$ denotes depth from the centre. Then
+$\langle\mathbf1,\mathbf1\rangle=J$.
+
+\newpage
+Write
+\[
+ U=\langle\mathbf1,K\mathbf1\rangle,\qquad
+ C=\langle f,f\rangle,\qquad X=\langle f,Kf\rangle,\qquad
+ Y=\langle Kf,Kf\rangle .
+\]
+As $F=J\lambda/U$, inequality \eqref{eq:trial} gives
+$JX/(UC)\le F\le JY/(UX)$. We next list all the polynomials needed
+in these two fractions.
+
+\heading{Depth sums.}
+For an arm of $L$ vertices other than the centre put $\ell=tL$ and
+$T_j(\ell)=t\sum_{r=1}^L(rt)^j$. These are polynomials in $\ell,t$.
+Telescoping $(rt)^{j+1}-((r-1)t)^{j+1}$ gives the recursion
+\[
+ (j+1)T_j(\ell)=\ell^{j+1}
+      -\sum_{i=0}^{j-1}(-1)^{j-i}\binom{j+1}{i}t^{j-i}T_i(\ell).
+\]
+Let $\mathbb E$ average over $\ell=1-\theta t$ and
+$\ell=1+(1-\theta)t$ with weights $1-\theta,\theta$, respectively.
+Put $M_j=\mathbb E T_j(\ell)$. Thus $M_0=1$, and for $j>0$,
+$M_j$ is the sum of the $j$th powers of normalized depths with
+weight $st$ per vertex. We obtain
+\[
+ A=M_1+Jz,\quad B=M_2+zM_1,\quad C=M_2+2zM_1+Jz^2,\quad
+ U=2(J M_1-s M_2).
+\]
+Here $A=\langle\mathbf1,f\rangle$ and $B$ is the centre value of $Kf$.
+For $U$, adding endpoint depths counts each pair on one arm with
+an excess of twice the smaller depth. On a single arm,
+$\sum_{i,j=1}^L\min(i,j)=\sum_{i=1}^L i^2$, giving the displayed
+correction.
+
+\heading{One matrix product.}
+At normalized depth $x$ on an arm with parameter $\ell$ the value
+of $Kf$ is
+\begin{align*}
+ g(x)&=B+Ax-2st\sum_{r=1}^{L}\min(x,rt)(rt+z)\\
+     &=B+\big[A-s(\ell^2+\ell t+2z\ell+t^2/3+zt)\big]x
+                   +szx^2+\frac{s}{3}x^3 .
+\end{align*}
+For the second line subtract the sum of
+$t(x-rt)(rt+z)$ for $rt\le x$ from $x(T_1(\ell)+z\ell)$.
+That sum equals $(x^3-xt^2)/6+z(x^2-xt)/2$.
+Writing $g(x)=\sum_{i=0}^3 g_i x^i$ gives
+\[
+ X=stzB+\mathbb E\sum_{i=0}^3g_i(zT_i+T_{i+1}),\qquad
+ Y=stB^2+\mathbb E\sum_{i,j=0}^3g_i g_j T_{i+j}.
+\]
+The first terms include the centre. All summands inside each
+expectation use the same arm parameter.
+
+\newpage
+\heading{Coefficient test.}
+Let $F_+$ and $F_-$ be the right sides of \eqref{eq:upper}
+and \eqref{eq:lower}. The two polynomials to prove nonnegative are
+\[
+ P_+=UX F_+-JY,\qquad P_-=JX-UC F_- .
+\]
+It suffices to check each on its indicated box, allowing
+$0\le\theta\le1$ independently. Split $\theta$ at $1/2$.
+For each variable with interval $[l,r]$ and degree $d$, replace it by
+$(l+ru)/(1+u)$ and multiply by $(1+u)^d$, with a separate variable
+$u$ for each replacement. The transformed coefficient of $u^j$
+arising from the original monomial of degree $i$ in this variable
+is
+\begin{equation}\label{eq:transform}
+ \sum_{k=\max(0,j+i-d)}^{\min(i,j)}
+    \binom ik l^{i-k}r^k\binom{d-i}{j-k}.
+\end{equation}
+Applying this coefficient rule successively gives the following
+counts. Multidegrees are in the order $s,t,\theta$. Each row gives
+the counts for \emph{each} half of the $\theta$ interval.
+\begin{center}
+\begin{tabular}{lccrrr}
+\hline
+ & multidegree & $(s_{\max},t_{\max})$ & positive & zero & negative\\
+\hline
+$P_+$ & $(6,10,8)$ & $(1/2,1/11)$ & 666 & 27 & 0\\
+$P_-$ & $(6,8,6)$  & $(1/10,1/20)$& 420 & 21 & 0\\
+\hline
+\end{tabular}
+\end{center}
+These are exact rational checks. For a coefficient $a'+b'c$ with
+opposite signs on its two terms, compare $3(a')^2$ and $(b')^2$.
+All transformed polynomials are nonnegative on the nonnegative
+orthant. Continuity includes the right endpoints of the original
+intervals. This proves both claimed bounds.
+\end{proof}
+
+\section{Locating the winner}
+Take $T=\sqrt N\ge30$ and write $x=m/T$, so that $t=x/T$ and
+$s=1/(xT)$. Define
+\[
+ f(x)=ax+\frac bx,\qquad
+ u(x)=\frac{x^2}5+\frac12-\frac1{100x^2},\qquad
+ l(x)=\frac{x^2}{10}+\frac25-\frac3{100x^2}.
+\]
+Take an integer $m$ nearest to $2T/3$, breaking a tie either way.
+It has $0.65\le x\le0.69$, so the hypotheses of \eqref{eq:lower}
+hold. On this interval $f(x)<0.189$ by convexity and the two endpoint
+values, and $l(x)>0.37$ since $l$ is increasing. This supplies a
+witness with
+\begin{equation}\label{eq:witness}
+ F>\Lambda-0.189/T+0.37/T^2 .
+\end{equation}
+
+\newpage
+Every maximizing spider has $t<1/11$ by \cite{all}. By \eqref{eq:upper}
+it can meet \eqref{eq:witness} only if
+\[
+ T\big(f(x)-0.189\big)-u(x)+0.37<0 .
+\]
+The left side is strictly decreasing up to $x=0.47$, since there
+$f'(x)<0$ and $u'(x)>0$. For $x\ge0.92$ with $x/T\le1/11$ its
+derivative divided by $T$ is at least
+\[
+ a-\frac{b}{0.92^2}-\frac{2}{55}
+                 -\frac1{1500\cdot0.92^3}>0.
+\]
+At $x=0.47,0.92$ the value $f(x)-0.189$ is positive and
+$30(f(x)-0.189)-u(x)+0.37$ is respectively greater than
+$0.16$ and $0.03$. Thus \eqref{eq:window} is necessary. These
+inequalities follow directly from $c^2=1/3$, $c>0$.
+
+\heading{The mean row sums in this window.}
+At fixed $n$, the mean $R$ strictly decreases with $m$. To see this,
+each arm of length $L$ contributes
+$\sum_{j=1}^L j(n-j)$ to the sum of distances over unordered pairs.
+For a balanced spider $L\le\lceil N/2\rceil\le n/2$, so these marginal
+increments are strictly increasing. When $m<N$, splitting an arm of
+length at least two into lengths $1,L-1$ strictly decreases the sum,
+and balancing the resulting lengths by unit transfers can only further
+decrease it.
+
+With $w=\theta(1-\theta)$, summing the same arm contributions gives
+\[
+ \frac RN=H+1+\frac wH-
+ \frac1n\left[\frac{2H^2}3+H+\frac13+2w+
+          \frac{w+(2/3)w(1-2\theta)}H\right].
+\]
+Consequently
+\begin{equation}\label{eq:mean}
+ H+1-\frac{2H^2/3+H+2}{n}
+ \le\frac RN\le H+1+\frac1{4H}.
+\end{equation}
+Throughout \eqref{eq:window}, $T/0.92<H<T/0.47$.
+The lower bound in \eqref{eq:mean} is increasing for $H\le N/2$.
+Using $T\ge30$ we get
+\[
+ \frac{T}{0.92}+0.16<\frac RN<\frac T{0.47}+1.01.
+\]
+Indeed $2/(3\cdot0.92^2)+1/(30\cdot0.92)+2/900<0.84$.
+The upper endpoint is less than twice the lower endpoint at $T=30$,
+and the difference in this comparison only improves as $T$ increases.
+Also \eqref{eq:mean} gives $R>0.9NH$, since
+$2H/(3n)+3/n\le2/(3\cdot30\cdot0.47)+3/900<0.1$.
+Thus $\rho\ge R>2N$ and $\rho>Nm$ because $m/H=x^2<0.92^2<0.9$.
+All arms have length at least two.
+Proposition~\ref{prop:arithmetic} gives the separation in
+Theorem~\ref{thm:unique} and uniqueness for all $n\ge901$.
+
+\newpage
+\section{Closing the finite range}
+For $300\le n\le900$ the result of \cite{all} leaves just
+$2\le m\le\lfloor(n-2)/11\rfloor$. For each such spider take
+$v_i=7m d_i+4N$, with $d_i$ its depths. Apply \eqref{eq:trial}
+with $K=D$, $f=Dv$, and divide the resulting bounds by $R$.
+Let $B_n$ be the largest lower bound. Discard any spider whose upper
+bound is strictly below $B_n$. On each surviving spider repeat the
+calculation at $f=D^{15}v$. At every order the largest new lower bound
+is at least $B_n$ and strictly exceeds all the other surviving upper
+bounds. Of $31\,799$ initial spiders just 634 survive the first step.
+
+Here the distance products can be done with integer arithmetic on two
+lists, one for each occurring arm length. The centre value of a product
+is the sum of the input times depth. The increment across an edge
+away from the centre is the total input minus twice its sum on the
+remaining arm. All inner products include the multiplicities of the
+arms and count the centre once. These computations are finite
+Rayleigh inequalities and require no rate of convergence for powers
+of $D$.
+
+The finite check and \cite[Theorem 1]{all} now finish the proof of
+Theorem~\ref{thm:unique}. \hfill$\square$
+
+\heading{Reproducibility.}
+Run \texttt{python check\_uniqueness.py} with Python 3.9 or newer.
+The script uses only the standard library. It constructs the two
+polynomials by the displayed recursions, verifies every transformed
+coefficient, checks the arm and mean bounds, and compares the
+finite family of spiders. The separate shape theorem and the
+earlier orders use the certificates accompanying \cite{all,finite}.
+An independent cross-check is detailed in the appendix.
+
+\begin{thebibliography}{9}
+\bibitem{all}
+\emph{Balanced spiders maximize the spectral error at every order},
+companion research note (December 2026), Theorem 1 and
+Proposition 5.
+
+\bibitem{finite}
+\emph{The first six-percent violation for greedy-tree distance spectra},
+companion research note (December 2026), Theorem 1.
+
+\bibitem{asymptotic}
+\emph{Balanced spiders maximize the spectral error for all sufficiently
+large orders}, companion research note (December 2026), Theorems 1
+and 2.
+\end{thebibliography}
+
+\newpage
+\section*{Appendix. An independent interpolation check}
+The file \texttt{audit\_unique.py} uses actual finite spiders to recover
+the two coefficient arrays by interpolation. It does not use the
+moment recursion, the formula for $g(x)$ or the coefficient substitution
+in \eqref{eq:transform}.
+
+\heading{Degree bounds.}
+Here is a direct justification that the interpolation needs at most
+the multidegrees in Section~\ref{sec:bounds}. In the variables
+$s,t,\theta$ the moments $T_i$ at either arm length have degrees at
+most $(0,i+1,i+1)$. Weighted averaging over arms does not increase
+the last bound. More generally, treat $\ell$ as an additional
+indeterminate and count total degree in $\theta,\ell$ together.
+Substitution of $\ell=1+(1-\theta)t$ or $1-\theta t$ gives the
+same leading term in $\theta$ for each monomial. The difference
+between these substitutions thus loses at least one degree, which
+pays for multiplication by $\theta$ when taking the average.
+Consequently the upper bounds on the separate degrees are
+\[
+ \begin{array}{c|cccc}
+ &U&C&X&Y\\ \hline
+ (s,t,\theta)&(1,3,3)&(3,3,3)&(3,5,5)&(4,7,7)
+ \end{array}
+\]
+by the displayed expressions in Section~\ref{sec:bounds}. For
+example $g_i$ has degrees at most $(2,3-i,3-i)$ after substitution,
+with the last bound also valid for total degree in $\theta,\ell$
+before substitution. This gives $(6,10,8)$ for $P_+$ and $(6,8,6)$
+for $P_-$.
+
+\heading{Interpolation nodes.}
+For the larger array use $m=9,\ldots,15$, $r=0,\ldots,8$ and
+$h=1,\ldots,11$. Each triple gives an actual spider of order
+$1+mh+r$ with $(s,t,\theta)=(1/m,m/(mh+r),r/m)$.
+Compute all distances directly by arm membership. For fixed $m,r$
+interpolate in $t$, then for fixed $m$ interpolate each coefficient
+in $\theta$, and finally interpolate in $s$. Use the first nine values
+of $h$ and seven values of $r$ for the smaller array. At each step the
+homogenized Lagrange basis at node $x_i$ for interval $[l,r']$ is
+\[
+ \prod_{j\ne i}\frac{(l-x_j)+(r'-x_j)u}{x_i-x_j}.
+\]
+This recovers the same counts and signs from 693 distinct spiders.
+The finite comparison from order 300 through order 900 is also
+repeated by bounding the radius between the minimum and maximum
+component ratios at $D^8\mathbf1$ and $D^{30}\mathbf1$, with no reliance
+on a convergence estimate. The first test leaves one candidate per order.
+\end{document}
+

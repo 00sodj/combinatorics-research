@@ -1,0 +1,11 @@
+priority witnesses {'zero degree-two case': 147, 'same degree': 882, 'higher degree first': 6090, 'violated bound': 1299}
+n 3 shapes 1 {'assignments': 24, 'instances': 18, 'weighted classes': 18, 'Pareto profiles': 18, 'compatible instances': 18}
+n 4 shapes 2 {'assignments': 96, 'instances': 51, 'weighted classes': 54, 'Pareto profiles': 51, 'compatible instances': 51}
+n 5 shapes 3 {'assignments': 288, 'instances': 114, 'weighted classes': 162, 'Pareto profiles': 114, 'classes requiring balanced moves': 1, 'compatible instances': 110}
+n 6 shapes 6 {'assignments': 1152, 'instances': 258, 'weighted classes': 567, 'Pareto profiles': 259, 'classes requiring balanced moves': 3, 'compatible instances': 248, 'nonuniversal instances': 1, 'lex profile misses Wiener minimum': 1, 'six-vertex table': 1}
+n 7 shapes 11 {'assignments': 4224, 'instances': 516, 'weighted classes': 2100, 'Pareto profiles': 520, 'classes requiring balanced moves': 14, 'compatible instances': 482, 'nonuniversal instances': 4, 'lex profile misses Wiener minimum': 2}
+n 8 shapes 23 {'assignments': 17664, 'instances': 1041, 'weighted classes': 8334, 'Pareto profiles': 1050, 'classes requiring balanced moves': 32, 'compatible instances': 964, 'nonuniversal instances': 9, 'lex profile misses Wiener minimum': 7}
+n 9 shapes 47 {'assignments': 72192, 'instances': 1938, 'weighted classes': 34458, 'Pareto profiles': 1959, 'classes requiring balanced moves': 98, 'compatible instances': 1742, 'nonuniversal instances': 21, 'lex profile misses Wiener minimum': 16}
+n 10 shapes 106 {'assignments': 325632, 'instances': 3585, 'weighted classes': 148131, 'Pareto profiles': 3639, 'classes requiring balanced moves': 242, 'compatible instances': 3172, 'nonuniversal instances': 53, 'lex profile misses Wiener minimum': 36}
+totals over the three models (counted separately) {'assignments': 421272, 'instances': 7521, 'weighted classes': 193824, 'Pareto profiles': 7610, 'classes requiring balanced moves': 390, 'compatible instances': 6787, 'nonuniversal instances': 88, 'lex profile misses Wiener minimum': 62, 'six-vertex table': 1}
+All checks passed.

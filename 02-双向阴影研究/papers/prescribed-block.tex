@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A sharp threshold for a prescribed block in mixed neighbourhoods},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A prescribed block}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sign}{\mathcal S}
+\newcommand{\markproof}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A sharp threshold for a prescribed block\\[3pt]in mixed neighbourhoods}
+\par\medskip
+\noindent
+We determine precisely which fixed pairs of depths admit a universal comparison with a prescribed block under two inclusion conditions. A direct double count gives the optimal linear error term and a sharp stability bound. Outside the stated range we give counterexamples at all sufficiently large ranks.
+
+\head{1}{Statement}
+Take integers $d,e\ge0$, $m\ge1$ and set $t=d+1$, $R=d+m$, $n=d+2m+e$. For $\G\subseteq\binom{[n]}R$ and $0\le k\le R$, $0\le l\le n-R$ define
+\[
+ \Gamma_{kl}\G=\{B\in\tbinom{[n]}{R-k+l}: |A\setminus B|\le k
+                    \text{ for some }A\in\G\}.
+\]
+For $i\in[m]$ put $u_i=d+2i-1$ and
+\[
+ \HH_i=\{A\in\tbinom{[n]}R: |A\cap[u_i]|\ge d+i\}.
+\]
+Fix $j\in[m]$. Write $X_{kl}=|\Gamma_{kl}\HH_j|$ and assume
+\[
+ \DD_j=\left(\bigcap_{i\le j}\HH_i\right)
+             \cup\left(\bigcap_{i\ge j}\HH_i\right)\subseteq\G.       \tag{1}
+\]
+The two intersections run over $[m]$. Thus $\G$ contains every set passing either all the tests through $j$, or all the tests from $j$ onwards. We impose no shifting assumption on $\G$.
+
+\subhead{Theorem 1.}
+If every two members of $\G$ meet in at least $t$ elements and (1) holds, then $|\G|\le X_{00}$. Moreover,
+\[
+ \boxed{\quad \frac{|\Gamma_{kl}\G|}{X_{kl}}\ \ge\
+                         \frac{|\G|}{X_{00}} \quad}
+ \qquad
+ \begin{array}{l}
+  k=0\ \text{or}\ k\ge d-1,\\
+  l=0\ \text{or}\ l\ge e-1 .
+ \end{array}                                                       \tag{2}
+\]
+The range is sharp in the following sense. Fix $d,e,k,l\ge0$ violating at least one of the two conditions. There is a fixed $j$ or a fixed $m+1-j$ such that for every sufficiently large $m$ some $t$-intersecting family satisfying (1) violates (2).
+
+In particular the same prescribed block works for every pair of depths, uniformly over $m,j,\G$ as above, exactly when $d,e\le2$. In the usual parameters these two requirements read $t\le3$ and $n-2R+t-1\le2$.
+
+\page{2}{Signs and the two deviations}
+For a set $B$ of size $R-k+l$ define its path and its mark set by
+\[
+ P_s=2k-d+2|B\cap[s]|-s,\qquad \Sign(B)=\{i:P_{u_i}>0\}.
+\]
+The depths are understood from context. These are all paths from $2k-d$ to $2l-e$ with $n$ steps of size $\pm1$. Call $(0,0)$ the base layer. The heights at the observation times are odd.
+
+\subhead{Prefix bounds.}
+Every $A$ witnessing $B\in\Gamma_{kl}\G$ has
+\[
+   |A\cap[s]|\le \min\{s,R,|B\cap[s]|+k\}.
+\]
+Among all $R$-sets with $|A\setminus B|\le k$, one set $A_*$ attains all these bounds. Add the first $k$ missing labels to $B$ and retain the first $R$ labels. At each $u_i$ the first two caps are at least $d+i$, so $\Sign(A_*)=\Sign(B)$ and $\Sign(A)\subseteq\Sign(B)$. In particular $\Gamma_{kl}\HH_j$ consists exactly of the sets with mark $j$.
+
+If an increasing Boolean function $f$ of the marks defines a base family $\G_f$, this argument proves
+\[
+    B\in\Gamma_{kl}\G_f\quad\Longleftrightarrow\quad f(\Sign(B))=1.  \tag{3}
+\]
+If any two accepted mark sets intersect, $\G_f$ is $t$-intersecting since two sets in the same $\HH_i$ share at least $2(d+i)-u_i=d+1$ labels.
+
+\subhead{Why both sides matter.}
+Every $A\in\G$ has a mark in $[j]$. Otherwise take the first $R$ labels among those outside $A$ together with the first $d$ labels of $A$. There are $n-R+d=R+e$ available. For $i\le j$ the new prefix count is
+\[
+ \min\{R,u_i,u_i-|A\cap[u_i]|+d\}\ge d+i.
+\]
+This gives a member of $\DD_j$ meeting $A$ in at most $d$ labels, a contradiction. The same argument works for $[j,m]$. By the prefix bounds both conclusions persist in $\Gamma_{kl}\G$.
+
+Let $D$ denote the sets in $\Gamma_{kl}\HH_j$ missing from $\Gamma_{kl}\G$, and $B'$ those in $\Gamma_{kl}\G$ missing from $\Gamma_{kl}\HH_j$. For $D$, (1) and $A_*$ force a negative mark on either side of the positive sign at $j$. For $B'$ there is a positive mark on either side of a negative sign at $j$. If $j=1$ or $j=m$ both classes are empty, so assume $1<j<m$.
+
+For each deviation take the nearest opposite signs $i<j<s$ on the two sides. The heights at $u_i,u_s$ are both $-1$ for $D$ and both $+1$ for $B'$, since an observed sign changes in two unit steps. The intermediate marks are all positive for $D$, all negative for $B'$.
+
+\page{3}{Double counting within a group}
+Group by $i,s$ and a fixed middle word of steps between $u_i$ and $u_s$. Use that word for $D$ and its negative for $B'$. Write $D_{kl},B_{kl}$ for the deviation counts in one such group. The middle word is independent of the depths. Put $v=m+1-s$. The first $u_i$ labels and last $n-u_s$ labels will be called the left and right parts. Their lengths are $d+2i-1$ and $e+2v-1$. In the entire group, before membership is tested, the set sizes on the two parts are
+\[
+\begin{array}{c|cc}
+ &\text{left}&\text{right}\\ \hline
+ \text{type }D & d+i-1-k & v+l\\
+ \text{type }B'& d+i-k   & v-1+l .
+\end{array}                                                        \tag{4}
+\]
+There is no restriction inside either part. The nearest opposite signs are already fixed by the middle word and its endpoints.
+
+\subhead{The base comparison.}
+Join each potential $B'$ at $(0,0)$ to potential $D$ sets by taking on the left its entire complement there and $d$ of its own labels, and on the right any $v$ labels from its complement there. The middle word is complemented. Each joined pair meets in exactly $d$ labels, so every neighbour of an actual $B'$ must be an actual $D$. This graph is biregular with positive degrees by permutations within the parts. Comparing the two side sizes using (4) gives
+\[
+ D_{00}\ \ge\ \eta_{iv} B_{00},\qquad
+ \eta_{iv}=\left(1+\frac d i\right)\left(1+\frac e v\right).         \tag{5}
+\]
+Summing $D_{00}-B_{00}\ge0$ gives the size assertion of Theorem 1.
+
+\subhead{Changing the depths.}
+Use the convention that binomial coefficients are zero outside their natural ranges. Set
+\[
+ V^d_i(k)=\frac{\binom{d+2i-1}{i+k}}{\binom{d+2i-1}{i}},
+ \qquad
+ U^d_i(k)=\frac{\binom{d+2i-1}{i-1+k}}{\binom{d+2i-1}{i-1}} .
+\]
+Within each type delete $k$ labels on the left and add $l$ on the right. Whenever the target part sizes exist this is a biregular relation of positive degrees onto all potential targets. Every target of a base member of $\G$ lies in its neighbourhood. Double counting edges incident with missing targets for $D$, and with accepted sources for $B'$, gives
+\[
+ D_{kl}\le V^d_i(k)V^e_v(l)D_{00},\qquad
+ B_{kl}\ge U^d_i(k)U^e_v(l)B_{00}.                                 \tag{6}
+\]
+An impossible target has count and multiplier zero. The ratios $\binom{a}{b+h}/\binom{a}{b}$ decrease weakly with $b$ for $h\ge0$, so $U\ge V$. From (5)--(6),
+\[
+ D_{kl}-B_{kl}\le V^d_i(k)V^e_v(l)(D_{00}-B_{00}).                  \tag{7}
+\]
+
+\page{4}{Best constants and the range of depths}
+For $1<j<m$ put $z=m+1-j$. Define
+\[
+ M_{kl}=\max_{1\le i<j} V_i^d(k)\ \max_{1\le v<z}V_v^e(l),
+ \quad \eta=\left(1+\frac d{j-1}\right)\left(1+\frac e{z-1}\right).
+\]
+\subhead{Theorem 2.}
+Under the hypotheses of Theorem 1 the following bounds hold at all depths, with the second one for $d+e>0$.
+\begin{align}
+ X_{kl}-|\Gamma_{kl}\G|&\le M_{kl}(X_{00}-|\G|),                    \tag{8}\\
+ |\G\mathbin{\triangle}\HH_j|&\le
+              \frac{\eta+1}{\eta-1}(X_{00}-|\G|).                  \tag{9}
+\end{align}
+The constant in (9) is best possible. At the depths in (2) we have
+\[
+             M_{kl}=V_{j-1}^d(k)V_{z-1}^e(l)
+                 \le \frac{X_{kl}}{X_{00}},                       \tag{10}
+\]
+and the coefficient in (8) is best possible.
+
+\subhead{Proof.}
+Sum (7) for (8). For (9) use $\eta_{iv}\ge\eta$ in (5) to bound $D_{00}+B_{00}$ by $(\eta+1)(D_{00}-B_{00})/(\eta-1)$ in every group.
+
+For $i\ge1$ direct cancellation, valid also at the edge of the nonzero range, gives
+\[
+ V^d_{i+1}(k)-V^d_i(k)
+     =\frac{k(k-d+1)}{(i+d)(i+1)}V^d_{i+1}(k).
+\]
+Thus the maxima in (10) are at the right ends. To lower bound $X_{kl}$, split every candidate path at $u_j$ by its positive height $1+2a$. At that height the left down count is $j-1-a+k$ and the right up count is $z-1-a+l$. Relative to the base count for the height, the product of binomial ratios is at least $U_j^d(k)U_z^e(l)$ whenever the base count is nonzero. Summing proves (10) since $U_j^d(k)\ge V_j^d(k)\ge V_{j-1}^d(k)$, and likewise on the right. Now (8) implies (2).
+
+For sharpness of (8) in this range take the rule
+$x_j\wedge(x_{j-1}\vee x_{j+1})$, where $x_h$ indicates mark $h$.
+All deviations are of type $D$, with $i=j-1$ and $v=z-1$. Every potential $D$ in this group occurs by (3), so (6) is exact on the left. For (9) use majority on the three consecutive marks. Now every potential $D$ and $B'$ in this same group occurs at the base, giving equality in (5). Both rules satisfy (1), are intersecting and have positive base deviation. \markproof
+
+\page{5}{Why every omitted depth can fail}
+Suppose $1\le k\le d-2$ and keep $d,e,k,l$ fixed. Take $1<i<j<b$, where $b=\lfloor m/2\rfloor$. Define the mark rule
+\[
+ f=\left(\bigwedge_{h=1}^j x_h\right)
+               \ \vee\ \left(x_b\wedge\bigvee_{h=i}^j x_h\right).     \tag{11}
+\]
+Two accepting strings meet, either at $b$ or in $[j]$, and both intervals in (1) imply acceptance. The value of $j$ is intrinsic to the rule since it is the least accepted prefix length and the largest starting point of an accepted suffix.
+
+\subhead{First let $m$ tend to infinity with $i,j$ fixed.}
+Under the uniform bridge law, the first $u_j$ steps converge to independent fair steps and $x_b$ becomes an independent fair bit. Indeed every fixed initial word has probability tending to $2^{-u_j}$ by sampling without replacement. Conditional on such a word, both remaining endpoints are bounded and the time of $x_b$ is within a bounded number of steps of the remaining midpoint. A bridge of even length with zero endpoints has a symmetric midpoint height with every atom $O(m^{-1/2})$ by the central binomial bounds. For two odd endpoints translate first by one to get even endpoints. Changing the endpoints by bounded amounts at fixed parity changes heights by a bounded amount under the uniform permutation coupling of the up steps. For an odd remaining length first expose one more step. This proves the claim, including independence.
+
+For $a=0,k$ let $Y_t=2a-d+S_t$ for a free fair walk $S$ from zero. Denote by $P_a$ the probability of $Y_{u_j}>0$, by $Q_a$ the probability that every observation through $j$ is positive, and by $N_a$ the probability that all observations from $i$ through $j$ are negative. The limiting densities of the rule and the candidate are
+\[
+                    F_a=(1-N_a+Q_a)/2,\qquad P_a.                  \tag{12}
+\]
+This follows by conditioning on $x_b$ and using (3). The fixed right lift has disappeared from the limit.
+
+\subhead{Then let $j$ grow with $i$ fixed.}
+A fair walk started at a fixed positive odd $y$ remains positive at times $0,2,\ldots,2s$ precisely when it stays nonnegative throughout. Its survival probability is
+\[
+   \Prb(-y\le S_{2s}\le y+1)
+        =\frac{y+1+o(1)}{\sqrt{\pi s}} .
+\]
+Indeed reflection at the first visit to $-1$ subtracts the tail from height $y+2$ from the tail starting at $-y$. There are $y+1$ attainable values in the remaining interval, and the estimate follows from Stirling's formula. Negating the walk treats negative initial heights.
+
+\page{6}{Strict separation and a finite example}
+Write $L=\sqrt{\pi j}$. Conditioning at $u_1$ or $u_i$ in the survival estimate gives
+\begin{align*}
+ L Q_a &= q_a+o(1),&
+ q_a&=2^{-d}\sum_{h=0}^a(a+1-h)\binom{d+1}{h},\\
+ L N_a &= n_a+o(1),&
+ n_a&=\E[(1-Y_{u_i})_+].
+\end{align*}
+Here $x_+=\max(x,0)$. In the first line $h$ counts the down steps before or at $u_1$, making the height $1+2a-2h$. Also $P_0\to1/2$ and $L(P_k-P_0)\to k$ since the lift by $2k$ adds exactly $k$ central atoms. Thus
+\[
+ \lim_{j\to\infty} L\left(\frac{P_k}{P_0}-\frac{F_k}{F_0}\right)
+       =2k-(n_0-n_k)-(q_k-q_0).                                   \tag{13}
+\]
+As $i\to\infty$, $n_0-n_k\to k$. The difference of the two positive parts equals $2k$ sufficiently far on the negative side, is zero on the positive side, and the bounded transition region has vanishing probability. For $Z\sim\operatorname{Bin}(d+1,1/2)$,
+\[
+ q_k-q_0=\sum_{h=1}^k 2\Prb(Z\le h)<k.
+\]
+The summands are strictly increasing and mirror terms with indices $h,d-h$ sum to two. Their mean over $1,\ldots,d-1$ is one, and our sum stops strictly earlier. We may therefore fix $i$ making (13) positive, then fix $j$ making the ratio difference positive. For all sufficiently large $m$, (12) and the first limit give a strict failure of (2), since the layer sizes cancel. If $1\le l\le e-2$, reverse time, exchanging $d,e$ and $k,l$ and reversing the mark order. This finishes Theorem 1.\markproof
+
+\subhead{A finite check with a self-dual rule.}
+Take $d=17,e=0,m=42,j=26$ and $I=\{24,25,26\}$. The increasing rule
+\[
+ (x_1\wedge x_{42})\vee(x_1\wedge\bigwedge_{h\in I}x_h)
+                 \vee(x_{42}\wedge\bigvee_{h\in I}x_h)
+\]
+accepts exactly one of any two complementary strings, and satisfies (1).
+The integer counts in \texttt{check\_pivot.py} are
+\[
+\begin{array}{c@{\qquad}rr}
+(k,l)& |\Gamma_{kl}\G| & X_{kl}\\\midrule
+(0,0)&3603053185578228303492518970&5620074272966924003012453520\\
+(1,0)&6237753049447854445165659810&9730275800488652488297033200
+\end{array}
+\]
+Cross multiplication gives a strictly smaller ratio in the second row. This example rules out the prescribed index. The next section explains why a mixture still works.
+
+\page{7}{What the counterexamples leave open}
+A common-mixture question asks for nonnegative $\lambda_h$ of sum at most one such that
+\[
+ |\G|=\sum_h\lambda_h|\HH_h|,\qquad
+ |\Gamma_{kl}\G|\ge\sum_h\lambda_h|\Gamma_{kl}\HH_h|\quad
+                   \text{for every } k,l.                         \tag{14}
+\]
+Unused mass is assigned to the empty family. Theorem 1 supplies the single coefficient $\lambda_j=|\G|/|\HH_j|$ on the range (2). The counterexamples outside that range still satisfy (14). We include the short argument to distinguish the questions.
+
+\subhead{Conditional comparison.}
+Fix signs at any subset of observation times. Between any two feasible bridge laws with the same prescriptions and ordered endpoints of the same parities, the higher law dominates the lower. Indeed sample an independent pair of paths. If they meet, exchange the pieces between the first and the last meeting. This is an involution preserving the endpoints and prescriptions. Outside the exchanged piece the higher path is above the lower by parity and the order of the endpoints. Thus the new higher path is everywhere at least the old lower one. When there is no meeting no exchange is necessary. Uniformity of the new pair proves the assertion.
+
+\subhead{An accepted pair.}
+Suppose $f$ is increasing and intersecting and accepts $\{a,b\}$ for two distinct positions. Under the base law condition on the two marks. The four conditional probabilities of acceptance at $00,10,01,11$ have the form
+\[
+                       0,\quad u,\quad v,\quad 1
+                  \qquad\text{with }u+v\le1 .
+\]
+For the inequality negate a base path conditioned on $01$. It has endpoints $d,e$ and prescription $10$. By conditional comparison it dominates a base path conditioned on $10$. The latter and the original path conditioned on $01$ have disjoint mark sets, so at most one is accepted.
+
+All four base prescriptions occur by taking $d$ up steps, $m$ two-step returns with arbitrary signs and $e$ down steps. At any lifted endpoints, the conditional probabilities can only increase wherever defined. Thus the Boolean rule dominates
+\[
+                u x_a+v x_b+(1-u-v)x_a x_b
+\]
+in expectation on every layer, with equality at the base. Apply conditional comparison once more given $x_a=1$ to replace $x_a x_b$ by $\Prb_{00}(x_b=1\mid x_a=1)x_a$ in this inequality. By (3) this proves (14) with at most two nonempty indices. Use $\{i,b\}$ in (11) and $\{1,42\}$ in the finite example. For the latter, \texttt{check\_pivot.py} also verifies the resulting law by integer and rational arithmetic for all $60\cdot43=2{,}580$ pairs of depths.
+
+\smallskip\noindent{\small\color{teal}Scope.}\enspace
+{\small This argument leaves (14) open for general families. The double counts and counterexamples above are independent of any reduction to mark rules. This AI-assisted research draft has not been peer reviewed.}
+\end{document}

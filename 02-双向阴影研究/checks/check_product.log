@@ -1,0 +1,26 @@
+denominators (2, 2) relevant rules 1 nonempty forcing sets 3
+denominators (3, 2) relevant rules 1 nonempty forcing sets 3
+denominators (7, 2) relevant rules 1 nonempty forcing sets 3
+denominators (3, 3) relevant rules 1 nonempty forcing sets 3
+denominators (7, 3) relevant rules 1 nonempty forcing sets 3
+denominators (11, 7) relevant rules 1 nonempty forcing sets 3
+denominators (2, 2, 2) relevant rules 5 nonempty forcing sets 7
+denominators (3, 2, 2) relevant rules 5 nonempty forcing sets 7
+denominators (7, 2, 2) relevant rules 5 nonempty forcing sets 7
+denominators (3, 3, 2) relevant rules 5 nonempty forcing sets 7
+denominators (7, 3, 2) relevant rules 5 nonempty forcing sets 7
+denominators (11, 7, 2) relevant rules 5 nonempty forcing sets 7
+denominators (2, 2, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (3, 2, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (7, 2, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (3, 3, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (7, 3, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (11, 7, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (2, 2, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (3, 2, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (7, 2, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (3, 3, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (7, 3, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (11, 7, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+Total rule / bias / forcing checks 438108
+PASS

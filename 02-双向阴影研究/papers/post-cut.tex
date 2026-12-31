@@ -1,0 +1,293 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A conditional order at a cut}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A conditional order at a cut}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\newcommand{\om}{\omega}
+\newcommand{\Ga}{\overline\Phi}
+\newcommand{\Win}{\mathcal I}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\err}{\varepsilon}
+\newcommand{\Mass}{\mathcal M}
+\newcommand{\size}{\mathcal D}
+\newcommand{\asym}{\mathrel{\sim}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A conditional order at a cut}
+\par\medskip\noindent
+We test one possible proof of the single-candidate comparison
+for products of two intersecting sign rules. The proposed
+conditional stochastic order fails even on a conjunction of
+consecutive signs. The probability ratio can tend to zero.
+A weaker one-sided estimate would suffice, but it too fails
+for some parameters.
+Neither the examples nor the limit disprove the mixed-shadow
+comparison itself.
+
+\head{1}{The proposed order}
+Consider uniform unit-step walks from zero to a prescribed odd
+height at time \(2s-1\). Write \(x_j=\ind_{\{Z_{2j-1}>0\}}\).
+These are the possible laws of the left half of a longer bridge,
+conditional on the height at the join. Fix \(1\le i<s\).
+Call the join activated if the excursion containing position
+\(s\) meets the first \(i\) positions. Equivalently the path
+has no zero from \(2i\) through \(2s-2\).
+
+For an increasing Boolean sign rule \(L\) on \([s]\), compare
+two probabilities.
+\begin{itemize}
+\item \(a\) is the success probability given endpoint \(z>0\)
+and nonactivation, after orienting positively every excursion
+meeting \([i]\).
+\item \(C_*\) is the success probability with endpoint \(-1\),
+without conditioning on zeros and without changing any signs.
+\end{itemize}
+In the first probability, assume the nonactivation event is
+possible. One might expect \(a\ge C_*\) for every intersecting
+\(L\). The next two sections give a negative answer.
+
+\subhead{The same side after reflection.}
+At endpoint \(z>0\), having \(x_i=0\) forces nonactivation.
+Among nonactivated walks the two signs at \(i\) are equally
+likely by reflection of the excursion there. To measure a rule
+on positions strictly after \(i\) in the first experiment one
+may thus simply condition on \(x_i=1\) and nonactivation.
+Equivalently, condition on \(x_i=0\) and reflect that excursion.
+These identities will be used in different counts below.
+\newpage
+\head{2}{An exact counterexample}
+Use \(z=2k-1>0,\ k\le s-i\), and let \(L\) require all of
+\(x_{i+1},\ldots,x_{i+d}\) for \(1\le d<s-i\).
+Write \(B_j(k)=\binom{2j}{j-k}\), with invalid indices giving
+zero, and \(D_j=B_j(0),\ C_j=D_j/(j+1)\). Put
+\[
+      H_{i,j}=C_{j-1}+\tfrac12\sum_{u=1}^{i-1}D_u C_{j-1-u}
+                                \qquad (j>i).
+\]
+This counts paths ending at zero at time \(2j-2\) with signs
+\(i,\ldots,j-1\) positive. Split at the last negative sign
+\(u<i\) if one exists. Its excursion ends at \(2u\), giving
+\(D_u/2\) choices up to that time and a nonnegative bridge
+afterwards. The latter count is Catalan by reflection.
+
+The probabilities are \(a=V/U,\ C_*=W/M\) where
+\begin{align*}
+ U &= \sum_{j=0}^{i-1}\binom{2i-1}{i-1-j}B_{s-i}(k+j),
+ & M&=D_s/2,\\
+ V &= U-\sum_{j=i+1}^{i+d} H_{i,j} B_{s-j}(k),
+ & W&=\sum_{j=i+d+1}^s H_{i+1,j}D_{s-j}.
+\end{align*}
+Indeed \(U\) counts endpoint-\(z\) walks with height \(-2j-1\)
+at \(2i-1\), summed over \(j\). It also counts those with positive
+\(i\)th sign and nonactivation. In the latter class, for the
+first subsequent negative sign at \(j\), we need a zero at \(2j-2\),
+then a step to \(-1\), then a walk to \(z\). Such a word
+already guarantees nonactivation. This counts the exclusions
+from \(U\). With endpoint \(-1\) there must be a negative sign
+at or after \(i+1\). Its first occurrence gives the sum for \(W\).
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+\(s\)& \(i\)&\(z\)& \(d\)&\(\lfloor10^9a\rfloor\)&
+                 \(\lfloor10^9 C_*\rfloor\)\\
+\midrule
+440&176&43&102&224569715&224816656\\
+512&192&55&110&222716472&234268594\\
+640&320&63&100&240878830&265909934\\
+\bottomrule
+\end{tabular}
+\end{center}
+A direct signed-height recursion in \texttt{check\_post\_cut.py}
+also verifies \(VM<WU\) in each row.
+\newpage
+\head{3}{The ratio can be arbitrarily small}
+Fix \(0<\delta<1\). Use the consecutive conjunction of
+Section~2 with
+\[
+                 s=2n,\qquad i=n,\qquad k=\lceil\delta n\rceil.
+\]
+We claim
+\[
+          \lim_{d\to\infty}\lim_{n\to\infty}
+                  \frac{a}{C_*}=\frac{4\delta}{1+\delta}.
+\]
+Letting \(\delta\) decrease to zero proves the assertion.
+
+For fixed \(d\), the lower probability \(C_*\) tends to \(1/2\).
+The midpoint height in the walk with endpoint \(-1\) has
+largest atom \(O(n^{-1/2})\) by the central binomial estimates.
+Its probability of being positive tends to \(1/2\), since
+reflection exchanges endpoints \(-1,1\), and changing one
+uniformly chosen down-step to up couples the two walks at height
+distance at most two. With probability tending to one, every
+one of the indicated \(d\) signs then agrees with the sign at
+time \(2i-1\).
+
+For the first experiment condition on \(x_i=0\) as in Section~1.
+The height \(-2J-1\) there has probabilities proportional to
+\[
+        \binom{2n-1}{n-1-J}\binom{2n}{n-k-J}.
+\]
+The ratio of consecutive terms is
+\[
+             \frac{n-1-J}{n+1+J}\frac{n-k-J}{n+k+J+1}.
+\]
+It tends for fixed \(J\) to \((1-\delta)/(1+\delta)<1\)
+and decreases with \(J\), giving a limiting geometric law by
+summable domination. For fixed \(J,d\), the next \(2d\) steps
+are a sample without replacement with \(n+k+J\) up-steps
+among \(2n\) steps, so they converge to independent steps with
+up probability \(p=(1+\delta)/2\).
+
+In this limiting walk, orient the current negative excursion
+positively through its first zero. The positive drift gives this
+zero almost surely. Requiring all subsequent odd-time heights
+positive is equivalent to never going below zero after that
+return. Its probability is \(1-(1-p)/p\), by the gambler's ruin
+formula with the upper barrier sent to infinity. The finite
+requirements decrease to this event as \(d\to\infty\), proving
+the claim.
+\newpage
+\head{4}{A weaker condition that suffices}
+Take two nonempty increasing intersecting sign rules \(L,R\) on
+\([1,s]\) and \([s,m]\) of a size-\(m\) bridge, and let
+\(g=L\land R\). A cut orients positively the excursions meeting
+the first \(i\) or last \(h\) positions, giving \(Z'\).
+Write \(H=|Z_{2s-1}|\). Given \(H=z\), let \(p,q\) be the
+respective probabilities of activating the join from left and
+right, denoting the union event by \(U\).
+Use \(a,C_*\) on the left as in Section~1, with the obvious
+uncut law if \(i=0\), and use \(b,D_*\) on the reversed right
+side with \(h\) in place of \(i\). An impossible nonactivation
+allows the unused mean \(a\) or \(b\) to be set to one.
+
+\begin{prop}
+Suppose at every positive height and every cut one has
+\begin{equation}
+     a\ge\min\!\left(C_*,\frac{1-p}{2-p}\right),
+     \qquad b\ge\min\!\left(D_*,\frac{1-q}{2-q}\right).
+                                                        \label{caps}
+\end{equation}
+Then \(\EE[(g(Z')-g(Z))\ind_U]\ge(\EE g)\Prb(U)\).
+In particular the single block at \(s\) works for every mixed
+neighbourhood, including for any increasing subrule agreeing
+with \(g\) on words having an entirely positive side.
+\end{prop}
+
+\subhead{Proof.}
+As in Sections~2--3 of \texttt{half-join.tex}, given the signed
+height the two sides are independent. Their activation probabilities
+are unchanged by reflection, so \(P=\Prb(U\mid H=z)=p+q-pq\).
+Write \(A,B\) for the original success probabilities of
+\(L,R\) at signed height \(z\), and \(C,D\) for those at
+\(-z\). Put
+\[
+   A'=p+(1-p)a,\qquad B'=q+(1-q)b .
+\]
+These are the positive-orientation probabilities after each
+side's own cut. Thus \(A'\ge A,\ B'\ge B\).
+Ordering walks by the height at the join gives
+\(C\le C_*,\ D\le D_*\), and negation gives
+\(C\le1-A,\ D\le1-B\).
+\newpage
+\head{5}{The slack in the gain estimate}
+Set
+\[
+ S(A,B)=AB+\min(C_*,1-A)\min(D_*,1-B).
+\]
+Then \(2\EE[g\mid H=z]=AB+CD\le S(A,B)\).
+The function \(S\) increases on the rectangle \(A\ge C_*,B\ge D_*\).
+Indeed, with \(B\) fixed, the slopes are \(B\) and
+\(B-\min(D_*,1-B)\), both nonnegative. The other case is
+symmetric. The rectangle contains the arguments here by ordering
+the two orientations.
+
+On activation from the left only, twice the original conditional
+success probability is at most the positive-oriented right
+probability before its own cut, by intersection on the left
+and monotonicity on the right. This last probability is at most
+\(b\). The new success probability is exactly \(b\). The
+right-only case is symmetric, and the gain on double activation
+is at least \(1/2\). Thus twice the conditional mean gain on
+\(U\), counting zero off \(U\), is at least
+\[
+         G=p(1-q)b+q(1-p)a+pq=pB'+qA'-pq .
+\]
+A useful identity is
+\begin{align*}
+ G-P A'B'
+   ={}&p(1-q)b(1-A')+q(1-p)a(1-B')\\
+     &\quad +pq(1-A')(1-B').
+\end{align*}
+The left condition of \eqref{caps} is exactly
+\(a\ge\min(C_*,1-A')\), since \(1-A'=(1-p)(1-a)\).
+The right condition has the analogous form. Each product on
+the right after its scalar coefficient therefore dominates
+\(\min(C_*,1-A')\min(D_*,1-B')\). Hence
+\[
+               G\ge P S(A',B')\ge P S(A,B).
+\]
+The probabilities \(P,A,B\) increase with \(z\) by the
+ordered coupling of Section~4 in the same manuscript. This gives
+\(\EE[P S(A,B)]\ge\EE[P]\EE[S(A,B)]\) and proves the gain bound.
+The cut transfer gives the final assertion. \hfill\(\square\)
+
+\subhead{Failure even with the weaker condition.}
+Here \(1-p=2U/\binom{2s-1}{s-k}\). In Section~2's table
+\(a\) exceeds the second entry of the minimum in \eqref{caps}.
+But the same two integer counts with the parameters below
+give strict failures of the weaker condition. The values shown
+are floors after multiplication by \(10^9\).
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+\(s\)& \(i\)&\(z\)& \(d\)&\(a\)&\(C_*\)&\((1-p)/(2-p)\)\\
+\midrule
+440&170&39&125&196143049&197504148&228884955\\
+500&200&43&125&204747525&214033346&210617481\\
+600&240&47&160&182514667&204277024&211285563\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

@@ -1,0 +1,1155 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Both tails at the balance threshold},pdfauthor={OpenAI Codex, research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Probabilistic combinatorics}}
+\fancyhead[R]{\small\color{ink}Both tails at the balance threshold}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\linespread{1.16}
+\setlength{\parskip}{5pt}
+\newcommand{\mU}{U}
+\newcommand{\sg}{\sigma}
+\newcommand{\asin}{\arcsin}
+\newcommand{\Del}{\Delta}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\pdfbookmark[1]{#1. #2}{sect-#1}\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\Ga}{\Gamma_{kl}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\subt}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+
+\newcommand{\Bal}{\mathsf{Bal}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cut}{\partial}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\av}{\mathfrak a}
+\newcommand{\az}{\underline a}
+\newcommand{\bd}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dlt}{\delta}
+\newcommand{\pp}{\mathop{+}}
+\newcommand{\Ex}{\mathsf X}
+\newcommand{\Win}{\mathcal W}
+\newcommand{\Wgt}{\mathcal W}
+\newcommand{\LS}{\ell}
+\newcommand{\Bbal}{\mathsf{Bal}}
+\newcommand{\co}{c_\theta}
+\newcommand{\lo}{\ell}
+\newcommand{\hh}{h^*}
+\newcommand{\ph}{\Phi}
+\newcommand{\reg}{\mathcal A}
+\newcommand{\vect}[1]{\left\lVert #1\right\rVert_2}
+\newcommand{\om}{\omega}
+
+\newcommand{\epx}{\mathcal E}
+\newcommand{\nh}{\widehat N}
+\newcommand{\tx}{\mathcal T}
+\newcommand{\vx}{\mathcal V}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\au}{\mathcal U}
+\newcommand{\PA}{\mathcal A}
+\newcommand{\Aop}{\mathcal M}
+\newcommand{\jit}{\mathsf J}
+\newcommand{\vol}{\mathsf V}
+\newcommand{\rk}{\mathsf R}
+\newcommand{\plus}[1]{(#1)_+}
+\newcommand{\one}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\af}{\mathfrak f}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\tq}{\widetilde q}
+\newcommand{\dn}{\Delta}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{1. Moving a small fraction of the cube}{sect-1}
+\noindent{\small\color{teal}\textsc{Probabilistic combinatorics}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}Both tails at the balance threshold}
+\par\medskip\noindent
+
+How rare is a small shift between the two phases of a random independent
+set? We obtain its order by charging the edges at the boundary of a small
+set. This lets us change the activity on one parity in either direction
+while following the same phase. We then compute both logarithmic tail
+probabilities at the balance threshold, including the next transition
+after the one in [3]. A deletion expansion treats any fixed number of
+powers of the inverse dimension.
+
+\head{1}{Moving a small fraction of the cube}
+Write $n=2^d$ and give each independent set $X$ of the discrete
+$d$-cube probability proportional to $\lambda^{|X|}$ under $\mu$.
+Adjacent vertices differ in one bit. Put $p=\lambda/(1+\lambda)$
+and $L=\log(1+\lambda)$. Let $N_E,N_O$ count occupied vertices
+of even and odd weight. Write
+\[
+    Z_X=(N_E,N_O)/(pn),\qquad N=\min(N_E,N_O).
+\]
+Assume $d\lambda\to c>\ee$. Let $\ell<u$ be the alternating pair for
+$f(t)=e^{-ct}$, so $\ell=f(u)$ and $u=f(\ell)$.
+Put $z_0=(\ell,u)/2$, $z_1=(u,\ell)/2$,
+$\Delta=(u-\ell)/2$ and $z_\alpha=z_0+\alpha(z_1-z_0)$.
+
+\subhead{Theorem 1.}
+There are positive $A,B,\alpha_0$ depending only on $c$ with the
+following properties. For each fixed $0<\alpha\le\alpha_0$ and each
+fixed $0<\eta<\Delta\alpha/2$, for all sufficiently large $d$,
+\[
+\begin{split}
+ \mu\big(\|Z_X-z_\alpha\|_\infty<\eta\big)
+       &\ge \exp\big(-B\alpha\log(1/\alpha)n/d^2\big),\\
+ \mu\left(\frac{N_E/(pn)-\ell/2}{\Delta}\in[\alpha/2,\alpha]\right)
+       &\le \exp\big(-A\alpha\log(1/\alpha)n/d^2\big).
+\end{split}                                                        \tag{1}
+\]
+The constants do not deteriorate for small fixed $\alpha$ or small
+fixed ball radius. The dimension from which the estimates hold may
+depend on both. One may replace the interval by $[\alpha/2,2\alpha]$
+after decreasing $A,\alpha_0$.
+
+\subhead{Status.}
+These are proposed results in an AI-assisted research draft. The
+proof uses [1--3], which also await external review.
+
+\page{2}{The two tails at every fixed order}
+Fix $0<\theta<1/(2\ee)$. For the rest of the results set $c=c_\theta$
+to the root of $ce^{-2\theta c}=\log(1/(2\theta))$ in
+$(\ee,1/(2\theta))$. Thus $\ell=2\theta$. Put
+\[
+ a=c\ell,\quad b=cu,\quad q=ab<1,\quad
+ \kappa=\frac{b-q}{c(1-q)}>0,\quad
+ K_0=\frac{a(1-q)}4 .
+\]
+The pair, root and inequalities follow from [2, Section 3].
+Write $x_+=\max(x,0)$. The event in [4] is $N>\theta pn$ at
+$\theta=1/10$.
+
+\subhead{Theorem 2.}
+There are unique successive centering coefficients $h_1,h_2,\ldots$
+with the following property. For each fixed integer $r\ge1$ and real
+$h$ let
+\[
+ d\lambda=c+\sum_{i=1}^{r-1}\frac{h_i}{d^i}+\frac h{d^r}
+                   +o(d^{-r}),\qquad
+ B_r=\kappa(h_r-h),\qquad Y_r=d^r\left(\frac N{\theta pn}-1\right).
+\]
+Then for every fixed real $z$,
+\[
+\begin{split}
+ \lim\frac{d^{2r+1}}n\big(-\log\mu(Y_r\le z)\big)
+           &=K_0(B_r-z)_+^2,\\
+ \lim\frac{d^{2r+1}}n\big(-\log\mu(Y_r>z)\big)
+           &=K_0(z-B_r)_+^2 .
+\end{split}                                                        \tag{2}
+\]
+Either endpoint convention gives the same rates. The coefficients
+can be obtained successively by the expansion in Sections 13--17.
+
+\subhead{The first two displacements.}
+With $H$ from [3] we obtain
+\[
+  h_1=\frac H\kappa,\qquad
+  H=\frac{b(b-a^2+3a(b-1))}{2(1-q)}+\frac q2+c-a .
+\]
+Sections 19--22 give a finite formula for $h_2$.
+For the original event, $h_1=8.60246849354\ldots$ and
+$h_2=29.50537664220\ldots$. In particular, at exactly
+$\lambda=c/d+h_1/d^2$,
+\[
+ \mu(N>\theta pn)=1-\exp\!\left[-(86.42833745609\ldots+o(1))
+                                            \,2^d/d^5\right].
+\]
+Here $h_1$ denotes the exact coefficient. Rounding it to finitely
+many decimals can change the limiting answer. Equation (2) gives
+zero rates for both tails at $z=B_r$. It asserts no limiting
+probability there without further information.
+
+\page{3}{A record at bounded entropy cost}
+We prove Theorem 1. Here $c$ can be any fixed number above $\ee$.
+We use the arguments in [2, Sections 4--11] with a nonvanishing
+cost on the scale $n/d^2$. The estimate on intermediate vertices
+requires a new cancellation. We give that step in detail.
+
+Let $P$ be normalized adjacency. For a law $\nu$ write
+\[
+ A_x=\one{N(x)\cap X=\varnothing},\quad h=PA,\quad
+ a_x=\E_\nu A_x,\quad t_x=\nu(x\in X)/p,\quad D=\KL(\nu\Vert\mu).
+\]
+Here $N(x)$ is a neighbourhood. Throughout Sections 3--7 assume
+$D\le n/d^2$. Use the record of [2, Section 4], fixing $(N_E,N_O)$
+and the coefficients of $QA$ to mesh $d^{-6}$. Here $Q$ projects
+onto absolute eigenvalues of $P$ above $\rho=\sqrt{40\log d/d}$.
+The record count is $\exp(o(n/d^2))$, since its rank is at most
+$2nd^{-20}$. On one record,
+\[
+       \|h-Pa\|_2^2=O(n\log d/d).                                \tag{3}
+\]
+All norms are unnormalized. We take $\nu$ to be $\mu$ conditioned
+on a single record. The two observations below also hold if more
+information is specified.
+
+\subhead{Information available after exposing one side.}
+Given $X_W$, where $W$ is either parity, the reference law on
+$U=V\setminus W$ is product with probabilities $q_x=p A_x$.
+Expose $U$ in any order after $W$ and let $s_x$ be its next-bit
+probabilities under $\nu$. For binary relative entropy $\jit$,
+\[
+   \sum_{x\in U}\E_\nu \jit(s_x,q_x)\le D,\qquad
+   |s_x-q_x|\le \sqrt{2p\jit(s_x,q_x)}+2\jit(s_x,q_x).            \tag{4}
+\]
+These follow by the chain rule and $\jit(v,w)\ge
+(v-w)^2/(2\max(v,w))$, with zero terms at equality.
+Averaging and using convexity gives, as in [2, (6)],
+\[
+ \sum_x|t_x-a_x|=O(n/\sqrt d),\qquad
+ |\{x:|t_x-a_x|>\eta\}|=O_\eta(D/p)                               \tag{5}
+\]
+for any fixed $\eta>0$. The first bound alone can lose the full
+scale of the vertex error we must control.
+
+\page{4}{The linear term in the availability count}
+Put $f_d(z)=\exp(-dLz)$. We claim
+\[
+             \sum_{y\in W} a_y
+         \le \sum_{y\in W} f_d((Pt)_y)+O(n\log d/d).
+                                                                    \tag{6}
+\]
+Keep the order and conditioning from (4). Denote site indicators by
+$X_x$. Telescoping the empty-neighbour product and taking conditional
+expectations at $x$ gives exactly
+\[
+ \sum_{y\in W}a_y=\sum_{y\in W}\E_\nu f_d(h_y)
+                 -d\sum_{x\in U}\E_\nu [(s_x-q_x) C_x] ,
+\quad
+ C_x=\frac1d\sum_{y\sim x}
+    \prod_{\substack{z\sim y\\z\prec x}}(1-X_z)
+    \prod_{\substack{z\sim y\\z\succ x}}(1-q_z).
+\]
+Indeed $\prod_{z\sim y}(1-q_z)=f_d(h_y)$ is known given $X_W$.
+The reference mean of $C_x$ given $X_W$ is
+$\bar C_x=(P f_d(h))_x/(1-q_x)$.
+
+\subhead{Why the coefficient concentrates.}
+Each input away from $x$ occurs in at most two products. As in
+[3, (6)], integrating each input by Cauchy--Schwarz bounds the
+centered log moment of $dC_x$ at $v$ by $dv^2/4$, using the
+one-term bound $v^2/8$ for a variable in $[0,1]$. Thus the
+conditional reference tail at distance $z$ is at most $2e^{-dz^2}$,
+and $\E\exp(d(C_x-\bar C_x)^2/2)\le3$ under that law.
+
+The entropy inequality on the distance-two inputs gives
+\[
+ \sum_{x\in U}\E_\nu|C_x-\bar C_x|^2
+ \le \frac2d\left[\binom d2 D+\frac n2\log 3\right]=O(n/d).
+\]
+To see the multiplicity, enlarge the preceding history of each
+input in each restricted relative entropy to all preceding inputs.
+This increases expected divergence against the conditional product,
+by convexity. Each input occurs for at most $\binom d2$ centres.
+The entropy inequality itself follows by tilting the reference law
+by the displayed exponential and using nonnegative divergence.
+
+Consequently $R_x=(P f_d(Pa))_x$ satisfies
+$\sum_{x\in U}\E_\nu|C_x-R_x|^2=O(n\log d/d)$ by (3), the bounded
+derivative of $f_d$, $\|P\|\le1$ and $q_x\le p$.
+
+\page{5}{Controlling intermediate vertices}
+By (4), the total error in replacing $C_x$ by $R_x$ on page 4 is
+bounded by
+\[
+ d\sqrt{2pD\,O(n\log d/d)}+2dD=O(n\sqrt{\log d}/d).
+\]
+Both coefficients are in $[0,1]$. As $\E_\nu(s_x-q_x)=p(t_x-a_x)$,
+the term retained is
+\[
+                      -dp\sum_{y\in W} f_d((Pa)_y)(P(t-a))_y.
+\]
+We may replace $dp$ by $dL$ with error $O(n/d)$ by (5).
+Expand $\E f_d(h_y)$ at $(Pa)_y$. The linear part averages to zero
+and the summed remainder is $O(n\log d/d)$ by (3).
+The retained term is exactly the first derivative for the move from
+$Pa$ to $Pt$. Convexity now gives (6).
+
+\subhead{The scalar comparison.}
+Write $g(t)=t(1-\log t)$, $g(0)=0$, $G_d=g+f_d$.
+Let $\ell_d,u_d$ be the alternating pair at parameter $dL$ here.
+Completing on $W$ optimally and using entropy subadditivity on $U$
+as in [2, Section 10] gives, for the partition function $Z$,
+\[
+ \frac{\log Z-D}{p}
+ \le \sum_{x\in U}\big(g(t_x)+Lt_x\big)
+       +\frac Lp\sum_{y\in W}a_y
+ \le\sum_{x\in U}G_d(t_x)+O(n\log d/d).
+\]
+The last step uses (6), Jensen and (5).
+Independent $p u_d$ bits on $U$ with optimal completion give
+$\log Z/p\ge (n/2)G_d(u_d)-O(n/d)$, by the direct trial
+calculation in [2]. Therefore, on both sides together,
+\[
+        \sum_x\big(G_d(u_d)-G_d(t_x)\big)=O(n\log d/d).
+\]
+By [2, Section 3] the two endpoints are the only maxima. The loss
+away from any fixed neighbourhoods is bounded below uniformly for
+large $d$, including on the unbounded tail. By (5), for each
+fixed $\gamma>0$,
+\[
+     |\{x:\dist(a_x,\{\ell,u\})>\gamma\}|=O_\gamma(n\log d/d)
+                                                    =o(n/\sqrt d). \tag{7}
+\]
+Here the fixed tolerance permits replacing $\ell_d,u_d$ by their
+limits, including when $d\lambda$ converges slowly.
+
+\page{6}{Keeping the dependence on entropy}
+For a sufficiently small fixed $\gamma$ depending only on $c$ set
+$H=\{x:|a_x-u|\le\gamma\}$, $B=\{x:|a_x-\ell|\le\gamma\}$.
+Write $e(S)$ for the internal edge count. We need
+\[
+           e(H)+e(B)\le C_c d^2D+o(n).                           \tag{8}
+\]
+Here is a check of the error terms in the argument of [2].
+In [2, (7)] the sum of conditional mean-square errors is at most
+$dD$. The vacant-centre estimate [2, (8)] remains $o(n/d)$.
+Indeed resampling a parity with shared uniforms changes
+$O(n/d^{3/2})$ bits in expectation by (4). In the five terms of
+[2, Section 6], the first four squared norms in expectation are
+at most
+\[
+  nd^{-12},\quad O(n\rho^4),\quad
+       O(\rho^2 d\,n/d^{3/2}),\quad (1+d^2)\operatorname{rank}Q,
+\]
+all $o(n/d)$. The last term costs $n e^{-\Omega_\eta(d)}$
+at fixed tolerance plus the expected number of changed bits.
+Hence [2, (10)] and the interval iteration there have at most
+$O_\eta(dD)+o(n/d)$ exceptional vertices.
+
+For a parity exposed by itself, write $b_x$ for the next-bit
+probability given the preceding bits. In [2, (11)] the sum of
+exceptional probabilities weighted by $1+b_x/p$ is at most
+$O_\eta(D/p+dD)+o(n/d)$. The first cost is from the binary
+entropy bound, the second from conditional mean error. The
+vacant-centre estimate handles the remaining term exactly as
+on page 7 of [2].
+
+Compare the even marginal to the even marginal after a coordinate
+flip. The sorting gain summed over odd centres is at most $2D/L$.
+Clipping the two thresholds to within $p\eta/4$ of their
+deterministic values changes $O_\eta(p dD)+o(pn/d)$ bits in
+expectation, and each affects at most $d$ gains.
+The disjoint witnesses in [2, Section 8] have probability
+at least $C_\eta^{-1}p^2$. Thus the sum of the products of
+positive and negative neighbour counts is
+$O_\eta(d^3D)+o(dn)$, uniformly over flips.
+
+In the double count on page 9 of [2], discard
+$O_c(dD)+o(n/d)$ exceptional vertices. This costs at most
+$O_c(d^2D)+o(n)$ edges. Dividing the preceding pair bound by
+a fixed multiple of $d$ gives (8). None of the tolerances in
+this argument depends on the volume $\alpha$.
+
+\page{7}{The price of a small phase}
+Let $U=E$, $W=O$, $A=H\cap U$, $R=H\cap W$, $v=2|A|/n$.
+By (7), (8) and degree counting as in [2, (17)--(18)],
+\[
+ |H|=n/2+o(n/\sqrt d),\qquad N_E/(pn)=\ell/2+\Delta v+o(1).
+\]
+Indeed the imbalance of the two part sizes of $H,V\setminus H$
+is controlled by the internal edge counts divided by $d$ and
+the number of intermediate sites. For the second claim use (5)
+and apply (7) with arbitrarily small fixed radii.
+We assume $v$ stays in a compact subset of $(0,e^{-1})$.
+
+Drop coordinate $i$ as in [1, Section 4], identifying $U$ with
+a sign cube. Write $g$ for the indicator of $A$, $D_j$ for
+half the difference under flip $j$, and $T_t$ for noise of
+correlation $t$. Put $l=\log(1/v)$ and $\tau=(l-1)/(l+1)$.
+By the norm inequality below and the character expansion,
+\[
+ (1-e^{-1})v\le v-\langle g,T_\tau g\rangle
+    =\int_\tau^1\E\sum_j D_jg\,D_jT_tg\,dt/t.
+\]
+Count both ends of crossing edges at the outside ends. Each edge
+there costs at most $t/2$ before integration, since
+$|D_jT_tg|\le t/2$ by conditioning on the flipped bit. At an
+outside site with $k$ neighbours in $A$ the total is also at most
+$\sqrt k\,t/(2\sqrt{1-t^2})$ by Bessel as in [1, (3)].
+Let $k_y=|N(y)\cap A|$ on $W$. The outside vertex matched to
+$y$ along $i$ has $k_y$ neighbours in $A$ in the smaller cube.
+Use the first bound on $R$, the second elsewhere.
+Integrate and average over $i$ to get
+\[
+ \frac{n}2(1-e^{-1})v
+ \le \frac{e(H)}{1+l}
+      +\sqrt{d/l}\left(\frac n2-|H|+\frac{e(H)}d\right).         \tag{9}
+\]
+Here the second integral uses $\frac12\arccos\tau
+=\arctan(1/\sqrt l)$. The outside matching fraction is
+$1-k_y/d$. Its sum off $R$ gives the bracket.
+
+\subhead{The norm inequality.}
+For $1<s<2$, $\|T_{\sqrt{s-1}}F\|_2\le\|F\|_s$.
+On one bit with values $x\pm y$, take $|x|\ge|y|$ by symmetry,
+since interchanging them can only increase the proposed left side
+when the larger value moves to $x$. The even binomial coefficients
+of order at least two in $(1+z)^s$ are positive. Thus the mean
+of $|x\pm y|^s$ is at least $(x^2+(s-1)y^2)^{s/2}$ by concavity,
+including the endpoints by continuity. Iterate over coordinates
+by Minkowski, $\|\cdot\|_{L^2_x L^s_y}\le
+\|\cdot\|_{L^s_y L^2_x}$. Now take $s=1+\tau$ so
+$v^{2/s}=v/e$.
+
+\page{8}{Matching the volume dependence}
+In the interval of (1), $v$ lies between $\alpha/2+o(1)$ and
+$\alpha+o(1)$. In (9) the second term is $o(n)$ at fixed
+$\alpha$. Thus $e(H)\ge C_c^{-1}\alpha\log(1/\alpha)n$ for
+large $d$. By (8) this requires
+$D\ge C_c' \alpha\log(1/\alpha)n/d^2$. If the most probable record
+in the event has $D>n/d^2$ the result follows directly.
+Otherwise apply the bound just proved and sum over
+$\exp(o(n/d^2))$ records. The same proof covers the wider interval.
+
+\subhead{Exchanging a small set between two samples.}
+Approximate $\alpha$ by a fixed dyadic $\beta\in[\alpha/2,\alpha]$
+so closely that $\|z_\beta-z_\alpha\|_\infty<\eta/3$.
+Let $F$ be the union of the first $\beta n$ vertices in binary
+order. Its edge boundary has size $m\le C\alpha\log(1/\alpha)n$.
+Indeed the finite binary expansion gives disjoint prefix cubes
+of distinct codimensions $j\ge\log_2(1/\beta)$. Their edge
+boundaries cost at most $\sum_j j2^{-j}n$.
+
+Take two independent samples from $\mu$ without conditioning.
+With probability $1/4+o(1)$ they lie near $z_0,z_1$, respectively, and
+their counts restricted to $F$ in units $pn$ are arbitrarily
+close to $\beta z_0,\beta z_1$. To justify the regional claim,
+choose the two phases by which count is smaller. They each have
+probability tending to $1/2$ by [2]. If regional failure within
+one phase had nonvanishing probability, add both regional counts
+to the record and choose the most probable such record. Then
+$D=o(n/d^2)$. The endpoint argument after [2, (18)] puts the high label on
+one entire parity up to $o(n)$ exceptions. By (5) and (7) the
+same approximation holds in summed absolute error $o(n)$ for
+$t_x$. The region has equal parity sizes, giving a contradiction.
+
+Exchange the two configurations on $F$. Expected conflicts across
+both boundaries are at most $2p^2m$. Delete all conflicting
+endpoints in $F$. With probability bounded below the deletions
+cost less than $\eta pn/3$ sites and at most $32pm$ sites can
+possibly be restored, by Markov and the mean bound $2pm$ on
+occupied outside endpoints counted with multiplicity.
+Use sufficiently small regional errors. The first output is in
+the ball. Given the outputs, the sum of preimage weights is at
+most their weight times $(1+\lambda)^{32pm}$. Indeed all restoration
+sites are inside $F$ adjacent to retained outside sites in the
+same output. Specifying the two restored subsets and reversing
+the exchange gives at most one input pair.
+Dividing by $Z^2$ proves the lower bound in (1).\Proof
+
+\page{9}{Tilting within one phase}
+Fix $S>0$. For $|\xi|\le S/d$ multiply weights by
+$e^{-\xi N_E}$. Set $\lambda_E=\lambda e^{-\xi}$, $\lambda_O=\lambda$
+and $p_U=\lambda_U/(1+\lambda_U)$, $L_U=\log(1+\lambda_U)$.
+For a sufficiently small fixed $\alpha>0$ define
+\[
+  K=\lfloor(\ell/2+\alpha\Delta)pn\rfloor,\qquad
+  \reg=\{N_E\le K\},\qquad
+  \pi_\xi(X)\propto\mu(X)e^{-\xi N_E}\ind_\reg .
+\]
+Write $Z_{\reg,\xi}$ for the capped partition function with these
+activities. Theorem 1 yields uniformly
+\[
+       \pi_\xi\{N_E\ge(\ell/2+\alpha\Delta/8)pn\}
+                           \le \exp(-\Omega(n/d^2)).             \tag{10}
+\]
+Indeed the untilted probability in the cap above that threshold
+is bounded by (1) at the three scales $\alpha,\alpha/2,\alpha/4$.
+This gives $3\exp(-A'\alpha\log(1/\alpha)n/d^2)$. The untilted mass within
+$\alpha\Delta/16$ of $\ell/2$ in units $pn$ tends to $1/2$ by [2].
+The ratio of tilting factors on these bands is at most
+$\exp(2S\alpha\Delta pn/d)$. Choose $\alpha$ small after fixing $S$.
+Also take $2\alpha\Delta<(w-\ell)/2$ for the fixed point $w=f(w)$.
+
+\subhead{The entropy cost of the cap.}
+Given $X_O$, the even occupations are independent on available
+sites with probability $p_E$, conditioned to have sum at most $K$.
+Let $b(X_O)$ be this conditioning probability. Then
+\[
+            \E_{\pi_\xi}[-\log b(X_O)]\le\exp(-\Omega(n/d^2)).   \tag{11}
+\]
+For a binomial $Y$ on $m\le n$ available sites, write
+$B=\Prb(Y\le K)$. If $K\ge m$ there is no cost. If the mass
+function is nonincreasing from $K$ on, then
+$-\log B\le(1-B)/B\le m\Prb(Y=K\mid Y\le K)$.
+Otherwise $K$ is a mode of the truncated law, with mass at least
+$1/(K+1)$, and $-\log B\le mL_E$. Thus a polynomial times the
+conditional mass at $K$ always suffices. Average and apply (10).
+Given $X_E$, the odd conditional law is unchanged by the cap.
+
+\page{10}{The local field under a signed tilt}
+We establish the extension of [3, (5)] to $\pi_\xi$.
+Let
+\[
+  h^*_v=d^{-1}\sum_{y\sim v}
+          \one{(N(y)\setminus\{v\})\cap X=\varnothing},\qquad
+  z_v=\begin{cases}u&v\in E,\\ \ell&v\in O.\end{cases}
+\]
+For every fixed $M>0,\eps>0$ we claim uniformly in $v,\xi$
+\[
+           \pi_\xi(|h^*_v-z_v|>\eps)\le d^{-M}.                 \tag{12}
+\]
+We explain the changes to [3, Sections 3--9]. That proof needs
+both a negligible entropy cost on records and control of both
+sorted outputs. The full tilted measure can assign very little
+mass to the cap, so we take records directly under $\pi_\xi$.
+
+\subhead{Construction of good records.}
+In the local noisy equation [3, (6)], replacing the conditional
+product on the even side by its truncation changes each event
+probability by at most $\E_{\pi_\xi}(1-b)$, exponentially small
+by (11). The single-site upper bound used there is now
+$\max p_U=O(1/d)$ since the cap is decreasing.
+Thus the same noisy equation holds with tail $e^{-\Omega_\eta(d)}$.
+
+Take $J>2M+12$ an integer. Use the $2J+5$ projection steps at
+the cutoffs and meshes of [3, Section 4], fixing both counts
+as well. The estimates on the number of records and on the
+expected terminal error apply verbatim. Discard the records of
+probability less than $\exp(-nd^{-J})$, those with conditional
+mean terminal exceptional set size above $nd^{-J}$, those in
+(10), and those with
+$\E_\nu[-\log b]>nd^{-J}$, where $\nu$ is the law on a record.
+The total discarded mass is $O(d^{-J})$ by [3, Section 4],
+(10), (11) and Markov.
+
+On each remaining record, $\KL(\nu\Vert\pi_\xi)\le nd^{-J}$.
+The mean conditional divergence on either parity against the
+uncapped conditional product is at most $2nd^{-J}$. For the even
+side the added cost is precisely $\E_\nu[-\log b]$.
+This is the only change needed for the estimates before sorting.
+
+\page{11}{Keeping the sorted union inside the cap}
+Use $a_x,t_x$ as in Section 3 with the occupation denominator
+changed to $p_U$ at each site. From [3, (7)--(9)], with the
+conditional cost on page 10, we have at any prescribed fixed
+tolerance $\eta>0$
+\[
+\begin{split}
+ \sum_x\nu(|h^*_x-(Pa)_x|>\eta)&=O_\eta(nd^{-J}),\\
+ |\{x:|a_x-f((Pa)_x)|>\eta\}|&=O_\eta(nd^{1-J}),\\
+ \sum_{x\in E}\E_\nu(1+b_x/p_E)\one{|b_x/p_E-a_x|>\eta}
+                                    &=O_\eta(nd^{1-J}).           
+\end{split}                                                       \tag{13}
+\]
+Here $b_x$ predicts the next even bit from preceding even bits
+alone in any order. The record precision is chosen sufficiently
+small for the finitely many tolerances required. In particular,
+by (4)--(5) with the new cost, $\sum|t_x-a_x|=o(n)$.
+
+Nested iteration of the second bound, using regularity, places
+$a_x$ in $[\ell-\eta,u+\eta]$ except at $O_\eta(nd^{1-J})$
+sites. By (10) and the fixed count, the even mean of $a_x$ is
+at most $\ell+\alpha\Delta/4+o(1)$.
+Thus for any parity-preserving automorphism $\sigma$, the even
+mean of $\max(a_x,a_{\sigma x})$ is at most
+$\ell+\alpha\Delta/2+\eta+o(1)$, by subtracting the minimum
+from the sum.
+
+Couple the two even marginals of $\nu$ and $\sigma^{-1}\nu$ by
+the same independent uniforms in succession. Their intersection
+respects the cap. For their union, clip each threshold to
+distance $p_E\eta$ from its target, $p_Ea_x$ or $p_Ea_{\sigma x}$,
+retaining the original histories. By (13) the expected number
+of changes is $O_\eta(nd^{-J})$. The auxiliary union is bounded
+sitewise by independent bits of probabilities
+$p_E(\max(a_x,a_{\sigma x})+\eta)$.
+Choose $\eta<\alpha\Delta/8$. Their total mean is below $K$
+by a fixed positive multiple of $pn$ for large $d$.
+The product upper tail and Markov for the altered bits give
+\[
+          \Prb(\text{true union exceeds }K)=O(d^{1-J}).           \tag{14}
+\]
+
+\page{12}{Only one parity needs to be sorted}
+Complete each even marginal optimally on the odd side, adding
+$L_O$ per available odd site to its free energy. Each input then
+has free energy at least $\log Z_{\reg,\xi}-nd^{-J}$, by
+relative entropy on its record. Each capped output has free energy
+at most $\log Z_{\reg,\xi}$. Split the union law according to
+(14). The binary entropy of the split is at most $\log2$, and
+the exceptional part can use the uncapped log partition function,
+at most $n\max L_U=O(n/d)$. Since $Z_{\reg,\xi}\ge1$, the
+excess is $O(nd^{-J})$.
+
+Consequently the sorting comparison [3, (10)] holds on the even
+side with right side $O(nd^{-J})$, for every such $\sigma$.
+The clipped pair witnesses and the averaging over ordered triples
+of [3, Section 7] now yield, for each required fixed tolerance
+$\eta>0$, for a random two-step walk $x,y,z$ starting uniformly
+on the even side,
+\[
+      \Prb(|a_x-a_z|>2\eta)=O_\eta(d^{-\beta}),
+                     \qquad \beta=(J-1)/2 .
+\]
+This estimate on even starting points suffices.
+
+Indeed except at $O_\eta(nd^{-\beta})$ even $x$, the walk
+average of $|a_x-a_z|$ is small. Therefore the neighbour average
+of $|a_x-(Pa)_y|$ is small by Jensen. Using the second bound of
+(13) first at $y$ and then at $x$ puts $a_x$ close to $f(f(a_x))$,
+as in [3, Section 8]. The three possible labels on the even
+side are $\ell,w,u$. A walk changes label with probability
+$O_\eta(d^{-\beta})$, using tolerances much smaller than their
+separation. The spectral gap $1-(1-2/d)^2$ on the even side
+puts all but $O_\eta(nd^{1-\beta})$ even vertices at one label.
+The mean bound on page 11 forces that label to be $\ell$.
+
+By regularity and (13) on the odd side, $a_y$ is near $u$
+there with the same bound on exceptions. Apply regularity once
+more to $Pa$, then the first inequality in (13). Average the
+good records and pay for discarded records. The cap preserves
+transitivity on each parity, so the mean bound is the bound at
+each vertex. This proves (12).\Proof
+
+\page{13}{A uniform expansion of the low count}
+We now work at $c=c_\theta$. Fix $r\ge1$, real $g_1,\ldots,g_r$,
+and $|s|\le S$. Write $x=1/d$ and
+\[
+ C(X)=c+\sum_{i=1}^r g_i X^i,\quad
+ d\lambda=C(x)+o(x^r),\qquad \xi=s x^r .
+\]
+Our aim is the uniform expansion
+\[
+ \frac{\E_{\pi_\xi} N_E}{\theta pn}
+  =1+\sum_{i=1}^r
+       \big[F_i(g_1,\ldots,g_{i-1})-\kappa g_i\big]x^i
+       -\frac{s x^r}{1-q}+o(x^r).                               \tag{15}
+\]
+In particular the coefficients do not depend on the cap once
+chosen as on page 9.
+
+\subhead{A truncated deletion tree.}
+Use [3, (13)] at an even root, with any fixed order at each
+node. The child at a neighbour deletes the current centre and
+its preceding surviving neighbours, in addition to the earlier
+deletions. At depth $j$ at most $dj$ vertices have been deleted.
+The number $m_v$ of missing children at a node $v$ is at most
+$3j$, by the codegree bound. Take depth $T=\lceil C_0\log d\rceil$
+with $C_0$ sufficiently large for the prescribed order.
+
+Every vacancy conditioning costs at most
+$(1-\max p_U)^{-d(T+1)}$, polynomial in $d$. The cap corrections
+are thus uniformly $\exp(-\Omega(n/d^2))$ by (10).
+By (12) with sufficiently large $M$, the terminal occupation
+ratios divided by their activities are $z_T+o(1)$ as in [3,
+Section 10], where $z_j=\ell$ for even $j$ and $u$ for odd $j$
+in the tree notation from now on. The neighbour block is product
+except on the negligible top band of the cap. This argument only
+requires uniform bounds for the individual conditional probabilities.
+
+Set the terminal ratios to $z_T$, drop the cap errors and use
+$y_v=\prod_w(1+\lambda_w y_w)^{-1}$ over surviving children.
+The two-radius contraction in [3, Section 11] gives a root error
+$O(\zeta^T)+\exp(-\Omega(n/d^2))=o(x^r)$ for fixed $\zeta<1$.
+Replacing $d\lambda$ by $C(x)$ costs $o(x^r)$ uniformly, by the
+same contraction and bounded summed derivatives with respect to
+$d\lambda$. We can average over any orders after these estimates.
+
+\page{14}{Separating the tree from the expansion variable}
+Put $U_v=y_v/z_j-1$, $t_j=cz_{j+1}$ (alternately $b,a$),
+$\sigma_j=s\one{j\ {\rm odd}}$ and define
+\[
+  \Aop_v W=\frac1d\sum_{w\ {\rm child\ of}\ v} W_w,\qquad
+  L_j(X,U)=\frac{\log(1+X C(X) z_{j+1}e^{-\sigma_jX^r}(1+U))}{X}.
+\]
+Use the removable value at zero. For the moment freeze the actual
+tree, its $m_v$ and the operators $\Aop_v$. Define $U_v(X)$
+recursively from zero at the leaves by
+\[
+\begin{split}
+ 1+U_v(X)=\exp\big(&t_j-(1-m_v X)L_j(X,0)\\
+                &-\Aop_v[L_j(X,U_w(X))-L_j(X,0)]\big).         
+\end{split}  \tag{16}
+\]
+At $X=x$ this is exactly the desired recursion. Splitting off the
+constant inside the child average ensures $U_v(0)=0$ on every
+tree. The first variation in the child inputs at zero is
+$-t_j\Aop_v$.
+
+\subhead{Uniform Taylor control.}
+On $|X|\le\delta/(1+T)$ and small complex input discs the
+logarithm is analytic on the branch near one. Choose relative
+radii $R_E/R_O=\sqrt{b/a}$. The linear norm at zero is at most
+$\sqrt q<1$, since the row mass of $\Aop_v$ is at most one.
+For inputs bounded by a sufficiently small common multiple of
+these two radii the derivative norm is below a fixed number
+less than one, by the explicit formula (16), $|m_vX|\le3\delta$
+and uniform continuity near zero. At zero inputs the map has
+size $O(\delta)$, so choosing $\delta$ small after the radii
+makes the discs invariant. All constants can be uniform on
+the fixed bounded set of $s$.
+
+Cauchy's estimate gives a root Taylor remainder of order
+$O_r(((1+T)x)^{r+1})=o(x^r)$ after degree $r$. The finite Taylor
+coefficients still depend on $d$ through the tree. We next
+remove this dependence. This step is needed even though the
+analytic approximation is uniform.
+
+\page{15}{A bounded number of branches}
+Take coefficients of (16) through order $r$. At a node, every
+term of positive order can be described using the following
+operations. The expression multiplying a numerical coefficient has
+the form
+\[
+ X^i m_v^l\prod_{\gamma=1}^k
+       \Aop_v\!\left[\prod_{\nu=1}^{p_\gamma}
+                                     U_{w,i_{\gamma\nu}}\right],
+ \qquad U_{w,j}=[X^j]U_w(X),                                    \tag{17}
+\]
+where powers from children are counted in addition to $i$.
+Here $0\le l\le i$, each $p_\gamma,i_{\gamma\nu}\ge1$,
+and the order used is $i+\sum i_{\gamma\nu}$. For a leaf of this
+expression $k=0$ and $i\ge1$. This follows by expanding the
+exponential and the analytic logarithm. For the fixed order there
+are finitely many local choices, with bounded coefficients.
+The only term with $i=0$ and exactly one child factor is
+$-t_j\Aop_v U_{w,m}$ when taking order $m$.
+
+Substitute child expressions recursively. Call a step with just
+this last term a transmission. All other terms either spend
+at least one unit of order at their own node or split the order
+among at least two child factors. In any expression of order
+at most $r$ the number of spending nodes is at most $r$.
+There are at most $r$ terminal factors, hence at most $r-1$
+branch nodes. After contracting the transmission chains we have
+finitely many shapes depending only on $r$. Their chain lengths
+give at most $C_r(1+l)^{C_r}$ expressions of maximum depth $l$.
+
+A transmission chain of length $m$ has scalar coefficient bounded
+by $C(\sqrt q)^m$, as the factors alternate between $-b$ and $-a$.
+Thus the scalar coefficient of an entire expression is bounded by
+$C_r(\sqrt q)^l$. The product of the missing counts is at most
+$(1+3l)^r$. The same bounds apply uniformly to any truncation.
+A term occurs for a tree cut off at depth $T$ just when its deepest
+nonzero operation has depth less than $T$, since all terminal input
+coefficients at depth $T$ are zero.
+
+To evaluate an average $\Aop_v$, choose one uniform direction in
+$[d]$ and return zero for a missing child. All factors inside that
+average share the chosen direction. Separate averages use independent
+choices, with replacement. The total number $N'$ of choices in an
+expression of depth $l$ is at most $r(l+1)$, by the order budget
+at each level.
+
+\page{16}{Eliminating the dimension from a coefficient}
+Take the all-zero root and use increasing coordinate order at every node for now.
+For each collection of the $N'$ independent direction draws let
+$\Pi$ be their equality partition. Given $\Pi$, the relative
+order of its $k$ blocks is a uniform permutation. Missing-child
+tests and missing counts are determined by these data. Indeed a
+direction absent from the current path cannot lead to a deleted
+vertex. A neighbour in that direction could only have been marked
+by the same centre, since no earlier centre contains that new
+direction. A valid path never revisits its centre. To test an old
+direction one checks earlier centres and the ranks of earlier siblings.
+A sibling already deleted at its own step may be included in the
+deleted list again without changing the set.
+
+It follows that the mean of the expression after removing its
+scalar coefficient is the value at $x=1/d$ of
+\[
+   \sum_{\Pi} w_\Pi X^{N'-k}\prod_{j=0}^{k-1}(1-jX),\qquad
+               |w_\Pi|\le(1+3l)^r.                              \tag{18}
+\]
+Here $w_\Pi$ is a rational average over the single relative
+permutation of the blocks. All equal histories use the same
+deletion order. The polynomial factor is just
+$(d)_k/d^{N'}$ at $x$, with the falling factorial convention.
+For $N'=0$ the product is one.
+
+\subhead{A second Taylor estimate.}
+The number of partitions with $N'-k=m$ is at most $(1+N')^{2m}$
+by generating one with $m$ pair identifications.
+On the circle $|X|=1/[2(1+N')^2]$ the product has modulus at
+most $\exp(1/4)$ and the partition sum has modulus at most
+$2\exp(1/4)(1+3l)^r$.
+Therefore each coefficient up to order $r$ is bounded by a
+polynomial in $1+l$ depending only on $r$. After degree $j\le r$
+the remainder at $x$ is bounded by
+$C_r(1+l)^{C_r}x^{j+1}$, for $l\le T=O(\log d)$ and large $d$.
+
+Multiply this expansion by the power already used in (17) and
+the scalar coefficient. Summing is justified by the polynomial
+count and geometric decay on page 15. Extending each coefficient
+sum from depths below $T$ to all depths costs $o(x^r)$ even before
+multiplication by the corresponding power of $x$, for sufficiently
+large $C_0$. Thus the averaged root has an expansion through
+every fixed order with coefficients independent of $d$.
+
+\page{17}{Computing and centering the coefficients}
+The converging series already determine all coefficients. They can
+also be summed by finite operations as follows. In (18) only
+partitions with at most $r$ identifications matter. Mark the
+draws that are in nonsingleton blocks. There are at most $2r$.
+Keep the nontransmission operations and these marked draws,
+leaving only runs of unmarked transmissions between them.
+
+\subhead{Why long runs reduce to geometric sums.}
+On each path any suffix of $m$ steps has endpoints at distance
+at least $m-2r$. A prior centre farther than two cannot delete
+a neighbour of the current site. Thus at an operation that uses
+$m_v$ or tests a repeated direction, only the last $2r+2$
+incoming directions are needed. Earlier validity tests have
+already been included. At an unmarked transmission the new
+direction always survives. For a run longer than $4r+6$,
+inserting two new singleton steps in its middle preserves all
+the relative comparisons that matter, including shared comparisons
+on diverging paths. It keeps the parity and multiplies the
+transmission coefficient by $q$. The relative ordering of the
+finitely many relevant directions stays uniform. Shorter lengths
+may be listed exactly.
+
+For fixed $N'-k$ the coefficient of any fixed power in the product
+in (18) is a polynomial in $N'$ by the elementary symmetric
+function identities and sums of powers. Thus for each compressed
+shape, marked pattern, and parity of the long runs, only sums
+of polynomials in their half-lengths times powers of $q$ remain.
+They follow by applying $q\,d/dq$ repeatedly to $(1-q)^{-1}$
+for each run. This describes a finite algorithm for fixed $r$.
+
+\subhead{The dependence on the newest input.}
+At order $i$ an occurrence of $g_i$ can use no other positive
+order, missing-count correction or collision. Its response is
+that of the infinite alternating recursion with full degree
+at $x=0$. Differentiating $\ell=e^{-cu},u=e^{-c\ell}$ gives
+$\ell'/\ell=-u(1-a)/(1-q)=-\kappa$.
+For the tilt at order $r$ the relative ratio responses satisfy
+$V_E=-b V_O$, $V_O=a(1-V_E)$.
+The root occupation divided by $p$ is
+$e^{-\xi}y(1+\lambda)/(1+\lambda e^{-\xi}y)$, so the tilt
+coefficient relative to $\ell$ is $V_E-1=-1/(1-q)$.
+This proves (15), since $N_E$ has $n/2$ equivalent sites.
+The successive choices $h_i=F_i(h_1,\ldots,h_{i-1})/\kappa$
+are therefore unique.
+
+\page{18}{Reading both rates from the mean}
+Take the parameters in Theorem 2. Work first in the cap with
+$Y=d^r(N_E/(\theta pn)-1)$ and $v_d=\theta pn/d^{2r}$.
+For real $s$ with $|s|\le S$ consider
+\[
+      \psi_d(s)=v_d^{-1}\log\E_{\pi_0} e^{-s v_d Y}.
+\]
+Its derivative equals $-\E_{\pi_{s/d^r}}Y$. By (15),
+\[
+ \psi_d(s)\longrightarrow -sB_r+\frac{s^2}{2(1-q)}
+                     =\psi(s)                                  \tag{19}
+\]
+uniformly on the fixed interval. We may choose $S$ arbitrarily
+large before choosing the cap. For each fixed $|s|<S$, the tilted
+$Y$ concentrates at $y_s=B_r-s/(1-q)$. Indeed, at deviation
+$\delta>0$, using (19) at $s\pm t$ and exponential Markov gives
+an upper log bound per $v_d$ of $-t\delta+t^2/(2(1-q))$ for
+either tail, negative for sufficiently small $t>0$.
+
+Exponential Markov at $s\ge0$ for the left tail, $s\le0$ for
+the right, gives the respective lower bounds on negative log
+rates per $v_d$,
+\[
+       \frac{1-q}{2}(B_r-z)_+^2,\qquad
+       \frac{1-q}{2}(z-B_r)_+^2 .
+\]
+For the reverse bounds choose $s$ with $y_s$ strictly in the
+desired half-line and a small interval of radius $\delta$ about
+$y_s$ still inside. Its untilted probability is at least
+\[
+ e^{v_d(\psi_d(s)+s y_s-|s|\delta)}
+           \pi_{s/d^r}(|Y-y_s|<\delta).
+\]
+Let $\delta$ tend to zero and take $s$ toward the optimal value
+from that side, allowing $s=0$ if the mean is strictly inside.
+This also proves the assertions at equality and for strict tails.
+
+By [2, Theorem 1], up to probability $\exp(-\Omega(n/d^2))$,
+exactly one parity satisfies its cap and that parity realizes the
+minimum. By symmetry either tail probability for $Y_r$ is twice
+$\mu(\reg)$ times the corresponding conditional probability, up to
+this additive error. The error is negligible since the just-proved
+rates are finite on the smaller scale $v_d\sim (a/2)n/d^{2r+1}$.
+This proves (2).\Proof
+
+\page{19}{A direct computation through the second order}
+Here we compute the first two coefficients without the general
+algorithm. Set $x=1/d$,
+$d\lambda=c(1+g x)$ and $\xi=0$, with $g$ fixed for now.
+By (15) this gives the required $F_1$ and, when $g=h_1/c$, $F_2$.
+Use the truncated tree from Section 13 with root error $o(x^2)$.
+At every distinct history take an independent uniform permutation
+of the $d$ directions, skipping unavailable children.
+The exact root ratio is independent of these choices.
+
+For a node at depth $j$ let $D_v=(y_v/z_j-1)/x$ and
+$\bar D_v=d^{-1}\sum_{w\text{ child}}D_w$.
+The two-radius argument gives $D_v=O(T)$ uniformly,
+since the forcing at zero inputs is $O(Tx)$. With $t=t_j$,
+\[
+\begin{split}
+ \log(1+\lambda y_w)
+  ={}& xt+x^2t(g+D_w-t/2)\\
+     &+x^3t\{gD_w-t(g+D_w)+t^2/3\}
+                         +O(x^4(1+T)^2).
+\end{split}
+\]
+Sum over $d-m_v$ children and use $\log z_j=-t$.
+Expanding $\log(1+xD_v)$ gives
+\[
+\begin{split}
+ D_v={}&t(m_v-g+t/2-\bar D_v)\\
+      &+x\{D_v^2/2+t m_v(g-t/2)+t(t-g)\bar D_v+t^2g-t^3/3\}\\
+      &+O(x^2(1+T)^3).
+\end{split}                                                       \tag{20}
+\]
+The second line and error together are uniformly $o(1)$.
+Unrolling the first line with $m_v\le3j$ and two-step factor $q$
+improves the bound to $|D_v|\le C(j+1)$.
+
+For the level $\mathcal L_j$ use
+\[
+ \langle F\rangle_j=
+   \frac{\E_{\rm ord}\sum_{v\in\mathcal L_j}F_v}
+        {\E_{\rm ord}|\mathcal L_j|},\quad
+ M_j=\langle m\rangle_j,\quad A_j=\langle D\rangle_j .
+\]
+This is the law of a uniform word of length $j$ with independent
+orders, conditioned jointly on survival. Each child has one parent,
+so exactly
+\[
+           \langle\bar D\rangle_j=(1-xM_j)A_{j+1}.              \tag{21}
+\]
+
+\page{20}{The four exceptional suffixes}
+Set $k_0=0,k_1=1,k_j=3/2$ for $j\ge2$. We claim
+\[
+ M_j=k_j+x\delta_j+O((j+1)^5x^2),\qquad
+ \delta_j=\begin{cases}
+ 0&j\le2,\\
+ 1/4&j=3,\\
+ 17/12&j\ge4 .
+ \end{cases}                                                     \tag{22}
+\]
+A word with all coordinates distinct survives and has mean
+loss $k_j$ by [3, (16)]. For the survival indicator $I$, compute
+$\E[I(m-k_j)]$. At least two coincidences have probability
+$O(j^4x^2)$ by a union bound, and $m\le3j$ on surviving paths.
+Each specified pattern with a single repeated pair has probability
+$(d)_{j-1}/d^j=x+O(j^2x^2)$. The denominator $\E I=1+O(j^2x)$
+does not change the first correction.
+
+With just one pair repeated, a suffix of length $l$ gives distance
+$l$ or $l-2$ between its ends. Only the last four steps can
+contribute to $m$. Adjacent repeats are impossible. The only extra
+survival condition is at the start of a consecutive $ABA$, where
+$A$ must precede $B$. An earlier such condition is independent of
+the grandparent order determining the loss at a distinct suffix.
+
+Translate each displayed suffix to start at $\varnothing$ and use
+letters for directions or the corresponding set of coordinates.
+Different letters denote distinct coordinates. The contributions
+below include the survival probability.
+
+\subhead{$ABA$ at depth three.}
+Survival has probability $1/2$. The terminal $B$ lacks $AB$
+and $\varnothing$, giving $(2-3/2)/2=1/4$.
+
+\subhead{$XABA$.}
+The terminal $XB$ lacks $XAB$ and $X$. It also lacks $B$ if
+$B$ precedes $X$ at $\varnothing$, independent of survival at $X$.
+This gives $(2+1/2-3/2)/2=1/2$.
+
+\subhead{$ABAC$.}
+At $BC$ the parent $B$ is missing. The site $ABC$ is missing
+with probability $1/2$ from the order at $AB$. Also $C$ is
+missing if $C$ precedes $A$ at $\varnothing$, with conditional
+probability $1/3$ given $A$ before $B$. This gives $1/6$.
+
+\subhead{$ABCA$.}
+This word survives. At $BC$ the parent $ABC$ is missing.
+The site $B$ is missing if $B$ precedes $A$ at $\varnothing$ or
+$A$ precedes $C$ at $AB$, a union of probability $3/4$.
+Also $C$ is missing with probability $1/2$. This gives $3/4$.
+Thus at depths at least four the sum is $1/2+1/6+3/4=17/12$.
+
+\page{21}{The variance from a shared parent order}
+Let $L_j$ be the bounded solution of
+\[
+                L_j=t_j(k_j-g+t_j/2-L_{j+1}).                   \tag{23}
+\]
+The forcing is two-periodic from depth two and the two-step
+factor is $q<1$. At each fixed $j$ we have
+\[
+  A_j\to L_j,\qquad \langle D^2\rangle_j\to L_j^2+V_j,\qquad
+  V_j=\one{j\ge2}\frac{t_j^2}4+\one{j\ge1}\frac{q^2}{12}.       \tag{24}
+\]
+For a distinct-coordinate word at depth $j\ge1$ let $R_v$ count
+the directions preceding its last step in the full permutation
+at its parent, divided by $d$. Put $R_v=1/2$ at the root.
+We show, uniformly over such words and all permutations,
+\[
+    D_v=L_j+t_j(m_v-k_j)-q(R_v-1/2)+o(1).                        \tag{25}
+\]
+
+Unroll (20) a fixed $l$ levels. At each fixed descendant depth
+$i$ use averages normalized by $d^i$. The fraction of extensions
+with all directions still distinct is
+$(d-j)_i/d^i=1-O_{i,j}(1/d)$. These extensions all survive.
+The remaining ones have negligible effect by the linear bound
+on $m$ and $D$.
+
+For immediate children of the root the loss is one. For a node
+at depth $j\ge1$ the children's averaged loss is
+$1+R_v+O_j(1/d)$, because the new direction must precede the
+previous one at the parent to lose the extra neighbour.
+For $i\ge2$, pair distinct extensions by interchanging their last
+two directions, keeping the preceding history. Both survive and
+exactly one loses the extra neighbour. This makes the corresponding
+averaged loss $3/2+O_{i,j}(1/d)$ regardless of the permutations.
+
+Comparison with the expansion of (23) leaves the current loss
+and the child loss in (25), with child coefficient $-q$.
+The remaining boundary term is at most
+$C(j+l+1)q^{\lfloor l/2\rfloor}$. Take $d$ to infinity first
+and then $l$ to infinity. For $j\ge2$, $m_v-1$ is a fair bit
+determined at the grandparent, independent of $R_v$, whose
+variance tends to $1/12$. At depth one only the rank varies.
+Repeated words have conditional probability $O_j(1/d)$, so the
+bound $|D_v|\le C(j+1)$ gives (24).
+
+\page{22}{A finite formula for the second displacement}
+For $j\ge0$, with $t=t_j$, put
+\[
+ \begin{split}
+ G_j={}&(L_j^2+V_j)/2+t\delta_j
+             +t k_j(L_{j+1}+g-t/2)\\
+       &+t(t-g)L_{j+1}+t^2g-t^3/3,\qquad C_j=G_j-t_j C_{j+1}.
+ \end{split}                                                      \tag{26}
+\]
+Take the bounded solution again. Then $A_0=L_0+x C_0+o(x)$.
+Indeed average (20), use (21), subtract (23) and divide by $x$.
+The forcing for $(A_j-L_j)/x$ tends at each fixed level to
+$G_j$ by (22), (24). In particular the summand $t k_j L_{j+1}$
+comes from the lost fraction of children in (21).
+The forcing is bounded by $C(1+j)^5$ at every level by (22),
+the linear bound for $D_v$ and $x(1+T)^3=o(1)$.
+Unrolling multiplies the level-$j$ term by
+$(-1)^j\prod_{i<j}t_i=O(q^{\lfloor j/2\rfloor})$.
+The terminal contribution is $O(d q^{\lfloor T/2\rfloor})=o(1)$
+by the choice of $T$. Dominated summation gives the claim.
+
+If $X_j=F_j-t_jX_{j+1}$ and $F_j$ is two-periodic from even
+index $J$ on, the bounded solution is obtained by setting
+\[
+ X_J=(F_J-bF_{J+1})/(1-q),\qquad X_{J+1}=F_{J+1}-a X_J
+\]
+and working backwards, using periodicity for later indices.
+In (23) use $J=2$. This gives
+$L_0+c-a=H-(b-q)g/(1-q)$, so $h_1=H/\kappa$.
+Set $g=h_1/c$ now. In (26) use $J=4$.
+
+With $y=\ell(1+xL_0+x^2C_0+o(x^2))$ the even-site occupation
+divided by $p\ell$ is
+\[
+       \frac{(y/\ell)(1+\lambda)}{1+\lambda y}.
+\]
+The first-order coefficients agree since $L_0+c=a$.
+Subtracting the second-order coefficients in numerator and
+denominator gives
+\[
+       F_2(h_1)=C_0+(c-a)(g+L_0),\qquad h_2=F_2(h_1)/\kappa .     \tag{27}
+\]
+The estimates use expectation over orders only for the truncated
+ratio, whose error relative to the exact root ratio is uniformly
+$o(x^2)$. The expansion in this display is applied to the latter.
+
+\page{23}{Numerical enclosures and scope}
+For $\theta=1/10$ the fixed-order formulas give
+\[
+\begin{array}{rcl}
+ 2.84053224172356047116 &<c<&2.84053224172356047117,\\
+ 8.602468493541 &<h_1<&8.602468493542,\\
+ 84.281846987258 &<F_2(h_1)<&84.281846987259,\\
+ 29.505376642200 &<h_2<&29.505376642201,\\
+ 86.428337456090 &<K_0 F_2(h_1)^2<&86.428337456091 .
+\end{array}
+\]
+Use $a=c/5$, $b=\log5$. To reproduce the bounds, enclose
+$\log 5=2\sum_{j\ge0}(2/3)^{2j+1}/(2j+1)$ by the first
+200 terms and a geometric bound on the tail. For $e^{-x/5}$
+near the root use consecutive alternating sums through degrees
+60 and 61. The check in \texttt{order-two.py} brackets the root
+to $10^{-40}$ by opposite signs, then uses rational intervals
+in (23), (24), (26) and (27). The program
+\texttt{second-tail.py} expands at the moving pair and also
+checks the effect of a common coordinate ordering.
+The two scripts use different names for intermediate quantities.
+
+\subhead{What is fixed in these limits.}
+The volume in (1) is fixed before taking the dimension large.
+The order in (2) is finite and fixed as well. The proof does
+not sum a series over all orders or claim that it converges.
+The deletion depth constant may depend on that order. The
+exponent in the local tail bound (12) is chosen afterwards.
+No estimate on an individual conditional probability has been
+converted into a simultaneous event over the deletion tree.
+At a vanishing rate one needs finer input on $\lambda$ to use
+the next order. A central limit law at an exactly centered
+sequence is outside the conclusions here.
+
+\smalltitle{Companion papers and source of the problem}
+\noindent [1] \emph{Balanced independent sets in the discrete cube}.
+Research draft, \texttt{balanced-cube.pdf}, Sections 4 and 11.
+
+\noindent [2] \emph{The sharp balance threshold}.
+Research draft, \texttt{finite-activity.pdf}, Theorem 1 and Sections 3--11.
+
+\noindent [3] \emph{At the exact balance cutoff}.
+Research draft, \texttt{endpoint.pdf}, Sections 3--12.
+
+\noindent [4] Daniel Hadas and Ron Peled,
+\emph{On the critical fugacity of the hard-core model on regular
+bipartite graphs}, \href{https://arxiv.org/abs/2603.27144}{arXiv:2603.27144}.
+See \href{https://arxiv.org/pdf/2603.27144\#page=33}{(77)} and
+\href{https://arxiv.org/pdf/2603.27144\#page=36}{Conjecture 14.5}.
+
+\end{document}

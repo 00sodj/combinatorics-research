@@ -1,0 +1,8 @@
+m=2: 4 deletion edges, 2 tests, 2 disjoint-union terms
+m=3: 10 deletion edges, 5 tests, 30 disjoint-union terms
+m=4: 28 deletion edges, 9 tests, 189 disjoint-union terms
+m=5: 64 deletion edges, 14 tests, 882 disjoint-union terms
+m=6: 156 deletion edges, 20 tests, 3536 disjoint-union terms
+m=7: 345 deletion edges, 27 tests, 12960 disjoint-union terms
+m=8: 675 deletion edges, 35 tests, 44837 disjoint-union terms
+Every listed common linear map passed exact integer verification.

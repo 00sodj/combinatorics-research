@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A wider finite range for the two-step intersecting shadow problem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Two-step intersecting shadows}}
+\fancyhead[R]{\small\color{ink}A finite range}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 28 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ww}{\widetilde w}
+\newcommand{\X}{\mathcal X}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 28 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A wider finite range for the two-step\\[3pt] intersecting shadow problem}
+\par\bigskip
+\noindent
+Let \(r\ge3,\ t\ge2\) be integers and put \(T=t-1,\ n=2r+t+1\).
+For \(\G\subseteq\binom{[n]}{r+1}\), let \(\partial_{r-1}\G\) consist
+of the \((r-1)\)-sets contained in at least one member.
+We ask for the maximum
+\[
+ g=\max_{\G\text{ intersecting}}\bigl(|\G|-|\partial_{r-1}\G|\bigr),
+\]
+where intersecting means that no two members are disjoint.
+Write \(c_i\) for the value on the candidate
+\[
+ \G_i=\left\{G\in\binom{[n]}{r+1}: |G\cap[t+2i]|\le i\right\},
+ \qquad 0\le i\le r .
+\]
+Each is intersecting because at least \(r+1-i\) points must be
+chosen from a tail of size \(2(r-i)+1\).
+\begin{thm}\label{main}
+For \(5r\ge13(t-1)\),
+\[
+ \boxed{\displaystyle g=\max_{0\le i\le r} c_i.}
+\]
+\end{thm}
+\noindent
+One can compute the answer without enumerating any families, using
+\[
+ c_i=\sum_{j=0}^{i}\binom{t+2i}{j}
+ \left(\binom{2(r-i)+1}{r+1-j}-\binom{2(r-i)+1}{r-1-j}\right).
+\]
+Here and below a binomial coefficient is zero outside its natural range.
+The formula follows by extending any admissible lower set by two points,
+first in the tail and then in the core if needed.
+
+\head{1}{Scope and method}
+The finite question following Theorem~1.10 of Li and Wu \cite{LW}
+includes this case. OpenAI Codex and Cinna Davis \cite[Theorem 4]{CD}
+proved the displayed maximum for \(r\ge4T\) and for all \(r\) when
+\(T=1\). We use their weighted descent and retain their notation for
+the transfer weights. The new step is a transfer when the gain for
+promoting a pivotal set is smaller than the cost of deleting one.
+We distribute the charge differently among four classes and use a
+second modification to cover the deficit in a fractional matching. We prove only the maximum in the
+stated range. This AI-assisted draft has not undergone external peer review.
+
+\newpage
+\head{2}{The descent and its weights}
+A family is a downset if it contains all subsets of its members.
+Call it \(s\)-union if the union of any two members has size at most \(s\).
+The downward closure of an intersecting \(\G\) as above is
+\((2r+1)\)-union. Conversely, on any such downset the level \(r+1\)
+is intersecting and its lower shadow is included in level \(r-1\).
+Thus \(g\) is the maximum difference of those two level sizes.
+
+We shift to the right, replacing a point by a larger unused point
+when the replacement is absent from the family. Each shift preserves
+the downset and union properties and all level sizes. Indeed the two
+sections using exactly one exchanged point become their intersection
+and union. A new violating pair would require a moved set and an
+unmoved set containing the smaller point only. The latter's old
+partner and the former's preimage would already violate the bound.
+Repeated shifts terminate. Write \(X+x=X\cup\{x\}\), \(X-x=X\setminus\{x\}\).
+
+When membership depends only on \([m]\), every subset of the tail is
+allowed. For \(m=t+2i\) we thus need a \(2i\)-union downset \(\F\) on
+\([m]\). Put \(h=r-i,\ M=m-1=2i+T\), and
+\[
+ w(j)=\binom{2h+1}{r+1-j}-\binom{2h+1}{r-1-j},\quad
+ W(\F)=\sum_{X\in\F} w(|X|),\qquad u=w(i),\quad v=w(i+1).
+\]
+Making one more coordinate free replaces \(w(j)\) by
+\(\ww(j)=w(j)+w(j+1)\). The next such step adds consecutive
+\(\ww\)'s. In particular
+\[
+ u>0,\qquad v/u=1+\frac{2h}{h+3},\qquad
+ \ww(i-1)=0,\qquad \ww(i)=u+v .
+\]
+For \(i\ge1\), write \(P_i=\binom{M}{i}\). Direct comparison of the
+candidates, or expansion of their two free coordinates, gives
+\begin{equation}\label{delta}
+ \delta_i=c_i-c_{i-1}=\frac{P_i}{M}\big((i+T)u-iv\big).
+\end{equation}
+
+In a shifted downset on \([m]\), call \(X\subseteq[m-1]\) pivotal if
+\(X\) occurs and \(X+m\) does not. Such sets are maximal by shifting.
+Any two pivotal sets whose union attains the union bound must be
+disjoint, since otherwise a common point could be shifted to \(m\) in
+one of them. We may therefore add \(X+m\) for every pivot larger
+than \(i\), delete every pivot smaller than \(i\), and retain all
+pivots of size \(i\). No union violation occurs. In fact a potential
+conflict with a promoted set must itself come from a pivot, as
+all other old sets already have their \(m\)-extensions. The
+disjointness requirement then rules out any conflict with a retained
+or promoted pivot. These edits preserve shiftedness. A right shift
+of a promoted pivot is either promoted too or already has its
+\(m\)-extension. A shift into a deleted pivot from a surviving
+set is likewise impossible. The operation cannot lower
+the score, since \(w(j)\le0\) below \(i\) and \(w(j)\ge0\) from \(i\)
+upwards. At an odd union bound \(2i-1\) with weights \(\ww\), promote
+all pivots of size at least \(i\) and delete the rest by the same
+argument. This also applies initially on \([n]\), promoting from
+\(r+1\) upwards.
+
+\newpage
+\head{3}{Weighting the pivots}
+For \(z\ge0\) let \(Q_i(z)\) be the maximum of
+\(W(\F)+z|\D|\) over shifted \(2i\)-union downsets on \([m]\), where
+\(\D\) consists of the pivots of size \(i\) at \(m\).
+By Section~2, \(g=Q_r(0)\), \(Q_0(0)=c_0\), and a maximizer for
+\(Q_i(z)\) may be chosen with only the pivots in \(\D\).
+Set
+\[
+ U=u+z,\quad \nu=\frac{v-z}{U},\quad
+ \sigma=\delta_i+P_i z=\frac{P_i U}{M}(i+T-i\nu).
+\]
+Promoting a pivot by adjoining \(m\) gains \(v-z\), while deleting
+one costs \(U\). For a uniform point of \([M]\), promote all
+pivots containing it and delete all others. This is legal since the
+promoted sets intersect pairwise. The expected loss is
+\(\sigma|\D|/P_i\). Both \(m\) and the next coordinate can be made
+free, using shifts and the odd step for the latter. We obtain
+\begin{equation}\label{ordinary}
+ Q_i(z)\le Q_{i-1}(0)+\max(0,\sigma).
+\end{equation}
+
+For \(i\ge2\) write \(p=M,\ q=M-1,\ L=[q],\ R=[q-1]\).
+Partition \(\D\) into classes \(\A,\B,\C,\EE\) according as
+their members contain both \(p,q\), only \(p\), only \(q\), or neither,
+and use \(a,b,c,e\) for their sizes. Put
+\[
+ \ell=\frac{i+T-1}{i},\qquad \rho=\frac{i-1}{i+T}.
+\]
+For \(0\le\xi\le z\) define \(Q_i(z,\xi)\) by maximizing
+\[
+             W(\F)+z|\D|+\xi(\rho c-a).
+\]
+The extra term vanishes on the full layer, where \(a=\rho c\).
+Again we may remove the noncentral pivots. Thus \(Q_i(z,0)=Q_i(z)\).
+The alternative \(\xi=z\) will be used at just one stage.
+
+For \(\sigma\ge0\) the next charge per pivot is
+\begin{equation}\label{zprime}
+ z'=\frac{\sigma}{P_{i-1}},\qquad
+ \alpha=\frac{z'}{U}=(M-1)\left(\frac1i-\frac{\nu}{i+T}\right).
+\end{equation}
+Sections 4--7 give conditions for passing to \(Q_{i-1}(z')\)
+without paying the loss \(\sigma\) in \eqref{ordinary}. Section 5
+also permits passage to \(Q_{i-1}(z',z')\) at the initial stage.
+Throughout those sections fix a maximizing family for \(Q_i(z,\xi)\)
+with only central pivots. On \(\D\) join disjoint sets, and write
+\(\NN\) for neighbourhoods. An intersecting subfamily may be
+promoted whenever all its neighbours are deleted.
+
+\newpage
+\head{4}{The family on two fewer coordinates}
+Put \(p=M,\ q=M-1,\ L=[q],\ R=[q-1]\). Let
+\(\HH=\{X\subseteq[M]: X+m\in\F\}\). Then the section of \(\F\)
+omitting \(m\) is the disjoint union of \(\HH\) and \(\D\).
+On \(L\), define
+\[
+ \PP=\{X: X+p\in\D\},\qquad
+ \LL=\{X\subseteq L: X\in\HH,\ 
+          (X+p\in\HH\ \text{or}\ |X|\ge i)\}\cup\PP .
+\]
+Every \(X\in\PP\) belongs to \(\HH\) by shifting \(p\) to \(m\).
+The family \(\LL\) is a shifted downset. Indeed every proper subset
+of a member of \(\HH\) omitting \(p\) has its \(p\)-extension in
+\(\HH\), by shifting and taking subsets. For a shift of a member of
+\(\PP\) within \(L\), the new \(p\)-extension lies in \(\HH\cup\D\).
+Each member of \(\PP\) is maximal in \(\LL\).
+
+For \(Y\in\LL\setminus\PP\), and \(I\in\D\) omitting \(p\),
+we have \(|I\cup Y|\le 2i-2\). This follows from \(Y+p+m\in\F\) if
+\(Y+p\in\HH\). Otherwise \(|Y|\ge i\) and \(Y+m\in\F\) gives
+\(|I\cup Y|\le2i-1\). Equality would force a common point,
+which could be shifted to \(p\) in \(I\), a contradiction.
+Likewise two members of \(\LL\) have union size at most \(2i-2\).
+Indeed \(\HH\) is \((2i-1)\)-union. Equality at \(2i-1\) for a pair
+in \(\LL\) would require disjointness by shifting to \(p\).
+A member of size at most \(i-1\) would then have its \(p\)-extension
+in \(\HH\cup\D\), contradicting the original union bound when paired
+with the other's \(m\)-extension.
+
+For the score, \(W(\F)=\sum_{X\in\HH}\ww(|X|)+u|\D|\).
+Making \(p\) free as in \(\LL\) promotes all pivots of \(\HH\) of
+size at least \(i\), promotes \(\PP\), and deletes the remaining
+pivots. The first and last changes have nonnegative gain by Section~2.
+Each promotion in \(\PP\) gains \(u+v\).
+Set \(\lambda=(v-z+\xi)/U\). The preceding comparisons give
+\begin{equation}\label{cost}
+ \frac{Q_i(z,\xi)-W(\LL)}{U}
+ \le e+(1+\rho\xi/U)c-\lambda a-\nu b .
+\end{equation}
+
+Let \(\B_0\) consist of \(I\in\B\) with \(I-p+q\notin\C\), and
+\(\C_0\) of \(I\in\C\) with \(I-q+p\notin\B\).
+Write \(b_0,c_0^*\) for these counts and \(D'\) for the
+number of \((i-1)\)-pivots in \(\LL\) at \(q\).
+Then
+\begin{equation}\label{next}
+ D'\ge b+c_0^*=c+b_0.
+\end{equation}
+Indeed, for \(S\subseteq R\) with \(S+p\) or \(S+q\) in \(\D\),
+we have \(S\in\HH,\ S+p\in\HH\cup\D\), and \(S+q\notin\HH\)
+by shifting. Thus \(S\) is such a pivot.
+
+For \(I\in\D\) missing \(p\), let \(d(I)\) count the \(x\in I\cap R\)
+with \(I-x+p\notin\D\). For \(J\in\D\) containing \(p\), let \(f(J)\)
+count the \(x\in R\setminus J\) with \(J-p+x\notin\D\).
+Use class subscripts for sums. Double counting gives
+\[
+ d_{\EE}-f_{\B}=ie-(i+T-1)b,\qquad
+ d_{\C}-f_{\A}=(i-1)c-(i+T)a .
+\]
+Set \(\beta=\ell-\nu,\ \gamma=1-\nu\rho\). Then
+\(\beta+\gamma=\alpha\) and \eqref{cost} has right side
+\begin{equation}\label{Z}
+ \beta b+\gamma c+Z,\qquad
+ Z=\frac{d_{\EE}-f_{\B}}{i}+\frac{\lambda(d_{\C}-f_{\A})}{i+T}.
+\end{equation}
+\newpage
+\head{5}{The ordinary transfer and a stronger initial step}
+Whenever \(d(I)>0\), each neighbour \(J\) of \(I\) contains \(p\).
+Indeed \(I-x+p\) is in \(\HH\) for a counted \(x\), and so meets
+every member of \(\D\). For this neighbour, every such \(x\) is
+counted by \(f(J)\), since otherwise the two exchanged sets would
+be disjoint. Every point of \(R\) outside both \(I,J\) is also
+counted by \(f(J)\), since exchanging it for \(p\) would otherwise
+give a neighbour missing \(p\). In particular
+\begin{equation}\label{fbound}
+ f(J)\ge d(I),\qquad
+ f(J)\ge d(I)+T\quad\text{if }q\in I\cup J.
+\end{equation}
+The sets with \(d(I)>0\) form an intersecting family, since all of
+them miss \(p\). A member of \(\C_0\) has neighbours only in
+\(\B_0\), by the same exchange argument with \(q\) in place of \(x\).
+
+For \(J\in\B_0\) we have \(f(J)=i+T-1\). Indeed a replacement
+\(J-p+x\in\D\) with \(x\in R\) would allow a further shift to \(q\).
+Then \(J-p+q\) would be in \(\F\), but could not be in \(\HH\),
+as this would imply \(J\in\HH\).
+
+\begin{lem}\label{ordinarytransfer}
+Let \(i\ge2\), \(\sigma\ge0\), \(\xi=0\), and
+\(\nu\ge1\). Then \(Q_i(z)\le Q_{i-1}(z')\).
+For \(\nu=1\) and \(i\ge3\) we also have
+\(Q_i(z)\le Q_{i-1}(z',z')\).
+\end{lem}
+\begin{proof}
+The first conclusion is the transfer of \cite[Section 9]{CD}.
+For every intersecting \(\X\subseteq\D\) we have
+\begin{equation}\label{hall}
+ |\NN(\X)|\ge\nu|\X|.
+\end{equation}
+Otherwise promoting \(\X\) and deleting its neighbours increases
+the score including the charge. All shifts toward \(m\) still hold.
+They remain valid after shifting inside \([M]\), since this property
+means that the one-step lower shadow of the section omitting \(m\)
+lies in the section containing it. The shadow after a shift is
+contained in the shift of the shadow, by the union and intersection
+description of a single shift. Internal shifts preserve the count of
+\(i\)-pivots as it is the difference of the two section sizes at rank \(i\).
+This proves \eqref{hall} by maximality.
+
+By \eqref{hall}, \(b_0\ge c_0^*\), so \(b\ge c\). As
+\(\sigma\ge0\), we have \(\lambda=\nu\le(i+T)/i\) and
+\(\gamma\ge0\). By Hall's theorem match the union of \(\C_0\)
+and all sets with \(d(I)>0\) to distinct neighbours. Indeed this
+union is intersecting since its members all miss \(p\) and their
+neighbours all contain \(p\). The terms from \(\C\) can only be
+matched to \(\B\). For a match from \(\EE\) to \(\A\),
+\[
+ \frac{d(I)}{i}\le\frac{d(I)+T}{i+T}\le\frac{\lambda f(J)}{i+T}.
+\]
+For the other matches \eqref{fbound} suffices directly.
+Hence \(Z\le0\), so \eqref{cost} is at most \(\alpha b\le\alpha D'\).
+This proves the first assertion.
+
+\newpage
+Let \(\nu=1\). We claim the stronger estimate
+\begin{equation}\label{strong}
+ \frac{Q_i(z)-W(\LL)}U
+ \le \alpha\left(b-\frac{f_{\B}}{i+T-1}\right).
+\end{equation}
+Indeed \(\beta b+\gamma c=\alpha b-\gamma(b_0-c_0^*)\).
+For a match from \(\C\) to \(J\in\B\), the term charged to \(J\)
+is at most \(\rho f(J)/(i+T-1)\), since \(d(I)\le i-1\)
+and \(f(J)\ge d(I)+T\) if \(d(I)>0\). Each match from \(\EE\)
+to \(J\in\B\) has \(J\in\B_0\), since otherwise \(J-p+q\)
+would be a neighbour missing \(p\). There are at most
+\(b_0-c_0^*\) such matches since \(\C_0\) has already been matched.
+After using \(\gamma\) of the available subtraction on each, the
+net term is at most \(1-\gamma=\rho=\rho f(J)/(i+T-1)\).
+Subtracting \(f_{\B}/i\) and using \(\alpha=\ell-\rho\)
+proves \eqref{strong}.
+
+Write \(p'=q-1,\ q'=q-2\). Each \(J\in\B\) gives a pivot \(S=J-p\)
+in \(\LL\). If \(p',q'\in S\), then for each \(x\in R\setminus S\)
+with \(S+x\in\D\), the set \((S-p'+x)+p\) belongs to \(\B\).
+It is in \(\F\) by shifting \(p'\) to \(p\), and cannot be in
+\(\HH\), as shifting \(x\) to \(p'\) would give \(J\in\HH\).
+The new image \(S-p'+x\) contains only \(q'\) of the distinguished
+pair. Each such image occurs at most \(i-2\) times. Thus the
+total contribution of the images containing both points on the
+right of \eqref{strong}, divided by \(\alpha\) when positive, is
+at most \((i-2)/(i+T-1)\) times the count containing only \(q'\).
+Since this ratio is precisely \(\rho\) at the next stage,
+\eqref{strong} proves the second assertion. Indeed the next charge
+\(z'\) is zeroed on the images containing both points and increased
+by this ratio times \(z'\) on the images containing only \(q'\).
+All remaining pivot charges are nonnegative.
+\end{proof}
+
+\head{6}{When the ordinary transfer is unavailable}
+The following parameters allow for the unequal charges in Section~3.
+\[
+ \theta=\frac{u+v}{U},\quad
+ \kappa=\frac{v-z-\rho\xi}{U},\quad
+ \eta=1+\frac{2(h+1)}{h+4},\quad
+ G=\eta\theta-\alpha,\quad
+ \psi=\frac{\theta+\alpha}{G}.
+\]
+When \(\psi\le\lambda\) take \(\epsilon=0\). Otherwise put
+\(\epsilon=1-\lambda/\psi\). Write
+\(\widehat\beta=\beta-\epsilon(i+T-1)\).
+The small correction with \(\epsilon>0\) is needed below only at the
+two parameter pairs \((T,r)=(5,13),(10,26)\).
+
+\newpage
+\begin{lem}\label{newtransfer}
+Assume \(i\ge2\), \(\sigma\ge0\), \(0\le\xi\le z\),
+\(0<\kappa\le1\), \(G\ge1\), and
+\begin{align}
+ \kappa\ell&\ge\lambda\rho,\qquad
+ \epsilon\le\frac{T}{i(i+T-1)},\qquad
+ (1-\epsilon)\eta\theta\ge G,\notag\\
+ 0&\le\widehat\beta\le\ell,\qquad
+ \ell+\gamma-\frac{\lambda\rho}{\kappa}
+ \ge \frac{\psi(\ell-\widehat\beta)}{\ell+1} .
+ \label{conditions}
+\end{align}
+Then \(Q_i(z,\xi)\le Q_{i-1}(z')\).
+\end{lem}
+\noindent\textbf{Proof.}
+The inequality \(\nu\le(i+T)/i\) follows from \(\sigma\ge0\).
+Hence \(\gamma>0\). From \eqref{next} we obtain
+\[
+ \beta b+\gamma c \le \alpha D'-\beta c_0^*-\gamma b_0.
+\]
+It remains to account for the possible excess \(Z-\beta c_0^*-\gamma b_0\).
+
+\paragraph{A restricted neighbourhood bound.}
+For \(\mathcal Y\subseteq\{I\in\C:d(I)>0\}\), we claim
+\begin{equation}\label{restricted}
+ |\NN(\mathcal Y)|\ge\kappa|\mathcal Y|.
+\end{equation}
+Its neighbours are all in \(\B\). Suppose \(\mathcal Y\) is an
+inclusion-minimal counterexample. Promote \(\mathcal Y\) and delete
+its neighbours. We check the charge after shifting, since its
+dependence on \(p,q\) now matters.
+
+First restore all shifts toward \(p\) inside \([M]\), then those
+toward \(q\) inside \(L\), then finish inside \(R\).
+This keeps the earlier shift conditions by the shadow observation
+in the proof of \eqref{hall}. At each stage the edited family differs
+from the original by promoting some \(\mathcal Y'\subseteq\D\)
+and deleting some \(\mathcal Z'\subseteq\D\) of the original counts.
+Indeed the rank-\(i\) section omitting \(m\) remains a subset of
+its original version and the section containing \(m\) remains a
+superset, by monotonicity of shifts. The downset property ensures
+the two changes occur only in the old difference \(\D\).
+All neighbours of \(\mathcal Y'\) must be in \(\mathcal Z'\).
+
+After the shifts toward \(p\), the remaining promotions in \(\C\)
+form a subset \(\mathcal Y_0\) of \(\mathcal Y\).
+If it is proper, its neighbours, all in \(\B\), number at least
+\(\kappa|\mathcal Y_0|\) by minimality. The number of deletions
+in \(\C\) is therefore less than
+\(\kappa(|\mathcal Y|-|\mathcal Y_0|)\le|\mathcal Y|-|\mathcal Y_0|\).
+If \(\mathcal Y_0=\mathcal Y\), all deletions remain in \(\B\).
+Shifts toward \(q\) create no new promotion in \(\C\), since every
+promoted set already contains \(p\) or \(q\), and no new deletion
+in \(\C\), since holes move away from \(q\). Shifts within \(R\)
+preserve class counts. Thus at most \(|\mathcal Y|\) changes pay
+the extra \(\rho\xi\) for \(\C\). The net gain is at least
+\[
+ (v-z-\rho\xi)|\mathcal Y|-U|\NN(\mathcal Y)|>0,
+\]
+a contradiction proving \eqref{restricted}.
+
+\newpage
+\head{7}{A second modification and two fractional matchings}
+Put \(\X=\{I\in\EE:d(I)>0\}\cup\C_0\).
+For each \(I\in\X\) there is an \((i-1)\)-set
+\(S\subseteq I\cap R\) with \(S+p\in\HH\), by definition and shifting.
+Every member of \(\D\) missing \(p\) meets \(S\), since \(S+p+m\)
+is accepted. This is true also of \(S-y+q\) for \(y\in S\), by
+shifting in \(\HH\).
+Thus every member of \(\EE\) meets \(S\) at least twice.
+Two members of \(\C_0\) share \(q\) and intersect also in \(R\).
+Consequently \(\X\) is 2-intersecting. Its neighbours in \(\D\)
+lie in \(\A\cup\B_0\). In fact a neighbour containing \(p\) but
+not \(q\) cannot exchange \(p\) for \(q\) inside \(\D\), as the
+result would miss \(S\).
+
+For any \(\SSS\subseteq\X\), add every \(I\in\SSS\) to \(\LL\)
+and remove \(J-p\in\PP\) for all \(J\in\NN(\SSS)\).
+Every \((i-1)\)-subset \(Y\) of \(I\) was present, since
+\(Y+m,Y+p\in\F\). None can be removed, by 2-intersection.
+All removed sets were maximal. Section~4 proves that the result
+remains \((2i-2)\)-union, since only disjoint members of \(\PP\)
+could conflict with the additions. At this new stage the weights
+on ranks \(i-1,i\) are \(u+v\) and \(\eta(u+v)\), respectively.
+
+Call \(I\in\X\cap\EE\) special if \(I-x+q\in\HH\) for every
+\(x\in I\). Give special members mass \(a_I=1/(1-\epsilon)\),
+and all other members of \(\X\) mass \(a_I=1\).
+After re-shifting on \(L\), the pivot count at \(q\) decreases by
+at most \(|\NN(\SSS)|\) plus the number of nonspecial additions.
+In fact restore all shifts toward \(q\) first. A special addition
+stays in place since each replacement toward \(q\) is already
+present at rank \(i\). The old shifted level \(i\) stays a subset
+of the new one, and the new level \(i-1\) stays a subset of the old
+one. Hence only nonspecial additions can increase the number of
+\(i\)-sets containing \(q\), and each deletion can lose at most one
+\((i-1)\)-set missing \(q\). Internal shifts on \(R\) preserve
+these counts.
+
+The gain over \(W(\LL)+z'D'\), in units of \(U\), is at least
+\(G\) per nonspecial addition, \(\eta\theta\ge G/(1-\epsilon)\)
+per special addition, less \(\theta+\alpha=G\psi\) per deletion.
+As \(G\ge1\), we may gain at least
+\begin{equation}\label{deficiency}
+ d_*=\max_{\SSS\subseteq\X}
+       \left(\sum_{I\in\SSS}a_I-\psi|\NN(\SSS)|\right).
+\end{equation}
+
+By max-flow min-cut route mass \(a_I\) from each member of
+\(\X\) to its neighbours with capacity \(\psi\) at each receiving
+vertex and total unsent mass \(d_*\). The network has source arcs
+of capacity \(a_I\), unbounded arcs to neighbours and sink arcs of
+capacity \(\psi\).
+For \(I\in\EE\cap\X\), assign weight \(d(I)/i\) to each routed
+unit, multiplied by \(1-\epsilon\) if \(d(I)=i\).
+The weight sent to \(\A\) is at most \(\lambda f_{\A}/(i+T)\).
+Indeed \((1-\epsilon)\psi\le\lambda\), and if \(d(I)<i\), then
+\begin{equation}\label{ratio}
+ \frac{d(I)}i\le
+ \left(1-\frac{T}{i(i+T-1)}\right)
+ \frac{d(I)+T}{i+T}
+ \le(1-\epsilon)\frac{f(J)}{i+T}
+\end{equation}
+for every receiving neighbour \(J\in\A\) by \eqref{fbound}.
+
+\newpage
+For special members the full mass weighted as above accounts for
+\(d(I)/i=1\). The only shortfall occurs at nonspecial \(I\)
+with \(d(I)=i\). For each such \(I\), some \(I-x+q\) belongs to
+\(\C_0\), since it lies in \(\F\setminus\HH\) and \(I-x+p\in\HH\).
+Each fixed member of \(\C_0\) arises in at most \(i+T-1\) ways,
+so the shortfall is at most \(\epsilon(i+T-1)c_0^*\).
+
+The weight sent from \(\EE\) to \(\B_0\) is at most \(\psi b_0\)
+minus the mass sent from \(\C_0\), all of which goes to \(\B_0\).
+It is also at most \(\ell c_0^*\).
+Indeed if \(I\in\EE\) has a neighbour in \(\B_0\), then for
+each \(x\) counted by \(d(I)\), \(I-x+q\) lies in \(\C_0\).
+It lies in \(\F\) by shifting and cannot lie in \(\HH\), as it
+misses that neighbour. Again each member of \(\C_0\) arises in
+at most \(i+T-1\) ways.
+
+Let \(\tau_{\EE},\tau_{\C}\) be the unsent masses from the two
+classes, so \(\tau_{\EE}+\tau_{\C}=d_*\). Combining the bounds gives
+\begin{align*}
+ \frac{d_{\EE}}i-\frac{\lambda f_{\A}}{i+T}
+  -\epsilon(i+T-1)c_0^*
+ &\le \tau_{\EE}+
+   \min\{\psi b_0-c_0^*+\tau_{\C},\,\ell c_0^*\}\\
+ &\le d_*+\min\{\psi b_0-c_0^*,\,\ell c_0^*\}\\
+ &\le d_*+\frac{\psi(\ell-\widehat\beta)}{\ell+1} b_0+
+     \widehat\beta c_0^*.
+\end{align*}
+The last line uses a convex combination with weight
+\((\ell-\widehat\beta)/(\ell+1)\) on the first term.
+The two coefficients of \(c_0^*\) sum to \(\beta\) when we
+restore the shortfall.
+
+Independently, route \(\kappa\) units from each \(I\in\C\) with
+\(d(I)>0\) to its neighbours in \(\B\), with unit capacity there.
+This is possible by \eqref{restricted} and max-flow min-cut.
+Weight each unit by \(\lambda d(I)/[\kappa(i+T)]\).
+At a receiving \(J\) this uses at most \(f(J)/i\), since
+\[
+ \frac{\lambda d(I)}{\kappa(i+T)}
+ \le \frac{\lambda\rho}{\kappa(i+T-1)} f(J)
+ \le\frac{f(J)}i
+\]
+by \(d(I)\le i-1\), \eqref{fbound} and \eqref{conditions}.
+The weight received is also at most \(\lambda\rho/\kappa\).
+For \(J\in\B_0\) we have \(f(J)/i=\ell\), whence
+\[
+ \frac{\lambda d_{\C}}{i+T}-\frac{f_{\B}}i
+ \le -(\ell-\lambda\rho/\kappa)b_0 .
+\]
+By \eqref{conditions} the two estimates give
+\(Z-\beta c_0^*-\gamma b_0\le d_*\). Equations
+\eqref{cost}, \eqref{next}, \eqref{Z} and \eqref{deficiency}
+now prove Lemma~\ref{newtransfer}.\hfill\(\square\)
+
+\newpage
+\head{8}{Which transfers to use}
+For \(T=1\) or \(r\ge4T\), use \cite[Theorem 4]{CD}. Hence take
+\(T\ge2,\ 13T/5\le r<4T\). Set \(N_0=0,\ D_0=1\) and use the
+following recurrence as \(h\) runs from zero upwards, with \(i=r-h\),
+\(M=2i+T\) and the weights in Section~2 denoted by \(u_h,v_h\).
+\begin{align}
+ S_h&=\big(u_h T-(v_h-u_h)i\big)D_h+M N_h,\notag\\
+ N_{h+1}&=(M-1)S_h,\qquad D_{h+1}=i(i+T)D_h .
+ \label{rec}
+\end{align}
+Write \(z_h=N_h/D_h\). With charge \(z=z_h\) the sign of \(\sigma\)
+is the sign of \(S_h\), and \(z'=z_{h+1}\).
+Equivalently \(P_i z_h=c_r-c_i\), by telescoping.
+
+Start at \(g=Q_r(0)\). At each stage stop if \(S_h\le0\) or \(i=1\).
+Otherwise we use the following rules.
+\begin{enumerate}
+\item If \(2z_h\le v_h-u_h\), use Lemma~\ref{ordinarytransfer}
+with \(\xi=0\). This includes \(h=0\), when \(\nu=1\).
+\item If \(2z_h>v_h-u_h\) at \(h=1\), use
+Lemma~\ref{newtransfer} with \(\xi=z_h\).
+The strengthened conclusion of Lemma~\ref{ordinarytransfer} at \(h=0\)
+supplies exactly this charge. If we stop at \(h=1\), or use the
+ordinary transfer there, take the ordinary conclusion at \(h=0\).
+\item At later stages with \(2z_h>v_h-u_h\) use
+Lemma~\ref{newtransfer} with \(\xi=0\).
+\end{enumerate}
+
+At the stopping index we have \(g\le Q_i(z_h)\).
+If \(S_h\le0\), then \(\delta_i\le0\) and \eqref{ordinary}
+gives \(g\le Q_{i-1}(0)\). By \eqref{delta}, \(\delta_j\le0\)
+is equivalent to \(2j(r-j)\ge T(r-j+3)\). These indices form an
+interval by concavity, so \(c_0,\ldots,c_{i-1}\) is weakly
+unimodal. Iterating \eqref{ordinary} bounds \(g\) by the largest
+of these values. If we stop at \(i=1\), then \eqref{ordinary}
+immediately gives \(g\le c_0+\max(0,c_r-c_0)\).
+The candidates give the reverse bound in either case.
+
+It remains to check the transfer hypotheses. This is done next,
+with an independent integer and rational arithmetic implementation
+in \texttt{check\_shadow\_two.py}. The same sequence of tests
+also certifies individual pairs below the stated range whenever
+each required transfer is justified.
+\newpage
+\head{9}{Verification of the inequalities}
+For \(0\le h\le4\) the successive pairs \((u_h,v_h)\) are
+\((1,1),(2,3),(5,9),(14,28),(42,90)\). First assume \(T\ge15\).
+We use the seven polynomial signs recorded on the next page.
+
+\paragraph{Stage \(h=1\).}
+If \(z_1>1/2\), then
+\(z_1=T(2r+T-1)/(r(r+T))\) implies \(r<18T/5\).
+Take \(\xi=z_1\), and assume we have not stopped.
+We have
+\[
+ \nu=\frac{3-z_1}{2+z_1},\quad
+ \lambda=\frac3{2+z_1},\quad
+ \kappa=\frac{3-(1+\rho)z_1}{2+z_1},\qquad
+ G=\frac{9-z_2}{2+z_1},\quad
+ \psi=\frac{5+z_2}{9-z_2}.
+\]
+The sign \(J>0\) below says
+\(3(9-z_2)>(2+z_1)(5+z_2)\).
+It implies \(G>1\) since \(z_2>0\), and also
+\(\lambda>\psi\), so \(\epsilon=0\).
+The sign \(K>0\) gives \(\kappa\ell>\lambda\rho\), in particular
+\(\kappa>0\). Since \(z_1>1/2\) we have
+\(0<\kappa\le\nu<1\), so \(0\le\widehat\beta=\beta\le\ell\).
+The last inequality in \eqref{conditions} is precisely the sign
+\(H\ge0\) after clearing positive denominators.
+
+\paragraph{Stage \(h=2\).}
+If \(z_2>2\) and we have not stopped, take \(\xi=0\).
+Then \(\kappa=\lambda=\nu=(9-z_2)/(5+z_2)<1\),
+\(\theta=1+\lambda\) and \(\eta=2\). The sign \(L_*>0\)
+below gives \(13-3z_2-z_3>0\), equivalently
+\(2\lambda-1>\alpha\). Thus \(\lambda>0\),
+\(G>1\) and \(\lambda G>\theta+\alpha\), so
+\(\epsilon=0\). All the conditions follow immediately except
+possibly the last one. For this, \(i\le4T\) implies
+\(\ell\ge1+(T-1)/(4T),\ \rho\le(4T-1)/(5T)\), giving
+\[
+ \ell+\gamma-\rho\ge\ell+1-2\rho
+ \ge\frac{13}{20}+\frac{3}{20T}>
+       \frac{\lambda^2}{\ell+1}\ge
+       \frac{\psi(\ell-\beta)}{\ell+1}.
+\]
+
+\paragraph{Later stages.}
+The signs \(R_*>0,\ S_*>0\) give \(z_3<7,\ z_4<24\).
+Thus only ordinary transfers could be needed at these stages.
+Finally \(S_4<0\), so the process stops by \(h=4\).
+
+\paragraph{Small parameters.}
+For \(2\le T\le14\) there are 140 pairs
+\(\lceil13T/5\rceil\le r<4T\). Direct substitution by the loop on
+the next page verifies all required inequalities. The only uses of
+\(\epsilon>0\) are at \(h=2\) with \((T,r)=(5,13),(10,26)\).
+The corresponding \((z_2,z_3)\) are
+\((4529/1989,2347/374)\) and
+\((2242/975,809267/132600)\).
+
+\newpage
+\head{10}{A short arithmetic certificate}
+Write \(T=A/W_0,\ r=B/W_0\). In \eqref{rec} use scaled variables
+\(\bar N_h=W_0^{2h}N_h,\ \bar D_h=W_0^{2h}D_h,\
+\bar S_h=W_0^{2h+1}S_h\). Equivalently use \(i=B-hW_0\),
+\(M=2i+A\), and replace \(T,M-1,i+T\) by \(A,M-W_0,i+A\).
+For this page only omit the bars. Set
+\[
+ \begin{gathered}
+ a=B-W_0,\quad b=a+A-W_0,\quad c=a-W_0,\quad d=a+A,\\
+ u=2D_1+N_1,\quad v=3D_1,\quad v_0=v-N_1,\quad C=v_0d-N_1c,\\
+ P=9D_2-N_2,\quad Q=5D_2+N_2.
+ \end{gathered}
+\]
+Thus at stage 1 we have
+\(\ell=b/a,\ \rho=c/d,\ \lambda=v/u,\ \kappa=C/(ud)\)
+and \(\psi=Q/P\). The seven polynomials are
+\begin{align*}
+ J&=Pv-Qu,& L_*&=13D_3-3N_2(B-2W_0)(B-2W_0+A)-N_3,\\
+ R_*&=7D_3-N_3,& S_*&=24D_4-N_4,\qquad -S_4,\\
+ K&=Cb-vac,&
+ H&=\big[((a+b)ud-v_0ca)C-vcaud\big]P(a+b)-Qv_0a^2dC .
+\end{align*}
+Expand in \(x=T-15\) and \(y\ge0\). For the first five use
+\((W_0,A,B)=(5,5T,13T+5y)\). For \(K,H\) use
+\((5(1+y),5(1+y)T,(13+18y)T)\), covering
+\(13/5\le r/T<18/5\). The following integer checks include
+a positive constant term in every column.
+\[
+\begin{array}{c|rrrrrrr}
+ & J & L_* & R_* & S_* & -S_4 & K & H \\ \hline
+ \#\text{ terms} &28&28&28&45&55&25&169\\
+ \min\text{ coeff.} &421875&546875&359375&45312500&453125000&22320&
+ >10^{15}
+\end{array}
+\]
+The finite loop uses only rational arithmetic. In its last branch
+all parameters have the definitions of Sections 3--6.
+{\small
+\begin{verbatim}
+for T = 2,...,14 and r = ceil(13T/5),...,4T-1:
+    z = 0
+    for h = 0,...,r-1:
+        i = r-h
+        if i == 1 or sigma <= 0: break
+        if 2*z > v-u:
+            xi = z if h == 1 else 0
+            check 0 < kappa <= 1, G >= 1 and all inequalities (10)
+        z = sigma/P[i-1]
+\end{verbatim}
+}
+These checks complete the proof of Theorem~\ref{main}.\hfill\(\square\)
+
+\begin{thebibliography}{2}\small
+\bibitem{CD}
+OpenAI Codex and Cinna Davis.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/1bb01276f6adcc757aa53ff801883af3b0a54c46/results/deep-intersecting-shadows/PROOF.md}
+{\emph{Two signed levels in the intersecting shadow problem}}.
+Public proof, 27 December 2026, Sections 2--4 and 9--10.
+\bibitem{LW}
+Y.~Li and Y.~Wu.
+\emph{Proof of Frankl's conjectures on \(k\)-Sperner families with bounded unions}.
+\href{https://arxiv.org/abs/2612.34910v1}{arXiv:2612.34910v1}.
+\end{thebibliography}
+\end{document}
+

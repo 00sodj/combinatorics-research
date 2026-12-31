@@ -1,0 +1,7 @@
+bias bounds 28412
+opposite atom ratios 27774
+large-drift bounds (floating point) 25367
+interpolation coefficients 6120
+entropy estimates (floating point) 7933
+true failure reductions 107164
+PASS

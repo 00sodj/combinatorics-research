@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A sine inequality for bridge comparisons}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A sine inequality}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{13pt}
+\linespread{1.04}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A sine inequality for bridge comparisons}
+
+\begin{thm}
+For \(0\le a,b\le1/2\),
+\[
+ \frac{2}{\pi}\arcsin\!\left(\sin\frac{\pi a}{2}\sin\frac{\pi b}{2}\right)
+ \ \le\ D(a,b):=\frac{ab(2-a-b)}{1-ab}.
+\]
+Equality holds precisely when \(ab=0\) or \(a=b=1/2\).
+\end{thm}
+
+\begin{proof}
+Put \(c=\pi/2\) and \(A(x)=cx\cot(cx)\), with \(A(0)=1\).
+We first record
+\begin{equation}
+       1-\tfrac9{10}x^2\le A(x)\le1-\tfrac45x^2
+                      \qquad(0\le x\le1/2).             \label{cot}
+\end{equation}
+Indeed \((1-u\cot u)/u^2\) is increasing on \(0<u\le\pi/4\).
+Its derivative has the sign of
+\(N(u)=u^2+u\sin u\cos u-2\sin^2u\).
+Here \(N(0)=N'(0)=0\), and
+\[
+       N''(u)=4\sin u\,(\sin u-u\cos u)\ge0.
+\]
+Thus \((1-A(x))/x^2\) lies between its limit
+\(\pi^2/12\) at zero and \(4-\pi\) at \(1/2\).
+Both bounds in \eqref{cot} follow from \(\pi>31/10\),
+for instance by an inscribed regular dodecagon.
+
+It suffices to consider \(a,b>0\). Write \(D=D(a,b)\) and
+\[
+  R=\frac{(1-b)^2}{(1-ab)(2-a-b)},\qquad
+  F(a,b)=\log\frac{\sin(cD)}{\sin(ca)\sin(cb)}.
+\]
+Since \(a-D=a(1-b)^2/(1-ab)\), we have \(0<D<a\).
+Differentiation gives
+\[
+ \frac{aD_a}{D}=1-aR>0,\qquad
+ a F_a=(1-aR) A(D)-A(a).
+\]
+Positivity in the first identity follows also from
+\(D_a=1-((1-b)/(1-ab))^2>0\).
+By \eqref{cot}, a sufficient condition for \(F_a<0\) is
+\begin{equation}
+    \frac Ra+\frac45\left(\frac Da\right)^2(1-aR)
+                     >\frac9{10}.                       \label{rat}
+\end{equation}
+
+\newpage
+All three positive factors \(R/a,\ D/a,\ 1-aR\) decrease
+as \(a\) increases at fixed \(b\). For the first, the logarithmic
+derivative of the denominator \(a(1-ab)(2-a-b)\) is
+\[
+       \frac1a-\frac b{1-ab}-\frac1{2-a-b}
+              \ge 2-\frac23-1>0 .
+\]
+For the second use \(D/a=1-(1-b)^2/(1-ab)\). The last follows
+since \(R\) increases with \(a\).
+
+It remains to verify \eqref{rat} at \(a=1/2\).
+With \(t=1-2b\in[0,1]\), the three factors there become
+\[
+  \frac{4(1+t)^2}{(3+t)(2+t)},\qquad
+  \frac{(1-t)(2+t)}{3+t},\qquad
+  \frac{5+3t}{(3+t)(2+t)} .
+\]
+Multiplying the left side minus the right side of \eqref{rat}
+by \(10(3+t)^3(2+t)\) now gives
+\[
+            34+167t+259t^2+229t^3+119t^4+24t^5>0 .
+\]
+Consequently \(F\) decreases strictly in each argument by
+symmetry. Its minimum is \(F(1/2,1/2)=0\), since
+\(D(1/2,1/2)=1/3\). Taking the inverse sine finishes the proof,
+with the zero cases immediate.
+\end{proof}
+
+\head{1}{Application to a bridge}
+In the notation of \emph{A comparison at one join by return
+probabilities}, let \(a=\Prb(U_L), b=\Prb(U_R)\) and
+\(w=\Prb(U_L\cap U_R)\). When \(a,b\le1/2\), the separate
+probabilistic inequality
+\begin{equation}
+      \sin(\pi w/2)\le\sin(\pi a/2)\sin(\pi b/2)          \label{disc}
+\end{equation}
+would imply \(w\le D(a,b)\) by the theorem. For \(P=a+b-w<1\)
+this is equivalent, by clearing denominators, to
+\[
+     \frac{P}{1-P}\ge\frac a{1-a}+\frac b{1-b}.
+\]
+This is exactly the sufficient condition in Section~3 of that note.
+Section~4 covers \(\max(a,b)\ge1/2\) without \eqref{disc}.
+The analytic argument above does not assume a limiting model for
+the bridge and does not by itself prove \eqref{disc}.
+\end{document}

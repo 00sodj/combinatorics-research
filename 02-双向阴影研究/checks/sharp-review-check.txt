@@ -1,0 +1,3 @@
+Enumerated nine steps: terminal counts by majority size [(5, 42), (6, 48), (7, 27), (8, 8), (9, 1)]
+Strictness and threshold checked through independent counts at 7952 ranks.
+PASS: direct end-segment audit.

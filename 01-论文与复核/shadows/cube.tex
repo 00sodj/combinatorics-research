@@ -1,0 +1,683 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364A}
+\definecolor{sea}{HTML}{006F70}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Research draft},pdftitle={A diametric theorem with a vertex cost}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A diametric theorem with a vertex cost}
+\fancyhead[R]{\small\color{ink}Boolean cube}
+\fancyfoot[L]{\footnotesize\color{ink}Research draft \enspace / \enspace 28 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Piv}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Sh}{\nabla}
+\newcommand{\layer}{\binom{[n]}q}
+\newcommand{\scor}{\mathcal W}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{sea}{\small\bfseries EXTREMAL SET THEORY}\hfill
+{\small Research draft \enspace / \enspace 28 December 2026}
+\par\medskip\hrule\bigskip
+{\LARGE\bfseries\color{ink} A diametric theorem with a vertex cost\par}
+\medskip
+{\large A sharp influence bound and dimension-independent stability\par}
+\bigskip
+\noindent\textbf{Abstract.}
+Among subsets of the Boolean cube of diameter at most $n-t$ we maximize
+any linear combination of the number of induced edges and the number
+of vertices in which the edge coefficient is positive. Every maximizer
+is, up to a cube isometry, a Hamming ball on some coordinates times a
+free cube, or the empty set. We give all transition points. A signed
+weight creates a difficulty for the usual completion step in intersection
+theorems. We replace maximality by two weighted comparisons. For a
+fixed penalty in the normalized formulation, the distance to an
+extremizer at deficit $\varepsilon$ is at most
+$(1+o(1))\varepsilon/\log_2(1/\varepsilon)$, uniformly in the dimension.
+The leading coefficient is best possible.
+This is an AI-assisted research draft without external peer review
+or a priority claim.
+
+\section{The theorem}
+Write $\mu(\A)=|\A|/2^n$ on the cube $\{0,1\}^n$, identified with
+subsets of $[n]=\{1,\ldots,n\}$. Let $I(\A)$ be total influence:
+the sum over coordinates of the probabilities that flipping that
+coordinate changes membership. For $L\in\mathbb R$ set
+\begin{equation}\label{obj}
+ \Phi_L(\A)=L\mu(\A)-\tfrac12 I(\A)
+  =2^{-n}\left(2e(\A)-(n-L)|\A|\right),
+\end{equation}
+where $e(\A)$ counts induced edges. We allow the empty family.
+A cube isometry permutes the coordinates and may flip any of them.
+For integers $2\le t\le n$ and $0\le i\le b_n=\lfloor(n-t)/2\rfloor$
+put
+\[
+ \mathcal C_i=\{A: |A\cap[t+2i]|\ge t+i\}.
+\]
+Thus at most $i$ of $t+2i$ specified bits may disagree with the centre.
+The remaining bits are free. The diameter is $n-t$.
+
+\begin{thm}\label{main}
+For families of Hamming diameter at most $n-t$, the maximizers of
+$\Phi_L$ are the following, up to cube isometry.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item For $L<t$ only the empty family occurs. At $L=t$ one also
+has $\mathcal C_0$.
+\item For $L>t$ put
+$\theta=(t-1)(L-t)/2$ and $j=\min\{\lfloor\theta\rfloor,b_n\}$.
+Then $\mathcal C_j$ maximizes $\Phi_L$. The only additional possibility
+is $\mathcal C_{j-1}$ when $\theta=j$ is a positive integer.
+\end{itemize}
+\end{thm}
+\noindent
+In particular $L=n$ gives the edge-diametric theorem of Ahlswede and
+Khachatrian \cite{AKedges}. At $t=2$ and even $n>2$ it gives their
+additional equality case. Allowing $L<n$ introduces a cost for each
+vertex, which can force a smaller ball supported on fewer coordinates.
+
+\newpage
+For a numerical expression for the optimum, let $m=t+2j$. Then
+\begin{equation}\label{values}
+  \mu(\mathcal C_j)=2^{-m}\sum_{a=0}^j\binom ma,\qquad
+  \frac12 I(\mathcal C_j)=2^{-m}m\binom{m-1}j.
+\end{equation}
+The second formula counts edges crossing the threshold. Varying $L$
+gives a piecewise linear lower bound on $I$ in terms of $\mu$.
+Equivalently, the lower convex envelope of the feasible $(\mu,I/2)$
+points consists of the segments joining the origin and the points
+\eqref{values} in order. The first slope is $t$ and the slope between
+indices $j-1,j$ is $t+2j/(t-1)$. The abscissae strictly increase:
+the new measure gained by adding two coordinates is
+$2^{-m}(\binom{m-2}j-\binom{m-2}{j-1})>0$ for $j\ge1$.
+The final abscissa is the largest possible by the vertex-diametric
+theorem \cite[Theorem Kl]{AKedges}.
+
+\begin{thm}[Stability]\label{stab}
+Fix $t\ge2$ and $L>t$. For $n\ge t$ write $P_n$ for the optimum in
+Theorem~\ref{main}. If $\A$ has diameter at most $n-t$ and
+$\Phi_L(\A)\ge P_n-\varepsilon$, then there is an optimizer $\mathcal C$
+such that
+\begin{equation}\label{stabval}
+ \mu(\A\diff\mathcal C)
+ \le\frac{\varepsilon}{\log_2(1/\varepsilon)-L-2M},
+ \qquad M=t+2\lfloor(t-1)(L-t)/2\rfloor ,
+\end{equation}
+for all sufficiently small $\varepsilon>0$ depending only on $t,L$.
+The coefficient $1$ in the leading asymptotic bound is sharp.
+\end{thm}
+
+\noindent The proof adapts the coordinate exchanges of the complete
+intersection theorem \cite{AK,AKedges,Fil}. In particular we use the
+first block of interchangeable coordinates and the last relevant
+coordinate. A new issue is that some complete layers have negative
+weight, so one cannot enlarge the family freely. Section~\ref{sec:sym}
+contains the signed completion argument. The logarithmic improvement in
+Theorem~\ref{stab} comes from the elementary edge-isoperimetric bound,
+in the spirit of stability estimates for subcubes \cite{EKL}.
+The optimization also arises as the limit of a two-level
+intersection problem. The companion paper on deep intersecting shadows
+discusses this application and the earlier independent resolution of its
+fixed-parameter version \cite{CD}.
+
+\section{Compression and the last coordinate}\label{sec:last}
+Coordinate up-compression replaces the two sections in a given
+coordinate by their intersection at bit zero and union at bit one.
+Size is preserved and diameter cannot increase. In fact if the
+distance grows, one vertex of an old pair was moved from zero to one,
+and the other remained at zero. The latter had a partner with bit one,
+giving the same increased distance before the change. The influence in
+the compressed direction is unchanged, and in any other direction cannot
+increase: sorting two binary pairs cannot increase their Hamming
+distance. Thus $\Phi_L$ cannot decrease.
+
+Repeated compression terminates in an increasing family, since each
+genuine change increases the sum of set sizes. For such a family the
+diameter condition is equivalent to $t$-intersection, meaning
+$|A\cap B|\ge t$ for any two members, allowing repetition. To see
+the nontrivial implication, enlarge $A$ by all points outside $A\cup B$.
+
+\medskip
+Assume for now that $L>t$, and use the following real parameters
+\[
+ k=L-t+1>1,\qquad T=t+(t-1)(k-1)=k(t-1)+1,\qquad
+ M=t+2\lfloor(T-t)/2\rfloor .
+\]
+The score ignores irrelevant coordinates, as do $t$-intersection
+and the deficit between ambient dimension and diameter for nonempty
+families. We use cylinders in larger cubes whenever convenient.
+On $d$ coordinates the score of an increasing family $\U$ is
+\begin{equation}\label{Phi}
+ \Phi(\U):=\Phi_L(\U)=2^{-d}\sum_{S\in\U} w_d(|S|),
+ \qquad w_d(s)=t+k-1+d-2s.
+\end{equation}
+Indeed each zero bit of an accepted set gives an incident induced
+edge in the increasing direction, counted once.
+
+We use ordinary left shifts. For $x<y$ move a set containing $y$ but
+not $x$ to its partner with $x$ in place of $y$ if the partner is
+absent. Such shifts preserve the number of sets of each size,
+increasingness, and $t$-intersection. For the last assertion a newly
+bad pair would have to use a moved set and an unmoved set containing
+$y$ but not $x$. The latter's partner was already present and would
+give an old bad pair with the preimage of the moved set. Increasingness
+follows by inspecting partners, whose two indicator values are sorted
+by the shift. A shift cannot increase symmetric difference from a
+family fixed by it, by the same sorting observation. Repeated shifts
+terminate since every genuine move lowers the sum of all labels.
+We call a family fixed by all left shifts \emph{shifted}.
+
+The following argument uses the last-coordinate exchanges of the
+complete intersection theorem \cite{AK,Fil}. We include the details
+because our weights have both signs.
+\begin{lem}\label{extent}
+For any shifted increasing $t$-intersecting family $\U$ on a finite
+cube there is a shifted increasing $t$-intersecting family $\V$
+depending only on the first $\lfloor T\rfloor$ coordinates with
+\[
+ \Phi(\V)-\Phi(\U)\ge \eta\,\mu(\V\diff\U),\qquad
+  \eta=\frac{\lfloor T\rfloor+1-T}{\lfloor T\rfloor}>0.
+\]
+Moreover, in a nonempty shifted maximizer of $\Phi$ among all such
+families, the last relevant coordinate $m$ satisfies $m\le T$,
+$m\equiv t\pmod 2$, and that coordinate is pivotal only at level
+$(m+t-2)/2$ of the other coordinates.
+\end{lem}
+\begin{proof}
+Discard irrelevant final coordinates. Write
+$\Piv=\{S\subseteq[m-1]: S\notin\U,\ S\cup\{m\}\in\U\}$.
+For each $S\in\Piv$ all strict supersets in $[m-1]$ are in $\U$
+by shifting $m$. In particular $\Piv$ is an antichain and
+$S\cup\{m\}$ is minimal in $\U$. If $S,R\in\Piv$ have
+$|S\cap R|=t-1$, then $S\cup R=[m-1]$, since otherwise we could
+shift $m$ in just one member to an unused coordinate.
+Thus a possible conflict occurs only when $|S|+|R|=m+t-2$.
+Nonpivotal accepted patterns already meet each $S\in\Piv$ in at least
+$t$ points.
+
+Pair sizes $u,v$ summing to $m+t-2$, allowing an empty class.
+For $u\ne v$ one may add every $S$ of size $u$ in $\Piv$ and delete
+every $R\cup\{m\}$ for $R$ of size $v$ in $\Piv$, or reverse these
+choices. These operations preserve increasingness and $t$-intersection
+by the preceding paragraph. The sum of their two gains in unnormalized
+weight equals twice the number of affected pivotal patterns, since
+$w_m(s)-w_m(s+1)=2$. The better choice gains at least one per change.
+
+If $m=t+2b$, the remaining class has size $u=t+b-1$ per pattern.
+Select all its patterns avoiding a fixed coordinate of $[m-1]$.
+They meet pairwise in at least $2u-(m-2)=t$ points. Some choice
+selects a fraction at least $b/(m-1)$ by averaging. Add each selected
+pattern without $m$, and delete each unselected pattern with $m$.
+The two weights are $k+1$ and $k-1$. The gain per change is at least
+\[
+       \frac{2kb}{m-1}-(k-1)=\frac{m-T}{m-1}.
+\]
+For $m>T$ this is at least $\eta$, since the expression increases with $m$. All size pairs can be treated
+simultaneously. This removes dependence on $m$. Shift again on $[m-1]$
+and repeat until the extent is at most $\lfloor T\rfloor$. At each step re-shifting
+cannot increase the distance to the original shifted family. The
+triangle inequality now gives the claimed estimate. The strict
+improvement for each nonmiddle pair also proves the final assertion,
+even when $m\le T$.
+\end{proof}
+
+\section{Forcing symmetry with signed weights}\label{sec:sym}
+By Lemma~\ref{extent} a global maximum over all finite dimensions
+exists on the first $\lfloor T\rfloor$ coordinates. It is positive,
+since $\Phi(\mathcal C_0)=(k-1)2^{-t}>0$. Adjoin irrelevant coordinates
+up to a common dimension $\lfloor T\rfloor+2$, and choose a shifted
+global maximizer $\U$ of minimum cardinality there. The last relevant
+coordinate $m$ satisfies $m\le M$, $m\equiv t\pmod2$.
+When working with a smaller number of coordinates we compare
+cardinalities after restoring the common dimension.
+
+Let $\ell$ be the largest initial block on which all permutations
+preserve $\U$. We have $1\le \ell\le m$, since a relevant coordinate
+cannot be interchangeable with an irrelevant one. Put $z=\ell+1$,
+$d=\max(m,z)$, $P=[d]\setminus[\ell+1]$, and $b=|P|$. A pattern
+consists of a subset of $[\ell]$, a decision on $z$, and a tail
+$C\subseteq P$. For $1\le i\le\ell$ let
+\[
+ \begin{split}
+ A_i(C)&=\{R\cup C:R\subseteq[\ell],\ |R|=i\},\\
+ B_i(C)&=\{R\cup\{z\}\cup C:R\subseteq[\ell],\ |R|=i-1\},\\
+ \XX_i&=\{C:A_i(C)\subseteq\U,\ B_i(C)\cap\U=\varnothing\}.
+ \end{split}
+\]
+All patterns of a given type have the same status. At least one
+$\XX_i$ is nonempty by the definition of $\ell$ and shiftedness.
+
+\subsection{Only the middle boundary can occur}
+We give the exchange argument, in the spirit of
+\cite{AKedges,Fil}. Call the members of $A_i(C)$ for $C\in\XX_i$
+boundary sets. Two boundary sets $A,A'$ meeting in exactly $t$
+points must have their intersection in $[\ell]$ and their union
+covering $[\ell]$. In fact a shared tail point could be shifted to
+$z$ in just one set. A missing point of $[\ell]$ would allow a
+common point to be moved there using symmetry. Both would
+contradict $t$-intersection. Hence the boundary indices of such a
+pair sum to $\ell+t$.
+
+For each $i$ the deletion of all its boundary sets preserves
+increasingness. Any accepted subset of a boundary set must have the
+same core size, since a smaller core subset could be extended to
+a forbidden $B_i(C)$. With the same core size it too is a boundary
+set. Likewise, when adding $B_i(C)$ for all $C\in\XX_i$, any
+previously missing superset is of the same form: a larger core
+already contains an accepted $A_i(C)$, and enlarging the tail keeps
+$A_i$ accepted.
+
+Suppose $i\ne i'=\ell+t-i$. We may delete the boundary sets of
+index $i'$ and add $B_i(C)$ for $C\in\XX_i$, or do the reverse,
+using empty classes for out-of-range indices. To check intersection,
+replace $z$ in a new set by a vacant core point $x$ to obtain an
+old boundary set. An old set causing a conflict would have to
+contain $x$ and omit $z$. If swapping $x$ for $z$ there gives an
+old set, the old pair already conflicts. Otherwise it is a boundary
+set of index $i'$ and has been removed. Two newly added sets each
+come from a boundary set of index $i$. The two old sets have at
+least $t+1$ common points since $2i\ne\ell+t$, and the net loss is
+at most one because both new sets contain $z$.
+
+Write $\gamma_i=\binom{\ell}i\sum_{C\in\XX_i}w_d(i+|C|)$,
+zero for an empty class. Each nonempty class has $\gamma_i>0$:
+deleting it alone is feasible and a tie contradicts our minimum
+cardinality choice after shifting. The first exchange gains
+$i\gamma_i/(\ell-i+1)-\gamma_{i'}$. If both indices are in range,
+multiply the two gains by $\ell-i+1$ and $\ell-i'+1$ respectively
+and add. The result is $(t-1)(\gamma_i+\gamma_{i'})>0$ when either
+class occurs. If the other index is out of range, adding alone
+already improves the score. Thus only
+\[
+        \ell=t+2h,\qquad a=(\ell+t)/2=t+h,\qquad \XX_a\ne\varnothing
+\]
+is possible, with $h\ge0$ an integer. We show that $\ell=M$ unless there is a tie.
+We first handle $\ell<M$. In particular
+$2h\le(k-1)(t-1)$.
+
+\subsection{Completing the middle boundary}
+With signed weights we cannot assume that a family maximizing the
+score is maximal under inclusion. The next argument replaces precisely
+the maximality needed for the middle exchange.
+
+Write $\LL$ and $\HH$ for the tails at which $A_a(C)$ and $B_a(C)$
+respectively are accepted. They are increasing and $\HH\subseteq\LL$
+by shifting. Put $\XX=\LL\setminus\HH$ and $\bar C=P\setminus C$.
+As the minimum common core size of a pattern of each of the two
+types is $t-1$, $\LL$ and $\HH$ are cross-intersecting, that is,
+every member of one meets every member of the other. Define
+\[
+ \DD=\{C\in\XX:\bar C\notin\LL\},\qquad
+ \EE=\{C\notin\LL:\bar C\notin\HH\},\qquad
+ w(C)=w_d(a+|C|)=k+b-2|C|.
+\]
+
+\begin{lem}\label{complete}
+Under the assumptions above $\EE$ is empty. In particular
+$\XX$ is closed under complementation in $P$.
+\end{lem}
+\begin{proof}
+All comparisons below use $\Phi$ on the same dimension, so the
+common factor $2^{-d}$ is suppressed.
+
+\smallskip\noindent\emph{First comparison.}
+One may add all $B_a(C)$ for $C\in\DD$. The family stays increasing:
+$\DD$ is relatively upward closed in $\XX$, and larger core patterns
+are already present. Each $C\in\DD$ meets every tail in $\LL$.
+Thus the new sets meet one another in at least $t$ points. To check
+a new set against $Q\in\U$, if $z\in Q$ replace $z$ in the new set
+by a vacant core point and compare with the resulting old set.
+If $z\notin Q$, put $e=|Q\cap[\ell]|$. For $e\ge a+1$ the core
+alone suffices. For $e\le a$, a bad intersection would require
+\[
+       |Q\cap C|\le a-e,
+\]
+since the common core has size at least $a-1+e-\ell$.
+Move these tail points of $Q$ to vacant core positions by left shifts,
+then fill the core to size $a$ by increasingness. This produces a
+tail in $\LL$ disjoint from $C$, impossible. Optimality gives
+$\sum_{C\in\DD}w(C)\le0$.
+
+The set $\EE$ is the disjoint union of the complements of $\DD$
+and the tails for which both $C,\bar C$ are outside $\LL$.
+The latter group is complement-closed and $w(C)+w(\bar C)=2k$.
+We obtain
+\begin{equation}\label{Ehigh}
+            \sum_{C\in\EE}w(C)\ge k|\EE|.
+\end{equation}
+
+\smallskip\noindent\emph{Second comparison.}
+For every $C\in\EE$ we may add $A_a(C)$ and all its supersets,
+simultaneously for any selection of such tails. The new generators
+have at least $2a-\ell=t$ common points pairwise. If $Q\in\U$
+conflicts with such a generator, put $e=|Q\cap[\ell]|$. The common
+core has size at least $a+e-\ell$, so
+$e\le a-1$ and $|Q\cap C|\le a-1-e$. Move all points of $Q\cap C$
+to vacant core positions, fill to $a-1$ core positions and include
+$z$. This shows $\bar C\in\HH$ by increasingness, a contradiction.
+
+For a fixed $C\in\EE$ let $N_i(C)$ count the missing subsets of
+$[\ell+1]$ of size $a+i$ containing at least $a$ elements of
+$[\ell]$, with tail $C$. Here $0\le i\le h+1$, and
+\[
+ N_0(C)=\binom{\ell}{a},\qquad
+ 0\le N_i(C)\le\binom{\ell+1}{a+i}\quad(i\ge1).
+\]
+Set $S(C)=\sum_i N_i(C)>0$ and
+$\eta(C)=\sum_i iN_i(C)/S(C)$. The function $S$ is nonincreasing
+under inclusion of tails. For any relatively upward closed
+$\mathcal J\subseteq\EE$, adding all the corresponding generators
+and closing upwards creates exactly these missing patterns for
+$C\in\mathcal J$. Indeed a larger tail outside $\EE$ is already in
+$\LL$, since its complement is still outside $\HH$. Consequently
+\[
+       \sum_{C\in\mathcal J} S(C)\bigl(w(C)-2\eta(C)\bigr)\le0 .
+\]
+The superlevel sets of $1/S(C)$ are relatively upward closed.
+Apply this inequality to them and integrate the level parameter
+from zero to infinity. The factor $S(C)$ cancels, giving
+\begin{equation}\label{Elow}
+       \sum_{C\in\EE} w(C)\le 2\sum_{C\in\EE}\eta(C).
+\end{equation}
+
+\smallskip\noindent\emph{Cost of the extra patterns.}
+For $i\ge1$ the missing patterns form a downset within the levels
+$a+1,a+2,\ldots,\ell+1$ of the $(\ell+1)$-cube. Counting inclusions
+and using $2h\le(k-1)(t-1)$ yields, for $\beta=(k-1)/(k+1)$,
+\[
+ \frac{N_1}{N_0}\le\frac{\ell+1}{a+1}
+     =1+\frac h{t+h+1}<1+\beta,\qquad
+ \frac{N_{i+1}}{N_i}\le\frac{h+1-i}{a+i+1}<\beta\quad(i\ge1)
+\]
+when the denominator is nonzero. Compare this sequence to
+$v_0=1$, $v_i=(1+\beta)\beta^{i-1}$ for $i\ge1$.
+The ratio $N_i/v_i$ is nonincreasing and nonconstant, padding by
+zeros. Therefore the mean index under $N_i$ is strictly smaller than
+under $v_i$ (pair indices $i<j$ and use $N_iv_j\ge N_jv_i$).
+In particular
+\[
+          2\eta(C)<2\,\frac{\sum_i i v_i}{\sum_i v_i}
+                  =\frac{1+\beta}{1-\beta}=k .
+\]
+Together \eqref{Ehigh} and \eqref{Elow} now force $\EE=\varnothing$.
+If $C\in\XX$ its complement must belong to $\LL$ since
+$C\notin\HH$, and cannot belong to $\HH$ since $C\in\LL$.
+This proves the last assertion.
+\end{proof}
+
+\subsection{An extra coordinate and equality}
+Adjoin a free coordinate $y=d+1$. For every $C\in\XX$ remove all
+$A_a(C)$ with $y$ absent and add all $B_a(C)$ with $y$ present.
+As before this respects increasingness. The only possible old
+conflicts with a new set come from boundary sets of index $a$.
+Those without $y$ are removed and those with $y$ share that point
+in addition to at least $t-1$ core points. New sets also share $z$
+and $y$. This is the extra-coordinate exchange of \cite{Fil}.
+
+By Lemma~\ref{complete} the mean of $w(C)$ over $\XX$ is $k$.
+The removed patterns have mean weight $k+1$ in dimension $d+1$,
+and the added ones have mean weight $k-1$. Thus the sign of the
+change in $\Phi$ is the sign of
+\begin{equation}\label{exsign}
+        a(k-1)-(h+1)(k+1)=k(t-1)-(\ell+1)=T-2-\ell.
+\end{equation}
+Since $\ell<M$ with the same parity, this is positive unless
+$\ell=T-2$. Positivity contradicts optimality for $\Phi$.
+
+If $\ell=T-2$, then $m=\ell$ or $\ell+2$, so $|P|\le1$.
+A nonempty complement-closed $\XX$ is then the entire tail cube.
+Every pattern with at least $a$ core points is present and every
+one with at most $a-1$ is absent, by increasingness applied to the
+two boundary types. Hence $m=\ell$ here too. If $\ell=M$, we already
+have $\ell=m$. In either case the family is a threshold by symmetry,
+at level $(m+t)/2$ by the pivotal level in Lemma~\ref{extent}.
+The candidates are exactly the ones stated in Theorem~\ref{main}
+in dimensions at least $M$. Both candidates in a tie really have
+equal score: applied to the smaller one, the last exchange changes
+it into the larger one and has zero gain by \eqref{exsign}.
+
+\section{All dimensions and all equality cases}\label{sec:eq}
+We first record two inverse moves. A cylinder with a ball on $m=t+2j$
+constrained coordinates has a unique choice of orientation in each of
+these coordinates in its definition. Its accepting condition requires at
+least $t+j$ of the $m$ bits to match the prescribed centre.
+
+\begin{lem}\label{inverse}
+Suppose a single left shift of an increasing $t$-intersecting family
+gives $\mathcal C_j$ up to a permutation. The old family is of the same
+form up to a permutation. If a single up-compression of a family of
+diameter at most $n-t$ gives an isometric copy of $\mathcal C_j$ of the
+same score as the original, then the original is also an isometric copy.
+For the up-compression, the hypothesis on scores is unnecessary if the
+entire cube consists of the constrained coordinates.
+\end{lem}
+\begin{proof}
+For a shift from $y$ to $x$, the only nontrivial case is when $x$
+is constrained and $y$ is free. With $M'$ the other $m-1$ constrained
+coordinates, an ambiguous pair has exactly $t+j-1$ ones on $M'$,
+say on $R\subseteq M'$, and one of $x,y$. For fixed $R$ the original
+choice does not depend on the remaining free bits, by increasingness
+starting with all those bits zero.
+
+For up-compression in coordinate $x$, there is nothing to prove if
+it is free. Otherwise its required bit is one, and we may relabel
+the remaining coordinates and flip bits there so all constrained
+bits require one. Again a choice is needed exactly when
+$|R|=t+j-1$ on the other constrained coordinates. It is constant
+over the free cube for each $R$. Indeed in adjacent free positions
+a change of choice would strictly reduce the influence in that
+direction after compression. No directional influence can increase.
+If there are no free bits this argument is unnecessary.
+
+For both moves, two patterns $R,R'$ whose $j$-element complements in
+$M'$ are disjoint must have the same choice. In the shift case take
+all free bits outside $x,y$ zero: different choices give intersection
+$t-1$. In the up-compression case take opposite free bits: different
+choices give distance $2j+1+n-m>n-t$. The disjointness graph on
+$j$-subsets of $M'$ is connected since $|M'|=t+2j-1\ge2j+1$.
+Indeed two sets differing by one exchange have a common disjoint
+$j$-set. When $j=0$ there is just one choice to make. Hence all choices
+agree.
+\end{proof}
+
+\paragraph{Removing the minimum-cardinality proviso.}
+If an increasing global maximizer were not one of the candidates up
+to a permutation, shift it. Lemma~\ref{inverse} preserves its
+exceptional status, and Lemma~\ref{extent} reduces it to at most
+$\lfloor T\rfloor$ coordinates. Choose such a shifted exception of
+minimum size in our common dimension. Any nonempty boundary class in
+the nonmiddle argument must still have strictly positive total weight.
+Otherwise it could be deleted, producing a smaller maximizer.
+That maximizer would have to be one of the candidate cylinders by
+the choice of the exception and Lemma~\ref{inverse}. But such a
+cylinder is inclusion-maximal among $t$-intersecting families:
+any pattern having at most $t+j-1$ core points intersects some
+$(t+j)$-subset of the core in at most $t-1$ points.
+The proof of Section~\ref{sec:sym} therefore applies unchanged, a
+contradiction. Undoing all up-compressions by Lemma~\ref{inverse}
+now gives every maximizing family in dimensions $n\ge M$.
+
+\paragraph{Lower dimensions.}
+If $n<M$, choose $L'$ with
+\[
+     b_n<(t-1)(L'-t)/2<b_n+1\le(t-1)(L-t)/2 .
+\]
+The result already proved at $L'$ makes $\mathcal C_{b_n}$ the
+unique maximizer up to isometry. It also has maximum size by
+Kleitman's vertex-diametric theorem \cite[Theorem Kl]{AKedges}.
+Adding $(L-L')\mu$ preserves its unique optimality.
+
+\paragraph{The endpoint and smaller coefficients.}
+Let $L$ decrease to $t$ from above. For $L$ close to $t$ the optimum
+is $(L-t)2^{-t}$, so $\Phi_t\le0$, and equality implies
+$\mu\le 2^{-t}$ by comparing the slopes. The elementary inequality
+\begin{equation}\label{iso}
+ I(\A)\ge2\mu(\A)\log_2(1/\mu(\A))
+\end{equation}
+with equality for nonempty families only on subcubes now gives the
+endpoint assertion. For $L<t$ the conclusion follows by subtraction.
+For clarity, \eqref{iso} is equivalent to
+$2e(\A)\le |\A|\log_2|\A|$. Induct on the dimension, splitting
+into two sections of sizes $a\le b$ and using at most $a$ cross edges.
+The needed scalar inequality is the binary entropy bound
+$H_2(u)\ge 2u$ for $u=a/(a+b)\le1/2$, with equality only at $0,1/2$
+by strict concavity. Equality therefore requires an empty section or
+two identical sections, proving the equality description by induction.
+This completes Theorem~\ref{main}.
+
+\section{Stability independent of the dimension}\label{sec:stab}
+Keep $t,L$ fixed as in Theorem~\ref{stab}, and write
+$\Delta(\A,\mathcal B)=\mu(\A\diff\mathcal B)$.
+All implicit constants in this section depend only on $t,L$.
+We give a quantitative argument because arbitrary repetitions of
+inverse shifts need not preserve the error of a naive estimate.
+
+\paragraph{Step 1. A local inequality.}
+Let $\mathcal C$ be an optimal cylinder with constrained set $K$,
+$|K|\le M$, and let $\delta=\Delta(\A,\mathcal C)>0$.
+Write $I_S$ for the sum of influences in $S$. Changing a fraction
+$\delta$ of values changes any one influence by at most $2\delta$.
+Outside $K$, the influences of $\A$ coincide with those of
+$\A\diff\mathcal C$. Using \eqref{iso} gives
+\begin{align}
+ P_n-\Phi_L(\A)
+  &\ge \delta\big(\log_2(1/\delta)-L-2M\big).
+ \label{local}
+\end{align}
+Indeed $I_K(\A)\ge I(\mathcal C)-2M\delta$, and
+$I_{K^c}(\A)\ge I(\A\diff\mathcal C)-2M\delta$.
+In particular, if $\delta\le\delta_0=2^{-(L+2M+1)}$ and the deficit
+is at most $\varepsilon$, then $\delta\le\varepsilon$.
+Reinserting this bound in \eqref{local} gives \eqref{stabval} for
+small $\varepsilon$.
+
+\paragraph{Step 2. Shifted families.}
+After all up-compressions and then all left shifts we have a shifted
+increasing family $\U$ of deficit at most $\varepsilon$.
+In dimensions $n\le\lfloor T\rfloor$ there are only finitely many
+possibilities, so sufficiently small deficit forces optimality.
+In larger dimensions Lemma~\ref{extent} gives a family $\V$ on
+$\lfloor T\rfloor$ coordinates with score at least that of $\U$ and
+$\Delta(\U,\V)\le\varepsilon/\eta$. This smaller cube already has
+the global optimum. Its positive gap to the best strictly smaller
+score again forces $\V$ to be optimal. For small $\varepsilon$,
+Step 1 therefore puts $\U$ within $\varepsilon$ of an optimum.
+
+\paragraph{Step 3. A single inverse operation.}
+Suppose a compression or shift sends $\A$ to $\mathcal B$, with
+both deficits at most $\varepsilon$. For a shift both families are
+increasing. Suppose $\Delta(\mathcal B,\mathcal C)\le\varepsilon$
+for an optimal cylinder on $K$. If $\mathcal B$ is increasing,
+the nearby $\mathcal C$ must be increasing for sufficiently small
+$\varepsilon$: a reversed constrained bit would force disagreement
+on at least $2^{-|K|}$ of the cube by pairing the two boundary fibers.
+
+Let $S$ be $K$ together with the one or two coordinates in the move,
+so $|S|\le M+2$. We have $I_S(\A)\ge I_S(\mathcal B)$.
+This holds direction by direction for an up-compression. For a left
+shift of increasing families the total influence is preserved by
+\eqref{Phi}. The influence of any unaffected coordinate $i$ is also
+preserved, since it is
+$2\E[(2\ind_{i\in X}-1)\ind_\A(X)]$ for uniform $X$ and a shift
+on other coordinates preserves the two section sizes. This proves the
+claim for both moves. Hence
+\begin{equation}\label{outside}
+ I_{S^c}(\A)\le 2(1+L+|S|)\varepsilon .
+\end{equation}
+Indeed size is unchanged and $\mu(\A)\le\mu(\mathcal C)+\varepsilon$,
+so the score gives $I(\A)\le I(\mathcal C)+2(1+L)\varepsilon$,
+while $I_S(\mathcal B)\ge I(\mathcal C)-2|S|\varepsilon$.
+
+For each assignment on $S$, take the majority over $S^c$, using zero
+at a tie. Denote the resulting cylinder by $\mathcal D$. Applied to the
+smaller of a fiber and its complement, \eqref{iso} bounds the fraction
+changed in that fiber by half its influence. Thus
+\[
+ \Delta(\A,\mathcal D)\le(1+L+|S|)\varepsilon .
+\]
+Rounding preserves increasingness when present, and always preserves
+the diameter bound. For two accepted patterns on $S$, both original
+fibers have density greater than $1/2$. Hence one contains the bitwise
+complement of some member of the other. Their distance on $S$ plus
+$n-|S|$ could not have exceeded $n-t$.
+
+Both moves are nonexpansive in symmetric difference, by sorting
+pairs. Applying the same move to $\mathcal D$ must therefore give
+$\mathcal C$ exactly: the distance is at most
+$(2+L+|S|)\varepsilon$, whereas distinct cylinders over $S$ have
+distance at least $2^{-|S|}$. For a shift, Lemma~\ref{inverse} now
+applies. For up-compression, if the moved coordinate is free in
+$\mathcal C$, it cannot have changed any pair in $\mathcal D$.
+If it is constrained, then $S=K$ and the last assertion of
+Lemma~\ref{inverse} applies on $S$. In either case $\mathcal D$ is
+itself optimal and within $\delta_0$ of $\A$ for small $\varepsilon$.
+Step 1 brings the distance back to at most $\varepsilon$.
+
+\paragraph{Step 4. Iteration and sharpness.}
+Step 3 can be iterated for any number of inverse moves, since its
+smallness requirements depend only on $t,L$. Step 1 then gives
+\eqref{stabval} for the original family.
+
+For sharpness take an optimal $\mathcal C$ with $m\le M$ constrained
+coordinates and remove a subcube $\mathcal J$ obtained by prescribing
+one accepted pattern on these coordinates and $a$ further free bits.
+Let $a\to\infty$ and take $n\ge m+a$ large enough for the global
+optimum. The new family is still admissible and has distance
+$\delta=2^{-m-a}$ to $\mathcal C$. Other distinct optimizers are at
+distance at least $2^{-2M}$ from $\mathcal C$, so it is a nearest
+optimizer for large $a$. Outside the $m$ constrained coordinates the
+new total influence is exactly $2a\delta$. Inside them the change is
+at most $2m\delta$. Consequently the actual deficit equals
+$\delta(\log_2(1/\delta)+O_{t,L}(1))$, proving the claimed leading
+constant. \hfill$\square$
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{AK}
+R. Ahlswede and L. H. Khachatrian.
+The complete intersection theorem for systems of finite sets.
+\emph{European Journal of Combinatorics} \textbf{18} (1997), 125--136.
+\bibitem{AKedges}
+R. Ahlswede and L. H. Khachatrian.
+\href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/154.pdf}
+{A diametric theorem for edges}.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{92} (2000).
+\bibitem{Fil}
+Y. Filmus.
+The weighted complete intersection theorem.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{151} (2017).
+See also \href{https://www.cs.toronto.edu/~yuvalf/AK-extract.pdf}
+{the author's exposition}, Sections 4--6.
+\bibitem{EKL}
+D. Ellis, N. Keller and N. Lifshitz.
+On a biased edge isoperimetric inequality for the discrete cube.
+\arx{1702.01675}.
+\bibitem{CD}
+OpenAI Codex and C. Davis.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/1bb01276f6adcc757aa53ff801883af3b0a54c46/results/deep-intersecting-shadows/PROOF.md}{Two signed levels in the intersecting shadow problem}.
+Online manuscript, 27 December 2026, Theorem 3.
+\end{thebibliography}
+\end{document}

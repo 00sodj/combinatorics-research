@@ -1,0 +1,44 @@
+SHA256 (LF)  f7038fcd114927dfd96f0a8047574628951827579b32af4a7f02906aaeedf5df  IntervalProducts.lean
+SHA256 (LF)  8eb4e6d7cab350cb19722797a0da0933725dd98fd0edb316b38695d8237dc674  IntervalSlack.lean
+SHA256 (LF)  9c02ec3049ea27cde8d1d1322c296009c5d8aa6ae58233e93d570dab3b174a70  IntervalLaw.lean
+SHA256 (LF)  52211ee7000e622aacb5feaf76b31156d1d4cdd8b1230344a5ab28d13a29d6ab  IntervalEvents.lean
+SHA256 (LF)  ca64825b0ce0edde55c47ca2161757ac2bfe43694e31625b4e1b705792377e3f  IntervalLists.lean
+SHA256 (LF)  b790222704c6b45327773d247089ae64ade13e00c4e35841b4798b701081c750  IntervalAllocation.lean
++ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j1 -DwarningAsError=true -o IntervalProducts.olean IntervalProducts.lean
+'FixedSpacing.sum_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.Y_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.gap_core' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v IntervalProducts
+replaying IntervalProducts
++ lean -j1 -DwarningAsError=true -o IntervalSlack.olean IntervalSlack.lean
+'FixedSpacing.deficit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.disjoint_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v IntervalSlack
+replaying IntervalSlack
++ lean -j1 -DwarningAsError=true -o IntervalLaw.olean IntervalLaw.lean
+'FixedSpacing.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.local_event' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v IntervalLaw
+replaying IntervalLaw
++ lean -j1 -DwarningAsError=true -o IntervalEvents.olean IntervalEvents.lean
+'FixedSpacing.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.success_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v IntervalEvents
+replaying IntervalEvents
++ lean -j1 -DwarningAsError=true -o IntervalLists.olean IntervalLists.lean
+'FixedSpacing.pair_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.mass_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v IntervalLists
+replaying IntervalLists
++ lean -j1 -DwarningAsError=true -o IntervalAllocation.olean IntervalAllocation.lean
+'FixedSpacing.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSpacing.interval_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v IntervalAllocation
+replaying IntervalAllocation
+PASS: all modules compiled and replayed. All printed axiom lists checked.

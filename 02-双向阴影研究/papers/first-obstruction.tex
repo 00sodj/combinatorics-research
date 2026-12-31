@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The first obstruction to a single block},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}The first obstruction}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sign}{\mathcal S}
+\newcommand{\markproof}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Neg}{\mathcal N}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+The first obstruction to a single block}
+\par\medskip\noindent
+On eight points an intersecting family of 34 four-sets needs two different nonempty block majorities to control its upper and lower shadows, even with the empty family available for scaling. Eight is the smallest possible ground-set size on the middle layer. For every larger middle rank there is a family just one set short of maximum that needs two blocks, and an adjacent pair suffices. We give a direct proof including all mixed neighbourhoods.
+
+\head{1}{The question and its first counterexample}
+Let $m\ge1$. A family $\G\subseteq\binom{[2m]}m$ is intersecting precisely when it contains at most one set from each complementary pair. Put
+\[
+ N=\tfrac12\binom{2m}m,\quad \HH_j=\{A\in\tbinom{[2m]}m:|A\cap[2j-1]|\ge j\}
+                          \qquad(1\le j\le m)
+\]
+and $\HH_0=\varnothing$. All nonempty blocks have size $N$. For $0\le k,l\le m$ define
+\[
+ \Gamma_{kl}\mathcal A=\{B\in\tbinom{[2m]}{m-k+l}: |A\setminus B|\le k
+                                      \text{ for some } A\in\mathcal A\}.
+\]
+The question here is how many positive $\lambda_j$ are needed in
+\[
+ \lambda_j\ge0,\quad \sum_{j=1}^m\lambda_j=|\G|/N,\quad
+ |\Gamma_{kl}\G|\ge\sum_{j=1}^m\lambda_j |\Gamma_{kl}\HH_j|
+                              \qquad(0\le k,l\le m).             \tag{1}
+\]
+The remaining mass is assigned to $\HH_0$ and is excluded from the count.
+
+\subhead{Theorem.}
+Every intersecting family admits (1) with at most one positive coefficient when $m\le3$. For each $m\ge4$ there is an intersecting family of size $N-1$ for which the minimum is two. Equal coefficients at $\lceil m/2\rceil$ and $\lceil m/2\rceil+1$ suffice for our examples.
+
+\subhead{The eight-point rule.}
+Let $L=\{1,2\}$ and $R=\{7,8\}$. Choose the four-sets $A$ satisfying
+\[
+ \begin{gathered}
+ A\cap L\ne\varnothing,\qquad R\not\subseteq A,\\
+ L\subseteq A\quad\text{or}\quad R\cap A=\varnothing
+                     \quad\text{or}\quad 3\in A .
+ \end{gathered}                                                    \tag{2}
+\]
+The rule is shifted, meaning that replacing a point by a smaller unused label preserves it. It chooses one set from every complementary pair except $\{L\cup R,[8]\setminus(L\cup R)\}$. Hence $|\G|=34$ and $N=35$.
+
+\page{2}{Checking all 25 neighbourhoods on eight points}
+No member of $\G$ contains $R$, so the two-step lower shadow has size at most $27$. No member lies in $[8]\setminus L$, giving the same bound on the two-step upper shadow. The neighbourhood of a block has the following simple test:
+\[
+ B\in\Gamma_{kl}\HH_j
+       \quad\Longleftrightarrow\quad |B\cap[2j-1]|+k\ge j
+             \quad\text{for }|B|=m-k+l.                          \tag{3}
+\]
+Indeed one can add the earliest $k$ missing points and retain the earliest $m$ points. The maximum attainable prefix count is the minimum of $2j-1$, $m$, and $|B\cap[2j-1]|+k$.
+
+For $j=1,2$ the two-step lower shadow has size $28$. For $j=3,4$ the two-step upper shadow has size $28$. Consequently a single nonempty block would require
+\[
+                          27\ge\frac{34}{35}\,28=27.2,
+\]
+which is false. The two constraints alone exclude every choice.
+
+\subhead{Two blocks suffice.}
+Take $\lambda_2=\lambda_3=17/35$. Below, the left table gives $|\Gamma_{kl}\G|$, the right the unscaled average of the two block counts. Rows are $k=0,\ldots,4$, columns $l=0,\ldots,4$.
+\[
+ \begin{pmatrix}
+ 34&44&27&8&1\\
+ 44&67&56&28&8\\
+ 27&56&70&56&28\\
+ 8&28&56&70&56\\
+ 1&8&28&56&70
+ \end{pmatrix}
+ \qquad
+ \begin{pmatrix}
+ 35&43&53/2&8&1\\
+ 43&65&111/2&28&8\\
+ 53/2&111/2&70&56&28\\
+ 8&28&56&70&56\\
+ 1&8&28&56&70
+ \end{pmatrix}.
+\]
+Multiplying the right table by $34/35$ gives equality at $(0,0)$ and strict inequality elsewhere.
+
+\subhead{Counting by hand.}
+For (2) the family is shifted. Use the earliest completion from (3) and count the possible outcomes by the numbers in $L,\{3\},\{4,5,6\},R$. Alternatively the lower shadow at depth one misses the six triples containing $R$ and six triples using exactly one point of $R$ and two of $\{4,5,6\}$. At depth two it misses only $R$. The only four-sets with every triple missing consist of $R$ and two of $\{4,5,6\}$, giving $70-3=67$. For the complement family exchange $L$ and $R$ and reverse the tie rule for $3$. The program \texttt{check\_first.py} computes the tables directly from the definition of $\Gamma$.
+
+\page{3}{Why no smaller middle rank needs two}
+A family with a common point lies in a relabeled $\HH_1$. A family missing a point from its union lies in a relabeled $\HH_m$. In either case one block suffices with coefficient $|\G|/N$. Indeed the stabilizer of the distinguished point acts transitively on that block. Randomly permuting $\G$ within it, a fixed witness for any $B$ in the block neighbourhood occurs with probability $|\G|/N$. Sum over $B$. All permutations preserve the sizes in (1).
+
+This proves the assertion for $m\le2$, since pairwise intersecting edges either have a common vertex or form a triangle. Now let $m=3$. We may assume all six vertices occur and no vertex is common. The complement family has the same two properties. Write $s=|\G|\le10$. We claim $\lambda_2=s/10$ works.
+
+\subhead{One-step shadows.}
+Join vertices when they occur together in a member. The number $h$ of edges is the first lower shadow size. The graph has minimum degree at least two and at least $s$ triangles. If $h\ge12$ then $h\ge 6s/5$ as needed. If $6\le h\le11$, a minimum-degree vertex has degree $d=2$ or $3$. Its deletion removes at most $\binom d2$ triangles. On five vertices with $j=3,\ldots,9$ edges, triangle upper bounds are respectively
+\[
+                         1,\ 1,\ 2,\ 4,\ 4,\ 5,\ 7 .
+\]
+For example these follow by the same minimum-degree deletion, starting with zero triangles on two vertices. At $u$ vertices and $j$ edges, take the maximum of $\binom d2$ plus the previous bound at $j-d$ over $\max(0,j-\binom{u-1}2)\le d\le\lfloor 2j/u\rfloor$. The resulting bounds on $s$ for $h=6,\ldots,11$ using $d\ge2$ are $2,3,5,7,7,8$, respectively. Thus $h\ge 6s/5$. Taking complements gives the same bound for the first upper shadow, matching the block count $12$ after scaling.
+
+\subhead{Other layers.}
+Both two-step shadows are full. The ball $\Gamma_{11}$ at a single triple consists of the ten triples meeting it in at least two points. Two distinct balls overlap in at most six triples, by splitting according to the common points of their centers. Thus for $2\le s\le6$ the union contains at least $14$ triples. If $s\ge7$, at most one triple can be missed, since otherwise all members would be in the intersection of the balls about the two complementary triples. For $s=1$ a single ball suffices. These bounds imply $|\Gamma_{11}\G|\ge19s/10$. The block count is $19$ by (3). For $(1,2)$, a missed four-set would have both outside points common to every member. For $(2,1)$, a missed pair would be disjoint from the union. These two layers and all layers above them in either depth are full, as are the ones with $k=3$ or $l=3$.
+
+\page{4}{A family one set short of maximum at every rank}
+We give a second construction for $m\ge4$. Put
+\[
+       a=\lceil m/2\rceil,\qquad b=m-a,\qquad
+       L=[a],\qquad R=[2m]\setminus[2m-b].
+\]
+Choose $Q$ of odd size $q\in\{m-1,m\}$ with exactly one point in each of $L$ and $R$. Take all $m$-sets $A$ satisfying
+\[
+ \begin{gathered}
+ A\cap L\ne\varnothing,\qquad R\not\subseteq A,\\
+ L\subseteq A\quad\text{or}\quad A\cap R=\varnothing
+                              \quad\text{or}\quad |Q\cap A|\text{ odd}.
+ \end{gathered}                                                    \tag{4}
+\]
+If both $A$ and its complement pass the first line, the parities are opposite and only the parity test can apply. If just one passes, that set satisfies one of the first two alternatives on the second line. Neither passes exactly for the pair $L\cup R$ and its complement. Thus $|\G|=N-1$. The family of complements is given by (4) with $L,R$ exchanged and even parity required instead.
+
+\subhead{One coefficient is impossible.}
+At $(k,l)=(a,0)$ the lower shadow misses $R$ but every block with $j\le a$ has the full layer. At $(0,b)$ the upper shadow misses $[2m]\setminus L$ but the blocks with $j\ge a+1$ have the full layer. In both cases a loss of one set suffices because
+\[
+                   \binom{2m}b\le\binom{2m}a<N .
+\]
+To check the strict inequality consider $\binom{2m}m/\binom{2m}a=\prod_{h=1}^b (m+h)/(m-h+1)$. It exceeds two at $m=4,5$. On increasing $m$ by two, match the old factor at $h$ to the new one at $h+1$. Each increases since $2m-4h+3>0$. There is one extra factor greater than one.
+
+\subhead{The first shadow.}
+For (4) itself, an $(m-1)$-set $B$ is in the shadow precisely when $R\not\subseteq B$. For the complement family, using exchanged names, at most the single further set $B=Q$ can be missed, and only for even $m\ge6$. We verify both claims on the next page. This choice of parity rule makes the deeper mixed neighbourhoods particularly simple.
+
+\page{5}{Counting the remaining losses}
+Use the names $L,R$ appropriate to each orientation. Suppose $R\not\subseteq B$. If $B$ misses $L$, add a point of $L$ to get the desired parity. Both choices of parity are available. Otherwise at most one addition is forbidden by the condition on $R$. We need an added point from $Q$ or from its complement, according to the parity.
+
+If $Q^c$ is needed, its size is at least $m$. If just one such point is available and forbidden, then $B$ is $Q^c$ minus that point and $R\subseteq Q^c$, an impossibility. If $Q$ is needed and just one point of $Q$ is available and forbidden, then
+\[
+               R\setminus Q\subseteq B\setminus Q,\qquad
+               |R|-1\le m-q\le1 .
+\]
+This forces $|R|=2$, $q=m-1$ and $m=4$. The set $B$ already meets $L$, so completing $L$ works regardless of parity. If no point of $Q$ is available then $B=Q$ and $m$ is even. This case can obstruct only the even parity rule, and at $m=4$ completing $L$ again works. This proves the claims on the first shadows.
+
+Every smaller set missing some point of $R$ extends to at least two $(m-1)$-sets avoiding that same point. Thus at depth $k\ge1$, the only missing sets contain $R$, apart from the possible single exception just described. For the original orientation, all mixed layers $k,l\ge1$ are full. Indeed every $(m-k+l)$-set has an $(m-k)$-subset not containing $R$, and this subset extends to a member.
+
+\subhead{Two adjacent blocks.}
+At pure depth $k\ge1$, the sets missed by $\HH_{a+1}$ are exactly those with at least $b$ points in the last $2b-1$ positions. Among these, the proportion containing $R$ is at most $2^{1-b}$. Indeed if $U$ counts the chosen points in the $2b-1$ positions, the proportion is the conditional mean of $\binom Ub/\binom{2b-1}b$ given $U\ge b$. This increases with the sample size, since the ratio of successive sample-size masses at $U=u$ is proportional to $(2m-2b+1-s+u)/(s+1-u)$ on their common support for sizes $s,s+1$, with any new value at the top. At size $m$ the conditioning event has probability $1/2$ and the chance of containing $R$ is at most $2^{-b}$. Empty tails need no comparison.
+
+\page{6}{Conclusion and verification}
+Since $b\ge2$, the missing fraction relative to the block losses is at most $1/2$. In the complementary orientation reverse the labels as well, exchanging $a,b$ and sending the pair of blocks to $\HH_b,\HH_{b+1}$. The argument is identical except for the possible extra miss at depth one. In that case $a\ge3$, so the corresponding proportion is at most $1/4$, and there is at least one missing set containing the entire forbidden group. The exception at most doubles this bound.
+
+Thus in each direction our family misses at most half as many sets as one of the two blocks. Off the base layer this gives the stronger unscaled comparison
+\[
+         |\Gamma_{kl}\G|\ge
+          \tfrac12\big(|\Gamma_{kl}\HH_a|+|\Gamma_{kl}\HH_{a+1}|\big)
+                  \qquad ((k,l)\ne(0,0)).
+\]
+On the base layer take
+\[
+                         \lambda_a=\lambda_{a+1}=\frac{N-1}{2N}.
+\]
+Scaling down preserves the other inequalities. In fact, in (4) \emph{any} pair $i\le a<j$ works with these equal weights. At lower depth $k$ the block losses are nondecreasing in the block index. To see this, view a uniform $(m-k)$-set $B$ as the up steps of a walk $P_t=2k+2|B\cap[t]|-t$ ending at zero. By (3) the loss is the probability of a negative height at the corresponding odd time. Conditional on the first visit to zero that probability is zero before the visit and $1/2$ afterwards, by reflection. For the upper layers use the reversed order. Thus the same half-loss bound applies to each such pair. On the other hand Section 4 forces every solution to put positive mass on both sides of this split.\markproof
+
+\subhead{Independent finite checks.}
+The companion \texttt{check\_first.py} uses just the Python standard library. It enumerates each choice of neither or one of the two sets from every complementary pair in ranks one through three. Including the empty family, the numbers of cases are $3$, $27$ and $59\,049$. The check uses the original neighbourhood definition at every pair of depths. It constructs the two tables of Section 2 by set enumeration, tests (4) and the first-shadow claims in ranks four through nine, and checks the depth inequalities from the counting formulas on a wider range.
+
+\subhead{Scope.}
+The theorem locates the first rank where restricting (1) to a single nonempty block fails. It gives a two-block certificate for these particular families. Larger constructions in the companion papers require arbitrarily many nonempty indices. The existence of some mixture for every intersecting family at every rank is a separate question.
+\end{document}

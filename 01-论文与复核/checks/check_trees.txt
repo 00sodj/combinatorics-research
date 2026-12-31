@@ -1,0 +1,26 @@
+spiders: 525819 exact comparisons, 3 <= m <= 1024
+criterion violated: k=2, order=23, alternative strictly better
+criterion violated: k=3, order=55, alternative strictly better
+criterion violated: k=4, order=109, alternative strictly better
+criterion violated: k=5, order=191, alternative strictly better
+ordinary 136-vertex witness: exact margin 148275072
+ordinary restricted-family polynomial: identity verified
+n= 2:       1 trees,    1 degree sequences
+n= 3:       1 trees,    1 degree sequences
+n= 4:       2 trees,    2 degree sequences
+n= 5:       3 trees,    3 degree sequences
+n= 6:       6 trees,    5 degree sequences
+n= 7:      11 trees,    7 degree sequences
+n= 8:      23 trees,   11 degree sequences
+n= 9:      47 trees,   15 degree sequences
+n=10:     106 trees,   22 degree sequences
+n=11:     235 trees,   30 degree sequences
+n=12:     551 trees,   42 degree sequences
+n=13:    1301 trees,   56 degree sequences
+n=14:    3159 trees,   77 degree sequences
+n=15:    7741 trees,  101 degree sequences
+n=16:   19320 trees,  135 degree sequences
+n=17:   48629 trees,  176 degree sequences
+n=18:  123867 trees,  231 degree sequences
+{'equality': 10, 'sequences': 915, 'spread': 10532, 'strict': 816352, 'trees': 205003}
+PASS. Only integer arithmetic was used for the comparisons.

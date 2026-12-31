@@ -1,0 +1,3 @@
+mode 0: 64034 boxes, 2102 regular, 6137 retries, depth 33
+mode 1: 20741 boxes, 579 regular, 2288 retries, depth 36
+mode 2: 18423 boxes, 503 regular, 2124 retries, depth 36

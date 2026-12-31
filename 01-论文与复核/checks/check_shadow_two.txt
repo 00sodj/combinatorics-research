@@ -1,0 +1,27 @@
+J lower T 15 terms 28 least coefficient 421875
+L lower T 15 terms 28 least coefficient 546875
+R lower T 15 terms 28 least coefficient 359375
+S lower T 15 terms 45 least coefficient 45312500
+T lower T 15 terms 55 least coefficient 453125000
+K lower T 15 terms 25 least coefficient 22320
+H lower T 15 terms 169 least coefficient 2346095814145487
+T=2: 2 cases, longest path DADDDstop
+T=3: 4 cases, longest path DABDDDDstop
+T=4: 5 cases, longest path DABDDstop
+refined case 5 13 eps 554421/54878171 adjusted beta 173993782/603659881 margin 49549095423/67267915000
+T=5: 7 cases, longest path DAB*DDstop
+T=6: 8 cases, longest path DABDstop
+T=7: 9 cases, longest path DABDstop
+T=8: 11 cases, longest path DABDstop
+T=9: 12 cases, longest path DABDstop
+refined case 10 26 eps 2770950/18971552039 adjusted beta 68637121541/151772416312 margin 38492023636089/53396924228824
+T=10: 14 cases, longest path DAB*Dstop
+T=11: 15 cases, longest path DABDstop
+T=12: 16 cases, longest path DABDstop
+T=13: 18 cases, longest path DABDstop
+T=14: 19 cases, longest path DABDstop
+All 140 small cases passed.
+i=2 T=1: checked 73 shifted downsets, including 6 with nonempty X
+i=2 T=2: checked 135 shifted downsets, including 10 with nonempty X
+i=2 T=3: checked 241 shifted downsets, including 15 with nonempty X
+i=3 T=1: checked 41519 shifted downsets, including 16302 with nonempty X

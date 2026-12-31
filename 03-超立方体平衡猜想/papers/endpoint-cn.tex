@@ -1,0 +1,602 @@
+% !TEX program = xelatex
+% Compile twice. Font fallbacks allow the usual TeX Live + Fandol set.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=23pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{lmodern,fontspec,xeCJK}
+\IfFontExistsTF{Cambria}{\setmainfont{Cambria}}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Latin Modern Mono}}
+\IfFontExistsTF{Microsoft YaHei}{
+  \setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold, ItalicFont=KaiTi]
+  \setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+  \setCJKmonofont{SimSun}
+}{
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \setCJKmonofont{FandolFang-Regular.otf}
+}
+\usepackage{fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{132F48}
+\definecolor{teal}{HTML}{007565}
+\definecolor{light}{HTML}{EAF5F2}
+\definecolor{rulec}{HTML}{B7CED0}
+\definecolor{quiet}{HTML}{50677A}
+\definecolor{ochre}{HTML}{AC531E}
+\definecolor{rice}{HTML}{FBF2E6}
+\definecolor{body}{HTML}{182C38}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={平衡阈值的二阶位移与失败概率},pdfsubject={超立方体上精确临界活度的条件计数与中偏差},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\small\color{quiet}概率组合学\quad / \quad 平衡阈值的二阶位移}
+\rhead{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\lfoot{\sffamily\footnotesize\color{quiet}2026 年 12 月 30 日\quad\textcolor{rulec}{/}\quad 研究稿，未经外部同行评审}
+\rfoot{\sffamily\color{ink}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.45em plus .03em minus .08em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\sect}[4]{\clearpage\markboth{#2}{#2}\pdfbookmark[1]{#3}{#1}\hypertarget{p-#1}{}%
+  {\parskip=0pt\par{\sffamily\bfseries\fontsize{20}{26}\selectfont\color{ink}#3\par}\vspace{2mm}%
+  {\color{quiet}\sffamily\fontsize{10}{15}\selectfont #4\par}\vspace{2mm}}}
+\newcommand{\pg}[2]{\hyperlink{p-#1}{#2}}
+\newcommand{\sub}[1]{\par\vspace{.25em}{\sffamily\bfseries\color{teal}\fontsize{12.2}{16}\selectfont #1\par}\nobreak}
+\newcommand{\emphb}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\smallnote}[1]{{\par\color{quiet}\fontsize{9.8}{15.2}\selectfont\raggedright #1\par}}
+\newcommand{\evidence}[1]{\vfill\par{\color{rulec}\hrule height .45pt}\vspace{1.5mm}\smallnote{#1}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{%
+ \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\setlength{\parskip}{3pt}#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\tfile}[1]{{\ttfamily\small\color{quiet}#1}}
+\newcommand{\HH}{\mathcal H}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\Bal}{\mathsf{Bal}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\seg}{\mathcal S_c}
+\newcommand{\pairc}{\mathcal P_c}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\cutoff}{c_{1/10}}
+\newcommand{\prm}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\reg}{\mathcal A}
+\newcommand{\hh}{h^*}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\child}{\operatorname{child}}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\color{body}\fontsize{11.3pt}{18.25pt}\selectfont
+\thispagestyle{empty}\markboth{定理}{定理}\pdfbookmark[1]{定理与精确临界取值}{r-cover}\hypertarget{p-cover}{}
+{\sffamily\bfseries\color{teal}概率组合学\quad / \quad 中文附稿\hfill 2026 年 12 月 30 日}
+\vspace{1.3mm}
+{\color{teal}\hrule height 1.1pt}\vspace{6mm}
+{\sffamily\bfseries\fontsize{25.5}{33}\selectfont\color{ink}平衡阈值的二阶位移与失败概率\par}
+\vspace{1.5mm}
+{\sffamily\fontsize{13.2}{20}\selectfont\color{quiet}在超立方体上精确取临界活度，两侧都能越过门槛吗？\par}
+\vspace{3mm}
+在 $d$ 维立方体 $\{0,1\}^d$ 上，相邻两点恰差一位。按汉明重量分为偶侧 $E$ 和奇侧 $O$，按 $\mu(I)=\lambda^{|I|}/Z$ 抽取独立集 $I$，其中 $Z$ 为总权重。令 $N_U=|I\cap U|$，并记
+\[
+ n=2^d,\qquad p=\frac{\lambda}{1+\lambda},\qquad
+ \Bal_\theta=\{\min(N_E,N_O)>\theta pn\}.
+\]
+固定 $0<\theta<1/(2\ee)$。令 $c=c_\theta$ 是 $x\ee^{-2\theta x}=\log(1/(2\theta))$ 在 $(\ee,1/(2\theta))$ 中的唯一根。下文对数均取自然底。定义
+\[
+ \begin{gathered}
+ \ell=2\theta,\quad u=\ee^{-c\ell},\quad a=c\ell,\quad b=cu,\quad q=ab,\\
+ H=\frac{b\big(b-a^2+3a(b-1)\big)}{2(1-q)}+\frac q2+c-a,\qquad
+ B(h)=H-\frac{u(1-a)}{1-q}h .
+ \end{gathered}\tag{1}
+\]
+\key{\emphb{定理　平衡失败的对数率}\quad 固定任意 $h\in\mathbb R$，设 $d\lambda=c+h/d+o(1/d)$。则
+\[
+ \lim_{d\to\infty}\frac{d^3}{n}\big[-\log\mu(\Bal_\theta^{\,c})\big]
+ =\frac{a(1-q)}{4}\max\{B(h),0\}^2 . \tag{2}
+\]
+上标 $c$ 表示补事件。$B(h)>0$ 时平衡概率趋于一，$B(h)<0$ 时趋于零。若 $B(h)=0$，式 (2) 只给出零对数率，本稿不判定精确二阶序列的概率极限。}
+\sub{原题在精确临界点的取值}
+Daniel Hadas 与 Ron Peled [1] 取 $\theta=1/10$。此时 $c=2.8405322417\ldots$。精确取 $\lambda=c/d$ 对应 $h=0$，有 $B(0)=H>0$，故
+\[
+ \mu(\Bal_{1/10})=1-\exp\!\left[-(7.34683040405\ldots+o(1))\,\frac{2^d}{d^3}\right].
+\]
+\sub{证明路线}
+\pg{shift}{第 1 节给出阈值图。}\pg{field}{第 2–6 节控制局部场。}\pg{delete}{第 7–10 节用删点递归求均值修正。}\pg{transform}{第 11–12 节由均值求尾概率。}\pg{checks}{第 13 节列出核验与文献。}
+\evidence{本文由 OpenAI Codex 撰写，与英文稿 \tfile{endpoint.pdf} 的公式编号一致。本稿和引用的集中定理 [2] 都是未经外部同行评审的候选证明。有限维核验不代替渐近证明。}
+
+\sect{shift}{位移与条件均值}{01　一阶门槛为何需要二阶修正}{把活度写为 $\lambda=c/d+h/d^2+o(d^{-2})$，就能看见较小一侧的计数何时越过门槛。}
+令 $f(z)=\ee^{-cz}$。由 $\ell=f(u)<u=f(\ell)$ 和 [2]，令 $t=\tfrac12\log(u/\ell)$，有
+\[
+ a=\frac{t\ee^{-t}}{\sinh t}<1,\qquad b=\frac{t\ee^t}{\sinh t}>1,\qquad
+ q=\left(\frac t{\sinh t}\right)^2<1.
+\]
+这也说明 $H>0$。于是 $B(h)$ 在 $h_*=H(1-q)/(u(1-a))>0$ 处变号。对于 $\theta=1/10$，位移为 $h_*/d^2$，其中 $h_*=8.60246849\ldots$。
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Stealth]
+\begin{scope}[x=.46cm,y=.083cm]
+\node[ink,font=\sffamily\small\bfseries] at (5.7,37.28) {条件均值的修正 $B(h)$};
+\fill[light] (0,0) -- (0,24.572875) -- (8.60246849,0) -- cycle;
+\fill[rice] (8.60246849,0) -- (12,-9.705) -- (12,0) -- cycle;
+\draw[rulec] (0,24.572875) -- (12,24.572875);
+\draw[->,ink] (-.9,0) -- (13.2,0) node[right] {$h$};
+\draw[->,ink] (0,-10.6) -- (0,30);
+\draw[teal,line width=1.15pt] (-.75,26.71524) -- (8.60246849,0);
+\draw[ochre,line width=1.15pt] (8.60246849,0) -- (12,-9.705);
+\fill[ink] (0,24.572875) circle[radius=2pt] node[above right,xshift=1pt] {$H\simeq24.573$};
+\fill[ink] (8.60246849,0) circle[radius=2pt] node[above right] {$h_*$};
+\node[below left,quiet] at (0,0) {$0$};
+\node[teal] at (3.2,6.6) {$B>0$};
+\node[ochre] at (10.9,-12.3) {$B<0$};
+\end{scope}
+\begin{scope}[xshift=8.3cm,x=.46cm,y=.319cm]
+\node[ink,font=\sffamily\small\bfseries] at (5.7,9.7) {失败概率的对数率 $R(h)$};
+\draw[rulec] (0,7.34683) -- (12,7.34683);
+\draw[->,ink] (-.9,0) -- (13.2,0) node[right] {$h$};
+\draw[->,ink] (0,-.3) -- (0,8.2);
+\draw[teal,line width=1.15pt,domain=0:8.60246849,samples=80] plot (\x,{.099278186*(8.60246849-\x)^2});
+\draw[ochre,line width=1.15pt] (8.60246849,0) -- (12,0);
+\fill[ink] (0,7.34683) circle[radius=2pt] node[right,xshift=6pt,yshift=6pt] {$R(0)\simeq7.347$};
+\fill[ink] (8.60246849,0) circle[radius=2pt] node[above right] {$h_*$};
+\node[below left,quiet] at (0,0) {$0$};
+\node[teal] at (7.1,4.5) {$R(h)=\tfrac{a(1-q)}4 B(h)_+^2$};
+\node[quiet] at (5.7,-1.78) {$h=0$ 对应 $\lambda=c/d$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\smallnote{两图均取 $\theta=1/10$。右图画的是式 (2) 的极限，横轴从左向右表示活度增加。$x_+=\max(x,0)$。}
+\sub{先选取偶侧占据较少的那一型}
+写 $N=N_E$，$\tau=(\ell+u)/4$，$K=\lfloor\tau pn\rfloor$，$\reg=\{N\le K\}$。把权重乘 $\ee^{-sN/d}$ 后归一化得到 $\mu_s$，记 $\pi_s=\mu_s(\cdot\mid\reg)$。下文 $0\le s\le S$，$S$ 为任意固定常数。偶侧活度为 $\lambda_E=\lambda\ee^{-s/d}$，奇侧为 $\lambda_O=\lambda$，$p$ 和 $K$ 保持不变。
+
+由 [2] 定理 1 和对称性，$\mu(\reg)\to1/2$。区间 $[K-d,K]$ 以 $pn$ 为单位时远离两个典型值 $\ell/2,u/2$，概率至多为 $\exp(-\Omega(n/d^2))$。倾斜因子随 $N$ 递减，且在 $\reg$ 内该区间是上尾，故一致有
+\[
+ \mu_s(\reg)\ge1/3,\qquad \pi_s(K-d\le N\le K)\le\exp(-\Omega(n/d^2)).\tag{3}
+\]
+本稿的核心是把计数均值精确到相对误差 $o(1/d)$。我们将证明
+\[
+ \frac{\E_{\pi_s}N}{\theta pn}=1+\frac{B(h)-s/(1-q)+o(1)}d .\tag{4}
+\]
+
+\sub{为什么把偶侧计数压低}
+在 $\reg$ 内，偶侧通常是较小的一侧。若 $B(h)>0$，式 (4) 表明在 $s=0$ 时其均值仍略高于门槛。增大 $s$ 会把均值向下推，越过门槛后再换回原概率，就能算出这次偏差的代价。
+
+\sect{field}{局部场与条件乘积}{02　移去中心，考察邻居中有多少点可用}{若中心被选中，则邻居都不可用。先把中心置空，可去掉这项概率为 $O(1/d)$ 的干扰。}
+以 $X$ 表示占据向量，也用它表示被选点集。记 $N(v)$ 为邻域，$P$ 为邻接矩阵除以 $d$。定义可用性指标 $A_v$、普通场 $h_v$ 和中心置空后的场 $\hh_v$，
+\[
+ A_v=\ind_{\{N(v)\cap X=\varnothing\}},\qquad h_v=(PA)_v,\qquad
+ \hh_v=\frac1d\sum_{w\sim v}\ind_{\{(N(w)\setminus\{v\})\cap X=\varnothing\}}.
+\]
+两个场都只依赖 $v$ 所在侧的占据位，且 $h_v=(1-X_v)\hh_v$。
+\key{\emphb{局部场引理}\quad 对任意固定 $\eps,M>0$，当 $d$ 足够大时，对所有 $s\in[0,S]$ 和所有 $v$ 都有
+\[
+ \pi_s(|\hh_v-z_v|>\eps)\le d^{-M},\qquad
+ z_v=\begin{cases}u,& v\in E,\\ \ell,& v\in O.\end{cases}\tag{5}
+\]
+偶侧选点较少，其邻居可用的比例较高。因此偶点处的目标是 $u$。}
+\sub{先在未加计数上限的倾斜律下估计}
+对任意固定 $\eta>0$，我们先证
+\[
+ \mu_s\big(|\hh_v-(Pf(\hh))_v|>\eta\big)\le\exp(-\Omega_\eta(d)).\tag{6}
+\]
+令 $U$ 为 $v$ 所在侧，$W$ 为对侧，$p_U=\lambda_U/(1+\lambda_U)$，$L_U=\log(1+\lambda_U)$。在 $\mu_s$ 下给定 $X_W$，$U$ 各位独立，入选概率为 $p_U A_x$。对每个 $w\sim v$，式中相应的示性函数要求 $dh_w-A_v$ 个可用点全空，其条件均值满足
+\[
+ \left|\exp(-dL_Uh_w+L_UA_v)-f(\hh_w)\right|\le X_w+o(1).
+\]
+这是由于 $dL_U\to c$，且 $X_w=0$ 时 $h_w=\hh_w$。另给定 $X_U$，各 $X_w$ 独立且参数至多 $p=O(1/d)$，所以其平均超过任一固定正数的概率至多为 $\exp(-\Omega(d))$。
+\sub{一个输入至多影响两项}
+回到给定 $X_W$ 的条件律。任意异于 $v$ 的点与 $v$ 至多有两个共同邻居。令 $Y_w$ 是相应的示性函数减去条件均值。逐个积分独立输入并用 Cauchy 不等式，得
+\[
+ \E\exp\Big(t\sum_{w\sim v}Y_w\Big)
+ \le\prod_{w\sim v}(\E\ee^{2tY_w})^{1/2}\le\exp(dt^2/4).
+\]
+最后一步用中心化二元变量的对数矩母函数至多为 $t^2/8$，这由二阶导数至多为 $1/4$ 得到。对正、负 $t$ 用指数 Markov 界，与条件均值的估计合并，式 (6) 成立。
+
+\evidence{式 (6) 对每个点分开成立。下一步把所有点的例外概率相加，用总量选取记录。全程无需假设一次抽样让所有点同时接近目标值。}
+
+\sect{record}{分步记录}{03　只记录当前误差较大的部分}{为了在删点条件下仍有足够小的尾概率，要把任意固定误差的例外比例压到 $d$ 的任意负幂。}
+固定式 (5) 中的 $M$。选整数 $J>2M+12$，取 $m=2J+5$ 和 $\rho=\sqrt{2(J+8)\log d/d}$。令 $Q$ 为 $P$ 的绝对特征值大于 $\rho$ 的谱投影。立方体字符 $\chi_D(x)=(-1)^{\sum_{i\in D}x_i}$ 的特征值是 $1-2|D|/d$。对均匀子集 $D$ 用二项尾界，有
+\[
+ \rank Q\le 2n\ee^{-d\rho^2/2}=2n d^{-(J+8)},\qquad
+ \|(1-Q)P\|_{\rm op}\le\rho.
+\]
+\sub{每一轮怎样构造近似向量}
+固定小常数 $\delta>0$，置 $C=c+3$，$\delta_j=\delta C^{j-m}$，初始 $v_0=0$。在第 $j$ 轮，$0\le j<m$，逐坐标定义
+\[
+ T_j=\{x:|\hh_x-(v_j)_x|>\delta_j\},\qquad
+ Y_j=\big(f(\hh)-f(v_j)\big)\ind_{T_j}.
+\]
+只记录 $QY_j$ 在 $\operatorname{im}Q$ 的固定标准正交基下的系数，按网格 $d^{-(J+4)}$ 向下取整。以 $b_j$ 记重建的向量，置
+\[
+ v_{j+1}=\clip_{[0,1]}\big(Pf(v_j)+P b_j\big).
+\]
+每个系数绝对值至多为 $\sqrt n$。连同精确计数 $(N_E,N_O)$，记录总数的对数为 $O_m(d+d\rank Q)=o(nd^{-(J+1)})$。向量 $v_{j+1}$ 由截至该轮的记录确定。
+\sub{每一轮能减少多少例外}
+截入 $[0,1]$ 不增大误差。截取前，误差是以下四项之和，
+\[
+ \hh-Pf(\hh),\quad P\big[(f(\hh)-f(v_j))\ind_{T_j^c}\big],\quad
+ P(1-Q)Y_j,\quad P(QY_j-b_j).
+\]
+第二项逐点至多 $c\delta_j$，后两项的欧氏范数平方分别至多 $\rho^2|T_j|$ 和 $nd^{-2J-8}$。其余三项各用容差 $\delta_j$，由式 (6) 及平方和界得
+\[
+ \E_{\mu_s}|T_{j+1}|\le C_j\rho^2\E_{\mu_s}|T_j|
+       +O_j(nd^{-2J-8})+n\exp(-\Omega_j(d)).
+\]
+从 $|T_0|\le n$ 迭代 $m$ 次，因 $(\rho^2)^m=o(d^{-2J-3})$，得 $\E_{\mu_s}|T_m|=o(nd^{-2J-3})$。
+\sub{保留概率够大、误差够小的记录}
+对每份记录以 $\nu$ 记条件律，$D=\KL(\nu\Vert\mu_s)$ 等于该记录概率的负对数。保留 $D\le nd^{-J}$ 且 $\E_\nu|T_m|\le nd^{-J}$ 的记录。按记录总数和 Markov 界，舍去的总概率为 $O(d^{-J})$。此时尚未加上限 $\reg$，但记录已决定 $\reg$ 是否成立。
+
+\evidence{若记录总数为 $R$，不满足第一个条件的概率至多 $R\exp(-nd^{-J})$。不满足第二个条件的概率至多 $d^J\E_{\mu_s}|T_m|/n$。两个界都在原倾斜律 $\mu_s$ 下计算。}
+
+\sect{entropy}{记录内的条件估计}{04　从一份记录预测下一个占据位}{固定一份保留的记录。以下只需有限多个固定容差，可预先把上一节的 $\delta$ 选得足够小。}
+记 $a_v=\E_\nu A_v$，$r_v=\nu(X_v=1)$，对 $v\in U$ 记 $m_v=\E_\nu[A_v\mid X_U]$。先证对固定 $\eta>0$，
+\[
+ \begin{aligned}
+  \sum_v\nu(|\hh_v-(Pa)_v|>\eta)&=O_\eta(nd^{-J}),\\
+  |\{v:|a_v-f((Pa)_v)|>\eta\}|&=O_\eta(nd^{1-J}).
+ \end{aligned}\tag{7}
+\]
+\sub{两种条件相对熵}
+令 $J_2(b,q)$ 为参数 $b,q$ 对应的二元相对熵。下式各项中 $U$ 为 $v$ 所在侧，$W$ 为对侧，$a_v=0$ 时第二式对应项取零。我们有
+\[
+ \sum_v\E_\nu|m_v-\ee^{-dL_W h_v}|^2\le dD,\qquad
+ \sum_v a_v J_2(r_v/a_v,p_U)\le2D .\tag{8}
+\]
+给定 $X_U$，对每个 $N(v)$ 上的边际用相对熵链式法则。把每位的前史扩大到 $W$ 的全部先前位，参考条件乘积律不变，凸性保证平均费用只增不减。每位至多计入 $d$ 次。投影到全空指标，由 $J_2(b,q)\ge2(b-q)^2$，每侧贡献至多 $dD/2$。第二式先给定 $W$，再对每个可用点用凸性，两侧各至多 $D$。
+
+由式 (8)，$r_v$ 大于固定正数的点只有 $O(D)$ 个。又
+\[
+ |(\E_\nu\hh)_v-(Pa)_v|\le r_v,\qquad
+ |(v_m)_v-(\E_\nu\hh)_v|\le\delta+\nu(v\in T_m).
+\]
+这与 $\E_\nu|T_m|\le nd^{-J}$ 给出式 (7) 第一行。再用式 (8) 第一式、$dL_W\to c$、$f$ 的 Lipschitz 界及 $\nu(h_v\ne\hh_v)\le r_v$，得第二行。
+\sub{逐位揭示时，坏历史的权重也要小}
+按任意预定次序只揭示 $U$，记 $x$ 之前的历史为 $\HH_x$，置 $s_x=\nu(X_x=1\mid\HH_x)$。我们断言
+\[
+ \sum_{x\in U}\E_\nu\big[(1+s_x/p_U)\ind_{\{|s_x/p_U-a_x|>\eta\}}\big]
+       =O_\eta(nd^{1-J}).\tag{9}
+\]
+令 $b_x=\E_\nu[A_x\mid\HH_x]$。先揭示 $W$ 再用联合凸性，得 $\sum_x\E_\nu J_2(s_x,p_Ub_x)\le D$。当 $t=s_x/p_U$ 满足 $|t-b_x|>\alpha$ 时，
+\[
+ J_2(s_x,p_Ub_x)\ge\frac{p_U(t-b_x)^2}{2\max(t,b_x)}
+ \ge\frac{p_U(1+t)\alpha^2}{2(1+\alpha)(2+\alpha)}.
+\]
+因 $\max(t,b_x)\le1+|t-b_x|$ 且 $1+t\le2+|t-b_x|$，上式第二步成立。故这部分权重和为 $O_\alpha(D/p_U)$。其余历史上 $s_x\le p_U(1+\alpha)$，且 $1+t\le 2+\alpha$。
+
+由 $b_x=\E_\nu[m_x\mid\HH_x]$，式 (8) 和条件 Jensen 不等式允许用 $\ee^{-dL_Wh_x}$ 替换条件期望中的 $m_x$，超过固定容差的概率之和为 $O_\alpha(dD)$。把 $h_x$ 换成 $\hh_x$ 损失至多 $s_x$。由式 (7) 对前史取平均并用 Markov 界，除概率和 $O_\alpha(nd^{1-J})$ 外，$b_x$ 与 $a_x$ 任意接近。取 $\alpha$ 和各容差足够小，即得式 (9)，一致于揭示次序。
+
+\sect{sort}{同侧排序与两步游走}{05　用立方体的对称性比较同侧两点}{只取保持奇偶两侧的自同构。这样即使两侧活度不同，参考律也保持不变。}
+取任一这样的自同构 $\sigma$，比较 $\nu$ 与 $\sigma^{-1}\nu$ 在 $U$ 上的边际。按相同次序逐位揭示两份输入，每位用一个全新的共同均匀数，与两份历史给出的条件概率比较。对 $y\in W$，记 $G_y$ 为两输入都选中 $N(y)$ 中的点、但两者的交集没有选中其中任何点的概率。则
+\[
+ L_W\sum_{y\in W}G_y\le2D .\tag{10}
+\]
+\sub{排序释放了多少个可用点}
+以熵与对数权重期望之和为自由能。两份输入改为交、并。给定两份前史，输出下一位的条件概率恰为原两概率的较小者和较大者。换成各自输出的前史，条件熵之和只增不减。逐位相加得到总熵不减，且 $U$ 上总入选数守恒。最优补全 $W$ 每个可用点增加自由能 $L_W$，在 $y$ 处多出的可用指标期望恰为 $G_y$。两输入最优补全后的自由能之和至少为 $2(\log Z_s-D)$，两输出至多为 $2\log Z_s$，其中 $Z_s$ 为倾斜配分函数。相减得式 (10)。
+\sub{方向相反的差异不能太多}
+对固定小量 $\eta>0$，记 $n_y^\pm$ 为 $N(y)$ 中满足 $\pm(a_x-a_{\sigma x})>\eta$ 的点数。则
+\[
+ \sum_{y\in W}n_y^+n_y^-\le C_\eta nd^{3-J}.\tag{11}
+\]
+将两份输入在 $x$ 的阈值分别截入以 $p_Ua_x,p_Ua_{\sigma x}$ 为中心、半径 $p_U\eta/4$ 的区间，并与 $[0,1]$ 取交。始终使用原始历史。由式 (9)，改变的位数期望为 $O_\eta(nd^{-J})$。每位影响至多 $d$ 个中心，由式 (10)，改动后的收益概率之和仍为 $O_\eta(nd^{1-J})$。
+
+固定 $y$ 和一正一负两个邻点，令其均匀数各落入两阈值区间的固定间隙，其余邻点的均匀数都大于 $p_U(1+\eta/4)$。对不同有序点对，这些事件互斥，每个事件必带来收益，概率至少为 $(p_U\eta/2)^2(1-p_U(1+\eta/4))^{d-2}\ge c_\eta d^{-2}$。这就证明了式 (11)。
+\sub{在自同构群上取平均}
+两端 $x\ne z$ 在 $U$ 的有序两步路径 $(x,y,z)$ 共有 $T=nd(d-1)/2$ 条。坐标置换可对齐两个方向，再用偶权平移对齐中心。对间距超过 $\eta$ 的高、低两区间，设 $F$ 条路径满足 $a_x$ 在高区间、$a_z$ 在低区间。反向也有 $F$ 条。均匀取 $\sigma$，从前一类映到后一类的路径期望有 $F^2/T$ 条，均计入式 (11)。故 $(F/T)^2=O_\eta(d^{1-J})$。
+
+把 $[0,1]$ 分成宽度小于 $\eta/3$ 的有限个区间，合并相隔足够远的区间对。若 $x$ 在 $U$ 上均匀，作允许折返的两步简单随机游走 $x,y,z$，则折返时差为零，从而
+\[
+ \Prob(|a_x-a_z|>2\eta)=O_\eta(d^{(1-J)/2}).\tag{12}
+\]
+
+\sect{labels}{选择两侧的典型值}{06　三种局部取值为何只留下两型}{式 (12) 先把同侧的点归为一类。再比较自由能，就能排除两侧都有中间值的情形。}
+令 $\beta=(J-1)/2$。由 [2] 中文稿第 2 节，$f\circ f$ 的不动点恰为 $\ell,w,u$，其中 $w=f(w)$。选小半径 $\alpha_0$，小于三个值最小间距的十分之一。由紧性，只要 $|a_x-f(f(a_x))|$ 足够小，$a_x$ 就在这三个值之一的 $\alpha_0$ 邻域中。
+\sub{从两步游走回到不动点}
+取固定小量 $\zeta,\eta>0$。由式 (7)、正则性及式 (12) 的条件 Markov 界，除 $O(nd^{-\beta})$ 个点外，$x$ 的方程误差至多 $\zeta$，邻点中误差大于 $\zeta$ 的比例至多 $\zeta$，且 $\Prob(|a_z-a_x|>2\eta\mid x)\le\zeta$。于是
+\[
+ \begin{aligned}
+ \E_{y\mid x}|(Pa)_y-a_x|&\le 2\eta+\zeta,\\
+ |(Pa)_x-f(a_x)|&\le 2\zeta+c(2\eta+\zeta),\\
+ |a_x-f(f(a_x))|&\le\zeta+c\big(2\zeta+c(2\eta+\zeta)\big).
+ \end{aligned}
+\]
+故取 $\zeta,\eta$ 充分小即可。按最近的不动点给每个顶点赋标签。式 (12) 表明两步后换标签的概率为 $O(d^{-\beta})$。
+\sub{每一侧只有一个主要标签}
+由字符特征值，$P^2$ 在每侧的谱隙为 $1-(1-2/d)^2$。对每个标签的示性函数，方差至多为换标签概率除以谱隙，即 $O(d^{1-\beta})$。因此频率至少为 $1/3$ 的标签实际占 $1-O(d^{1-\beta})$。由式 (7) 及正则性，两主要标签间的方程残差可小于最小间距的一半。因 $f$ 置换三个标签，故两主要标签由 $f$ 互换。
+
+由式 (8) 及 Cauchy 不等式，$\sum_v|r_v/p_U-a_v|=O(\sqrt{nD/p}+D/p)=o(n)$，这里 $U$ 随 $v$ 取值。因记录中计数固定，$p_U/p\to1$，每侧计数除以 $pn$ 等于其主要标签的一半，加上 $O(\alpha_0)+o(1)$。
+\sub{用自由能排除中间标签}
+置 $g(t)=t(1-\log t)$，$g(0)=0$。若两侧标签均为 $w$，偶侧熵的次可加性和凹性、奇侧的最优补全给出
+\[
+ \frac{2(\log Z_s-D)}{pn}\le g(w)+w+O(\alpha_0)+o(1).
+\]
+这里对有界的 $t$ 用 $H_2(pt)+pt\log\lambda_E=p g(t)+O(p^2)$，$H_2$ 为二元熵。反之，偶侧独立地以概率 $pu$ 选点，最优补全奇侧，得 $2\log Z_s/(pn)\ge g(u)+\ell+o(1)$，因 $(1-pu)^d\to\ell$。由 [2] 的标量变分，$g(w)+w<g(u)+\ell$，因 $D/(pn)=o(1)$，取小 $\alpha_0$ 即矛盾。
+
+由 $\ell/2<\tau<u/2$，$\reg$ 内保留的记录只可能选中 $(\ell,u)$。由正则性，除 $O(nd^{1-\beta})$ 个点外，$(Pa)_v$ 接近式 (5) 的 $z_v$。用式 (7) 取记录平均，加上舍去概率 $O(d^{-J})/\mu_s(\reg)$。由 $\pi_s$ 的同侧对称性，平均尾界适用于每一点。因 $1-\beta<-M$，式 (5) 得证。
+
+\evidence{选择常数时先按期望精度、标签间距与自由能差选 $\alpha_0$，再选 $\eta,\zeta$，最后定第 3 节的 $\delta$。每一步只需与维数无关的正容差。}
+
+\sect{delete}{带计数上限的删点递归}{07　逐个删去邻点，递推占据与空置之比}{当偶侧已达上限时，即使邻居全空也不能再加偶点。把这部分单列出来，就能保留精确等式。}
+以下 $D$ 改指删去的顶点集，$F_D=\{X\cap D=\varnothing\}$，上限 $K$ 不随删点改变。对 $v\notin D$，将占据与空置的概率比除以本点活度，得
+\[
+ x(v,D)=\frac{\pi_s(X_v=1,F_D)}{\lambda_v\pi_s(X_v=0,F_D)}\in[0,1].
+\]
+按翻转坐标从小到大将 $N(v)\setminus D$ 排成 $w_1,\dots,w_k$，令 $D_i=D\cup\{v,w_1,\dots,w_{i-1}\}$。从任意偶点 $(v,\varnothing)$ 出发，把 $(w_i,D_i)$ 作为子节点。同一顶点在不同路径上可以有不同删点集。
+\sub{带修正项的恒等式}
+在 $F_{D\cup\{v\}}$ 下，若邻居全空且上限允许，加入 $v$ 恰把权重乘 $\lambda_v$，对应可逆。逐个要求 $w_i$ 为空，各条件概率为 $(1+\lambda_{w_i}x(w_i,D_i))^{-1}$。故
+\[
+ \begin{aligned}
+ x(v,D)&=\prod_{i=1}^k(1+\lambda_{w_i}x(w_i,D_i))^{-1}-\epsilon(v,D),\\
+ \epsilon(v,D)&=\ind_{\{v\in E\}}\pi_s(N=K,\ A_v=1\mid F_{D\cup\{v\}}).
+ \end{aligned}\tag{13}
+\]
+取 $T=\lceil C_0\log d\rceil$，$C_0$ 稍后选定。在深度 $j\le T$，$|D|\le dj$。每步删除一个祖先及其部分邻居，祖先不能重访，两个不同顶点至多有两个共同邻居。因此缺少的邻点数 $m_v=d-k\le3j$。
+
+给定其余所有位，单点入选概率至多 $p$，对部分历史取平均仍如此。故
+$\pi_s(F_{D\cup\{v\}})\ge(1-p)^{dj+1}\ge d^{-C_1}$
+对某固定 $C_1$ 成立。由式 (3)，所有修正项仍至多为 $\exp(-\Omega(n/d^2))$。
+\sub{叶节点落在哪个分支}
+置 $c_d=d\lambda$，令 $\ell_d,u_d$ 为按参数 $c_d$ 求得的两周期端点。在深度 $T$ 一致有
+\[
+ x(v,D)=
+ \begin{cases}\ell_d+o(1),&v\in E,\\ u_d+o(1),&v\in O.\end{cases}\tag{14}
+\]
+记 $W$ 为 $v$ 的对侧。在上述空置条件下，固定块 $N(v)\setminus D$ 之外的所有位。块内可用点数为 $d\hh_v+O(T)$，已由外部确定。可用点按概率 $p_W$ 独立入选，唯一可能的例外是块在偶侧且块外偶点计数超过 $K-d$。这类历史包含在式 (3) 的上尾中，条件化后总概率仍指数小。
+
+因此邻居全空的条件概率为 $\ee^{-L_W(d\hh_v+O(T))}$ 的条件平均加 $o(1)$。式 (5) 取 $M>C_1+1$，先令 $d\to\infty$，再让固定容差趋零，得到 $f(z_v)+o(1)$。由端点的连续性和式 (13) 即得式 (14)。
+
+\evidence{普通独立集的有序递归可参见 Weitz [3]。式 (13) 只用可逆插入和条件概率的链式法则。这里整块的乘积律是给定外部后，在上限无法生效时才使用的。}
+
+\sect{contract}{局部收缩与线性化}{08　把固定精度传到根部}{一层递归可能放大误差。为奇偶两侧选取不同半径，就能在同一套加权距离下逐层收缩。}
+取 $z_j^0=\ell_d$（$j$ 偶）或 $u_d$（$j$ 奇），有 $z_j^0=\ee^{-c_d z_{j+1}^0}$。把深度 $T$ 的值都换为 $z_T^0$，并去掉式 (13) 的修正项，得确定树上的值 $y_v$。下标 $v$ 同时记录到达它的路径。
+\sub{为什么替换叶子只引入很小的误差}
+因 $q=ab<1$，可取 $R_E,R_O>0$ 使 $aR_O<R_E$，$bR_E<R_O$。在侧 $U$ 上用最大绝对误差除以 $R_U$ 衡量距离。对乘积映射 $P_v(\mathbf x)=\prod_i(1+\lambda_{w_i}x_i)^{-1}$，
+\[
+ |\partial_iP_v|=\frac{\lambda_{w_i}P_v}{1+\lambda_{w_i}x_i}\le\lambda_{w_i}P_v.
+\]
+若每个输入距 $z_{j+1}^0$ 至多 $\delta R_W$，则 $P_v=z_j^0+O(\delta)+O(T/d)$，因为 $k=d-O(T)$。从子层到父层的加权 Lipschitz 常数至多为 $d\lambda P_v R_W/R_U$ 的上确界。取固定 $\delta$ 充分小、$d$ 充分大，上界可统一取 $\xi<1$。
+
+参考输入处的误差为 $O(T/d)$，加上指数小的计数修正项仍小于 $(1-\xi)\delta$ 倍的相应半径。于是两树的值都留在上述邻域内。由式 (14) 和逐层收缩，根部差异至多为
+\[
+ O(\xi^T)+\exp(-\Omega(n/d^2))=o(1/d),
+ \qquad C_0>1/|\log\xi|.
+\]
+从精确叶值迭代也给出 $y_v-z_j^0=O(T/d)$，对所有层一致成立。
+\sub{一阶展开}
+深度 $j$ 处记 $D_v=d(y_v/z_j^0-1)$，$t_j=c_d z_{j+1}^0$。若子节点在偶侧，置 $s_{j+1}=s$，否则置零。由 $D_v=O(T)$ 得
+\[
+ \lambda_w y_w=\frac{t_j}{d}\left(1+\frac{D_w-s_{j+1}}{d}
+       +O(T^2/d^2)\right).
+\]
+把 $-\sum_w\log(1+\lambda_wy_w)$ 展开到二次项，减去 $\log z_j^0=-t_j$，再乘 $d$。可先保留子节点数 $k$，得到
+\[
+ d\log\frac{y_v}{z_j^0}
+ =m_vt_j+\frac{k}{d}t_j\left(s_{j+1}+\frac{t_j}2\right)
+ -\frac{t_j}{d}\sum_{w\in\child(v)}D_w+O(T^2/d).
+\]
+左边为 $D_v+O(T^2/d)$，所以
+\[
+ D_v=t_j\left(m_v+s_{j+1}+\frac{t_j}{2}\right)
+       -\frac{t_j}{d}\sum_{w\in\child(v)}D_w+O(T^2/d).\tag{15}
+\]
+这里 $m_v=O(T)$，故把 $k/d$ 换成 $1$ 只引入 $O(T/d)$ 的误差，已计入余项。叶层有 $D_v=0$。
+\evidence{先由 $c$ 和两周期端点选 $\xi$，再选 $C_0$，最后选式 (5) 的 $M$。每条路径都对应确定的条件概率，同一上界适用于各条路径，无需对 $d^T$ 个事件取并集。}
+
+\sect{square}{四边形与缺失分支}{09　为什么平均会再少半个分支}{返回父点的方向必失去。立方体中的四边形还能让另一个方向消失，恰有一半的互异坐标路径如此。}
+令 $L_j$ 为递归树第 $j$ 层的节点集。$m_v$ 始终指原删点条件下缺少的邻点数，不把树的人工截断计入其中。对每个固定 $j$，
+\[
+ \frac{|L_j|}{d^j}\longrightarrow1,\qquad
+ \frac1{d^j}\sum_{v\in L_j}m_v\longrightarrow
+ \kappa_j=\begin{cases}
+ 0,&j=0,\\ 1,&j=1,\\ 3/2,&j\ge2 .
+ \end{cases}\tag{16}
+\]
+\sub{把末两步交换，就能配成一对}
+将每条路径写为翻转坐标序列。只要各坐标互异，路径必可行。新点与父点以前的各祖先距离至少为二，无法被它们删除。在父点处，新点正是选中的孩子。
+\par\smallskip
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Stealth,
+ route/.style={teal,line width=1.3pt,->,shorten >=4pt,shorten <=4pt},
+ off/.style={ochre,line width=1.1pt},
+ spot/.style={circle,fill=ink,inner sep=2.3pt},
+ deleted/.style={circle,fill=rice,draw=ochre,inner sep=3.2pt},
+ open/.style={circle,fill=light,draw=teal,inner sep=3pt}]
+\foreach \dx/\head in {0/{先翻小坐标 $i$，再翻 $k$},8.0/{先翻大坐标 $k$，再翻 $i$}}{
+ \begin{scope}[xshift=\dx cm]
+ \node[font=\sffamily\small\bfseries,ink] at (1.78,1) {\head};
+ \draw[quiet!70,dashed] (0,0) rectangle (3.55,-2.35);
+ \node[spot,label={[ink]above:祖父点}] at (0,0) {};
+ \node[spot,label={[ink]below:当前点 $v$}] at (3.55,-2.35) {};
+ \node[quiet,above] at (1.775,0) {$i$};
+ \node[quiet,left] at (0,-1.175) {$k$};
+ \end{scope}
+}
+\draw[route] (0,0)--(3.55,0);
+\draw[route] (3.55,0)--(3.55,-2.35);
+\draw[route] (8,0)--(8,-2.35);
+\draw[route] (8,-2.35)--(11.55,-2.35);
+\foreach \x/\y in {3.55/0,8/-2.35,11.55/0}{
+ \node[deleted] at (\x,\y) {};
+ \draw[off] (\x-.067,\y-.067)--(\x+.067,\y+.067) (\x-.067,\y+.067)--(\x+.067,\y-.067);
+}
+\node[ochre,above] at (3.55,0) {父点已删};
+\node[ochre,below] at (8,-2.35) {父点已删};
+\node[ochre,above] at (11.55,0) {更早删除};
+\node[open] at (0,-2.35) {};
+\node[teal,below] at (0,-2.35) {仍可到达};
+\node[teal,font=\sffamily\small\bfseries] at (1.78,-3.4) {少一个方向，$m_v=1$};
+\node[ochre,font=\sffamily\small\bfseries] at (9.78,-3.4) {少两个方向，$m_v=2$};
+\end{tikzpicture}
+\end{center}
+\smallnote{固定 $i<k$。箭头标出选中的路径。右图在祖父点选择 $k$ 时，顺序在前的 $i$ 方向已一并删除。}
+\sub{哪些祖先还能删去当前邻点}
+立方体没有三角形，父点的邻居不会再造成缺失。距离至少三的祖先也没有贡献。祖父点与当前点相距二，除父点外恰有一个共同邻居。记末两步为 $i_{j-1},i_j$，则
+\[
+ m_v=1+\ind_{\{i_j<i_{j-1}\}}\qquad (j\ge2,\ \text{坐标互异}).
+\]
+交换末两步得到另一条可行路径，两种情况各半。坐标有重复的序列至多为 $\binom j2d^{j-1}$ 条，每条可行路径有 $m_v\le3j$。因此
+\[
+ 0\le 1-|L_j|/d^j\le\binom j2/d,\qquad
+ \left|d^{-j}\sum_{v\in L_j}m_v-\kappa_j\right|=O((j+1)^3/d).
+\]
+根没有缺失，第一层只少父点。合并即得式 (16)。
+
+\sect{root}{根部的一阶修正}{10　先按层求和，再还原真实计数}{按 $d^j$ 归一化第 $j$ 层，可以让每个子节点恰好出现一次，并消去层与层之间的节点数比值。}
+置 $F_j=d^{-j}\sum_{v\in L_j}D_v$，$\gamma_j=|L_j|/d^j$，$M_j=d^{-j}\sum_{v\in L_j}m_v$。式 (15) 逐层相加给出
+\[
+ F_j=t_j\big[M_j+\gamma_j(s_{j+1}+t_j/2)\big]-t_j F_{j+1}+O(T^2/d),\qquad F_T=0.
+\]
+\sub{先控制尾和，再用固定层极限}
+方括号内的项为 $O(j+1)$。由 $t_jt_{j+1}=c_d^2\ell_d u_d\to q<1$，可取固定 $\xi_0\in(\sqrt q,1)$，使前 $j$ 个因子的乘积至多为 $C\xi_0^j$。展开递推后，第 $k$ 项起的主项尾和绝对值至多为 $C'\sum_{j\ge k}(j+1)\xi_0^j$，全部余项之和为 $O(T^2/d)$。所以可逐层应用式 (16)，在每个固定的 $s$ 区间 $[0,S]$ 上一致成立。
+
+极限中，偶层的 $t_j$ 为 $b$，奇层为 $a$。从第 2 层起，偶层和奇层对应的无穷和分别记作 $A,C$。因 $\kappa_j=3/2$，有
+\[
+ A=b(3/2+b/2)-bC,\qquad C=a(3/2+s+a/2)-aA .
+\]
+第 1 层缺失数为 $1$，相对 $C$ 少 $a/2$，传到根部多 $q/2$。根部缺失数为零，又要减去 $3b/2$。解得
+\[
+ F_0=\frac{b(3/2+b/2)-q(3/2+s+a/2)}{1-q}-\frac{3b}{2}+\frac q2+o(1).\tag{17}
+\]
+\sub{从概率比换回占据概率}
+根值 $x=x(v,\varnothing)=\ell_d(1+F_0/d)+o(1/d)$。注意 $p$ 按未倾斜的 $\lambda$ 计算。于是
+\[
+ \frac{\pi_s(X_v=1)}{p}=\frac{\ee^{-s/d}x(1+\lambda)}{1+\lambda_E x}
+ =\ell_d\left(1+\frac{F_0-s+c-a+o(1)}d\right).
+\]
+其中 $-s$ 来自偶侧倾斜，$+c$ 来自除以 $p$ 时的 $1+\lambda$，$-a$ 来自还原占据概率时的分母。将式 (17) 通分，利用 $q=ab$，可见
+\[
+ F_0-s+c-a
+ =\frac{b\{b-a^2+3a(b-1)\}}{2(1-q)}+\frac q2+c-a-\frac{s}{1-q}+o(1).
+\]
+\sub{二阶位移的方向}
+将端点视为 $c$ 的函数，对 $\ell=\ee^{-cu}$、$u=\ee^{-c\ell}$ 求导，
+\[
+ \frac{\ell'}{\ell}=-u-cu'=-u+cu\ell+c^2u\ell',\qquad
+ \frac{\ell'}{\ell}=-\frac{u(1-a)}{1-q}.
+\]
+因此 $\ell_d/\ell=1-hu(1-a)/((1-q)d)+o(1/d)$。将占据概率乘 $n/2$ 并用 $\ell=2\theta$，得到\pg{shift}{式 (4)}，
+\[
+ \frac{\E_{\pi_s}N}{\theta pn}
+ =1+\frac1d\left(H-\frac{u(1-a)}{1-q}h-\frac{s}{1-q}+o(1)\right).
+\]
+当 $s=0$，把 $h$ 从零增大到 $h_*$ 时，端点下降的贡献恰好抵消了根部的正修正。
+
+\sect{transform}{条件中偏差}{11　通过倾斜把均值修正变成尾概率}{只用非负倾斜参数即可得到所需的集中。在区间端点 $s=0$，还要用到均值本身。}
+记 $B=B(h)$，定义
+\[
+ m_d=\theta pn,\qquad
+ Y=d\left(\frac{N}{m_d}-1\right),\qquad
+ v_d=\frac{m_d}{d^2}\sim\frac a2\,\frac n{d^3}.
+\]
+这时 $v_dY=(N-m_d)/d$。由于上限 $\reg$ 在所有倾斜下固定，条件对数矩母函数及换测度公式为
+\[
+ \psi_d(s)=\frac1{v_d}\log\E_{\pi_0}\ee^{-sv_dY},\qquad
+ \frac{\dd\pi_s}{\dd\pi_0}=\exp[-v_d(sY+\psi_d(s))].
+\]
+有限和逐项求导得 $\psi_d'(s)=-\E_{\pi_s}Y$。由式 (4) 及 $\psi_d(0)=0$，在每个固定区间 $[0,S]$ 上一致有
+\[
+ \psi_d(s)\longrightarrow \psi(s)=-sB+\frac{s^2}{2(1-q)}.\tag{18}
+\]
+\sub{区间内部的双侧集中}
+固定 $s>0$，记 $y_s=B-s/(1-q)$。给定 $\eta>0$，取 $0<t<\min\{s,2(1-q)\eta\}$，并取 $S>s+t$。分别对 $\ee^{tv_dY}$ 和 $\ee^{-tv_dY}$ 用指数 Markov 界，
+\[
+ \begin{aligned}
+ \frac1{v_d}\log\pi_s(Y\ge y_s+\eta)
+   &\le\psi_d(s-t)-\psi_d(s)-t(y_s+\eta),\\
+ \frac1{v_d}\log\pi_s(Y\le y_s-\eta)
+   &\le\psi_d(s+t)-\psi_d(s)+t(y_s-\eta).
+ \end{aligned}
+\]
+两个右端都趋于 $-t\eta+t^2/(2(1-q))<0$。于是 $\pi_s(|Y-y_s|>\eta)\le\exp(-\Omega_{s,\eta}(v_d))$。
+\sub{没有负倾斜参数时，怎样控制另一侧}
+在 $s=0$ 只能直接使用第二行。对任意固定 $\eta>0$，取 $0<t<2(1-q)\eta$，得到 $\pi_0(Y\le B-\eta)\le\exp(-\Omega_\eta(v_d))$。因 $Y\ge-d$，且 $v_d/\log d\to\infty$，
+\[
+ \E_{\pi_0}(B-Y)_+\le\eta+(d+|B|)\pi_0(Y<B-\eta)=\eta+o(1).
+\]
+让 $\eta\downarrow0$，再用 $\E_{\pi_0}Y\to B$，有
+\[
+ \E_{\pi_0}(Y-B)_+=\E_{\pi_0}(Y-B)+\E_{\pi_0}(B-Y)_+\longrightarrow0.
+\]
+故 $Y\to B$ 在 $\pi_0$ 下以 $L^1$ 收敛。特别地，$B<0$ 时 $\pi_0(Y\le0)\to1$。
+\evidence{条件均值相对偏移 $O(1/d)$，倾斜指数再乘 $1/d$，故对数率的尺度为 $v_d=m_d/d^2\asymp n/d^3$。}
+
+\sect{rate}{对数率及适用范围}{12　让上下界相合，再恢复奇偶对称}{先对偶侧这一型估计失败概率。恢复两侧时，乘法常数不改变对数率，但概率极限还需控制交集。}
+令 $r_d=\pi_0(Y\le0)$，也就是偶侧在上限内未越过门槛的概率。由于阈值处等号算作失败，无需另作取整。对任意 $s\ge0$，有 $r_d\le\ee^{v_d\psi_d(s)}$。取 $s_*=(1-q)B_+$，由式 (18) 得到
+\[
+ \liminf_{d\to\infty}\frac{-\log r_d}{v_d}\ge-\psi(s_*)=\frac{1-q}{2}B_+^2.
+\]
+\sub{反向估计要进入失败事件内部}
+固定 $s>s_*$，则 $y_s<0$。选 $0<\eta<-y_s$，使区间 $[y_s-\eta,y_s+\eta]$ 完全位于负半轴。用上一节的换测度公式，
+\[
+ \begin{aligned}
+ r_d &\ge \E_{\pi_s}\!\left[\ind_{\{|Y-y_s|\le\eta\}}
+                \exp\big(v_d(\psi_d(s)+sY)\big)\right]\\
+     &\ge \pi_s(|Y-y_s|\le\eta)\exp\big(v_d(\psi_d(s)+s(y_s-\eta))\big).
+ \end{aligned}
+\]
+第一因子趋于一，且 $\psi(s)+sy_s=-s^2/(2(1-q))$。故
+\[
+ \limsup_{d\to\infty}\frac{-\log r_d}{v_d}\le\frac{s^2}{2(1-q)}+s\eta .
+\]
+先令 $\eta\downarrow0$，再令 $s\downarrow s_*$，得到匹配上界，也包括 $s_*=0$ 的情况。
+\sub{由一侧回到完整的平衡事件}
+令 $D_E=\{N_E\le m_d\}$，$D_O=\{N_O\le m_d\}$。因 $\theta<\tau$，$D_E\subseteq\reg$。由奇偶对称性，
+\[
+ \mu(\reg)r_d\le\mu(\Bal_\theta^{\,c})=\mu(D_E\cup D_O)\le2\mu(\reg)r_d.
+\]
+由 $\mu(\reg)\to1/2$ 和 $v_d/(n/d^3)\to a/2$，得到\pg{cover}{式 (2)}。$B>0$ 时对数率为正，失败概率趋于零。若 $B<0$，则 $r_d\to1$。在 $D_E\cap D_O$ 中两侧归一化计数都至多为 $\ell/2$，与两种典型值中较大的 $u/2$ 有固定差距。由 [2] 定理 1，
+\[
+ \mu(\Bal_\theta^{\,c})=2\mu(\reg)r_d-\mu(D_E\cap D_O)
+ =2\mu(\reg)r_d-O\big(\ee^{-\Omega(n/d^2)}\big)\to1.
+\]
+\sub{二阶修正恰好抵消时}
+当 $h=h_*$，式 (2) 只给出 $-\log\mu(\Bal_\theta^{\,c})=o(n/d^3)$。若允许 $d\lambda=c+h_*/d+o(1/d)$，则对每个固定正整数 $j$，考察两条曲线
+\[
+ \lambda_-=\frac cd+\frac{h_*-1/j}{d^2},\qquad
+ \lambda_+=\frac cd+\frac{h_*+1/j}{d^2}.
+\]
+选严格递增的 $D_j$，使 $d\ge D_j$ 时两曲线上的平衡概率分别大于 $1-1/j$ 和小于 $1/j$。对 $D_j\le d<D_{j+1}$ 使用相应的 $j$，两列参数便分别给出极限一与零。本稿未判定精确序列 $\lambda=c/d+h_*/d^2$ 的概率极限。
+
+\sect{checks}{数值和证明范围}{13　原题常数的有理数核验}{对 $\theta=1/10$ 用有理区间夹住各常数。计算只核对数字和有限维恒等式，渐近推导见前文。}
+此时 $\ell=1/5$，$a=c/5$，$b=\log 5$，$u=b/c$。记 $\kappa=u(1-a)/(1-q)$，有 $B(h)=H-\kappa h$。下表两列端点都是严格界。
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\prm{量} & \prm{下界} & \prm{上界}\\
+\midrule
+$c$ & $2.84053224172356047116$ & $2.84053224172356047117$\\
+$H$ & $24.57287504164$ & $24.57287504165$\\
+$\kappa$ & $2.85649114089$ & $2.85649114090$\\
+$h_*=H/\kappa$ & $8.60246849354$ & $8.60246849355$\\
+$R(0)=a(1-q)H^2/4$ & $7.34683040405$ & $7.34683040406$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{怎样复算表格}
+在 $(\ee,5)$ 中，$F(x)=x\ee^{-x/5}-\log5$ 严格递增。用 $z=2/3$，有
+\[
+ 0<\log5-2\sum_{j=0}^{90}\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{183}}{183(1-z^2)}.
+\]
+把 $\exp(-x/5)$ 的交错级数截到$31$ 次和 $30$ 次，分别得下、上界。代入 $c$ 的两个端点，$10^{24}F(x)$ 分别在 $(-951,-950)$ 和 $(1496,1497)$ 内。按式 (1) 作区间运算，中间不作十进制舍入，即得余下四行。可运行 \tfile{check\_threshold.py} 复核。
+\sub{哪些步骤用到了超立方体}
+距离二的两点恰有两个共同邻居。式 (6) 借此限制单个输入的影响次数，式 (16) 据此得到额外的半个缺失分支。式 (12) 还用到偶权平移和坐标置换对同侧有序非折返两步路径的传递性。配套程序 \tfile{check\_deletion.py} 在 $d\le4$ 核对前三层的带上限递归，在 $d\le8$ 枚举互异坐标路径，在 $2\le d\le6$ 核对传递性。
+\sub{文献与配套稿}
+{\fontsize{10.1}{15.6}\selectfont
+\prm{[1]}\quad Daniel Hadas、Ron Peled，\href{https://arxiv.org/abs/2603.27144}{\textit{On the critical fugacity of the hard-core model on regular bipartite graphs}}，arXiv:2603.27144，见\href{https://arxiv.org/pdf/2603.27144\#page=33}{第 33 页式 (77)} 与\href{https://arxiv.org/pdf/2603.27144\#page=36}{第 36 页猜想 14.5}。
+
+\prm{[2]}\quad OpenAI Codex，《超立方体上平衡事件的精确阈值》，\tfile{threshold-cn.pdf}。英文对应稿为 \tfile{finite-activity.pdf}。本文在式 (3) 和最后的交集估计中使用其未倾斜集中定理。该稿的临界翻面估计独立于本文。
+
+\prm{[3]}\quad Dror Weitz，\href{https://web.stanford.edu/~montanar/TEACHING/Stat375/papers/weitz2.pdf}{\textit{Counting independent sets up to the tree threshold}}，STOC 2006，第 3 节讨论占据与空置之比和有序自避游走。本文式 (13) 含偶侧计数上限的修正项。\par}
+
+\end{document}

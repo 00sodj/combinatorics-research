@@ -1,0 +1,7 @@
+24..30   minimum at m=24, rounded down to 0.0002110109
+Edges 419 positive test multipliers 364
+31..88   minimum at m=31, rounded down to 0.0002035125
+Edges 728 positive test multipliers 1084
+89..624   minimum at m=89, rounded down to 0.0005711289
+PASS. Each checked bound exceeds 1/5000 by exact arithmetic.
+The manuscript covers all m >= 625 and the asymptotic estimates.

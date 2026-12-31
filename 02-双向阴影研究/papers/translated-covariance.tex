@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A spectral covariance bound for arbitrary bit flips},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Covariance and bit flips}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Boolean functions}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A spectral covariance bound\\[3pt]for arbitrary bit flips}
+
+\par\medskip\noindent
+A fixed set of flipped bits selects a parity class in the Walsh spectrum. We give a lower bound on covariance with an increasing test, valid even if the original event and its translate overlap. We also show why switching the set of bits according to the level of the influences needs a different argument.
+
+\head{1}{A translated bound}
+Equip $\Om=2^{[n]}$ with its uniform law. For $T\subseteq[n]$ put
+\[
+ \chi_T(x)=(-1)^{|T\cap x|},\qquad
+ \wh f(T)=\E f(X)\chi_T(X),\qquad
+ I_T(g)=\E|g(X)-g(X\sm T)|.
+\]
+For singletons write $I_i(g)$. All functions are real and the order is inclusion.
+
+\subhead{Theorem 1.}
+For every increasing $f:\Om\to[0,1]$, every increasing $g:\Om\to\mathbb R$ and every $J\subseteq[n]$,
+\[
+ \boxed{\displaystyle
+ \cov(f,g)\ \ge\
+   \sum_{T:\ |T\cap J|\ {\rm odd}} \wh f(T)^2 I_T(g).}             \tag{1}
+\]
+For increasing $g$ we have $I_T(g)\ge I_i(g)$ for $i\in T$. Indeed, condition the first point in the definition on its $i$th bit being 1. The difference before taking the absolute value then has mean $I_i(g)$, and the absolute difference has the same mean on either slice. Hence (1) remains true with $I_T(g)$ replaced by $\max_{i\in T} I_i(g)$.
+
+\subhead{Example.}
+If $f=x_1x_2$ and $g=x_1$ then the covariance is $1/8$. Taking $J=\{1\}$ gives equality in (1), while $J=\{1,2\}$ gives $1/16$. The first choice uses an even as well as an odd Fourier level.
+
+\subhead{Background.}
+The proof uses the Walsh compression method of Chang, Liu and Liu [1] and Keevash [2]. The all-coordinate choice for an increasing intersecting indicator follows from Keevash's weighted theorem. Here a trace estimate for two commuting projections allows arbitrary translations, with an explicit correction for the overlap. No claim of priority is intended.
+
+\page{2}{A compression inequality}
+All spaces in this argument are finite dimensional and real. If $L$ is a subspace and $B$ an operator, write $B_L=\Pi_L B|_L$ for its compression. Write $\|\cdot\|_F$ for the Frobenius norm.
+
+\subhead{Lemma 2.}
+Let $P$ be an orthogonal projection, $R$ an orthogonal involution, and $Q=RPR$. Suppose that $P$ and $Q$ commute, and that $L$ is invariant under $R$. Then
+\[
+       \tfrac12\|(P-Q)_L\|_F^2+\tr((PQ)_L)
+             \ \ge\ \dim(L\cap{\rm ran}\,P).                     \tag{2}
+\]
+
+\subhead{Proof.}
+In $L$, set $K=(P-Q)_L$ and $Z=(PQ)_L$. The product $PQ$ is a projection. Thus $0\le Z\le I$, $RZR=Z$ and $RKR=-K$, where $R$ also denotes its restriction to $L$. If $w\in W=L\cap{\rm ran}\,P$, then
+\[
+                         Kw=(I-Z)w,                               \tag{3}
+\]
+because $Qw=QPw=PQw$.
+
+Choose an orthonormal eigenbasis of the compression of $R$ to $W$. For each basis vector $w$ decompose it into its even and odd components,
+\[
+ w=a e+b u,\qquad Re=e,\quad Ru=-u,\quad
+ a,b\ge0,\quad a^2+b^2=1 .
+\]
+Here $e,u$ are unit vectors when present. The even unit vectors so obtained are orthonormal, as are the odd ones. Indeed, for distinct basis vectors $w,w'$ both $\langle w,w'\rangle$ and $\langle w,Rw'\rangle$ vanish, and the two projections are $(I\pm R)/2$.
+
+If $ab=0$, then $Rw=\pm w$. Now $Qw=RPRw=w$ and $Zw=w$, so this vector contributes 1 to the trace of $Z$.
+
+If $ab>0$, put
+\[
+ t=\langle e,Ku\rangle,\qquad
+ z_+=\langle e,Ze\rangle,\qquad z_-=\langle u,Zu\rangle .
+\]
+The operator $K$ exchanges parities, and $Z$ preserves them. Taking the two indicated components of (3) gives
+\[
+          bt=a(1-z_+), \qquad at=b(1-z_-).
+\]
+In particular $0\le t\le\min(a/b,b/a)$. Consequently
+\[
+ t^2+z_++z_--1= t^2-(a/b+b/a)t+1
+                    =(t-a/b)(t-b/a)\ \ge0.                        \tag{4}
+\]
+The sum of the $t^2$ is at most $\frac12\|K\|_F^2$, since both off-diagonal parity blocks contain the indicated entries and are transposes. All trace contributions used above are on orthonormal vectors, and $Z$ is positive semidefinite. Summing yields (2).\Proof
+
+\page{3}{Proof of the translated bound}
+First take $f=\ind_A$ and $g=1-\ind_D$, where $A$ is an upset and $D$ a downset. Put $N=2^n$, $m=|A|/N$, and let $H_{S,x}=N^{-1/2}\chi_S(x)$ denote the orthogonal Walsh matrix. In the space with coordinates indexed by $S$ take
+\[
+ P=H\,\operatorname{diag}(f)\,H^\top,\qquad
+ R=\operatorname{diag}(\chi_J),\qquad
+ L=\mathbb R^D .
+\]
+The subspace $L$ is understood to be supported on $D$. Then
+\[
+ Q=RPR=H\,\operatorname{diag}(f^J)\,H^\top,\qquad
+ f^J(x)=f(x\sm J).
+\]
+In particular $P,Q$ commute. The diagonal of $PQ$ is constant, equal to $b=\E[ff^J]$. Thus $\tr((PQ)_L)=b|D|$.
+
+\subhead{The intersection dimension.}
+For $x\in A\cap D$, the monomial $M_x(z)=\ind_{\{x\subseteq z\}}$ is supported on $A$. Its Walsh transform is supported on subsets of $x$, all in $D$. Hence $H M_x\in L\cap{\rm ran}\,P$. Their independence follows by restricting the monomials to $A\cap D$ in any order of nondecreasing cardinality. The resulting evaluation matrix is triangular with diagonal 1. By (2),
+\[
+             \tfrac12\|(P-Q)_L\|_F^2\ge |A\cap D|-b|D|.             \tag{5}
+\]
+The correction term is essential when $A$ meets its translate.
+
+\subhead{From the trace to the Fourier sum.}
+Let $h=f-f^J$. The $(S,U)$ entry of $P-Q$ is $\wh h(S\sm U)$, and
+$\wh h(T)=(1-\chi_J(T))\wh f(T)$. By Parseval, every row has squared norm $\E h^2=2(m-b)$. Using the fact that each pair crossing the boundary of $D$ occurs in both directions gives
+\[
+\begin{aligned}
+ N\sum_{T:\ |T\cap J|\ {\rm odd}}\wh f(T)^2 I_T(g)
+ &=\tfrac12\sum_{S\in D,\ U\notin D}\wh h(S\sm U)^2\\
+ &=(m-b)|D|-\tfrac12\|(P-Q)_L\|_F^2\\
+ &\le m|D|-|A\cap D|=N\cov(f,g).
+\end{aligned}
+\]
+For real increasing $g$ integrate its increasing level sets after subtracting a constant. This preserves the left side by linearity of covariance, and $I_T(g)$ is the integral of the corresponding absolute differences. For $0\le f\le1$, integrate its indicators over the unit interval and use Jensen's inequality on each squared Walsh coefficient. This proves (1).\Proof
+
+\page{4}{A flow consequence and a limit of the method}
+Suppose $A$ is a nonempty upset and every two of its elements, including repeated ones, intersect in $J$. Equivalently, $A$ and its $J$-translate are disjoint. Indeed, if $x,y\in A$ are disjoint on $J$, extend $x$ by all coordinates off $J$. Its $J$-translate contains $y$.
+
+With $f=\ind_A$ and $\gamma_i(g)=\E[g\mid x_i=1]-\E g=I_i(g)/2$, put
+\[
+       c_T=2\wh f(T)^2\ind_{\{|T\cap J|\ {\rm odd}\}} .
+\]
+Then $\sum_T c_T=\Prb(A)$ by Parseval applied to $f-f^J$. Divide each $c_T$ among the coordinates of $T\cap J$ in any fixed proportions, and write $\alpha_i$ for the amounts received, divided by $\Prb(A)$. Equation (1) yields
+\[
+              \E[g\mid A]\ge\sum_{i\in J}\alpha_i\E[g\mid x_i=1]
+\]
+for every increasing real $g$ simultaneously. The proof also permits splitting $c_T$ among \emph{all} coordinates of $T$, if support on $J$ is unnecessary.
+
+\subhead{A failed strengthening.}
+One might set $Y_t=\{i:\gamma_i(g)\ge t\}$ and try to replace (1) by
+\[
+      \cov(f,g)\ \stackrel{?}{\ge}\
+          \tfrac12\int_0^\infty \E|f(X)-f(X\sm Y_t)|\,dt.        \tag{6}
+\]
+For a Boolean $f$, the integrand is $4\sum_{T:\ |T\cap Y_t|\ {\rm odd}}\wh f(T)^2$ by Parseval. Thus (6) would select a different parity test at each influence level.
+
+On five bits take increasing indicators with the following minimal supports, writing $123$ for $\{1,2,3\}$ and similarly for the other strings:
+\[
+       f:\quad 123,\ 134,\ 125,\qquad
+       g:\quad 24,\ 35,\ 45 .
+\]
+The first rule is intersecting, as it requires bit 1. Counting gives $\gamma(g)=(0,1/8,1/8,1/4,1/4)$. For $Y=2345$ and $45$ the two absolute differences have means $3/8$ and $1/4$ respectively. Consequently (6) has right side $5/128$, whereas the covariance is $5/32-(8/32)(16/32)=4/128$. Thus the fixed-flip theorem does not justify switching the flip set inside the integral.
+
+\subhead{Reproducibility.}
+The standard-library program \texttt{check\_flip.py} checks (1) by exact transforms on all pairs of increasing Boolean functions and all translations through four bits. It also verifies the numerical examples and runs integer tests on five bits.
+
+\subhead{References.}
+[1] F. Chang, H. Liu and M. Liu, \href{https://arxiv.org/abs/2609.19123}{A proof of Chv\'atal's conjecture via a sharp correlation inequality} (2026).
+[2] P. Keevash, \href{https://arxiv.org/abs/2609.23595}{On Kahn's flow conjecture} (2026). 
+\end{document}

@@ -1,0 +1,4 @@
+off: 234,752 exact checks passed.
+central: 3,852 exact checks passed.
+threshold: 30,520 exact checks passed.
+capacity: 260 exact checks passed.

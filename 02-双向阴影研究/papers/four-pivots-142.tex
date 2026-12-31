@@ -1,0 +1,418 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=33mm,right=33mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A return criterion for a pivot gap of three}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A return criterion}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\scriptname}{\texttt{check\_sign\_flows.py}}
+\linespread{1.14}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\bp}{\beta}
+\newcommand{\om}{\omega}
+\newcommand{\one}{{\bf1}}
+\newcommand{\Sk}{\mathcal S}
+\newcommand{\negw}[1]{\overline{#1}}
+\newcommand{\fr}{\tfrac}
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A return criterion for\\[3pt]a pivot gap of three}
+\par\medskip\noindent
+We lower the bound in \emph{A pivot gap of three with long outer
+intervals} from \(2\,000\) to \(142\). We refer to that paper
+as the main note (\texttt{four-pivots.pdf}). The argument uses a small
+part of a residual bridge law to pay for one orientation,
+leaving a stochastic comparison for the other.
+
+\head{1}{Statement}
+Use the notation of the main note, with \(p,r\ge1\),
+\(m=p+r+2,\ c=p+1,\ d=p+2,\ q=p+3\).
+Let \(D_j=\binom{2j}j\), and put
+\[
+ H(p,r)=\frac{D_pD_{r+2}+(D_c-2D_p)D_{r+1}
+                        +(D_d-2D_c-2D_p)D_r}{D_m}.
+\]
+\subhead{Theorem.}
+For every increasing Boolean sign rule excluding complementary
+pairs and accepting \([q]\) and \([p,m]\), the simultaneous
+comparison (1) of the main note holds whenever \(H(p,r)\le1/8\).
+In particular it holds if \(p,r\ge142\).
+
+By the first-return calculation on page 3 of the main note,
+\(H(p,r)\) is the probability of at least one return at \(p,c,d\).
+It decreases weakly in each side length. To increase \(p\)
+read the bridge from the right endpoint. The test is for
+a zero at \(r,r+1,r+2\) in return indices. The longer absolute
+bridge dominates the shorter on common times by the uniform
+coupling on page 7 of the main note. Exchange endpoints for \(r\).
+Direct integer substitution gives
+\[
+       0.12465<H(142,142)<0.12466<1/8<H(141,141).
+\]
+This comparison concerns the criterion. The theorem may still
+hold for smaller sizes.
+
+The criterion also implies \(p,r\ge17\), because a return at
+\(p\) alone has probability greater than
+\(D_p4^{-p}\ge1/(2\sqrt p)\), and likewise from the right.
+
+\page{2}{Reallocating the deficit}
+Retain the cuts, events and cells on pages 2--4 of the main note.
+We now take
+\[
+                 \eps=1/8,\qquad T=1-\eps=7/8,\qquad
+                 \gamma=1/16 .
+\]
+For outer cuts and a cell with first and last returns \(u,v\)
+in \([p,d]\), put \(t_L=u-p+1,\ t_R=d-v+1\).
+Thus \(1\le t_L,t_R\le3\) and \(t_L+t_R\le4\).
+Write \(a,b\) for the cell probabilities of the two activities.
+
+When \(a,b<1\),
+\[
+                a\le1-\frac1{2t_L},\qquad
+                b\le1-\frac1{2t_R}.
+\]
+Indeed, \(a<1\) requires a left cut of length less than \(p\),
+so a return at \(p-1\) on the outer bridge prevents activity.
+The probabilities of this return for \(t_L=1,2,3\) are
+\[
+ \frac{2D_{p-1}}{D_p},\qquad
+ \frac{2D_{p-1}}{D_c-2D_p},\qquad
+ \frac{4D_{p-1}}{D_d-2D_c-2D_p}.
+\]
+They are at least \(1/2,1/4,1/6\) by \(D_{k+1}<4D_k\).
+For the last denominator use
+\(D_d-2D_c-2D_p<2D_c-2D_p<6D_p\).
+The other bound follows by reversal.
+
+In formula (5) of the main note take
+\[
+ s_L=\max\{t_L/4,T(1-b)\},\quad
+ s_R=\max\{t_R/4,T(1-a)\}.
+\]
+Use \(s_0=s_L,\ s_1=T-s_L\) on the left, and \(s_R,T-s_R\)
+on the right. For \(a=1\) or \(b=1\) there is at most one
+one-sided event. Give it \(s_0=T,\ s_1=0\).
+Use the same choice for cuts entering the centre, as before.
+
+\page{3}{The one-sided target}
+To verify the allocation when \(a,b<1\), we need
+\[
+ a s_L+b s_R\le T(a+b-ab),\qquad
+ a s_L+T-s_L\le T(a+b-ab)
+\]
+and the reversed second inequality. These bound the fees on the
+neither-active and the two single-activity parts, respectively.
+The second follows from \(s_L\ge T(1-b)\).
+In the first inequality, if either maximum uses its second
+entry, the other coefficient is at most \(T\), which suffices.
+Otherwise the difference between right and left is affine in
+each variable on the rectangle of page 2. It is nonnegative
+on the axes. At the far corner the left and right values are
+\[
+\begin{array}{c|cccc}
+(t_L,t_R)&(1,1)&(2,1)&(2,2)&(3,1)\\ \hline
+(a t_L+b t_R)/4&1/4&1/2&3/4&3/4\\
+T(a+b-ab)&21/32&49/64&105/128&77/96
+\end{array}
+\]
+up to reversal. Thus (4) of the main note still pays both fees.
+
+\subhead{The scores.}
+For any opposing scores with \(j\le u\), use \(X^\pm,B\)
+and the numbers \(u_0,u_1,a_k,d_k\) of pages 5--7 of the
+main note. Write \(t=u-p+1,\ e=j-p+1,\ g=u-i'\), so
+\(1\le e\le t\le3,\ 0\le g<t\).
+The left score has the bound
+\[
+ C_L\ge T a_0+a_2+a_1
+     \left[(1-\gamma)(1-u_0)+\frac{s_*}{2}(1-u_1)\right],
+                                                               \tag{A}
+\]
+where \(s_*=t/4\) for outer cuts, and \(s_*=T\) for cuts
+entering the centre. This is the calculation of (7) there,
+using \(s_0\ge s_*\) and \(s_0+s_1=T\) on each cell.
+We will bound the bracket below by \(1-D\), where
+\(D=\E f(B,\one)=d_2+d_1/2\).
+
+\page{4}{A comparison before the last return}
+To test the bracket, replace \(u_0,u_1\) by the expectations of
+\[
+                           F(w)=f(w,\one)
+\]
+on the length-\(j\) prefixes of \(X^-,X^+\), respectively.
+This can only increase those two numbers, making (A) weaker.
+In the rest of the argument \(u_0,u_1\) denote these replacements,
+and \(D=\E F(B)\).
+
+The size-\(u\) bridge \(X\) has no returns in \([i',u-1]\). It is oriented at \(p\) to give \(X^\pm\).
+The size-\(j\) bridge \(B\) has a return required somewhere in
+\([i_R,p-1]\), with \(0\le i_R<p\).
+The split time is \(2p-2\). Write \(\ell_X,\ell_B\) for the last
+return indices strictly before \(p\).
+
+\subhead{A coupling used twice.}
+Suppose the split absolute height of \(X^-\) dominates that of
+a second bridge. We will use as the latter either \(B\) oriented
+negatively at \(p\), or a modification of \(B\) removing mass
+only at split height zero, according to its subsequent signs.
+
+Couple the two split heights in order. Given these heights,
+run the past backwards to zero. Its law for \(X^-\) is ordinary.
+For the second bridge, until the required earlier zero is
+reached the probability to move down can only increase.
+The ordinary walks from ordered absolute heights to zero
+can use common uniform quantiles, so a hit in time is more
+probable from a lower next height. This justifies the transition
+comparison even after conditioning on a required hit.
+
+Consequently \(\ell_X\le\ell_B\) in this coupling.
+From \(\ell_X\) backwards the two paths may be identical,
+including the signs. Retain the prefixes through their respective
+last returns. Given each last return, the prefix and suffix
+on that bridge are independent, so the suffix can be resampled
+using that return alone. In the comparison of \(F\) the signs
+of \(X^-\) from \(\ell_X+1\) through \(p\) are negative.
+It remains to compare the at most two signs after \(p\)
+given the two last returns. No conditioning on the other
+bridge's future signs is needed.
+
+\page{5}{An unrestricted outer bridge}
+First suppose \(g=0\). Let \(B^\pm\) denote \(B\) oriented
+at \(p\). We claim \(u_0\le D_-=\E F(B^-)\).
+The split height order holds by the ordinary length comparison
+and the decreasing return condition for \(B\), as on page 7
+of the main note. Orientation does not affect absolute heights.
+
+\subhead{The remaining signs for two negative orientations.}
+For \(k=p-\ell\ge1\), where \(\ell\) is the last return before
+\(p\), write \(z=C_k/C_{k-1},\ w=C_{k+1}/C_k\)
+using \(C_k=D_k/(k+1)\). Both ratios increase with \(k\).
+Given \(\ell\), a bridge ending at \(c\) with negative sign at
+\(p\) has sign \(c\) positive with probability \(1/(2+z)\).
+If it ends at \(d\), the probabilities for sign \(c\) positive,
+sign \(d\) positive, both positive and either positive are
+\[
+          \frac{1}{6+2z+zw}\big(3,\ 3+z,\ 2,\ 4+z\big),
+\]
+where the common denominator applies to all four entries.
+These counts follow by splitting at the next return, as on
+page 8 of the main note. Each ratio decreases in both \(z,w\),
+and \(3/(6+2z+zw)\le1/(2+z)\). As \(k_X\ge k_B\),
+these are all the required increasing tests on the last signs.
+The coupling on page 4 proves the claim.
+
+\subhead{A positive part.}
+The law of \(X^+|_{[j]}\) contains the law of \(B^+\) with
+coefficient at least
+\[
+       z_0=\frac{D_eD_{t-e}}{4^t}.
+\]
+Indeed impose returns at \(j\) and somewhere in \([i_R,p-1]\).
+These give the required law. Their probability is at least
+\(D_{p-1}D_eD_{t-e}/D_u\) using the return at \(p-1\).
+Hence \(1-u_1\ge z_0(1-D_+)\) for \(D_+=\E F(B^+)\).
+
+Here \(s_*z_0/2\ge\gamma\). For \(t=1\), \(z_0=1/2\)
+and \(s_*\ge1/4\). For \(t>1\), \(g=0\) requires \(i=u>p\),
+so \(s_*=T\) and \(z_0\ge3/16\).
+Since \(D_+\ge D_-\) by flipping the excursion containing \(p\),
+the bracket in (A) is at least
+\((1-\gamma)(1-D_-)+\gamma(1-D_+)\ge1-D\).
+
+\page{6}{Removing a component from the residual law}
+Now suppose \(g>0\), so \((t,g)\) is \((2,1),(3,2)\) or
+\((3,1)\). Let \(Q\) be the law of \(X^+|_{[j]}\)
+given a return at \(p-1\). This consists of an ordinary
+prefix of size \(p-1\) followed by \(e\) signs.
+For \(g=t-1\) the terminal signs are all positive.
+For \((t,g)=(3,1)\), they are the first \(e\) signs of
+\(+++\) or \(+--\) with probabilities \(3/4,1/4\).
+The eight size-three bridges avoiding the penultimate return
+give these probabilities after orienting the first sign.
+
+The chance \(w_0\) of the prescribed return in \(X^+\) is
+at least \(1/(2t)\). For \(g=t-1\) this was computed on
+page 2. In the other case the probability is
+\(8D_{p-1}/(D_d-2D_c)\ge1/4\). Thus, writing \(z_1=\E_Q F\),
+\[
+                     1-u_1\ge w_0(1-z_1),\qquad
+                     s_*w_0/2\ge1/16=\gamma.                   \tag{B}
+\]
+
+\subhead{The remaining law.}
+A return at \(p-1\) in \(B\) has probability at least
+\(D_{p-1}D_e/D_j\ge D_e/4^e\ge5/16\).
+Given this return the terminal word is an ordinary bridge of
+size \(e\), independent of the prefix. We can remove mass
+\(\gamma Q\) from \(B\). Indeed this requires at most \(1/5\)
+of that conditional law. The all-positive word has probability
+\(1/(e+1)\ge1/4\), and the additional patterns \(+-\) at
+\(e=2\) and \(+--\) at \(e=3\) have probabilities \(1/6,1/10\),
+where at most \(1/20\) is needed for either one.
+Define the probability law \(B'\) by
+\[
+             \mathcal L(B)=(1-\gamma)\mathcal L(B')+\gamma Q .
+\]
+We may do the removal at the path level by thinning within
+each terminal word class independently of the prefix.
+
+We will prove \(u_0\le\E F(B')\). Then
+\(D\ge(1-\gamma)u_0+\gamma z_1\), which with (B) proves
+the bracket estimate in (A).
+
+\page{7}{Order after the removal}
+\subhead{The split absolute height.}
+Start with an ordinary size-\(u\) bridge and let \(2k\)
+be its split absolute height, \(0\le k\le t\). The conditional
+probability of no return at \(u-1\) is
+\[
+  W(k)=1-\frac{2\binom{2t-2}{t-k-1}}{\binom{2t}{t-k}}
+         =\frac{t(t-1)+k^2}{t(2t-1)}.
+\]
+This is increasing. The unconditioned probability is
+\(\omega=(u-1)/(2u-1)\ge0.48\), since \(p\ge17\).
+Let \(b_0\ge D_t/4^t\ge5/16\) be the ordinary probability
+of split height zero. After conditioning on no return at
+\(u-1\) the probability of \(k\ge1\) is \(1-b_0W(0)/\omega\).
+We have
+\[
+ (1-\gamma)(1-b_0 W(0)/\omega)\ \ge\ 1-b_0 ,
+\]
+since \(W(0)\le2/5\) and
+\((5/16)(1-(15/16)(2/5)/0.48)>1/16\).
+The ratio of the conditioned to the ordinary tail probability
+only increases at higher positive thresholds. It is the mean
+of \(W(k)/\omega\) on that tail. Any additional forbidden return
+in \(X\) raises the tails further, by positive association of the
+absolute bridge already conditioned at \(u-1\), using the same
+quantile construction with that height restriction.
+
+Before removal the split height in \(B\) is dominated by the
+ordinary size-\(u\) law as on page 5. Removing mass \(\gamma\)
+at height zero multiplies every positive tail by \(1/(1-\gamma)\).
+This proves the needed split order for \(X^-\) and \(B'\).
+
+\subhead{The terminal signs.}
+Apply page 4. For \(g=t-1\) all remaining signs on the
+\(X^-\) side are negative. For \((t,g)=(3,1)\) the last two
+signs agree, and given \(\ell_X\) both are positive with
+probability at most \(1/4\), by page 8 of the main note.
+We need only that the tested signs after \(p\) in \(B'\)
+are all positive with probability at least \(1/4\).
+
+\page{8}{Completing compatibility and checking the endpoints}
+If \(\ell_B<p-1\), the suffix is unaltered, so the required
+probability is at least \(1/4\) by fair excursion signs.
+For \(\ell_B=p-1\), write \(z\le1/5\) for the fraction removed.
+In the case \((t,g)=(3,1)\) with \(e=3\), both remaining
+signs were positive with probability
+\(7/20\) before the removal. Their new probability is
+\[
+                \frac{7/20-3z/4}{1-z}\ge1/4 .
+\]
+When \(e=2\) replace \(7/20\) by \(1/2\), and \(e=1\)
+requires no test. This proves \(u_0\le\E F(B')\).
+
+\subhead{Compatibility.}
+Use (A) and its reversal with \(D=d_2+d_1/2\),
+\(A=a_2+a_1/2\). We obtain
+\[
+\begin{split}
+ C_L+C_R-1
+ &\ge 1-a_1D-d_1A-\eps(a_0+d_0)\\
+ &= (1-\eps)(a_0+d_0)-a_0d_0+a_2d_2\ge0 .
+\end{split}
+\]
+This replaces (10) of the main note. Its word density estimate
+is unnecessary for the present proof.
+
+\subhead{Both sides active.}
+The remaining endpoint condition is needed only in the second
+case of page 12 of the main note. There \(u=d,\ j=p\).
+The failure probability for a fresh size-\(p\) prefix even
+with positive continuation is at least \(d_1/2\), improving
+\(d_1/4\) there. Failure requires a negative sign at \(p\).
+Given this sign, having a return in \([i_R,p-1]\) is increasing
+in heights, since it is equivalent to a nonnegative even height
+somewhere in that interval. Association therefore lowers failure
+upon this conditioning. Both before and after it each orientation
+has probability \(1/2\), proving the improvement.
+
+The event requiring the extra endpoint condition is \(U=p,V=d\)
+with both ends active. Its central size-two bridge is independent
+of the outside pieces. The single forbidden central pair is
+\(c,d\) both negative, so success has probability \(2/3\) and
+twice the gain is at least \(1/3\).
+
+\page{9}{Endpoint weights and independent checks}
+For a left-only score at \(u=d\) we have \(a_0=0\), since a
+positive sign at \(q\) completes the accepted prefix.
+When \(i<d\), signs \(c,d\) agree and their negative orientation
+cannot succeed. As in the main note, the score on a single-success
+pair is then at least \(1-\eps/2\).
+
+For \(i=d\) the bridge \(X\) is ordinary. Put \(F_*=\E f(X,\one)\)
+using the \emph{full} size-\(d\) prefix. Success requires at least
+one positive sign among \(c,d\), an event of probability
+\((1+D_c/D_d)/2\). A return at \(p\) has probability at least
+\(3/8\). Given that return the central pair contains a positive
+sign with probability \(2/3\), independently of the prefix
+failure on page 8. Hence
+\[
+       2F_*\le 1+D_c/D_d-2(3/8)(2/3)(d_1/2)
+                      \le 1+0.26-d_1/4 .
+\]
+The single-success pairs contribute at least
+\((2-\eps)(1-F_*)\) each. The two-success pairs contribute at
+least one. In both cut cases this gives
+\[
+       (1-C_L)_+\le a_1(0.26-d_1/4+\eps/2).
+\]
+The reversed estimate adds to at most \(0.26+\eps/2<1/3\)
+by checking the four corners in \(a_1,d_1\). The choice of
+weights and transfer on pages 13--14 of the main note now
+prove the theorem. \hfill\(\square\)
+
+\subhead{Independent checks.}
+Keep \texttt{check\_four\_pivots.py} beside the supplement
+script and run
+\begin{center}
+\texttt{python -I -B -S check\_four\_pivots\_142.py}
+\end{center}
+The checks compare \(H(141,141)\) and \(H(142,142)\) to \(1/8\)
+by rational arithmetic, and test the other numerical bounds.
+For \(2\le p\le7\) the script also enumerates paths and tests
+162 ordinary and 216 modified stochastic orders using integer
+flows on the sign lattice. It checks all \(26\,112\) residual
+word masses in the modified comparisons. These tests are
+independent of the proof for general sizes.
+\end{document}

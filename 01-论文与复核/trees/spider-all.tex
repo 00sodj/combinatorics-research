@@ -1,0 +1,1096 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173654}
+\definecolor{linkink}{HTML}{005D70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdftitle={Balanced spiders maximize the spectral error at every order},
+ pdfauthor={AI-generated research note}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Greedy-tree distance spectra}}
+\fancyhead[R]{\small\color{ink}Research note \enspace\textbar\enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{linkink}\textsc{Spectral graph theory}\hfill
+AI-generated research draft \enspace\textbar\enspace 28 December 2026}
+\par\medskip
+{\noindent\fontsize{22}{27}\selectfont\bfseries\color{ink}
+Balanced spiders maximize the spectral error\\at every order\par}
+\smallskip
+{\noindent\large Ordinary distance matrices of greedy trees\par}
+\medskip
+\noindent\rule{\linewidth}{0.45pt}
+
+\begin{abstract}
+For a greedy tree, estimate its distance spectral radius by the average
+row sum of its distance matrix. We prove that every tree giving the
+largest relative error among greedy trees of a fixed order is a balanced
+spider. The result holds at every order. The comparison with the spider
+having the same number of leaves can fail, so a direct replacement
+argument needs an error threshold. We derive one by comparing subtree
+sums of a Perron vector. For shorter arms we bound the variance of
+transmissions by rearranging the widths of the first few levels.
+A rational polynomial certificate covers the resulting continuous
+parameter ranges. Finite computations also give uniqueness of the
+maximizing degree sequence through order 299.
+\end{abstract}
+
+\section{Problem and result}
+For a tree degree sequence in nonincreasing order, its \emph{greedy tree}
+is obtained by giving the root as many children as its degree and
+each later vertex its degree minus one children, in breadth-first
+order. All edges have length one. Use the ordinary distance matrix
+$D$ on \emph{all} vertices. Put
+\[
+ r=D\mathbf1,\qquad R=\frac1n\sum_i r_i,\qquad
+ \rho=\lambda_{\max}(D),\qquad F=\rho/R,\qquad E=1-1/F.
+\]
+The error $E$ and ratio $F$ have the same maximizers.
+A balanced spider $S(n,m)$ consists of $m$ paths of positive lengths
+differing by at most one, joined only at their common initial vertex.
+Their lengths sum to $n-1$. This tree is greedy. We allow $m=2$,
+which gives a path.
+
+\begin{theorem}\label{thm:all}
+For every integer $n\ge3$, every greedy tree maximizing $E$ among
+greedy trees of order $n$ is a balanced spider. In particular
+\[
+ \max_{T\ {\rm greedy},\ |T|=n} E(T)
+       =\max_{2\le m\le n-1} E(S(n,m)).
+\]
+For $3\le n\le299$ the maximizing degree sequence is unique.
+\end{theorem}
+For $n=2$ the unique tree has error zero. The separate arithmetic
+argument in \cite{unique} extends uniqueness to every larger order.
+
+\newpage
+\heading{Context.}
+Goubko \cite[p.~14]{G} reported a starlike pattern for the worst
+ordinary errors through order 23 and suggested a six-percent bound.
+Here we take the general degree-sequence interpretation suggested
+by the surrounding text. The displayed formula on that page can also
+be read more narrowly. An abstract of He \cite{He} gives a spider
+above six percent. The companion finite study \cite{finite} establishes
+Theorem~\ref{thm:all} through order 125 and shows that 125 is the first
+order exceeding six percent. A separate asymptotic argument
+\cite{asymptotic} proves the shape theorem for all sufficiently large
+orders and locates the optimal arm count. The present proof supplies
+a uniform comparison with an explicit threshold and closes the gap
+between the two ranges. This is an AI-assisted research draft without
+external peer review or a claim of priority.
+
+\heading{Scope of the comparison.}
+It is important to optimize over the leaf count $m$. The greedy double
+star with eight leaves on one centre and two on the other has strictly
+larger $F$ than the double star with nine and one, namely $S(12,10)$.
+In fact the ratios satisfy
+$F(T_{8,2})\ge13936/13563>75/73\ge F(T_{9,1})$ by the short
+calculation in \cite[Section 4]{asymptotic}. We will need a comparison
+at fixed $m$ only when the tree has a chance of winning globally.
+
+\section{Witnesses and proof plan}\label{sec:plan}
+Write $N=n-1$, $H=N/m$. The following table is used throughout.
+In each row the witness $S(n,m_*)$ satisfies $F>F_0$ whenever $n\ge n_0$,
+without any constraint on $N/m_*$. The column $H_0$ will be used to
+exclude \emph{competitors} with $H\le H_0$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+$n_0$ & $m_*$ & $F_0$ & $H_0$ & least Newton coefficient\\
+\hline
+125 & 8 & $50/47$ & 5 & $206774948397056$\\
+150 & 10 & $133/125$ & 6 & $3660424006144000$\\
+175 & 10 & $213/200$ & 7 & $5018470017024000$\\
+200 & 10 & $533/500$ & 8 & $10450654060544000$\\
+230 & 10 & $2133/2000$ & 9 & $37611574278144000$\\
+255 & 10 & $1067/1000$ & 10 & $16710266157056000$\\
+300 & 10 & $427/400$ & 11 & $5845898070016000$\\
+\hline
+\end{tabular}
+\end{center}
+To verify the witnesses, write $F_0=u/v$ in lowest terms and
+$n=n_0+i+m_*j$ for $0\le i<m_*$ and $j\ge0$. With
+$x=D^2\mathbf1$, the Rayleigh quotient gives the desired inequality if
+\[
+ p_i(j)=v n x^{\mathsf T}Dx-u(\mathbf1^{\mathsf T}D\mathbf1)x^{\mathsf T}x>0.
+\]
+For each $i$ this is a polynomial of degree at most 12 in $j$.
+Indeed each arm length is affine in $j$. At depth $d$ on any particular
+arm, $D^k\mathbf1$ is polynomial of total degree at most $2k$ in
+$j,d$, with the same degree bound in $j$ at the centre.
+
+\newpage
+For that induction, a distance product at the centre sums the input
+times depth. Each successive increment along an arm is the total
+input minus twice its sum on the remaining arm. Summing a polynomial
+over an integer interval with affine endpoints increases its total
+degree by at most one. This proves the stated bounds, including degree
+12 after the last dot products. In the basis $\binom{j}{k}$, the
+coefficients are $\sum_{s=0}^k(-1)^{k-s}\binom{k}{s}p_i(s)$,
+$0\le k\le12$. The table gives their minima over $i,k$, evaluated
+by the accompanying script. They are all positive.
+
+\heading{Proof plan.}
+For $n\ge300$ we prove two statements.
+\begin{itemize}
+\item If $H\ge11$ and $F\ge427/400$, replacing a greedy tree that
+has a nonroot branching vertex by $S(n,m)$ strictly increases $F$.
+\item If $H\le11$, a transmission variance estimate rules out a
+maximizer. It also rules out the ranges $H\le H_0$ from the earlier
+rows of the table whenever $n\ge n_0$.
+\end{itemize}
+This leaves $125\le n<300$ with at most 29 leaves, treated by a short
+enumeration. For smaller orders we invoke the separate certificate
+in \cite{finite}.
+
+\section{Breadth-first structure and edge cuts}\label{sec:cuts}
+Number the vertices $1,\ldots,n$ in breadth-first order. Let $T_v$
+be the subtree rooted at $v$, including $v$, and put
+$a_v=|T_v|$, with $m_v$ the number of leaves in it. The nonroot
+subtree sizes are nonincreasing in this order, by matching children
+and inducting backwards. If the root degree is $D_0$, vertex 2 has
+at most $D_0-1$ children. Each of their subtrees has size no greater
+than the last root branch. Thus $a_2\le1+(n-1-a_2)$ and $a_v\le n/2$
+for $v>1$. Across the edge entering $v$, the transmission $r_v$
+exceeds the parent transmission by $n-2a_v$. Induction using the
+parent order shows that the $r_i$ are nondecreasing.
+
+Write $d_i$ for the depth of vertex $i$. We use
+\[
+ \mu=\frac1n\sum_i d_i=\sum_{v>1}\frac{a_v}{n},\qquad
+ A=\sum_{v>1}\left(\frac{a_v}{n}\right)^2,\qquad
+ M=\frac Rn=2(\mu-A).
+\]
+The last formula counts ordered pairs separated by each edge. Also
+\[
+ \frac{r_i}{n}=\mu+y_i,\qquad
+ y_i=d_i-2c(i),\qquad
+ c(i)=\sum_{v>1:\ i\in T_v}\frac{a_v}n,\qquad
+ \frac1n\sum_i c(i)=A.
+\]
+
+\newpage
+\heading{The branching vertices.}
+Call a nonroot vertex branching if it has at least two children. Let
+$k$ be the last such label, taking $k=1$ if there are none. The
+nonroot branching vertices are precisely $2,\ldots,k$. Set
+$q=k-1$. Then $q\le m-D_0$, by counting the excess children beyond
+one at each such vertex. In particular a tree with $q>0$ has $m\ge4$.
+If $q=0$, the tree is $S(n,m)$, since its leaves are the final
+block of labels and have depths differing by at most one.
+
+Compare $T$ to $S=S(n,m)$ with the same breadth-first labels.
+Use $S_v,b_v$ for the spider subtrees and their sizes.
+After processing the first $k$ vertices, the $m$ waiting vertices have
+labels $k+1,\ldots,k+m$. From this point every internal vertex
+$i>k$ has just one child, at $i+m$. Thus
+\begin{equation}\label{eq:same}
+ T_v=S_v\quad(v>k).
+\end{equation}
+For the spider each $S_v$ with $v>1$ consists of labels
+$v,v+m,v+2m,\ldots$ up to $n$. Put $h=\lfloor H\rfloor$ and
+$s_v=m_v-1$ for $2\le v\le k$. At these labels
+\begin{equation}\label{eq:sizes}
+ h\le b_v\le h+1,\qquad
+ a_v-b_v\ge(h-1)s_v,\qquad
+ a_v\le s_v+(s_v+1)(h+1).
+\end{equation}
+
+To verify the last two bounds, write $N=mh+r_0$ with
+$0\le r_0<m$. The subtree $T_v$ contains $t_v$ branching vertices
+and $s_v+1$ of the paths starting at the waiting vertices. We have
+$1\le t_v\le s_v$, by counting excess children in $T_v$.
+These paths have lengths, in vertices, differing by at most one and
+summing over all $m$ paths to $mh+r_0-q$.
+If $r_0\ge q$, their lengths are $h$ or $h+1$, giving both bounds.
+Otherwise they are $h-1$ or $h$. For $b_v=h$ the lower bound follows
+at once, and for $b_v=h+1$ it follows if $t_v\ge2$. In the remaining
+case $v\le r_0+1$ and all the paths belonging to $T_v$ start at
+children of $v$. These have labels at most $v+m$, because at most $m$
+vertices ever wait in the breadth-first queue. The shorter paths start
+only at labels $\ge m+r_0+2$. So all paths belonging to this $T_v$
+have length $h$, which proves \eqref{eq:sizes}.
+
+\heading{The initial levels.}
+For $q>0$ let $g$ be the largest branching depth. If $q=0$ set $g=1$.
+Let $N_d$ count the vertices at depth $d$. Define
+\[
+ p_i=N_{g+1-i}/m\quad(1\le i\le g),\qquad
+ J=\sum_{i=1}^g p_i,\qquad G=g-J.
+\]
+No leaf occurs before depth $g$. All earlier levels have at least
+two children per vertex. Hence $p_1\le1$, $p_{i+1}\le p_i/2$, and
+$J\le C_g=2-2^{1-g}$. For $q>0$ we have $m\ge3\cdot2^{g-1}+1$,
+as level $g$ has at least $3\cdot2^{g-1}$ vertices and includes
+a branching vertex.
+
+\newpage
+Beyond level $g$ we have full levels of size $m$ followed by at most
+one partial level. Indeed all leaves occur in one or two consecutive
+levels. If leaves occur already at level $g$, there is at most one
+further level. Otherwise all $m$ paths through level $g+1$ continue
+without branching. The mean leaf depth is $H+G$, since the sum of
+leaf depths is $\sum_{v>1}m_v=N+\sum_{v=2}^k s_v$. Equivalently
+\begin{equation}\label{eq:branch}
+ B:=\sum_{v=2}^k s_v=\sum_{d=1}^g(m-N_d)=mG .
+\end{equation}
+At each depth $d\le g$, the subtrees partition the leaves. For later
+vertices $m_v=1$, proving these identities. In particular
+$d_n\le H+G+1$.
+
+\heading{Depth moments.}
+Write $\mu_S,M_S$ for the corresponding spider quantities. For
+$w_x=\{x\}(1-\{x\})$, we have
+\begin{equation}\label{eq:moments}
+ \mu-\mu_S=\frac{N}{n}\left[G+
+       \frac{w_{H+G}-w_H-V_g}{2H}\right],\qquad V_g\le\frac94 .
+\end{equation}
+To see this, start a chain at each root child. At every later internal
+vertex continue its chain along one child and start new chains at any
+other children. This partitions the nonroot vertices into $m$ chains
+ending at leaves. The depths on chain $i$ are $g_i+1,\ldots,L_i$.
+Thus the $L_i$ have mean $H+G$ and variance $w_{H+G}$, while the
+$g_i$ have mean $G$. Write $V_g$ for their variance. Summing
+$[L_i(L_i+1)-g_i(g_i+1)]/2$ proves the identity in \eqref{eq:moments}.
+For uniform $i$, the nonnegative integer $Y=g-g_i$ has
+$\Pr(Y\ge j)=p_j$ for $1\le j\le g$. Indeed level $g+1-j$ counts the
+chains already started there. Therefore
+\[
+ \mathbb E Y=J,\qquad
+ \mathbb E Y^2=\sum_j(2j-1)p_j\le3J.
+\]
+For the last inequality, $\sum_j(j-1)p_j=\sum_{i\ge1}\sum_{j>i}p_j
+\le\sum_i p_i$ by geometric decay. Hence $V_g\le3J-J^2\le9/4$.
+
+By \eqref{eq:same} and \eqref{eq:sizes} the difference in mean
+distances satisfies
+\begin{align}
+ M-M_S
+ &=\frac2n\sum_{v=2}^k(a_v-b_v)
+       \left(1-\frac{a_v+b_v}{n}\right)\notag\\
+ &\ge\left(1-\frac{2(h+1)}{n}\right)(\mu-\mu_S).
+ \label{eq:mean}
+\end{align}
+Here $\mu-\mu_S=n^{-1}\sum_{v=2}^k(a_v-b_v)\ge0$.
+
+\newpage
+\section{Spectral and order estimates}\label{sec:perron}
+Let $V$ denote the variance of $y_i$ for a uniform vertex $i$. We use
+\begin{equation}\label{eq:variance}
+ F(F-1)\le V/M^2\le1/12 .
+\end{equation}
+For the first inequality, each vector $x$ of sum zero satisfies
+$x^{\mathsf T}Dx=-2\sum_{v>1}(\sum_{i\in T_v}x_i)^2\le0$,
+by expanding each edge cut. Decompose a unit top eigenvector along
+$\mathbf1/\sqrt n$ and its orthogonal complement. Cauchy--Schwarz
+bounds its Rayleigh quotient for $D/R$ by the top eigenvalue of
+the two-by-two matrix with diagonal $1,0$ and off-diagonal
+$\sqrt V/M$. This proves the first inequality. For the second we
+give a transmission majorization proof in the appendix.
+
+Use the positive Perron vector $f$ of $T$, scaled so $\sum_i f_i=n$,
+and put
+\[
+ x_v=\sum_{i\in T_v} f_i,\qquad
+ K=F\frac{\sum_i f_i^2}{n}.
+\]
+Then
+\begin{equation}\label{eq:K}
+ K\ge F\big[1+12(F-1)^2\big],
+ \qquad K-1>1/8\quad\text{if }F\ge427/400 .
+\end{equation}
+In fact the average of $(r_i/R-1)(f_i-1)$ is $F-1$, by the eigenvector
+equation. The first bound follows from Cauchy--Schwarz and
+\eqref{eq:variance}. The second follows by substitution.
+
+\begin{lemma}\label{lem:perron}
+The $f_i$ are nondecreasing in breadth-first order. Moreover
+\begin{equation}\label{eq:range}
+ 1-f_1\le\frac1{2F},\qquad
+ f_n-f_1\le\frac{H+G+1}{FM}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+With $P_i$ the parent of $i>1$, we have
+$\rho(f_i-f_{P_i})=n-2x_i$.
+First, for $i<j$ we claim that $f_i\ge f_j$ implies $x_i\ge x_j$.
+Argue backwards, with the case of leaves immediate. Pair every child
+$v$ of $j$ to a distinct child $u$ of $i$. Then $u<v$.
+If $x_u<x_v$, the edge equation gives $f_u>f_v$, contradicting the
+induction hypothesis. Summing over children proves the claim.
+
+If $f_2<f_1$, we would have $x_2>n/2$. But each child of 2 can be
+paired with a distinct sibling of 2 of smaller label. Each such
+sibling has at least the child's subtree mass, by the claim and the
+same edge equation. Adding $f_1>f_2$ gives $n-x_2>x_2$, impossible.
+Finally, for $1<i<j$, if $f_{P_i}\le f_{P_j}$ and $f_i>f_j$,
+then $x_i<x_j$ by the edge equation, again impossible. Induction
+on successive pairs proves monotonicity.
+
+\newpage
+For the first inequality of \eqref{eq:range}, average $Df=\rho f$.
+Since $\rho f_1=\sum_i d_i f_i$ and $f_i\ge f_1$,
+\[
+ FM(1-f_1)=\mu-\frac2n\sum_i c(i) f_i
+                 \le\mu-2A f_1 .
+\]
+Hence $(FM-2A)(1-f_1)\le M/2-A$. Here $2A\le M$ because
+$a_v\le n/2$ for $v>1$. The ratio $F$ exceeds one because the row
+sums are nonconstant. Dividing gives $1-f_1\le1/(2F)$.
+The second inequality follows by summing the edge equation on the path
+to $n$, using $d_n\le H+G+1$ and $\rho=nFM$.
+\end{proof}
+
+\section{Long arms and the comparison at fixed leaf count}\label{sec:long}
+\begin{proposition}\label{prop:long}
+Suppose $n\ge300$, $H\ge11$, $F(T)\ge427/400$ and $q>0$.
+Then $F(S(n,m))>F(T)$.
+\end{proposition}
+We first isolate the discrepancy that must be controlled.
+Put
+\[
+ l_i=f_i-1,\quad \xi_v=\sum_{i\in T_v}l_i,\quad
+ \zeta_v=\sum_{i\in S_v}l_i,\quad
+ \alpha_v=\frac{a_v}n,\quad \delta_v=\frac{b_v}n.
+\]
+Until the end of this section, sums without explicit limits over $v$
+are from 2 to $k$. Define
+\[
+ \lambda_v=1-\alpha_v-\delta_v,\qquad
+ \omega_v=1-2\alpha_v,\qquad
+ Z=\sum_v\lambda_v s_v,\qquad W=\sum_v\omega_v s_v .
+\]
+In this range $0\le W\le Z$, $Z>0$, and the $\omega_v$ are
+nonnegative and nondecreasing.
+
+For any $u$ with $\sum_i u_i=n$ let
+$\mathcal D(u)=u^{\mathsf T}(D_T-D_S)u/(2n)$. Counting the separated
+mass on each cut, and using \eqref{eq:same}, gives
+\begin{align}
+ \mathcal D(\mathbf1)&=\sum_v(a_v-b_v)\lambda_v
+                 \ \ge\ (h-1)Z,\label{eq:D1}\\
+ \mathcal D(f)-\mathcal D(\mathbf1)
+ &=\sum_v\left[\omega_v(\xi_v-\zeta_v)
+          -2(\alpha_v-\delta_v)\zeta_v+
+                    \frac{\zeta_v^2-\xi_v^2}{n}\right].
+ \label{eq:Df}
+\end{align}
+Indeed the cut contribution before subtraction is $X(1-X/n)$ for
+subtree mass $X$. Testing $D_S$ at $f$ proves $F(S)>F(T)$ as soon as
+\begin{equation}\label{eq:criterion}
+ \mathcal D(f)-\mathcal D(\mathbf1)<(K-1)\mathcal D(\mathbf1).
+\end{equation}
+This uses $R_T-R_S=2\mathcal D(\mathbf1)$ and the definition of $K$.
+
+\newpage
+\heading{A periodic discrepancy.}
+Choose constants $L\ge f_n-f_1$ and $U\ge1-f_1$.
+The spider progressions satisfy
+\begin{equation}\label{eq:zetabound}
+ |\zeta_v|\le L.
+\end{equation}
+In fact the count of $S_v$ in any prefix $1,\ldots,i$ differs
+from $ib_v/n$ by at most one. Check this immediately before and at
+each term $v+jm$. The discrepancies there are affine in $j$, so the
+first and last terms suffice. For the lower bound before the first
+term, $(v-1)b_v\le n$ follows from $v\le r_0+1$ when $b_v=h+1$,
+and from $v\le m+1$ otherwise. For the upper bound at the last term,
+$b_v(n-v-(b_v-1)m)\le n$ follows from $v>r_0+1$ when $b_v=h$,
+and from $r_0<m$ otherwise. The other endpoint bounds are immediate.
+Summation by parts against the nondecreasing $l_i$ proves
+\eqref{eq:zetabound} since $\sum_i l_i=0$.
+
+\begin{lemma}\label{lem:period}
+We have $\mu-\mu_S\le G$ and
+\begin{equation}\label{eq:period}
+ \sum_v\omega_v(\xi_v-\zeta_v)
+ \le L\phi(W)+\frac{Uk}m W,\qquad
+ \phi(z)=
+ \begin{cases}
+ z-z^2/m&0\le z\le m/2,\\
+ m/4& z\ge m/2.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $2\le j\le k$ and put $B_j=\sum_{v=j}^k s_v$, $G_j=B_j/m$.
+Retain the vertices from label $j$ onwards in both trees, adding
+a new root over the vertices whose parents have been removed.
+This leaves the original subtrees at all retained labels. The order
+is still breadth-first, since the new root children form the front of
+the queue after processing $j-1$. All $m$ leaves remain. The modified
+spider has $m$ arms, beginning at $j,\ldots,j+m-1$.
+
+For $i\ge j$ write $z_i$ for the depth in the modified tree minus
+that in the modified spider. With $a=i-j+1$ we have
+\begin{equation}\label{eq:trunc}
+ 0\le z_i\le z_i^*=
+ \left\lceil\frac{a+B_j}{m}\right\rceil-\left\lceil\frac a m\right\rceil,
+ \qquad z_i=z_i^*\quad(i>k).
+\end{equation}
+Indeed each level has width at most $m$. By \eqref{eq:branch} applied
+to the new tree, the sum of all missing positions through the last
+branching level, relative to full levels of width $m$, is $B_j$.
+For a vertex at depth $d$, the preceding levels thus contain at least
+$(d-1)m-B_j$ vertices. This proves the upper bound. For labels
+$i>k$ the vertex is in the last branching level or later.
+Through its level there are at most $dm-B_j$ positions, proving equality.
+
+\newpage
+Write $w=\{G_j\}$. The sequence $z_i^*$ is periodic. In each block
+of $m$ entries it equals $\lfloor G_j\rfloor$ with one added at the
+last $mw$ entries. Every prefix sum of $z_i^*-G_j$ lies between
+$-mw(1-w)$ and 0. Applying this at $j=2$ gives
+$\mu-\mu_S\le NG/n\le G$.
+
+By \eqref{eq:same}, summing the cut indicators over $v=j,\ldots,k$
+gives exactly the depth difference $z_i$ at $i\ge j$, and zero at
+earlier labels. Thus
+\begin{align*}
+ \sum_{v=j}^k(\xi_v-\zeta_v)
+ &=\sum_{i=j}^n z_i l_i\\
+ &=\sum_{i=j}^n(z_i^*-G_j)l_i
+    -G_j\sum_{i<j}l_i-\sum_{i=j}^k(z_i^*-z_i)l_i\\
+ &\le Lmw(1-w)+UkG_j.
+\end{align*}
+For the first term use summation by parts and $l_n\ge0$.
+The other two terms use $l_i\ge-U$ and
+$\sum_{i=j}^k(z_i^*-z_i)\le(k-j+1)G_j$.
+Now $mw(1-w)\le\phi(B_j)$. Multiply the bound by
+$\omega_j-\omega_{j-1}$, with $\omega_1=0$ here, and sum in $j$.
+These weights are nonnegative with sum at most one, and the
+weighted sum of $B_j$ equals $W$. Concavity of $\phi$ and
+$\phi(0)=0$ give \eqref{eq:period}.
+\end{proof}
+
+\heading{Bounding the remaining terms.}
+Set
+\[
+ d=\frac12-\frac{H+1}{n},\qquad
+ \Omega=\frac{2d^2m}{md+1},\qquad
+ \eta=\frac{H+3}{n-3H-4}.
+\]
+Then $\lambda_v\ge d>0$ and
+\begin{equation}\label{eq:Z}
+ Z\ge dB,\qquad Z\ge\Omega q .
+\end{equation}
+For the second inequality use $s_v\ge1$ and Lemma~\ref{lem:period}:
+\[
+ Z\ge\sum_v\lambda_v=q-2\sum_v\delta_v-(\mu-\mu_S)
+       \ge2dq-G\ge2dq-\frac{Z}{md}.
+\]
+Also
+\begin{equation}\label{eq:W}
+ W+2\sum_v(\alpha_v-\delta_v)
+ =Z+\sum_v(2-s_v)(\alpha_v-\delta_v)\le(1+\eta)Z.
+\end{equation}
+Only $s_v=1$ can contribute positively to the last sum.
+Then \eqref{eq:sizes} gives $a_v\le2h+3$ and $b_v\ge h$, so
+$(\alpha_v-\delta_v)/\lambda_v\le\eta$.
+
+\newpage
+Take $U=47/100$ by \eqref{eq:range} and choose $L\ge2U$.
+Inserting \eqref{eq:zetabound}, \eqref{eq:period} and \eqref{eq:W}
+in \eqref{eq:Df} gives
+\[
+ \mathcal D(f)-\mathcal D(\mathbf1)
+ \le L(1+\eta)Z+\frac{Uk}mW-L(W-\phi(W))+qL^2/n.
+\]
+For $W\ge m/2$, $W-\phi(W)\ge W/2$, so the two middle terms together
+are nonpositive. For $W\le m/2$ put $x=W/Z\le1$.
+By \eqref{eq:Z} these same terms, divided by $Z$, are at most
+\[
+ \frac Um+\frac qm(Ux-L\Omega x^2)\le
+ \frac Um+\frac{U^2}{4L\Omega}.
+\]
+Consequently a sufficient condition for \eqref{eq:criterion}, by
+\eqref{eq:D1} and \eqref{eq:K}, is
+\begin{equation}\label{eq:finalbound}
+ L(1+\eta)+\frac Um+\frac{U^2}{4L\Omega}
+       +\frac{L^2}{n\Omega}<\frac{h-1}8.
+\end{equation}
+
+\heading{Explicit bounds for the comparison.}
+The spider mean satisfies
+\[
+ M_S\ge H+1-\frac{2H/3+2+3/H}{m}.
+\]
+Indeed $2\mu_S=(N/n)(H+1+w_H/H)$, and with
+$\theta=\{H\}$ we have
+\[
+ 2A_S=\frac{N}{n^2}
+ \left[\frac23H^2+H+\frac13+2w_H+
+        \frac{w_H+(2/3)w_H(1-2\theta)}{H}\right]
+ \le\frac{2H^2/3+H+2}{n}
+\]
+by summing squares on the two arm lengths.
+Equations \eqref{eq:moments} and \eqref{eq:mean} now give
+\[
+ M\ge H+1+G-\frac{2H/3+2+3/H}{m}
+       -\frac{2H+3}{n}G-\frac5{4H}.
+\]
+For $H\ge11$ it follows that
+\begin{equation}\label{eq:ratioM}
+ \frac{M}{H+1+G}\ge
+ 1-\frac{0.81}{m}-\frac{2.28\,g}{m(H+1)}-0.01 .
+\end{equation}
+All terminating decimals in this paper are exact rationals.
+
+\newpage
+\noindent
+The table bounds $f_n-f_1$ by $L$ using \eqref{eq:range},
+\eqref{eq:ratioM} and $F\ge427/400$. Its other columns give upper
+bounds for $\eta$ and lower bounds for $\Omega$. The final column
+bounds the left side of \eqref{eq:finalbound}.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\hline
+$m$ & $H$ at least & $g/m$ at most & $L$ & $\eta$ & $\Omega$ & upper bound\\
+\hline
+$4$--$7$ & 42 & $1/3$ & $1.25$ & $1.16$ & $0.24$ & $3.03$\\
+$8$--$19$ & 15 & $1/4$ & $1.10$ & $0.25$ & $0.54$ & $1.54$\\
+$\ge20$ & 11 & $1/5$ & $1.04$ & $0.077$ & $0.79$ & $1.22$\\
+\hline
+\end{tabular}
+\end{center}
+The first columns follow from $n\ge300$, $H\ge11$ and
+$m\ge3\cdot2^{g-1}+1$. For the substitution use
+\[
+ d\ge\frac12-\frac{1+1/H}{m},\qquad
+ \Omega=\frac{2d}{1+1/(md)},\qquad
+ \eta=\frac{1+3/H}{m-3-3/H}.
+\]
+Using the row minima of $m,H$ and $n\ge300$ suffices.
+The three upper bounds are smaller than $41/8,14/8,10/8$, respectively.
+This proves Proposition~\ref{prop:long}. \hfill$\square$
+
+\section{Short arms and the distribution of depths}\label{sec:short}
+\begin{proposition}\label{prop:short}
+In each row of the table in Section~\ref{sec:plan}, no greedy tree
+of order $n\ge n_0$ with $H\le H_0$ is a maximizer.
+\end{proposition}
+We prove this by \eqref{eq:variance}. We bound $V$ above and $M$
+below using the same rearrangement of level sizes. This includes
+spiders by our convention $g=1$, for which $p_1=J=1$.
+Throughout, $n\ge125$ and $1\le H\le11$.
+
+\heading{Variation within and between levels.}
+At each positive depth the values $y_i$ lie in an interval of length
+at most one. The first is at least the last value on the previous
+level, and the last is at most that value plus one. Thus the
+conditional variance is at most $1/4$ on every level. At depth one
+we have the sharper total estimate
+\[
+ \sum_{d_i=1}(y_i-1)^2=
+ \sum_{d_i=1}\left(\frac{2a_i}n\right)^2
+ \le \sum_{d_i=1}\frac{2a_i}n<2.
+\]
+The root has variance zero. The average of the conditional variances
+is therefore at most $(n-1-N_1)/(4n)+2/n$.
+
+\newpage
+Write $a=1/n$. For the calculations choose integers $h,e$ with
+\[
+ h\le H\le h+1,\quad 1\le h\le10,\qquad
+ e\le H-J\le e+1,\quad e\ge0.
+\]
+At a shared endpoint either adjacent interval is valid. In this
+section $h$ is the lower endpoint chosen, so it may equal $H-1$ at
+an integer. Put $\ell=g+e$. All leaves have depth at least $\ell$,
+and no vertex lies deeper than $\ell+1$. For
+$0\le i\le\ell+1$ define
+\[
+ \psi_i=i-ai(2\ell+1-i).
+\]
+If $Y_i$ denotes the mean of $y$ at depth $i$,
+then on consecutive nonempty levels
+\begin{equation}\label{eq:slope}
+ 0\le Y_{i+1}-Y_i\le1-2a(\ell-i)=\psi_{i+1}-\psi_i.
+\end{equation}
+Indeed a vertex at depth $i+1$ has subtree size at least $\ell-i$.
+The parents of the vertices on level $i+1$, with multiplicities,
+have mean $y$ at most $Y_i$ because their child counts are nonincreasing
+whereas $y$ is nondecreasing. This proves \eqref{eq:slope}.
+Since variance is half the mean squared pairwise difference, the
+variance of the conditional means is bounded by the variance of
+$\psi_{d_i}$. Thus for every real $z$,
+\begin{equation}\label{eq:V}
+ V\le \frac14+\frac{7a}4+az^2+
+ \frac{1-a}{H}\sum_{i=1}^{\ell+1}\frac{N_i}{m}
+       \left[(\psi_i-z)^2-\frac14\mathbf1_{\{i=1\}}\right].
+\end{equation}
+Here the last term at level one subtracts its general variance
+allowance, already replaced by the estimate above.
+
+\heading{Depths with $g\ge30$.}
+This range can be disposed of directly. We have $n\ge3\cdot2^{g-1}$
+and $\mu\ge(1-1/n)(g-2/H)$, since
+$\sum_{i\ge1}(i-1)p_i\le2$. Also $M\ge\mu$ by $a_v\le n/2$.
+Use the general within-level variance bound $1/4$ and the slope
+bound one for the conditional means. The result is
+\[
+ V\le\frac14+\frac1n\sum_i(d_i-g)^2
+    \le\frac14+\frac{g^2}{n}+\frac6H+46 .
+\]
+Indeed $\sum_{i\ge1}(i-1)^2 2^{1-i}=6$. Beyond level $g$ the mean
+squared offset among those vertices is at most the average of
+$1^2,\ldots,11^2$, which is 46, by fullness of all but the last level.
+As $g^2/n<0.001$ and $M>27.9$, we obtain
+$V/M^2<150/2209=(50/47)(50/47-1)$. This suffices by the first witness.
+
+\newpage
+\heading{Rearranging the first $g$ levels.}
+Assume $1\le g\le29$. Choose
+\[
+ z\ge\max(5/3,g-1/2)\quad\text{if }g\ge2.
+\]
+Then the bracket in \eqref{eq:V} is nonincreasing at levels
+$1,\ldots,g$. For levels 2 and higher this follows from monotonicity
+of $\psi$ and $z\ge(\psi_g+\psi_{g-1})/2$. Comparing levels 1 and 2
+requires
+$(\psi_2-\psi_1)(2z-\psi_1-\psi_2)\ge1/4$.
+For $g=2$ the product is at least $(1-22/125)/3$, since $\ell\le12$.
+For $g\ge3$ it is at least $2(1-76/125)$, since $\ell\le39$.
+
+Let $p$ be a lower bound on $p_1$, to be specified below.
+Use $p=J$ if $g=1$. For $g\ge2$, replace the list
+$p_1,\ldots,p_g$ by a list starting at $p$ and distributing the
+remaining mass $J-p$ geometrically with ratio $1/2$. Every prefix
+sum can only decrease. Indeed, conditional on its sum, the original
+tail $p_2,\ldots,p_g$ has prefix sums at least those of the geometric
+list, since the ratios of its entries to those of a geometric list
+are nonincreasing. Reducing its preceding entry from $p_1$ to $p$
+and distributing the additional mass in the tail can only further
+reduce prefix sums. In depth order this moves mass toward shallower
+levels. Write $w_i$ for the resulting level sizes divided by $m$,
+now allowing nonintegers. In order from depth one to $\ell+1$,
+these are
+\begin{equation}\label{eq:profile}
+ \left(
+  \left(\frac{(J-p)2^j}{2^{g-1}-1}\right)_{0\le j\le g-2},
+  \ p,\ \underbrace{1,\ldots,1}_{e},\ H-J-e
+ \right),
+\end{equation}
+omitting the first group when $g=1$. The $w_i$ sum to $H$.
+By the preceding monotonicity, replacing $N_i/m$ by $w_i$ raises or
+preserves the bound in \eqref{eq:V} and lowers or preserves $\mu$.
+
+\heading{Bounds for $p_1$.}
+We always have $p_1\ge J/C_g$. Also $p_1\ge J+1-H$ because all vertices
+strictly between the root and level $g$ are internal, and there are
+$m(H-1)$ nonroot internal vertices. For $h\ge2$ the first bound is
+at least the second, since $J\le C_g\le2$. Take the greater of the
+two bounds except for $h=1$ and $g\in\{2,3\}$.
+In this exceptional range put $t=\min(4,\lfloor p_1/p_2\rfloor)$,
+which belongs to $\{2,3,4\}$. Take
+\begin{equation}\label{eq:pcase}
+ p=\max\left(\frac{tJ}{t+C_{g-1}},
+ \begin{cases}
+ [1+(t-1)(J+1-H)]/t& t=2,3,\\
+ J+1-H &t=4.
+ \end{cases}\right)
+\end{equation}
+
+\newpage
+Indeed $J-p_1\le C_{g-1}p_2\le C_{g-1}p_1/t$, proving the first
+bound in \eqref{eq:pcase}. When $t=2,3$ every vertex on level $g$
+has at most $t$ children, since the mean child count on level $g-1$
+is $p_1/p_2$ and the counts are nonincreasing in breadth-first order.
+To account for $m-N_g$ excess children on level $g$ requires at least
+$(m-N_g)/(t-1)$ branching vertices there. Counting the nonroot
+internal vertices now gives
+\[
+ H-1\ge J-p_1+\frac{1-p_1}{t-1}.
+\]
+This proves the remaining bound in \eqref{eq:pcase}.
+
+\heading{Two polynomial bounds.}
+For the chosen $h$ define
+\[
+ S_1=(h+1)(H-h/2),\qquad
+ S_2=\frac{h(h+1)(2h+1)}6+(H-h)(h+1)^2,\qquad
+ T_1=\sum_i i w_i.
+\]
+For a spider, $S_1,S_2$ are the mean sums of depths and squared
+depths on one arm, respectively. Hence $\mu_S=(1-a)S_1/H$ and
+$A_S=a(1-a)S_2/H$. Using the lower bound
+$\mu\ge(1-a)T_1/H$ in \eqref{eq:mean}, together with the upper
+bound \eqref{eq:V}, gives
+\begin{align}
+ HM&\ge P(a):=(1-a)
+ \big[S_1+T_1+2a\big((h+1)(S_1-T_1)-S_2\big)\big],
+ \label{eq:polyM}\\
+ HV&\le Q(a):=
+ H\left(\frac14+\frac{7a}4+az^2\right)
+ +(1-a)\left[\sum_i w_i(\psi_i-z)^2-\frac{w_1}{4}\right].
+ \label{eq:polyV}
+\end{align}
+At integer $H=h+1$ the same lower bound holds, using $b_v\le h+1$
+in \eqref{eq:mean}. In particular $P(a)>0$ because
+$S_2\le(h+1)S_1$ and $2a(h+1)<1$.
+
+On each strip $h\le H\le h+1$ use the first row in
+Section~\ref{sec:plan} with $H_0\ge h+1$, and suppose $n\ge n_0$
+for that row. Put $c_0=F_0(F_0-1)$ and $n_*=\max(n_0,3\cdot2^{g-1})$.
+The order bound $n\ge n_*$ applies also to the convention $g=1$.
+The sufficient inequality for excluding a maximizer is
+\begin{equation}\label{eq:cert}
+ c_0P(a)^2-H Q(a)>0,\qquad 0\le a\le1/n_* .
+\end{equation}
+We give the complete certificate procedure next. It uses
+degree at most two in the level parameters and degree at most four
+in $a$.
+
+\newpage
+\section{Certificate for the continuous ranges}\label{sec:cert}
+For fixed $g,h,e$ and an affine choice of $p$, the quantities
+$P(a),Q(a)$ are affine in $(H,J,p)$ when $z$ is fixed. Here are
+the exact steps used in \texttt{check\_all.py}.
+
+\heading{Constructing triangles.}
+Loop over $1\le g\le29$, $1\le h\le10$ and
+$\max(0,h-2)\le e\le h$. The latter range suffices since
+$0<J\le C_g<2$.
+Start with the rectangle $[h,h+1]\times[0,C_g]$ for $(H,J)$ and
+intersect it with $e\le H-J\le e+1$. For \eqref{eq:pcase} use
+all three choices of $t$. For each affine piece of the maximum
+defining $p$, impose the inequalities that the piece is at least
+the other one and that $p\le J,\ p\le1$. These are linear constraints,
+and their union over the pieces covers all possible parameters.
+Use the vertices of each resulting polygon in boundary order, splitting
+it into triangles from the first vertex. Retain degenerate polygons
+as degenerate triangles. Lift each vertex to $(H,J,p)$.
+
+\heading{Testing a triangle.}
+Use a common $z$ for each triangle. Take $a=1/(2n_*)$ and evaluate
+$(1-a)\sum_i w_i\psi_i/H$ at the barycentre of its three vertices.
+For $g\ge2$ raise this value if necessary to $\max(5/3,g-1/2)$.
+This fixed rational $z$ is used for the whole triangle and the whole
+interval in \eqref{eq:cert}. For each unordered pair of vertices
+$i,j$, including repeated vertices, test the polynomial
+\[
+ b(a)=2c_0P_i(a)P_j(a)-H_i Q_j(a)-H_j Q_i(a),
+\]
+where subscripts denote vertex evaluations. Positivity of all six
+polynomials proves \eqref{eq:cert} by taking the quadratic combination
+with barycentric weights. If $b(a)=\sum_{i=0}^4 b_i a^i$, test
+\begin{equation}\label{eq:bernstein}
+ \sum_{i=0}^j\frac{\binom ji b_i}{\binom4i n_*^i}>0
+                    \qquad(0\le j\le4).
+\end{equation}
+These numbers are the Bernstein coefficients of $b(u/n_*)$ on
+$0\le u\le1$. Indeed multiplying them by
+$\binom4j u^j(1-u)^{4-j}$ and summing over $j$ recovers the polynomial
+by the binomial theorem. Since these weights are nonnegative and
+sum to one, the test suffices. If any test fails, bisect the longest
+side in the lifted coordinates and test both subtriangles, choosing
+$z$ anew. The reported run certifies every subtriangle without
+exceeding 11 bisections along any branch.
+
+\newpage
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+$g$ & initial triangles & certified triangles & greatest depth\\
+\hline
+1 & 29 & 149 & 11\\
+2 & 63 & 104 & 6\\
+3 & 63 & 84 & 3\\
+4 & 50 & 60 & 4\\
+5 & 50 & 52 & 1\\
+6--29 (each) & 50 & 50 & 0\\
+\hline
+Total & 1455 & 1649 & 11\\
+\hline
+\end{tabular}
+\end{center}
+Together with the direct bound for $g\ge30$ these checks yield
+$V/M^2<F_0(F_0-1)$ throughout the required strips. By
+\eqref{eq:variance} and the witnesses, no such tree is a maximizer.
+This proves Proposition~\ref{prop:short}. \hfill$\square$
+
+\section{The remaining finite range}\label{sec:finite}
+For $n\ge300$, Propositions~\ref{prop:long} and \ref{prop:short},
+together with the final witness in Section~\ref{sec:plan}, already
+give Theorem~\ref{thm:all}. For $125\le n<300$ let $H_0$ be the
+largest applicable entry in that table. It remains to inspect only
+\[
+ 2\le m\le m_0=\left\lfloor\frac{n-2}{H_0}\right\rfloor\le29,
+\]
+because $H>H_0$ is necessary. For each $m$ the branching degrees of
+a nonspider are $2+\pi_i$, with $\pi$ a nonincreasing partition of
+$m-2$ into at least two and at most $n-m$ positive parts. Indeed,
+$\sum_i(\deg_i-2)=-2$ and the $m$ leaves contribute $-m$.
+Conversely each such partition, completed by the necessary degree
+two vertices and leaves, defines exactly one greedy tree. It suffices
+to generate the parts recursively, taking each between one and the
+smaller of its predecessor and the remaining sum.
+
+At fixed $n$ use the positive vector $x=D^{24}\mathbf1$ on each
+candidate spider and take the largest lower bound in
+\begin{equation}\label{eq:ratios}
+ \frac{x^{\mathsf T}Dx}{R\,x^{\mathsf T}x}
+       \le F\le \max_i\frac{(Dx)_i}{R x_i}.
+\end{equation}
+Call it $B_n$. The upper inequality follows by multiplying the
+componentwise bound by a positive Perron vector. Every other candidate
+spider has upper bound strictly below $B_n$. For each nonspider first
+discard it if $V/M^2<B_n(B_n-1)$ using \eqref{eq:variance}. For the rest
+the upper bound in \eqref{eq:ratios}, again at $x=D^{24}\mathbf1$, is
+strictly below $B_n$. All comparisons use integer cross products.
+
+\newpage
+The script checks $1\,483\,825$ nonspiders, of which only 941 require
+the power bound. The unique winning arm counts are as follows.
+\begin{center}
+\begin{tabular}{rc@{\hspace{13mm}}rc@{\hspace{13mm}}rc}
+\hline
+$n$ & $m$ & $n$ & $m$ & $n$ & $m$\\
+\hline
+125--128&8 &172--180&10 &221&12\\
+129--132&9 &181&11 &222--231&11\\
+133--136&8 &182--190&10 &232&12\\
+137--144&9 &191&11 &233--242&11\\
+145&10 &192--200&10 &243&12\\
+146--153&9 &201--202&11 &244--266&11\\
+154&10 &203--210&10 &267--276&12\\
+155--162&9 &211--220&11 &277&11\\
+163--165&10 && &278--288&12\\
+166--171&9 && &289&11\\
+&& &&290--299&12\\
+\hline
+\end{tabular}
+\end{center}
+The table and \cite[Theorem 1]{finite} complete the proof of
+Theorem~\ref{thm:all}. \hfill$\square$
+
+\heading{Reproducibility.}
+The file \texttt{check\_all.py} uses only Python's standard library.
+Run \texttt{python check\_all.py} for all checks from order 125 onward,
+or add the argument \texttt{quick} to check only the witnesses,
+the long-arm constants and the continuous ranges. The latter checks
+alone cover every $n\ge300$. Each polynomial decision uses rational
+arithmetic. The finite range needs no convergence tolerance for the
+matrix powers. The earlier check for $3\le n\le125$ is in
+\texttt{check\_minimal.py}, explained in \cite{finite}.
+
+\section*{Appendix A. The transmission variance bound}
+We include the ingredient $V/M^2\le1/12$ from
+\cite{bound,asymptotic} to make the proof for $n\ge125$ self-contained.
+Let $W$ denote the sum of distances over unordered vertex pairs.
+First, if a greedy tree $T^*$ has degree sequence majorizing that of
+an arbitrary tree $T$ of the same order, then $W(T^*)\le W(T)$.
+Here majorization means that the descending degree list has no smaller
+prefix sums. Root $T$ at a vertex minimizing its transmission. Every
+nonroot subtree has size at most $n/2$ by the edge formula for
+transmissions. Number $T$ in order of nonincreasing subtree size,
+and use breadth-first order for $T^*$.
+
+Write $S_j=\sum_{v>j} a_v$, with stars for the corresponding quantities
+in $T^*$. The first $j\ge1$ vertices of $T$ have at most $C_j^*-1$
+children in total, where $C_j^*$ is one plus the corresponding child
+count in $T^*$. This follows from the degree hypothesis and inclusion
+of the root. The children of the remaining vertices thus number at least
+$n-C_j^*$, and their subtree sizes sum to at least the sum of the
+$n-C_j^*$ smallest sizes. In $T^*$ they form precisely that suffix.
+
+\newpage
+Consequently
+\[
+ S_j\ge n-j+S_{C_j^*},\qquad S_j^*=n-j+S_{C_j^*}^*.
+\]
+As $C_j^*>j$ for $j<n$, backward induction gives $S_j\ge S_j^*$.
+Since $W=\sum_{v>1}a_v(n-a_v)$, the tangent inequality for
+$x(n-x)$ at each $a_v$ and summation by parts give
+\[
+ W(T^*)-W(T)\le\sum_{v>1}(n-2a_v)(a_v^*-a_v)\le0,
+\]
+using that the coefficients are nonnegative and nondecreasing.
+
+\heading{Subdivision of an edge.}
+Return to the greedy tree and let $W_j$ be the Wiener index of its
+first $j$ vertices. Such a prefix is greedy, with at most one partially
+filled child group. Its extension by one vertex has degrees majorizing
+those obtained by subdividing any edge of the prefix. Attachment at
+a leaf gives the same degree list as subdivision, and attachment at
+a vertex of degree $d\ge2$ replaces $(d,2)$ by $(d+1,1)$.
+
+Over all $j-1$ possible subdivisions for $j\ge2$, the increase in
+distances between old vertices sums to $W_j$, counting each pair once
+per path edge. The distances to the new vertex total another $2W_j$.
+For a fixed old vertex the distances to the insertion sites are
+exactly the old distances to the farther endpoints of the edges, one
+per other vertex. The comparison just proved gives
+\[
+ W_{j+1}\le\frac{j+2}{j-1}W_j,\qquad
+ W_j\ge\frac{j^3-j}{n^3-n}W_n ,
+\]
+the last inequality also holding at $j=1$.
+
+\heading{Prefix sums of transmissions.}
+For $1\le j<n$ put $x=j/n$ and let $b_v$ denote the number of
+vertices of label at most $j$ in the subtree at $v$. Counting across
+the cuts gives
+\begin{align*}
+ \sum_{i=1}^j r_i&=\sum_{v>1}(ja_v+nb_v-2a_v b_v),\\
+ x\left(\sum_{i=1}^j r_i-x(1+x)W_n\right)
+   &=W_j-x^3 W_n+\sum_{v>1}(b_v-xa_v)^2.
+\end{align*}
+Indeed $W_j=\sum_{v>1}b_v(j-b_v)$. By subdivision
+$W_j-x^3W_n\ge-x(1-x^2)W_n/(n^2-1)$. Put
+$A_j=\sum_{v>j}a_v^2\ge n-j$. As $b_v=0$ for $v>j$, the sum
+of squares is at least $x^2 A_j$. On the other hand
+\[
+ W_n<n\sum_{v>1}a_v
+ \le n\left(\frac{(j-1)n}{2}+A_j\right)
+ \le nA_j\left(1+\frac{(j-1)n}{2(n-j)}\right)
+ \le \frac{x(n^2-1)}{1-x^2}A_j .
+\]
+
+\newpage
+For the last inequality, clearing positive denominators yields
+\[
+ 2j(n^2-1)-(n+j)((j+1)n-2j)
+       =(j-1)\big(n(n-j)+2j\big)\ge0.
+\]
+Thus
+\[
+ \sum_{i=1}^j r_i>x(1+x)W_n=
+ \sum_{i=1}^j R\left(\frac12+\frac{2i-1}{2n}\right).
+\]
+The totals agree at $j=n$. Both lists are nondecreasing, so the
+values $r_i/R$ are majorized by $u_i=1/2+(2i-1)/(2n)$.
+In particular
+\[
+ \frac{V}{M^2}
+ =\frac1n\sum_i(r_i/R-1)^2
+ \le\frac1n\sum_i(u_i-1)^2
+ =\frac{1-n^{-2}}{12}.
+\]
+For the inequality one can also sum the differences $u_i-r_i/R$
+against the increasing coefficients $u_i+r_i/R$ by parts.
+This proves the bound used in \eqref{eq:variance}.
+
+\section*{Appendix B. A second certificate for the continuous ranges}
+This appendix gives an independent choice of domains and a different
+positivity test for \eqref{eq:polyM}--\eqref{eq:polyV}. It is included
+to permit a cross-check of the finite polynomial argument.
+The script \texttt{poly\_check.py} uses only the standard library and
+does not import \texttt{check\_all.py}.
+
+Keep the actual $p=p_1$ as a third free variable and put $X=H-J$.
+In \eqref{eq:profile} we now replace only the tail after $p_1$.
+For each $g,h,e$ begin with the box
+\[
+ h\le H\le h+1,\qquad e\le X\le e+1,\qquad 0\le p\le1
+\]
+and impose
+\begin{equation}\label{eq:box}
+ p\le H-X\le C p,\qquad X\ge U(1-p).
+\end{equation}
+Normally $C=C_g$ and $U=1$. For $h=1$ and $g=2,3$ use three
+boxes with the respective choices
+\[
+ C=1+C_{g-1}/t,\qquad
+ U=\begin{cases}t/(t-1)&t=2,3,\\1&t=4.\end{cases}
+\]
+The bounds \eqref{eq:box} follow from the counting proof of
+\eqref{eq:pcase}. The new regions are bounded polytopes. Intersect
+each triple of independent boundary planes and retain the intersections
+satisfying all the inequalities. This lists all vertices even for a
+region of dimension below three, since the active normals at an extreme
+point must span the ambient space.
+
+\newpage
+\heading{A test using only endpoints in $a$.}
+Let $a_*=1/n_*$. The rearranged widths lie between zero and one and
+sum to $H$. Filling the earliest levels first minimizes the first
+moment, so $T_1\ge S_1$. In particular the following affine lower
+bound for $P$ follows by expansion,
+\[
+ P_{\rm lin}(a)=(1-a)(S_1+T_1)
+     -2a\big[S_2+(h+1)(T_1-S_1)\big]\le P(a).
+\]
+Choose $z$ with the same lower restriction as before, and also
+$z\le1+(1-2a_*)\ell$. The latter upper bound exceeds $\ell$
+because $n_*\ge125$ and $\ell\le39$. Put $A_i=i(2\ell+1-i)$, so
+$\psi_i=i-aA_i$. The linear interpolation $Q_{\rm ch}$ between the
+values of $Q$ at $0,a_*$ satisfies
+\[
+ Q_{\rm ch}(a)-Q(a)=a(a_*-a)
+    \sum_{i=1}^{\ell+1}w_i A_i
+       \big[(1-a-a_*)A_i+2(i-z)\big]\ge0.
+\]
+Indeed $A_i\ge2\ell$ and the restriction on $z$ makes each bracket
+nonnegative. For any fixed $r>0$, the tangent inequality
+$M^2\ge2rM-r^2$ shows that it suffices to verify
+\[
+ c_0r(2P_{\rm lin}(a)-Hr)-Q_{\rm ch}(a)>0.
+\]
+With $r,z$ fixed this is affine in $(H,X,p)$ for fixed $a$, and
+affine in $a$ for fixed $(H,X,p)$. Check every vertex at both
+$a=0$ and $a=a_*$.
+
+For the trial constants, use the mean of the vertex coordinates
+and $a=a_*/2$. Evaluate $r=P_{\rm lin}(a)/H$ and take
+$z=(1-a)\sum_i w_i\psi_i/H$, clipping $z$ to the permitted interval.
+If a test fails, take the coordinate with greatest range among the
+vertices and split its range at the midpoint. Use the resulting
+half-spaces to make two smaller boxes, intersect again with
+\eqref{eq:box}, and repeat. Starting from 849 nonempty regions,
+the script verifies 1,113 final regions with 5,528 vertices counted
+with multiplicity. The greatest subdivision depth is 11.
+
+\begin{thebibliography}{9}
+\bibitem{G}
+M.~Goubko, On minimum terminal distance spectral radius of trees with
+given degree sequence,
+\href{https://arxiv.org/abs/1507.01733v2}{arXiv:1507.01733v2} (2015),
+especially equation (2) and page 14.
+
+\bibitem{He}
+Z.~He, Sharp terminal distance spectral error and an all-vertex
+counterexample for greedy trees,
+\href{https://api.datacite.org/dois/10.5281/zenodo.24958900}{DataCite abstract},
+8 December 2026. Only the abstract was available for comparison.
+
+\bibitem{finite}
+\emph{The first six-percent violation for greedy-tree distance spectra},
+companion research note (December 2026), Theorem 1.
+
+\bibitem{asymptotic}
+\emph{Balanced spiders maximize the spectral error for all sufficiently
+large orders}, companion research note (December 2026).
+
+\bibitem{bound}
+\emph{A sharp spectral error bound for greedy trees},
+companion research note (December 2026), Sections 2--4.
+
+\bibitem{unique}
+\emph{The maximizing arm count is unique at every order},
+companion research note (December 2026), Theorem 1.
+\end{thebibliography}
+\end{document}
+

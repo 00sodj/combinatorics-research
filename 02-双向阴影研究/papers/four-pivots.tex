@@ -1,0 +1,666 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=33mm,right=33mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A pivot gap of three with long outer intervals}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A pivot gap of three}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\scriptname}{\texttt{check\_sign\_flows.py}}
+\linespread{1.22}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\bp}{\beta}
+\newcommand{\om}{\omega}
+\newcommand{\one}{{\bf1}}
+\newcommand{\Sk}{\mathcal S}
+\newcommand{\negw}[1]{\overline{#1}}
+\newcommand{\fr}{\tfrac}
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A pivot gap of three\\[3pt]with long outer intervals}
+\par\medskip\noindent
+We prove a simultaneous comparison when the shortest accepted
+prefix and suffix overlap in four positions and both outside
+intervals are sufficiently long. We impose no bound on the number
+of missing antipodal pairs. The proof uses ordered bridges with
+different return conditions, and a comparison between their
+probabilities of individual sign words.
+
+\head{1}{The theorem}
+Let \(m=p+r+2,\ c=p+1,\ d=p+2,\ q=p+3\).
+A word is identified with its positive support, with \(-x\)
+denoting its complement. Let \(f\) be an increasing Boolean
+function on these words such that
+\[
+  f(x)+f(-x)\le1,\qquad f([q])=f([p,m])=1 .
+\]
+In particular the accepted words intersect pairwise.
+For \(A\in\binom{[2m]}m\), let \(x_s(A)\) be positive if
+\(|A\cap[2s-1]|\ge s\), negative otherwise. Put
+\[
+ \G=\{A:f(x(A))=1\},\quad \HH_s=\{A:x_s(A)>0\},\quad
+ \theta=2|\G|/\tbinom{2m}m .
+\]
+Write \(\Gamma_{kl}\mathcal F\) for the family of
+\((m-k+l)\)-sets \(B\) with \(|A\setminus B|\le k\)
+for some \(A\in\mathcal F\).
+
+\subhead{Theorem.}
+If \(p,r\ge2\,000\), there is a single probability vector
+\(\lambda\) on \([p,q]\) such that
+\[
+   |\Gamma_{kl}\G|\ \ge\
+        \theta\sum_{s=p}^q\lambda_s|\Gamma_{kl}\HH_s|
+                      \qquad(0\le k,l\le m).                     \tag{1}
+\]
+This applies when the latest first positive \(p\) and earliest
+last positive \(q\) among accepted words satisfy \(q-p=3\)
+and the stated size bounds. The large cutoff is only sufficient.
+No pairwise intersection hypothesis on either projection is used.
+
+\subhead{Method.}
+A cut that reaches one edge of the four positions creates a
+one-sided inequality for the cumulative weights. To make every
+left inequality compatible with every right one we compare
+the residual sign laws. The comparison on individual words
+is sharp in the limit over long sides.
+
+\page{2}{Bridge cuts and the target inequality}
+A size-\(m\) bridge is a uniform walk of \(2m\) unit steps from
+0 to 0. Its odd heights give the signs of the up-step set.
+Write \(Z_t\) for its height at time \(2t\), and call \(t\)
+a return when \(Z_t=0\), including both endpoints.
+Given the returns, excursions between successive returns have
+independent fair signs. For cuts of lengths \(i,h\in[0,m]\), set
+\[
+       U=\min\{t\ge i:Z_t=0\},\qquad
+       V=\max\{t\le m-h: Z_t=0\}.
+\]
+Make every sign in \([U]\cup[V+1,m]\) positive. Write
+\(\Delta\ge0\) for the increase in \(f\), and call a mark
+active if it belongs to that union. Set
+\[
+   P=\sum_{s=p}^q\lambda_s\Prb(s\text{ active}),\qquad
+   \delta=1-\theta=1-2\E f.
+\]
+Our target for every cut is
+\[
+                          2\E\Delta+\delta P\ge P.               \tag{2}
+\]
+The cut mean of mark \(s\) equals
+\((1+\Prb(s\text{ active}))/2\). Thus the cut decomposition on
+page 13 proves (1) from (2).
+
+\subhead{Symmetry.}
+Given any return set, the old mean is at most \(1/2\) by reflection.
+Consequently on any event specified by the returns, a forced
+success gives conditional \(2\E\Delta\ge1\). This applies to
+\(U\ge q\) or \(V<p\). We can therefore restrict to
+\(i\le d,\ h\le r+2\).
+
+\subhead{A common sign.}
+If some \(s\in[p,q]\) occurs in all accepted words, put all mass
+there. Given positive sign at \(s\), activity there is increasing
+in the heights, as its positive excursion must reach a cut.
+The conditioned walk is positively associated. Indeed a walk with
+prescribed endpoints and restrictions on individual heights can
+be generated by fresh uniform quantiles at each step. Unequal
+heights differ by at least two, so cannot exchange order in one
+step, and equal heights use the same threshold. This realizes
+every height increasingly in independent uniforms, giving
+association by successive one-variable covariance inequalities.
+
+Thus given activity and positive sign, the old mean is at least
+\(\theta\). Given activity and negative sign, flipping that one
+excursion gives the preceding law from old value zero.
+This proves (2). We now assume no such common sign.
+
+\page{3}{Returns in the central interval}
+Let \(D_t=\binom{2t}t\), and let \(\mathcal O\) be the event
+of no return at \(p,c,d\). Throughout the proof set
+\[
+                    \eps=1/25,\qquad K=22/3 .
+\]
+We first check that \(\Prb(\mathcal O)\ge1-\eps\).
+The ratio \(D_{t+1}/D_t=4-2/(t+1)\) gives by induction
+\[
+     \frac1{2\sqrt t}\le D_t4^{-t}\le\frac1{\sqrt{3t+1}}
+                          \qquad(t\ge1).
+\]
+For \(u\in[p,d]\) the return probability \(D_uD_{m-u}/D_m\)
+is at most \(\frac23\sqrt{1/p+1/r}\).
+Conditional on this return, the chances it is the first in
+\([p,d]\), for the three choices of \(u\), are
+\[
+       1,\qquad 1-2D_p/D_c,\qquad 1-2(D_c+D_p)/D_d .
+\]
+The last follows by inclusion and exclusion at \(p,c\).
+The three bounds \(1,1/2,3/8\) give
+\[
+       \Prb(\mathcal O^c)\le\tfrac54\sqrt{1/p+1/r}<\eps.          \tag{3}
+\]
+
+\subhead{The two sides.}
+Call \(I=\{U\ge p\}\) left activity and \(J=\{V\le d\}\)
+right activity. On \(\mathcal O\) the four marks are on a single
+excursion. If active, the prefix or suffix forces success.
+Off \(\mathcal O\) we first consider outer cuts \(i\le p,\ h\le r\).
+
+Condition on the first and last returns \(u\le v\) in \([p,d]\).
+This gives three independent bridges. They are the left bridge
+of size \(u\) with no return in \([p,u-1]\), the middle bridge
+of size \(v-u\), and the reversed right bridge of size \(m-v\)
+with no return in \([r,m-v-1]\) in reversed coordinates.
+On this cell \(I,J\) depend on their respective outside bridges
+and have independent probabilities \(a,b\). If \(I\) occurs
+then \(U=u\), and if \(J\) occurs then \(V=v\).
+
+\page{4}{How much deficit can each side use?}
+For each cell of page 3, the global number \(P\) satisfies
+\[
+                       P\ge(1-\eps)(a+b-ab).                    \tag{4}
+\]
+Indeed, condition on \(\mathcal O\) and the heights \(Z_u,Z_v\).
+Reflect simultaneously if needed to make them positive.
+The two outer walks are conditionally independent.
+On the left, the walk to \(Z_u\) dominates the left cell bridge
+conditioned on positive sign at \(p\). Both satisfy the same
+positivity constraints at odd time \(2p-1\) and even times
+\(2p,\ldots,2u-2\), and their end heights are ordered.
+Use the quantile construction of page 2 backwards.
+Left activity is the increasing test for positive even heights
+at \(i,\ldots,p-1\) in return indices. Its probability in the
+cell is unchanged by choosing the positive orientation.
+The right comparison is identical in reverse time.
+Thus the common excursion is active with probability at least
+\(a+b-ab\) on \(\mathcal O\), proving (4) by (3).
+
+\subhead{Dividing the allowance.}
+Write \(\delta_{xy}=1-2\E[f\mid I=x,J=y]\) within a cell,
+using indicators for events, and put
+\(\delta_{\cdot0}=a\delta_{10}+(1-a)\delta_{00}\).
+The analogous definition applies to \(\delta_{0\cdot}\).
+All are nonnegative. Omit terms on null events. For \(a+b>0\)
+put \(t=(a+b-ab)/(a+b)\ge1/2\).
+For the event \(I J^c\) allow the following amount per occurrence
+in addition to twice the mean gain from forcing just the left side. We use
+\[
+       s_0\delta_{\cdot0}+s_1\delta_{10},\qquad
+       s_0=(1-\eps)t,\quad s_1=(1-\eps)tb.                       \tag{5}
+\]
+For \(I^c J\) interchange sides and use \(a\) in place of \(b\).
+After weighting by the two event probabilities, the combined
+allowance is exactly \( (1-\eps)(a+b-ab)\) times
+\[
+ a(1-b)\delta_{10}+(1-a)b\delta_{01}+(1-a)(1-b)\delta_{00}.
+\]
+Thus (4) pays for both from \(P\) times the cell deficit, including the nonnegative term for double activity.
+If \(a+b=0\) no allowance is needed. Notice that
+\(s_0\ge(1-\eps)/2,\ s_0+s_1\ge1-\eps\), since
+\(t(1+b)\ge1\).
+
+\page{5}{One-sided scores}
+If \(i>p\) or \(h>r\), then \(P\ge1-\eps\) by \(\mathcal O\).
+At least one side is certainly active. For a left-only event
+we may therefore take \(s_0=1-\eps,\ s_1=0\) in (5),
+since left activity is certain there and no right-only
+event is possible. Use the reversed rule for right-only events.
+
+For each left-only event \(I J^c,\ U=u\in[p,d]\) of positive
+probability, let \(C_L\) be twice the conditional mean gain
+from making just \([u]\) positive, plus its mean allowance.
+For outer cuts this averages (5) over the possible \(v\) in
+page 3. Define \(C_R\) in reverse time on \(I^cJ,\ V=j\in[p,d]\).
+We seek cumulative weights \(W_u=\sum_{s=p}^u\lambda_s\)
+satisfying
+\[
+               W_u\le C_L,\qquad 1-W_j\le C_R .                 \tag{6}
+\]
+These are sufficient for the one-sided cases. No charge arises
+when both sides are inactive.
+
+\subhead{The two independent words for a left score.}
+Read the outside pieces in their original order inside \(f\).
+Let \(X\) be a bridge of size \(u\) conditioned on no returns in
+\([i',u-1]\), where \(i'=\max(i,p)\).
+Let \(R\) be an independent bridge of size \(m-u\), conditioned
+in reverse time to have a return in \([h,r-1]\). Here \(h<r\).
+The actual left-only event uses \(R\) and \(X\) conditioned
+further on \(I\) if \(i<p\). The unconditioned left law in
+\(\delta_{\cdot0}\) is the law of \(X\) before this last condition.
+For outer cuts the extra cell label \(v\) restricts \(R\) only.
+
+Choose \(X^+\) by conditioning \(X\) on positive sign at \(p\),
+and put \(X^-=-X^+\). Each has its indicated conditional law.
+If \(i<p\), activity biases \(X^+\) upwards, since the imposed
+return restrictions become positivity conditions and activity
+is increasing as on page 4. It biases \(X^-\) downwards.
+For \(i\ge p\) no further conditioning occurs.
+
+\page{6}{A bound from the two orientations}
+Write \(\one\) for a positive word of the required length.
+For the left score define
+\[
+ \begin{gathered}
+ a_k=\Prb\{f(\one,R)+f(\one,-R)=k\}\quad(k=0,1,2),\\
+ u_0=\E f(X^-,\one),\quad u_1=\E f(X^+,\one).
+ \end{gathered}
+\]
+The scalar \(a\) on page 3 was a cell activation probability.
+The three \(a_k\) here refer to the entire law of \(R\)
+specified on page 5. We claim
+\[
+ C_L\ge (1-\eps)a_0+a_2+
+      a_1\left[(1-\eps/2)(1-u_0)
+                    +\frac{1-\eps}{4}(1-u_1)\right].           \tag{7}
+\]
+Pair the two orientations \(R,-R\), keeping the extra cell label
+when present. The label and both coefficients in (5) are
+unchanged by reflection of \(R\).
+If both orientations fail after forcing, both deficits in (5)
+are one. If both succeed, twice the mean gain is at least one
+by simultaneous reflection of both bridges.
+
+Suppose just one succeeds. Before forcing, the other orientation
+cannot have been accepted. Thus twice the mean gain equals the
+deficit in the active left law. That deficit is at least
+\((1-u_0)/2\). Indeed the successful orientation has old
+acceptance at most one for the positive left representative
+and at most \(u_0\) on average for the negative representative,
+by the order on page 5. In the left law before the additional
+activity condition the deficit is at least
+\((1-u_0)/2+(1-u_1)/2\) by the same two tests.
+Adding the allowance gives the bracket in (7), since
+\(s_0+s_1\ge1-\eps\) and \(s_0\ge(1-\eps)/2\).
+These bounds are uniform in the extra label, so averaging gives (7).
+
+\subhead{The other side.}
+For a right score at \(j\), let \(B\) denote the residual
+left bridge of size \(j\) conditioned to have a return in
+\([i_R,p-1]\), where \(i_R<p\) is the left cut of that score.
+Put \(d_k=\Prb(f(B,\one)+f(-B,\one)=k)\).
+The bound for \(C_R\) is (7) with \(d_k\) and the reversed
+quantities \(v_0,v_1\) in place of \(a_k,u_0,u_1\).
+
+\page{7}{A stochastic comparison of two bridges}
+Compare a left and a right score from possibly different cuts,
+with \(p\le j\le u\le d\). We prove
+\[
+          X^-|_{[j]}\ \le_{\rm st}\ B
+              \quad\text{in coordinatewise sign order}.        \tag{8}
+\]
+Here the left law is the one before the extra activity condition.
+
+\subhead{Up to return index \(p-1\).}
+Consider absolute heights, including odd times. For a bridge
+to zero, with \(N\) steps left and current height \(z>0\),
+the probability to move down is \((N+z)/(2N)\).
+At zero the next absolute height is one. Common uniform
+quantiles therefore order the absolute walks with different
+total lengths, the longer above the shorter on shared times.
+Each fixed length also gives positive association by page 2.
+The no-return condition for \(X\) is increasing in absolute
+heights, while the return condition for \(B\) is decreasing.
+Fixing the sign at \(p\) does not change the absolute law.
+Thus the split heights at time \(2p-2\) can be coupled in order.
+
+Run the absolute walks backwards from these heights. The \(X\)
+past is an ordinary bridge to zero. In the \(B\) past, until the
+required zero is seen, the down probability can only increase.
+Indeed from a lower next height the ordinary reversed walk is more
+likely to reach zero in the remaining time allowed, by the same
+ordered coupling. After a hit use the ordinary transitions.
+Hence the walks stay ordered using common quantiles.
+
+Let \(t',t\) be the last returns before \(p\) of \(X,B\),
+respectively. Then \(t'\le t\), and on reaching \(t'\)
+backwards both walks are at zero. They can coincide from there
+to the start, with the same signs. Keep both prefixes up to
+their respective last returns, assigning fair excursion signs.
+Given its own last return, each bridge has independent prefix
+and suffix, since its remaining restrictions are on separate
+sides of that zero. Thus we may resample each suffix using only
+its own last return. The signs of \(X^-\) from \(t'+1\) to
+\(p\) are all negative, so the desired order holds up to \(p\).
+We next compare the at most two remaining signs.
+
+\page{8}{The last two signs}
+Given \(t\) the signs of \(B\) after \(p\) are individually fair.
+When there are two such signs, their probabilities of both
+positive and at least one positive are at least \(1/4,1/2\),
+respectively. This follows by conditioning on the excursions.
+
+Given \(t'\), put \(k=p-t'\ge1\) and \(C_\ell=\binom{2\ell}\ell/(\ell+1)\).
+A single excursion of a prescribed sign of size \(\ell\) has
+\(C_{\ell-1}\) realizations. Indeed, delete its first and last
+steps and reflect if needed to get a nonnegative bridge. The
+reflection principle gives \(C_s=D_s-\binom{2s}{s-1}\) such
+bridges of size \(s\). Any one sign of \(X^-\) after \(p\)
+has probability at most \(1/2\) of being positive. Its excursion
+is either the negative one at \(p\) or has a fresh fair sign.
+This proves (8) when \(j\le c\).
+
+For \(j=d\) we have \(u=d\). If \(i'=p\), both signs are
+negative. If \(i'=c\), the first return after \(t'\) is \(p\)
+or \(d\), with weights \(2C_{k-1},C_{k+1}\).
+Both positive and at least one positive then have the same
+probability \(C_{k-1}/(2C_{k-1}+C_{k+1})\le1/4\).
+If \(i'=d\), the possible returns \(p,c,d\) have weights
+\(6C_{k-1},2C_k,C_{k+1}\). The probabilities in question are
+\[
+ \frac{2C_{k-1}}{6C_{k-1}+2C_k+C_{k+1}}\le\frac14,\qquad
+ \frac{4C_{k-1}+C_k}{6C_{k-1}+2C_k+C_{k+1}}\le\frac12 .
+\]
+We used \(C_{k+1}\ge2C_{k-1}\). These tests and the two
+single signs exhaust the nonconstant increasing Boolean tests
+on two signs. Together with the prefix comparison they give
+(8). In detail, after fixing the retained prefixes, first
+replace all coordinates from \(t'+1\) through \(p\) on the
+\(B\) side by negatives, lowering any increasing test.
+Its remaining dependence on the last signs is increasing,
+so the tests above suffice, regardless of their dependence
+on the discarded signs.
+
+\page{9}{The most likely word relative to a second bridge}
+For the same pair of scores and any word \(w\) of length \(j\),
+\[
+  \frac{\Prb(X|_{[j]}=w)}{\Prb(B=w)}
+   \le\frac{\Prb(X|_{[j]}=\one)}{\Prb(B=\one)}
+   \le K .                                                       \tag{9}
+\]
+Here \(X\) has both orientations equally likely.
+Let \(G\) require a return at each index where \(w\) changes
+sign. Given the return set, the probabilities of \(w\) and the
+all-positive word on the first \(j\) signs coincide if \(G\)
+holds, while \(w\) is impossible otherwise.
+Thus within either law the probability ratio of \(w\) to the
+positive word is the probability of \(G\) given that positive word.
+
+\subhead{The order of the return probabilities.}
+For an ordinary bridge conditioned on its first \(j\) signs
+being positive, its absolute heights are positively associated.
+Up to time \(2j-1\) these are the heights themselves and the
+construction on page 2 applies. Thereafter use independent
+quantiles for the absolute bridge, increasing also in its initial
+height by the transition on page 7.
+
+The event \(G\) is decreasing in absolute heights. Conditioning
+further on the absence of returns prescribed for \(X\) can only
+lower its probability. Conditioning on the existence of a return
+prescribed for \(B\) can only raise it. Moreover, before either
+extra condition, the size-\(u\) bridge conditioned on its first
+\(j\) signs being positive dominates the similarly conditioned
+size-\(j\) bridge up to time \(2j-1\). Indeed the latter then
+has height 1 and the former has height at least 1. Given these
+heights couple backwards with the same positivity restrictions.
+This proves the first inequality of (9).
+
+\subhead{The denominator.}
+Put \(e=j-p+1\). Given the last return \(t<p\) of \(B\),
+the prefix contributes \(1/(t+1)\) to the probability of the
+positive word. The independent suffix has size \(n=j-t\ge e\).
+Its first return is at \(n-\ell\) for some \(0\le\ell<e\).
+Thus the suffix contributes
+\[
+  \frac{\sum_{\ell<e} C_{n-\ell-1}C_\ell}
+       {2\sum_{\ell<e} C_{n-\ell-1}D_\ell}
+               \ \ge\ \frac1{e+1}.
+\]
+
+\page{10}{The ratio for the positive word}
+To verify the last inequality, the ratio at \(n=e\) is
+\(C_e/D_e=1/(e+1)\), by the unrestricted first-return count.
+For larger \(n\), the ratio is half a weighted average of
+\(1/(\ell+1)\) with weights \(C_{n-\ell-1}D_\ell\).
+Increasing \(n\) by one multiplies these weights by
+\(C_{n-\ell}/C_{n-\ell-1}\), decreasing in \(\ell\) since the
+Catalan ratios increase. Thus the average cannot decrease by
+the one-variable covariance inequality. As \(t+1\le p\),
+\[
+                            \Prb(B=\one)\ge 1/[p(e+1)] .
+\]
+
+\subhead{The numerator.}
+Write \(b=u-j\) and \(g=u-i'\), so \(b,g\in\{0,1,2\}\).
+Here \(g\) counts the forbidden returns immediately before
+the endpoint. For \(g=0\) the numerator probability in (9)
+has denominator \(D_u\). The counts for \(b=0,1,2\) are
+\[
+                  C_u,\qquad C_u+C_{u-1},\qquad
+                  C_u+C_{u-1}+3C_{u-2}.
+\]
+Indeed each sign change forces a return, and the count of a
+word is the product of Catalan numbers of its run lengths.
+The probabilities are at most \(1,3/2,2\), respectively,
+times \(1/(u+1)\), by the ratios of Catalan numbers.
+
+For \(g=1\) and \(b\le1\) the entire word must be positive,
+giving probability
+\[
+       \frac{C_u-C_{u-1}}{D_u-2D_{u-1}}=\frac{3}{2(u+1)}.
+\]
+For \(b=2\) add \(C_{u-2}\) to this numerator, for a negative
+final excursion of size two. The result is at most \(2/(u+1)\)
+since \(3C_{u-2}\le C_u-C_{u-1}\) for \(u\ge4\).
+In these cases \(g\le1\), the ratio in (9) is at most 6,
+using \(e\le3\) and \(e=1\) if \(b=2\).
+
+For \(g=2\) we have \(u=d\), and all signs must be positive.
+Excluding the two final internal returns gives probability
+\[
+   \frac{C_d-C_c-C_p}{D_d-2D_c-2D_p}
+       =\frac{11p+13}{6(p+1)(p+3)}.
+\]
+Multiplication by \(p(e+1)\le4p\) gives less than \(22/3\).
+This proves (9). The constant is approached when \(u=j=d\),
+\(i'=p\), \(i_R=p-1\), and \(p\to\infty\). Indeed the denominator
+is then exactly \(1/(4p)\) by the return at \(p-1\).
+
+\page{11}{Compatibility of opposing scores}
+For any \(j\le u\) as on page 7, set
+\(D=d_2+d_1/2\) and \(A=a_2+a_1/2\).
+Replacing the signs after \(j\) by positive signs can only
+increase acceptance. Thus (8) gives \(u_0\le D\).
+Also \(u_0+u_1\le1+Kd_2\). Indeed, if both orientations of
+\(X\) pass the test with the remaining signs positive, both
+orientations of its length-\(j\) prefix pass after this replacement.
+This last event is invariant under full sign reversal, so we
+may compare its probability using (9). The reversed bounds use \(A,a_2\).
+In fact the counts on page 10 give the following valid constants
+in place of \(K\), using \(b=u-j\) and \(e=j-p+1\) there.
+Reversal sends \((j-p,u-p)\) to \((2-u+p,2-j+p)\).
+\[
+ \begin{array}{c|rrrrrr}
+ (j-p,u-p)&(0,0)&(0,1)&(0,2)&(1,1)&(1,2)&(2,2)\\
+ \hline
+ K_L&2&3&4&9/2&11/2&22/3\\
+ K_R&22/3&11/2&4&9/2&3&2
+ \end{array}
+\]
+In particular \((K_L-1)(K_R-1)\le49/4\).
+
+\subhead{Adding the estimates.}
+The bracket in (7) is bounded below by
+\[
+       (1-\eps/2)(1-D)+\frac{1-\eps}{4}(D-K_Ld_2)_+ ,
+\]
+since the same expression is decreasing in \(D\) and first
+holds with \(u_0\) in its place.
+Using the reversed estimate as well, we obtain
+\[
+\begin{split}
+ C_L+C_R-1\ \ge\ &
+   a_0+d_0-a_0d_0+a_2d_2\\
+ &-\eps\left(a_0+d_0+(a_1d_0+d_1a_0+a_1d_1)/2\right)\\
+ &+\frac{1-\eps}{4}
+   \left(a_1(D-K_Ld_2)_++d_1(A-K_Ra_2)_+\right).
+\end{split}
+\]
+The terms with \(a_0,d_0\) have nonnegative sum since
+\(a_0d_0\le(a_0+d_0)/2\). If \(a_1d_1=0\) this suffices.
+Otherwise let \(x=2(K_R-1)a_2/a_1,\ y=2(K_L-1)d_2/d_1\).
+Dividing the remaining terms by \(a_1d_1\), we need
+\[
+   \frac{xy}{4(K_L-1)(K_R-1)}+
+        \frac{1-\eps}{8}\big((1-x)_++(1-y)_+\big)\ge\eps/2 .
+\]
+Truncating \(x,y\) at one cannot increase the left side.
+On the unit square the minimum is attained at a corner, by
+affinity in each variable. Both \(1/49\) and
+\((1-\eps)/8\) exceed \(\eps/2\). This proves
+\[
+                  C_L+C_R\ge1\qquad(j\le u).                   \tag{10}
+\]
+
+\page{12}{When both sides are active}
+If the word with just \(c,d\) negative is accepted, double
+activity forces success. Otherwise every accepted word meets
+\(\{c,d\}\). The word missing just \(c\), and that missing
+just \(d\), are accepted, since neither sign is common.
+Thus in this second case only \(U=p,V=d\) can cause trouble.
+The middle is then a fresh size-two bridge, independently of
+both outside cuts. After forcing, success has probability
+\(2/3\), since only its all-negative word fails.
+Hence twice the mean gain is at least \(1/3\).
+It suffices to require \(W_p+1-W_d\le1/3\).
+
+\subhead{The two endpoint constraints.}
+Take any left score at \(u=d\) and right score at \(j=p\).
+Here \(a_0=d_0=0\), because the forced prefix through \(d\)
+needs only sign \(q\) to ensure success, and the reversed
+statement holds for the other score. We show
+\[
+              1-C_L\le a_1(0.251-d_1/8+\eps/2).                 \tag{11}
+\]
+Only the single-success pairs require a bound. If \(i<d\),
+the return at \(c\) is forbidden, so \(c,d\) agree. Their
+negative orientation has probability \(1/2\) both before
+and after conditioning on left activity, and cannot succeed.
+Thus twice the gain and each deficit are at least \(1/2\)
+on these pairs. Their score is at least \(1-\eps/2\).
+
+If \(i=d\), the bridge \(X\) is ordinary and left activity
+is certain. Put \(F=\E f(X,\one)\).
+Twice the gain and the deficit are each at least \(1-F\)
+on a single-success pair. The probability that either central
+sign is positive in \(X\) is \((1+D_c/D_d)/2\).
+On a return at \(p\), of probability \(6D_p/D_d\ge3/8\),
+the central pair meets this requirement with probability \(2/3\).
+Independently, the prefix of size \(p\) fails even with a
+positive continuation with probability at least \(d_1/4\).
+Indeed the return condition defining \(B\) holds with
+probability at least \(2D_{p-1}/D_p\ge1/2\) and its conditional
+failure probability is \(d_1/2\).
+Consequently \(2F\le1+0.251-d_1/8\).
+The score here is at least \((2-\eps)(1-F)\), giving (11).
+
+\page{13}{Choosing weights and transferring the comparison}
+Reverse (11) to bound \(1-C_R\). Both right sides are nonnegative,
+so writing \(x_+=\max(x,0)\) gives
+\[
+ (1-C_L)_++(1-C_R)_+
+   \le (0.251+\eps/2)(a_1+d_1)-a_1d_1/4\le0.252+\eps<1/3.
+\]
+The middle expression is increasing in both arguments on
+the unit square. This extra bound applies in the second case
+of page 12.
+
+For each \(u=p,c,d\), let \(l_u\) be the minimum of 1 and
+all left scores at \(u\). Define \(r_u\) likewise for right
+scores at \(u\). From (10), \(1-r_j\le l_u\) for \(j\le u\).
+Set
+\[
+        W_p=1-r_p,\qquad W_c=\max(W_p,1-r_c),\qquad W_d=l_d .
+\]
+These lie in increasing order in \([0,1]\) and satisfy (6).
+In the second case of page 12 they also satisfy
+\(W_p+1-W_d\le1/3\). Take successive differences including
+the endpoints 0 and 1 to obtain the four masses. The allowances
+of pages 4--5 and all the cases above now give (2).
+
+\subhead{The cut decomposition.}
+Write \(C_{ih}(g)\) for the cut mean of a rule \(g\).
+Set \(D_t(k)=\binom{2t}{t-k}\), with invalid entries zero,
+\(b_t(k)=D_t(k)/D_t\), \(b_{-1}(k)=0\), and
+\(z_t(k)=b_t(k)-b_{t-1}(k)\ge0\) by the factorial ratios.
+For increasing \(g\) let \(\G_g\) denote its base family. Then
+\[
+\begin{split}
+ |\Gamma_{kl}\G_g|={}&D_m\sum_{i,h=0}^m z_i(k)z_h(l)C_{ih}(g)\\
+ &+\big(D_m(k-l)-D_m b_m(k)b_m(l)\big)g([m]).
+\end{split}                                                     \tag{12}
+\]
+The last coefficient is nonnegative as \(|k-l|\le\max(k,l)\).
+For \(g=f\), (2) says its cut means dominate the weighted
+coordinate means multiplied by \(\theta\), and \(f([m])=1\).
+Thus (12) implies (1). We record its justification next.
+
+\page{14}{Counting cuts and checking the estimates}
+Represent an \((m-k+l)\)-set by its up-steps on a walk of length
+\(2m\) from \(2k\) to \(2l\). This set belongs to the
+neighbourhood precisely when the odd signs pass the rule.
+Indeed, adjoin the first \(k\) missing labels, then keep the
+first \(m\) labels. This gives the greatest possible witness
+in prefix order. Its height at time \(t\) equals the original
+height capped at \(t\) and \(2m-t\), so odd signs are unchanged.
+
+To see (12), let \(c_{iu}\) count size-\(u\) bridges whose first
+return at or after \(i\) is \(u\). For \(n\ge i\),
+\(D_n=\sum_{u=i}^n c_{iu}D_{n-u}\).
+Multiply by \(z_i(k)\) and sum over \(i\le n\).
+The left side becomes \(D_n(k)\), the count of walks from
+\(2k\) to zero in \(2n\) steps. Comparing the decomposition
+at the first zero, and using \(D_0=1\), shows that
+\(\sum_{i\le u}z_i(k)c_{iu}\) counts first hits at time \(2u\)
+from \(2k\). The analogous relation holds at the right end.
+For outside pieces of total size at most \(m\), these products
+give the same counts for each free middle bridge on both sides
+of (12). All remaining cuts force the whole word, and lifted
+walks with no zero also have only positive signs. Matching the
+total counts proves (12) and finishes the theorem.
+\hfill\(\square\)
+
+\subhead{Scope and checks.}
+The cut identity also appears in \emph{Adjacent pivots without
+a deficit bound}, Section 5. This proof includes it to keep
+the argument self-contained. The accompanying script
+\texttt{check\_four\_pivots.py} checks the numerical constants
+and tests (8)--(9) on small bridges by integer counts. It uses
+a flow on the Boolean lattice to test all increasing functions
+in (8) simultaneously. The finite tests are separate from
+the proof and do not extend the theorem to shorter sides.
+For \(2\le p\le7\) the script checks 378 stochastic orders
+and \(43\,008\) individual word comparisons. The largest observed
+ratio in (9) is \(21/4\). For \(2\le p,r\le5\) it checks
+\(1\,944\) comparisons of outer activity on the cells of page 3.
+Run the following command with assertions enabled.
+\begin{center}
+\texttt{python -I -B -S check\_four\_pivots.py}
+\end{center}
+\end{document}

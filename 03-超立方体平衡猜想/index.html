@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>超立方体上的平衡独立集 · 研究与复核</title>
+<style>
+:root{--ink:#112d41;--green:#006d63;--soft:#e7f4ef;--body:#253f4e;--rust:#a74b1f;--muted:#516979;--rule:#cedbdc;--paper:#fff;--max:1112px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--body);font:16px/1.78 "Microsoft YaHei", "PingFang SC", system-ui,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(calc(100% - 76px),var(--max));margin:auto}
+h1,h2,h3,figure,p,dl,dd{margin:0}
+h1,h2,h3,b,strong{color:var(--ink)}
+h1{font-size:clamp(33px,4.15vw,49px);letter-spacing:-.03em;line-height:1.32;margin:13px 0 17px}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.45;margin:4px 0 12px;letter-spacing:-.01em}
+h3{font-size:18px;margin-bottom:5px}
+html{scroll-padding-top:20px}
+a{color:var(--green);text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+button,input{font:inherit;accent-color:var(--green);touch-action:manipulation}
+button,a{cursor:pointer}
+:focus-visible{outline:3px solid #b66026;outline-offset:4px}
+.skip{position:absolute;top:-60px}.skip:focus{top:0;background:white;padding:9px;z-index:2}
+nav,nav div,.actions,.intro,.barhead,.row,.fields label,.materials>div,.prooflist article,footer{display:flex;align-items:center;gap:16px;justify-content:space-between}
+nav{border-bottom:1px solid var(--rule);padding:23px 0;font-size:14px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink)}nav b{font-weight:700;letter-spacing:.04em}
+nav div{gap:24px}
+.eyebrow,.no{color:var(--green);font-weight:700;font-size:14px;letter-spacing:.055em}
+.hero{padding:clamp(36px,5vw,68px) 0 49px;display:grid;grid-template-columns:1fr 27%;gap:5%;align-items:center}
+.hero p{font-size:17px;max-width:40em}
+.hero .status{color:var(--muted);font-size:14px;margin-top:14px}
+.hero figure{text-align:center;align-self:center}
+.hero svg{display:block;margin:auto;width:min(100%,280px);height:auto}
+figcaption,.note,footer,small,.note p{font-size:14px;line-height:1.68;color:var(--muted)}
+.actions{gap:12px;justify-content:flex-start;flex-wrap:wrap;margin-top:24px}
+.button{font-size:15px;display:inline-flex;align-items:center;gap:13px;border-radius:5px;border:1px solid var(--rule);padding:10px 17px;text-decoration:none;color:var(--ink);font-weight:600}
+.button:first-child{color:white;background:var(--green);border-color:var(--green)}
+.button:hover{background:var(--ink);color:white;border-color:var(--ink)}
+section{padding:42px 0 46px;border-top:1px solid var(--rule)}
+.formula{font:1.18em/1.6 Cambria,"Times New Roman",serif;color:var(--ink)}
+sup,sub{line-height:0}
+.finding{background:#f1f7f6;padding:29px 32px;display:grid;grid-template-columns:1fr 1fr;gap:4%;border-top:3px solid var(--green);margin-bottom:45px}
+.finding p+p{margin-top:10px}
+.finding h2{font-size:25px}
+table{border-collapse:collapse;width:100%;margin:9px 0 10px;text-align:left;font-size:15px}
+td,th{border-bottom:1px solid #bacdce;padding:9px 4px}
+th{color:var(--muted);font-size:14px;font-weight:500}
+td strong{color:var(--green)}
+td .rare{color:var(--rust)}
+.finding .formula{font-size:18px}
+.intro p{max-width:785px}
+.work{display:grid;grid-template-columns:31% minmax(0,1fr);gap:6%;margin:26px 0 19px}
+.fields{border-top:2px solid var(--ink);padding-top:17px;min-width:0}
+.fields label{font-size:15px;font-weight:600;color:var(--ink)}
+.fields output{color:var(--green);font-size:17px}
+input[type=range]{width:100%;margin:8px 0 4px;height:22px;cursor:pointer}
+.ranges{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);line-height:1.4}
+.control{margin-bottom:16px}
+.dim{margin:9px 0 18px;display:grid;grid-template-columns:repeat(6,1fr);border:1px solid #9cb2b7;border-radius:5px}
+.dim button{line-height:38px;color:var(--ink);background:white;border:0;border-left:1px solid #cad8d9}
+.dim button:first-child{border-left:0;border-radius:4px 0 0 4px}
+.dim button:last-child{border-radius:0 4px 4px 0}
+.dim button:hover{background:var(--soft)}
+.dim button[aria-pressed=true]{color:white;background:var(--green)}
+.quiet{background:transparent;border:0;padding:2px 0;color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.stats{min-width:0;border-top:2px solid var(--green);padding-top:14px}
+.statline{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap}
+.percent{font:600 clamp(31px,4.1vw,44px)/1.24 Cambria,serif;color:var(--green);letter-spacing:-.025em}
+.key{font-size:14px;display:flex;gap:16px;color:var(--muted);flex-wrap:wrap}
+.key span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;background:#a5b9c1}
+.key span:last-child:before{background:var(--green)}
+.chart{display:flex;align-items:flex-end;gap:clamp(2px,.7vw,12px);border-bottom:1px solid #a3b9bf;height:155px;margin:10px 0 27px;padding:0 4px;background:repeating-linear-gradient(to top,transparent 0,transparent 38px,#ebf0f1 38px,#ebf0f1 39px)}
+.perbar{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.perbar span{width:100%;max-width:118px;display:block;background:#a5b9c1;border-radius:2px 2px 0 0}
+.perbar span.good{background:var(--green)}
+.perbar em{font:13px/1.6 Cambria,serif;color:var(--muted);position:absolute;top:100%}
+.perbar:hover span,.perbar:focus span{background:#bf6227}
+.readout{font-size:14px;line-height:1.65;color:var(--muted);min-height:24px}
+details{border-top:1px solid var(--rule);padding-top:10px;margin-top:11px}
+summary{color:var(--green);font-size:14px;cursor:pointer}
+.exact{font:15px/1.5 Consolas,monospace;overflow-wrap:anywhere;padding:8px 0;color:var(--ink)}
+.faint{font-size:14px;background:#f4f7f8;padding:11px 15px;color:var(--muted)}
+.prooflist article{padding:22px 0;border-bottom:1px solid var(--rule);gap:28px}
+.prooflist .no{font:22px Cambria,serif;align-self:flex-start;margin-top:3px}
+.prooflist .text{flex:1;min-width:120px}
+.prooflist .text p{font-size:15px;color:var(--muted)}
+.downloads{min-width:140px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px;align-content:center;justify-items:start}
+.prooflist{padding-bottom:24px}
+.extra{display:flex;gap:9px 20px;align-items:baseline;font-size:14px;flex-wrap:wrap;padding-top:20px}
+.materials>div{gap:24px;justify-content:flex-start;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.materials b{min-width:120px}
+.materials a{display:inline-block;margin-right:18px}
+footer{border-top:1px solid var(--rule);padding:23px 0 42px;align-items:baseline;flex-wrap:wrap}
+@media(max-width:890px){
+ main,nav,footer{width:calc(100% - 50px)}
+ .hero{grid-template-columns:1fr 24%;gap:2%}.hero p{font-size:16px}
+ .finding{grid-template-columns:auto;gap:14px}
+ .work{grid-template-columns:36% minmax(0,1fr);gap:5%}
+ nav div{gap:15px}
+}
+@media(max-width:660px){
+ main,nav,footer{width:calc(100% - 36px)}
+ nav{gap:10px;padding:16px 0}nav div{width:100%;font-size:14px}
+ .hero,.work{display:block}
+ h1{font-size:clamp(22px,7.35vw,33px);letter-spacing:-.02em;margin-bottom:12px}
+ .hero{padding:24px 0 29px}.hero .actions a:last-child{display:none}.hero .status{font-size:13px}
+ .hero figure{display:none}
+ .actions{gap:8px}.button{font-size:14px;gap:7px;padding:9px 12px}
+ section{padding:31px 0}.finding{padding:19px 16px;margin-bottom:29px}.finding .formula{font-size:16px}
+ .finding h2{font-size:21px}th:nth-child(2){white-space:nowrap}th,td{font-size:13px;padding:8px 3px}td:first-child{white-space:nowrap}
+ .prooflist article{align-items:flex-start;flex-wrap:wrap;gap:5px 12px;padding:19px 0}
+ .downloads{margin-left:34px;display:flex;flex-wrap:wrap;width:100%;gap:15px;font-size:13px}
+ .prooflist .text{flex-basis:80%}
+ .materials>div{display:block}.materials b{display:block}
+ .fields{margin-bottom:22px}
+ .stats .key{font-size:13px;gap:10px}
+ .chart{height:129px;gap:4px}
+} 
+@media print{nav,.actions,.fields,.quiet,footer{display:none}.work{display:block}main{width:100%}.hero{padding:8px 0}section{break-inside:avoid;padding:10px 0}.finding{margin-bottom:8px}.chart span{print-color-adjust:exact}.prooflist article{padding:8px 0}.hero svg{max-width:155px}.hero .status{color:#111}a{text-decoration:none}}
+</style></head>
+<body>
+<a href="#demo" class="skip">跳到试算</a>
+<nav aria-label="目录"><b>概率组合学　 /　研究手记 03</b><div><a href="#result">结论</a><a href="#demo">小维数试算</a><a href="#papers">证明</a><a href="#checks">复核</a></div></nav>
+<main>
+<header class="hero">
+<div><div class="eyebrow">HADAS 与 PELED　·　猜想 14.5</div>
+<h1>超立方体上的平衡独立集</h1>
+<p>在立方体上选一些顶点，任何两个相邻的顶点都不能同时选。把顶点按坐标中 1 的个数分成奇、偶两类。有多大概率，两类都能选到足够多的点？</p>
+<div class="actions"><a class="button" href="超立方体平衡猜想合订本.pdf">中文合订本 <span aria-hidden="true">↗</span></a><a class="button" href="Hypercube-proofs.pdf">英文合订本 <span aria-hidden="true">↗</span></a><a class="button" href="#demo">试算一个例子 <span aria-hidden="true">↓</span></a></div>
+<p class="status">2026 年 12 月 30 日　·　候选证明，未经外部同行评审</p></div>
+<figure><svg viewBox="0 0 288 249" role="img" aria-labelledby="cubeTitle cubeDesc">
+<title id="cubeTitle">三维立方体的一个平衡独立集</title><desc id="cubeDesc">顶点零零零和一一一处在体对角线的两端，一偶一奇，互不相邻。</desc>
+<g stroke="#abc0c3" stroke-width="1.9" fill="none" stroke-linejoin="round">
+<path d="M39 93 L172 93 L172 218 L39 218 Z M39 93 L113 32 L246 32 L246 157 L172 218 M172 93 L246 32"/>
+<path stroke-dasharray="5 5" d="M39 218 L113 157 L113 32 M113 157 L246 157"/></g>
+<g fill="white" stroke-width="3">
+<g stroke="#006d63"><circle cx="39" cy="93" r="9"/><circle cx="172" cy="218" r="9"/><circle cx="246" cy="32" r="9"/><circle cx="113" cy="157" r="9"/></g>
+<g stroke="#ab5226"><circle cx="172" cy="93" r="9"/><circle cx="39" cy="218" r="9"/><circle cx="113" cy="32" r="9"/><circle cx="246" cy="157" r="9"/></g>
+</g>
+<circle cx="39" cy="93" r="19" fill="#006d63" fill-opacity=".13"/><circle cx="39" cy="93" r="11" fill="#006d63"/>
+<circle cx="246" cy="157" r="19" fill="#ab5226" fill-opacity=".13"/><circle cx="246" cy="157" r="11" fill="#ab5226"/>
+<g font-size="16" font-weight="bold" font-family="Cambria,serif"><text x="13" y="67" fill="#006d63">000</text><text x="248" y="191" fill="#a74b1f">111</text></g>
+</svg><figcaption>三维例子　·　实心点表示入选</figcaption></figure>
+</header>
+<section class="finding" id="result">
+<div>
+<h2>λ = c/d 时，转折点在哪里？</h2>
+<p>每个独立集的权重为 <span class="formula">λ<sup>|I|</sup></span>。记 <span class="formula">p = λ/(1+λ)</span>，若两类各自选中的个数都严格大于 <span class="formula">p · 2<sup>d</sup>/10</span>，就称为平衡。</p>
+<p>原题的两个活动度区间都得到了双边估计。进一步计算给出临界常数 <strong class="formula" style="white-space:nowrap">c<sub>∗</sub> ≈ 2.8405322417</strong>。它是 <span class="formula">c exp(−c/5) = log 5</span> 在 <span class="formula">(e, 5)</span> 内的根。</p>
+</div>
+<div><table aria-label="固定正数 c 且 lambda 等于 c 除以 d 时的极限"><thead><tr><th>常数 c</th><th>平衡概率 P</th><th>随 d 增大的衰减量级</th></tr></thead>
+<tbody>
+<tr><td><span class="formula">c &lt; c<sub>∗</sub></span></td><td><strong>趋于 1</strong></td><td>−log(1−P) = Θ(2<sup>d</sup>/d)</td></tr>
+<tr><td><span class="formula">c = c<sub>∗</sub></span></td><td><strong>趋于 1</strong></td><td>−log(1−P) ∼ 7.34683… × 2<sup>d</sup>/d³</td></tr>
+<tr><td><span class="formula">c &gt; c<sub>∗</sub></span></td><td><strong class="rare">趋于 0</strong></td><td>−log P = Θ(2<sup>d</sup>/d²)</td></tr>
+</tbody></table>
+<p class="note">表中 c 是固定正数。中间一行要求精确取 λ = c<sub>∗</sub>/d。若只知道 dλ 趋于 c<sub>∗</sub>，更小的修正项也能改变概率极限。</p></div>
+</section>
+<section id="demo">
+<div class="intro"><div><div class="eyebrow">01　/　精确计数</div>
+<h2>换一组参数，看看哪些集合算平衡</h2>
+<p>记 m 为入选奇点数与偶点数中的较小值。柱高表示 m 取该值的概率，绿色部分之和是平衡概率。</p></div></div>
+<noscript><p>启用本地 JavaScript 可试算。默认三维例子共有 35 个独立集，其中 4 个满足平衡条件，概率为 4/35。</p></noscript>
+<div class="work">
+<div class="fields">
+<div class="row"><b id="dlab">维数 d</b><output id="n">8 个顶点</output></div>
+<div role="group" class="dim" aria-labelledby="dlab" id="dims"><button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="true">3</button><button aria-pressed="false">4</button><button aria-pressed="false">5</button><button aria-pressed="false">6</button></div>
+<div class="control"><label for="activity">活动度 λ <output id="lambda" for="activity">1.00</output></label>
+<input type="range" min="1" max="500" value="100" step="1" id="activity">
+<div class="ranges"><span>0.01</span><span>5.00</span></div></div>
+<div class="control"><label for="th">门槛 θ <output id="theta" for="th">10%</output></label>
+<input type="range" min="1" max="25" value="10" step="1" id="th">
+<div class="ranges"><span>1%</span><span>25%</span></div></div>
+<button class="quiet" id="again">恢复三维例子</button>
+</div>
+<div class="stats">
+<div class="statline"><div><div class="note">平衡概率</div><div class="percent" id="prob" aria-live="polite">11.4286%</div></div>
+<div class="key"><span>未达门槛</span><span>平衡</span></div></div>
+<div id="info" class="note">每一类至少要选 1 个点。</div>
+<div id="chart" class="chart" role="group" aria-label="较少一类的点数分布"></div>
+<div id="readout" class="readout">将鼠标移到柱子上，或按 Tab 键查看每个点数的概率。</div>
+<details open><summary>约分后的精确概率</summary><div class="exact" id="frac">4 / 35</div>
+<div class="note" id="sets">在 35 个独立集中，有 4 个满足严格门槛。</div></details>
+</div>
+</div>
+<p class="faint">这里用整数计数表和有理数权重计算。若 m 恰好等于 θp · 2<sup>d</sup>，它不计入平衡。上方的极限定理适用于维数趋于无穷，这个小例子只演示事件的定义。原猜想的门槛是 10%。</p>
+</section>
+<section id="papers" class="prooflist">
+<div class="eyebrow">02　/　四篇研究稿</div>
+<h2>从原问题读到临界点</h2>
+<p>只关心原猜想可直接读第一篇。其余三篇逐步缩小临界区间，前稿留下的二阶问题在第四篇中处理。各篇保留独立的页码和公式编号。</p>
+<article><span class="no">01</span><div class="text"><h3>原猜想的完整候选证明</h3><p>分别用两个面和汉明重量分层构造下界。上界用熵比较控制内部边，再用立方体的边界不等式导出矛盾。</p></div><div class="downloads"><a href="papers/balance-cn.pdf" aria-label="原猜想的完整候选证明中文 PDF">中文 PDF</a><a href="papers/balanced-cube.pdf" aria-label="原猜想的完整候选证明英文 PDF">英文 PDF</a><a href="papers/balance-cn.tex" aria-label="原猜想的完整候选证明中文 TeX">中文 TeX</a><a href="papers/balanced-cube.tex" aria-label="原猜想的完整候选证明英文 TeX">英文 TeX</a></div></article>
+<article><span class="no">02</span><div class="text"><h3>两个计数怎样集中</h3><p>先确定奇偶计数的典型位置，再求出 10% 门槛对应的临界常数。附单点更新链混合时间的推论。</p></div><div class="downloads"><a href="papers/threshold-cn.pdf" aria-label="两个计数怎样集中中文 PDF">中文 PDF</a><a href="papers/finite-activity.pdf" aria-label="两个计数怎样集中英文 PDF">英文 PDF</a><a href="papers/threshold-cn.tex" aria-label="两个计数怎样集中中文 TeX">中文 TeX</a><a href="papers/finite-activity.tex" aria-label="两个计数怎样集中英文 TeX">英文 TeX</a></div></article>
+<article><span class="no">03</span><div class="text"><h3>精确临界点的平衡概率</h3><p>取 λ = c<sub>∗</sub>/d，计算不平衡概率的指数系数。下一阶分界位于 λ = c<sub>∗</sub>/d + h₁/d²，其中 h₁ ≈ 8.60246849。</p></div><div class="downloads"><a href="papers/endpoint-cn.pdf" aria-label="精确临界点的平衡概率中文 PDF">中文 PDF</a><a href="papers/endpoint.pdf" aria-label="精确临界点的平衡概率英文 PDF">英文 PDF</a><a href="papers/endpoint-cn.tex" aria-label="精确临界点的平衡概率中文 TeX">中文 TeX</a><a href="papers/endpoint.tex" aria-label="精确临界点的平衡概率英文 TeX">英文 TeX</a></div></article>
+<article><span class="no">04</span><div class="text"><h3>临界点两侧的概率与逐阶修正</h3><p>精确取上一行的分界序列，平衡概率仍趋于 1，失败概率的负对数渐近于 86.42833745… × 2<sup>d</sup>/d⁵。还可逐阶计算下一项。</p></div><div class="downloads"><a href="papers/tails-cn.pdf" aria-label="临界点两侧的概率与逐阶修正中文 PDF">中文 PDF</a><a href="papers/tails.pdf" aria-label="临界点两侧的概率与逐阶修正英文 PDF">英文 PDF</a><a href="papers/tails-cn.tex" aria-label="临界点两侧的概率与逐阶修正中文 TeX">中文 TeX</a><a href="papers/tails.tex" aria-label="临界点两侧的概率与逐阶修正英文 TeX">英文 TeX</a></div></article>
+<div class="extra"><b>补充材料</b><a href="papers/mixing.pdf">局部更新与慢混合</a><a href="papers/cube-balance-lower.pdf">构造下界</a><a href="papers/cube-balance-low.pdf">低活动度</a><a href="papers/cube-balance-upper.pdf">上界分稿</a><a href="papers/overview.pdf">一页导读</a></div>
+</section>
+<section id="checks" class="materials">
+<div class="eyebrow">03　/　复核方法</div>
+<h2>哪些步骤已经核查？</h2>
+<p>10 个 Python 程序核查有限例子、计数、局部恒等式和常数区间。7 个 Lean 模块验证了顺序耦合、熵比较与清空操作等有限概率步骤。一般维数的渐近结果仍依赖论文中的数学论证。</p>
+<div><b>复现步骤</b><span><a href="README.md">复核说明</a><a href="verify.py">运行脚本</a><a href="verification.txt">运行记录</a><a href="checks/cube-counts.json">精确计数表</a><a href="SHA256SUMS.txt">文件校验清单</a></span></div>
+<div><b>形式化范围</b><span><a href="lean/balance-proof.md">定理与正文对照</a><a href="lean/balance-run.txt">Lean 核验记录</a><a href="lean/verify_balance.py">重编译与重放</a></span></div>
+<div><b>内部数学核查</b><span><a href="reviews/referee.md">主稿</a><a href="reviews/finite-referee.md">阈值</a><a href="reviews/endpoint-referee.md">临界点</a><a href="reviews/small-volume-audit.md">小体积估计</a><a href="reviews/tilt-audit.md">双向倾斜</a><a href="reviews/all-orders-audit.md">逐阶展开</a><a href="reviews/order-two.md">二阶系数</a></span></div>
+<div><b>原论文（联网）</b><span><a href="https://arxiv.org/pdf/2603.27144#page=33">平衡事件，式 (77)</a><a href="https://arxiv.org/pdf/2603.27144#page=36">猜想 14.5，式 (81)</a></span></div>
+</section>
+</main>
+<footer><span>OpenAI Codex　·　离线研究包　·　内部核查不等同于外部同行评审</span><a href="#result">回到主要结论 ↑</a></footer>
+<script id="data" type="application/json">{"1":[[1,1],[1,0]],"2":[[1,2,1],[2,0,0],[1,0,0]],"3":[[1,4,6,4,1],[4,4,0,0,0],[6,0,0,0,0],[4,0,0,0,0],[1,0,0,0,0]],"4":[[1,8,28,56,70,56,28,8,1],[8,32,48,32,8,0,0,0,0],[28,48,24,0,0,0,0,0,0],[56,32,0,0,0,0,0,0,0],[70,8,0,0,0,0,0,0,0],[56,0,0,0,0,0,0,0,0],[28,0,0,0,0,0,0,0,0],[8,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0]],"5":[[1,16,120,560,1820,4368,8008,11440,12870,11440,8008,4368,1820,560,120,16,1],[16,176,880,2640,5280,7392,7392,5280,2640,880,176,16,0,0,0,0,0],[120,880,2840,5280,6200,4720,2280,640,80,0,0,0,0,0,0,0,0],[560,2640,5280,5760,3600,1200,160,0,0,0,0,0,0,0,0,0,0],[1820,5280,6200,3600,980,80,0,0,0,0,0,0,0,0,0,0,0],[4368,7392,4720,1200,80,16,0,0,0,0,0,0,0,0,0,0,0],[8008,7392,2280,160,0,0,0,0,0,0,0,0,0,0,0,0,0],[11440,5280,640,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[12870,2640,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[11440,880,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[8008,176,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[4368,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1820,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[560,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[120,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"6":[[1,32,496,4960,35960,201376,906192,3365856,10518300,28048800,64512240,129024480,225792840,347373600,471435600,565722720,601080390,565722720,471435600,347373600,225792840,129024480,64512240,28048800,10518300,3365856,906192,201376,35960,4960,496,32,1],[32,832,10400,83200,478400,2104960,7367360,21049600,49992800,99985600,169975520,247237120,309046400,332819200,309046400,247237120,169975520,99985600,49992800,21049600,7367360,2104960,478400,83200,10400,832,32,0,0,0,0,0,0],[496,10400,104080,661440,2995920,10289184,27829680,60775680,108993120,162378560,202492576,212301440,187443360,139225920,86667360,44899584,19147440,6612000,1804240,374720,55696,5280,240,0,0,0,0,0,0,0,0,0,0],[4960,83200,661440,3313920,11735520,31224000,64757280,107178240,143713440,157551680,141833120,104856960,63392160,31053120,12136800,3694080,842880,135360,13600,640,0,0,0,0,0,0,0,0,0,0,0,0,0],[35960,478400,2995920,11735520,32221080,65831040,103667200,128527360,126975120,100456160,63567920,31932960,12547320,3763200,828480,125440,11560,480,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[201376,2104960,10289184,31224000,65831040,102187584,120656352,110300928,78636000,43657600,18698080,6072384,1460544,254400,32160,3072,192,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[906192,7367360,27829680,64757280,103667200,120656352,105080448,69341600,34691040,13050080,3651152,764160,129520,21760,3840,512,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[3365856,21049600,60775680,107178240,128527360,110300928,69341600,32104320,10868640,2665600,481312,69120,8320,640,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[10518300,49992800,108993120,143713440,126975120,78636000,34691040,10868640,2390040,372320,42800,2880,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[28048800,99985600,162378560,157551680,100456160,43657600,13050080,2665600,372320,37440,2400,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[64512240,169975520,202492576,141833120,63567920,18698080,3651152,481312,42800,2400,240,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[129024480,247237120,212301440,104856960,31932960,6072384,764160,69120,2880,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[225792840,309046400,187443360,63392160,12547320,1460544,129520,8320,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[347373600,332819200,139225920,31053120,3763200,254400,21760,640,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[471435600,309046400,86667360,12136800,828480,32160,3840,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[565722720,247237120,44899584,3694080,125440,3072,512,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[601080390,169975520,19147440,842880,11560,192,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[565722720,99985600,6612000,135360,480,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[471435600,49992800,1804240,13600,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[347373600,21049600,374720,640,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[225792840,7367360,55696,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[129024480,2104960,5280,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[64512240,478400,240,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[28048800,83200,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[10518300,10400,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[3365856,832,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[906192,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[201376,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[35960,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[4960,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[496,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]}</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const table = JSON.parse(byId("data").textContent);
+const dims = [...byId("dims").querySelectorAll("button")];
+let dimension = 3;
+function gcd(a,b){while(b!==0n){const r=a%b; a=b; b=r;} return a;}
+function percent(a,b) {
+  if(a===0n)return "0%";
+  if(a===b)return "100%";
+  const w=(a*1000000n+b/2n)/b;
+  if(!w)return "< 0.0001%";
+  if(w===1000000n)return "> 99.9999%";
+  return String(w/10000n)+"."+String(w%10000n).padStart(4,"0")+"%";
+}
+function distribution(d,t,r) {
+  const half=2**(d-1), n=2*half, grid=table[d];
+  const num=n*r*t, den=100*(t+100);
+  const cutoff=Math.floor(num/den)+1;
+  const weights=Array.from({length:half+1},(_,s)=>BigInt(t)**BigInt(s)*100n**BigInt(half-s));
+  const bars=Array(half+1).fill(0n);
+  let yes=0n,total=0n,sets=0,balanced=0,last=0;
+  for(let i=0;i<=half;i++) for(let j=0;j<=half;j++) {
+    const count=grid[i][j];
+    if(!count)continue;
+    const z=BigInt(count)*weights[i+j], k=Math.min(i,j);
+    total+=z; bars[k]+=z; sets+=count; last=Math.max(last,k);
+    if(k>=cutoff){yes+=z;balanced+=count;}
+  }
+  const common=gcd(yes,total);
+  return {n,yes,total,cutoff,num,den,balanced,sets,bars:bars.slice(0,last+1),fraction:String(yes/common)+" / "+String(total/common)};
+}
+function render(){
+  const t=Number(byId("activity").value),r=Number(byId("th").value);
+  const data=distribution(dimension,t,r), {n,yes,total,cutoff,num,den,balanced,sets,bars,fraction}=data;
+  dims.forEach((b,i)=>b.setAttribute("aria-pressed",String(i+1===dimension)));
+  byId("n").textContent=n+" 个顶点";
+  byId("lambda").textContent=(t/100).toFixed(2);
+  byId("theta").textContent=r+"%";
+  byId("activity").setAttribute("aria-valuetext", (t/100).toFixed(2));
+  byId("th").setAttribute("aria-valuetext", r+"%");
+  byId("prob").textContent=percent(yes,total);
+  const f=gcd(BigInt(num),BigInt(den));
+  const bound=(BigInt(den)===f)?String(BigInt(num)/f):String(BigInt(num)/f)+"/"+String(BigInt(den)/f);
+  byId("info").textContent="m 要严格大于 "+bound+"，所以每一类至少要选 "+cutoff+" 个点。";
+  byId("frac").textContent=fraction;
+  byId("sets").textContent="共有 "+sets.toLocaleString("zh-CN")+" 个独立集，其中 "+balanced.toLocaleString("zh-CN")+" 个满足门槛。"+(t===100?"此时各集合等可能。":"每个集合按活动度加权。");
+  const chart=byId("chart"),hint=byId("readout");
+  const base="横轴是较少一类的点数 m。悬停或按 Tab 键可查看概率。";
+  hint.textContent=base;
+  chart.replaceChildren();
+  bars.forEach((z,k)=>{
+    const col=document.createElement("div"),bar=document.createElement("span"),label=document.createElement("em");
+    const msg="m = "+k+"　·　"+percent(z,total)+"　·　"+(k>=cutoff?"平衡":"未达门槛");
+    col.className="perbar";col.tabIndex=0;col.setAttribute("role","img");col.setAttribute("aria-label",msg);col.title=msg;
+    bar.className=k>=cutoff?"good":"";
+    bar.style.height=(100*Number(z)/Number(total))+"%";
+    label.textContent=k;
+    for(const e of ["focus","mouseenter"])col.addEventListener(e,()=>hint.textContent=msg);
+    for(const e of ["blur","mouseleave"])col.addEventListener(e,()=>hint.textContent=base);
+    col.append(bar,label); chart.append(col);
+  });
+}
+dims.forEach((button,i)=>button.addEventListener("click",()=>{dimension=i+1;render();}));
+for(const id of ["activity","th"])byId(id).addEventListener("input",render);
+byId("again").addEventListener("click",()=>{dimension=3;byId("activity").value=100;byId("th").value=10;render();});
+render();
+</script></body></html>

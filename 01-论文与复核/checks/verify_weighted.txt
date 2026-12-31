@@ -1,0 +1,5 @@
+R=1, 2 Boolean functions, 13 ground-set sizes passed
+R=2, 4 Boolean functions, 13 ground-set sizes passed
+R=3, 12 Boolean functions, 13 ground-set sizes passed
+R=4, 81 Boolean functions, 13 ground-set sizes passed
+R=5, 2646 Boolean functions, 13 ground-set sizes passed

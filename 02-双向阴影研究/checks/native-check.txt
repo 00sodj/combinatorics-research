@@ -1,0 +1,967 @@
+PASS m=1 pivot_pairs=0 uncertified=0 paired=0 direct=0 attempts=0 verified_flows=0 joint_attempts=0 phases=0 max_distance=0 seconds=0.00
+PASS m=2 pivot_pairs=0 uncertified=0 paired=0 direct=0 attempts=0 verified_flows=0 joint_attempts=0 phases=0 max_distance=0 seconds=0.00
+PASS m=3 pivot_pairs=0 uncertified=0 paired=0 direct=0 attempts=0 verified_flows=0 joint_attempts=0 phases=0 max_distance=0 seconds=0.00
+m=4 p=2 q=3 single=2  t=0.00
+PASS m=4 pivot_pairs=1 uncertified=0 paired=0 direct=7 attempts=0 verified_flows=0 joint_attempts=0 phases=0 max_distance=0 seconds=0.00
+m=5 p=2 q=3 single=2  t=0.00
+m=5 p=2 q=4 single=2  t=0.00
+PASS m=5 pivot_pairs=2 uncertified=0 paired=0 direct=22 attempts=0 verified_flows=0 joint_attempts=0 phases=0 max_distance=0 seconds=0.00
+m=6 p=2 q=3 single=2  t=0.00
+m=6 p=2 q=4 single=2  t=0.00
+m=6 p=2 q=5 single=3  t=0.00
+m=6 p=3 q=4 single=3  t=0.00
+PASS m=6 pivot_pairs=4 uncertified=0 paired=0 direct=61 attempts=0 verified_flows=0 joint_attempts=0 phases=0 max_distance=0 seconds=0.00
+m=7 p=2 q=3 single=2  t=0.00
+m=7 p=2 q=4 single=2  t=0.00
+m=7 p=2 q=5 single=3  t=0.00
+m=7 p=2 q=6 single=3  t=0.00
+m=7 p=3 q=4 single=3  t=0.00
+m=7 p=3 q=5 single=3  t=0.00
+PASS m=7 pivot_pairs=6 uncertified=0 paired=0 direct=121 attempts=2 verified_flows=2 joint_attempts=0 phases=3 max_distance=2 seconds=0.00
+m=8 p=2 q=3 single=2  t=0.00
+m=8 p=2 q=4 single=2  t=0.00
+m=8 p=2 q=5 single=3  t=0.00
+m=8 p=2 q=6 single=3  t=0.00
+m=8 p=2 q=7 single=4  t=0.00
+m=8 p=3 q=4 single=3  t=0.00
+m=8 p=3 q=5 single=3  t=0.00
+m=8 p=3 q=6 single=4  t=0.00
+m=8 p=4 q=5 single=4  t=0.00
+PASS m=8 pivot_pairs=9 uncertified=0 paired=0 direct=231 attempts=4 verified_flows=4 joint_attempts=0 phases=6 max_distance=2 seconds=0.00
+m=9 p=2 q=3 single=2  t=0.00
+m=9 p=2 q=4 single=2  t=0.00
+m=9 p=2 q=5 single=3  t=0.00
+m=9 p=2 q=6 single=3  t=0.00
+m=9 p=2 q=7 single=4  t=0.00
+m=9 p=2 q=8 single=4  t=0.00
+m=9 p=3 q=4 single=3  t=0.00
+m=9 p=3 q=5 single=3  t=0.00
+m=9 p=3 q=6 single=4  t=0.00
+m=9 p=3 q=7 single=4  t=0.00
+m=9 p=4 q=5 single=4  t=0.00
+m=9 p=4 q=6 try=4(1) single=5  t=0.00
+PASS m=9 pivot_pairs=12 uncertified=0 paired=0 direct=413 attempts=11 verified_flows=10 joint_attempts=0 phases=17 max_distance=3 seconds=0.00
+m=10 p=2 q=3 single=2  t=0.00
+m=10 p=2 q=4 single=2  t=0.00
+m=10 p=2 q=5 single=2  t=0.00
+m=10 p=2 q=6 single=3  t=0.00
+m=10 p=2 q=7 single=3  t=0.00
+m=10 p=2 q=8 single=4  t=0.00
+m=10 p=2 q=9 single=5  t=0.00
+m=10 p=3 q=4 single=3  t=0.00
+m=10 p=3 q=5 single=3  t=0.00
+m=10 p=3 q=6 single=4  t=0.00
+m=10 p=3 q=7 single=4  t=0.00
+m=10 p=3 q=8 single=5  t=0.00
+m=10 p=4 q=5 single=4  t=0.00
+m=10 p=4 q=6 try=4(1) single=5  t=0.00
+m=10 p=4 q=7 single=5  t=0.00
+m=10 p=5 q=6 single=5  t=0.00
+PASS m=10 pivot_pairs=16 uncertified=0 paired=0 direct=654 attempts=18 verified_flows=17 joint_attempts=0 phases=31 max_distance=3 seconds=0.00
+m=11 p=2 q=3 single=2  t=0.00
+m=11 p=2 q=4 single=2  t=0.00
+m=11 p=2 q=5 single=2  t=0.00
+m=11 p=2 q=6 single=3  t=0.00
+m=11 p=2 q=7 single=3  t=0.00
+m=11 p=2 q=8 single=4  t=0.00
+m=11 p=2 q=9 single=4  t=0.00
+m=11 p=2 q=10 single=5  t=0.00
+m=11 p=3 q=4 single=3  t=0.00
+m=11 p=3 q=5 single=3  t=0.00
+m=11 p=3 q=6 single=4  t=0.00
+m=11 p=3 q=7 single=4  t=0.00
+m=11 p=3 q=8 single=5  t=0.00
+m=11 p=3 q=9 single=5  t=0.00
+m=11 p=4 q=5 single=4  t=0.00
+m=11 p=4 q=6 single=4  t=0.00
+m=11 p=4 q=7 single=5  t=0.01
+m=11 p=4 q=8 single=5  t=0.01
+m=11 p=5 q=6 single=5  t=0.01
+m=11 p=5 q=7 try=5(1) single=6  t=0.01
+PASS m=11 pivot_pairs=20 uncertified=0 paired=0 direct=957 attempts=38 verified_flows=37 joint_attempts=0 phases=76 max_distance=4 seconds=0.01
+m=12 p=2 q=3 single=2  t=0.00
+m=12 p=2 q=4 single=2  t=0.00
+m=12 p=2 q=5 single=2  t=0.00
+m=12 p=2 q=6 single=3  t=0.00
+m=12 p=2 q=7 single=3  t=0.00
+m=12 p=2 q=8 single=3  t=0.00
+m=12 p=2 q=9 single=4  t=0.00
+m=12 p=2 q=10 single=5  t=0.01
+m=12 p=2 q=11 single=6  t=0.01
+m=12 p=3 q=4 single=3  t=0.01
+m=12 p=3 q=5 single=3  t=0.01
+m=12 p=3 q=6 single=4  t=0.01
+m=12 p=3 q=7 single=4  t=0.01
+m=12 p=3 q=8 single=4  t=0.01
+m=12 p=3 q=9 single=5  t=0.01
+m=12 p=3 q=10 single=6  t=0.01
+m=12 p=4 q=5 single=4  t=0.01
+m=12 p=4 q=6 single=4  t=0.02
+m=12 p=4 q=7 single=5  t=0.02
+m=12 p=4 q=8 single=5  t=0.02
+m=12 p=4 q=9 single=6  t=0.02
+m=12 p=5 q=6 single=5  t=0.02
+m=12 p=5 q=7 try=5(1) single=6  t=0.02
+m=12 p=5 q=8 single=6  t=0.02
+m=12 p=6 q=7 try=6(1) try=7(1)  row 6 (2,0) + 7 (0,2) multipliers 1 1
+ choices=6,7  t=0.03
+PASS m=12 pivot_pairs=25 uncertified=0 paired=1 direct=1424 attempts=71 verified_flows=68 joint_attempts=1 phases=159 max_distance=6 seconds=0.03
+m=13 p=2 q=3 single=2  t=0.00
+m=13 p=2 q=4 single=2  t=0.01
+m=13 p=2 q=5 single=2  t=0.01
+m=13 p=2 q=6 single=3  t=0.01
+m=13 p=2 q=7 single=3  t=0.01
+m=13 p=2 q=8 single=3  t=0.01
+m=13 p=2 q=9 single=4  t=0.01
+m=13 p=2 q=10 single=4  t=0.01
+m=13 p=2 q=11 single=5  t=0.01
+m=13 p=2 q=12 single=6  t=0.01
+m=13 p=3 q=4 single=3  t=0.02
+m=13 p=3 q=5 single=3  t=0.02
+m=13 p=3 q=6 single=4  t=0.02
+m=13 p=3 q=7 single=4  t=0.03
+m=13 p=3 q=8 single=4  t=0.03
+m=13 p=3 q=9 single=5  t=0.03
+m=13 p=3 q=10 single=6  t=0.03
+m=13 p=3 q=11 single=6  t=0.03
+m=13 p=4 q=5 single=4  t=0.03
+m=13 p=4 q=6 single=4  t=0.04
+m=13 p=4 q=7 single=5  t=0.04
+m=13 p=4 q=8 single=5  t=0.04
+m=13 p=4 q=9 single=6  t=0.04
+m=13 p=4 q=10 single=6  t=0.04
+m=13 p=5 q=6 single=5  t=0.05
+m=13 p=5 q=7 try=5(1) single=6  t=0.06
+m=13 p=5 q=8 single=6  t=0.06
+m=13 p=5 q=9 try=6(1) single=7  t=0.06
+m=13 p=6 q=7 try=6(1) try=7(2)  row 6 (2,0) + 7 (0,2) multipliers 1 1
+  row 6 (2,0) + 7 (0,3) multipliers 1 1
+ choices=6,7  t=0.09
+m=13 p=6 q=8 try=6(2) single=7  t=0.10
+PASS m=13 pivot_pairs=30 uncertified=0 paired=1 direct=2074 attempts=121 verified_flows=114 joint_attempts=2 phases=311 max_distance=8 seconds=0.10
+m=14 p=2 q=3 single=2  t=0.01
+m=14 p=2 q=4 single=2  t=0.01
+m=14 p=2 q=5 single=2  t=0.02
+m=14 p=2 q=6 single=3  t=0.02
+m=14 p=2 q=7 single=3  t=0.03
+m=14 p=2 q=8 single=3  t=0.03
+m=14 p=2 q=9 single=3  t=0.03
+m=14 p=2 q=10 single=4  t=0.03
+m=14 p=2 q=11 single=5  t=0.04
+m=14 p=2 q=12 single=6  t=0.04
+m=14 p=2 q=13 single=7  t=0.04
+m=14 p=3 q=4 single=3  t=0.04
+m=14 p=3 q=5 single=3  t=0.05
+m=14 p=3 q=6 single=3  t=0.06
+m=14 p=3 q=7 single=4  t=0.06
+m=14 p=3 q=8 single=4  t=0.07
+m=14 p=3 q=9 single=5  t=0.07
+m=14 p=3 q=10 single=5  t=0.07
+m=14 p=3 q=11 single=6  t=0.07
+m=14 p=3 q=12 single=7  t=0.07
+m=14 p=4 q=5 single=4  t=0.08
+m=14 p=4 q=6 single=4  t=0.09
+m=14 p=4 q=7 single=5  t=0.10
+m=14 p=4 q=8 single=5  t=0.10
+m=14 p=4 q=9 single=6  t=0.11
+m=14 p=4 q=10 single=6  t=0.11
+m=14 p=4 q=11 single=7  t=0.11
+m=14 p=5 q=6 single=5  t=0.12
+m=14 p=5 q=7 try=5(1) single=6  t=0.14
+m=14 p=5 q=8 single=6  t=0.14
+m=14 p=5 q=9 single=6  t=0.15
+m=14 p=5 q=10 single=7  t=0.16
+m=14 p=6 q=7 single=6  t=0.17
+m=14 p=6 q=8 try=6(2) single=7  t=0.19
+m=14 p=6 q=9 single=7  t=0.20
+m=14 p=7 q=8 try=7(2) try=8(2)  row 7 (2,0) + 8 (0,2) multipliers 1 1
+  row 7 (2,0) + 8 (0,3) multipliers 1 1
+  row 7 (3,0) + 8 (0,2) multipliers 1 1
+  row 7 (3,0) + 8 (0,3) multipliers 1 1
+ choices=7,8  t=0.28
+PASS m=14 pivot_pairs=36 uncertified=0 paired=1 direct=2716 attempts=171 verified_flows=164 joint_attempts=4 phases=486 max_distance=9 seconds=0.28
+m=15 p=2 q=3 single=2  t=0.02
+m=15 p=2 q=4 single=2  t=0.03
+m=15 p=2 q=5 single=2  t=0.05
+m=15 p=2 q=6 single=2  t=0.05
+m=15 p=2 q=7 single=3  t=0.07
+m=15 p=2 q=8 single=3  t=0.07
+m=15 p=2 q=9 single=3  t=0.08
+m=15 p=2 q=10 single=4  t=0.09
+m=15 p=2 q=11 single=4  t=0.09
+m=15 p=2 q=12 single=5  t=0.10
+m=15 p=2 q=13 single=6  t=0.10
+m=15 p=2 q=14 single=7  t=0.10
+m=15 p=3 q=4 single=3  t=0.12
+m=15 p=3 q=5 single=3  t=0.14
+m=15 p=3 q=6 single=3  t=0.16
+m=15 p=3 q=7 single=4  t=0.17
+m=15 p=3 q=8 single=4  t=0.18
+m=15 p=3 q=9 single=4  t=0.19
+m=15 p=3 q=10 single=5  t=0.20
+m=15 p=3 q=11 single=6  t=0.21
+m=15 p=3 q=12 single=6  t=0.21
+m=15 p=3 q=13 single=7  t=0.22
+m=15 p=4 q=5 single=4  t=0.25
+m=15 p=4 q=6 single=4  t=0.27
+m=15 p=4 q=7 single=5  t=0.29
+m=15 p=4 q=8 single=5  t=0.31
+m=15 p=4 q=9 single=5  t=0.32
+m=15 p=4 q=10 single=6  t=0.34
+m=15 p=4 q=11 single=7  t=0.35
+m=15 p=4 q=12 single=7  t=0.36
+m=15 p=5 q=6 single=5  t=0.39
+m=15 p=5 q=7 try=5(1) single=6  t=0.44
+m=15 p=5 q=8 single=6  t=0.46
+m=15 p=5 q=9 single=6  t=0.48
+m=15 p=5 q=10 single=7  t=0.50
+m=15 p=5 q=11 try=7(1) single=8  t=0.53
+m=15 p=6 q=7 single=6  t=0.56
+m=15 p=6 q=8 try=6(2) single=7  t=0.60
+m=15 p=6 q=9 single=7  t=0.62
+m=15 p=6 q=10 try=7(2) single=8  t=0.66
+m=15 p=7 q=8 try=7(1) try=8(2)  row 7 (2,0) + 8 (0,2) multipliers 1 1
+  row 7 (2,0) + 8 (0,3) multipliers 1 1
+ choices=7,8  t=0.81
+m=15 p=7 q=9 try=7(2) single=8  t=0.86
+PASS m=15 pivot_pairs=42 uncertified=0 paired=1 direct=3806 attempts=257 verified_flows=246 joint_attempts=2 phases=787 max_distance=11 seconds=0.86
+m=16 p=2 q=3 single=2  t=0.05
+m=16 p=2 q=4 single=2  t=0.08
+m=16 p=2 q=5 single=2  t=0.11
+m=16 p=2 q=6 single=2  t=0.13
+m=16 p=2 q=7 single=3  t=0.16
+m=16 p=2 q=8 single=3  t=0.18
+m=16 p=2 q=9 single=3  t=0.20
+m=16 p=2 q=10 single=4  t=0.22
+m=16 p=2 q=11 single=4  t=0.23
+m=16 p=2 q=12 single=5  t=0.24
+m=16 p=2 q=13 single=5  t=0.26
+m=16 p=2 q=14 single=6  t=0.26
+m=16 p=2 q=15 single=8  t=0.27
+m=16 p=3 q=4 single=3  t=0.32
+m=16 p=3 q=5 single=3  t=0.37
+m=16 p=3 q=6 single=3  t=0.41
+m=16 p=3 q=7 single=4  t=0.44
+m=16 p=3 q=8 single=4  t=0.47
+m=16 p=3 q=9 single=4  t=0.49
+m=16 p=3 q=10 single=5  t=0.51
+m=16 p=3 q=11 single=5  t=0.54
+m=16 p=3 q=12 single=6  t=0.56
+m=16 p=3 q=13 single=7  t=0.58
+m=16 p=3 q=14 single=8  t=0.59
+m=16 p=4 q=5 single=4  t=0.65
+m=16 p=4 q=6 single=4  t=0.71
+m=16 p=4 q=7 single=5  t=0.76
+m=16 p=4 q=8 single=5  t=0.79
+m=16 p=4 q=9 single=5  t=0.83
+m=16 p=4 q=10 single=6  t=0.86
+m=16 p=4 q=11 single=6  t=0.90
+m=16 p=4 q=12 single=7  t=0.93
+m=16 p=4 q=13 single=8  t=0.95
+m=16 p=5 q=6 single=5  t=1.02
+m=16 p=5 q=7 try=5(1) single=6  t=1.14
+m=16 p=5 q=8 single=6  t=1.19
+m=16 p=5 q=9 single=6  t=1.22
+m=16 p=5 q=10 single=7  t=1.25
+m=16 p=5 q=11 single=7  t=1.28
+m=16 p=5 q=12 single=8  t=1.31
+m=16 p=6 q=7 single=6  t=1.38
+m=16 p=6 q=8 try=6(1) single=7  t=1.49
+m=16 p=6 q=9 single=7  t=1.53
+m=16 p=6 q=10 try=7(2) single=8  t=1.61
+m=16 p=6 q=11 single=8  t=1.65
+m=16 p=7 q=8 try=7(1) try=8(3)  row 7 (2,0) + 8 (0,2) multipliers 1 1
+  row 7 (2,0) + 8 (0,3) multipliers 1 1
+  row 7 (2,0) + 8 (0,4) multipliers 1 1
+ choices=7,8  t=2.14
+m=16 p=7 q=9 try=7(2) single=8  t=2.26
+m=16 p=7 q=10 single=8  t=2.31
+m=16 p=8 q=9 try=8(2) try=9(2)  row 8 (2,0) + 9 (0,2) multipliers 1 1
+  row 8 (2,0) + 9 (0,3) multipliers 1 1
+  row 8 (3,0) + 9 (0,2) multipliers 1 1
+  row 8 (3,0) + 9 (0,3) multipliers 1 1
+ choices=8,9  t=2.92
+PASS m=16 pivot_pairs=49 uncertified=0 paired=2 direct=4853 attempts=371 verified_flows=357 joint_attempts=7 phases=1288 max_distance=12 seconds=2.92
+m=17 p=2 q=3 single=2  t=0.14
+m=17 p=2 q=4 single=2  t=0.23
+m=17 p=2 q=5 single=2  t=0.31
+m=17 p=2 q=6 single=2  t=0.38
+m=17 p=2 q=7 single=3  t=0.46
+m=17 p=2 q=8 single=3  t=0.52
+m=17 p=2 q=9 single=3  t=0.58
+m=17 p=2 q=10 single=3  t=0.63
+m=17 p=2 q=11 single=4  t=0.68
+m=17 p=2 q=12 single=4  t=0.72
+m=17 p=2 q=13 single=5  t=0.76
+m=17 p=2 q=14 single=6  t=0.79
+m=17 p=2 q=15 single=7  t=0.82
+m=17 p=2 q=16 single=8  t=0.84
+m=17 p=3 q=4 single=3  t=0.99
+m=17 p=3 q=5 single=3  t=1.09
+m=17 p=3 q=6 single=3  t=1.19
+m=17 p=3 q=7 single=4  t=1.27
+m=17 p=3 q=8 single=4  t=1.33
+m=17 p=3 q=9 single=4  t=1.39
+m=17 p=3 q=10 single=5  t=1.44
+m=17 p=3 q=11 single=5  t=1.49
+m=17 p=3 q=12 single=6  t=1.53
+m=17 p=3 q=13 single=6  t=1.58
+m=17 p=3 q=14 single=7  t=1.65
+m=17 p=3 q=15 single=8  t=1.69
+m=17 p=4 q=5 single=4  t=1.85
+m=17 p=4 q=6 single=4  t=1.98
+m=17 p=4 q=7 single=5  t=2.10
+m=17 p=4 q=8 single=5  t=2.19
+m=17 p=4 q=9 single=5  t=2.27
+m=17 p=4 q=10 single=6  t=2.34
+m=17 p=4 q=11 single=6  t=2.41
+m=17 p=4 q=12 single=7  t=2.47
+m=17 p=4 q=13 single=8  t=2.53
+m=17 p=4 q=14 single=8  t=2.59
+m=17 p=5 q=6 single=5  t=2.76
+m=17 p=5 q=7 single=5  t=2.91
+m=17 p=5 q=8 single=6  t=3.03
+m=17 p=5 q=9 single=6  t=3.14
+m=17 p=5 q=10 single=7  t=3.23
+m=17 p=5 q=11 single=7  t=3.33
+m=17 p=5 q=12 single=8  t=3.39
+m=17 p=5 q=13 try=8(1) single=9  t=3.55
+m=17 p=6 q=7 single=6  t=3.73
+m=17 p=6 q=8 try=6(1) single=7  t=4.01
+m=17 p=6 q=9 single=7  t=4.12
+m=17 p=6 q=10 try=7(1) single=8  t=4.32
+m=17 p=6 q=11 single=8  t=4.41
+m=17 p=6 q=12 try=8(2) single=9  t=4.59
+m=17 p=7 q=8 try=7(1) try=8(4)  row 7 (2,0) + 8 (0,2) multipliers 1 1
+  row 7 (2,0) + 8 (0,3) multipliers 1 1
+  row 7 (2,0) + 8 (0,4) multipliers 1 1
+  row 7 (2,0) + 8 (0,5) multipliers 1 1
+ choices=7,8  t=6.08
+m=17 p=7 q=9 try=7(2) single=8  t=6.36
+m=17 p=7 q=10 single=8  t=6.48
+m=17 p=7 q=11 try=8(2) single=9  t=6.68
+m=17 p=8 q=9 try=8(2) try=9(3)  row 8 (2,0) + 9 (0,2) multipliers 1 1
+  row 8 (2,0) + 9 (0,3) multipliers 1 1
+  row 8 (2,0) + 9 (0,4) multipliers 1 1
+  row 8 (3,0) + 9 (0,2) multipliers 1 1
+  row 8 (3,0) + 9 (0,3) multipliers 1 1
+  row 8 (3,0) + 9 (0,4) multipliers 1 1
+ choices=8,9  t=8.74
+m=17 p=8 q=10 try=8(3) single=9  t=9.02
+PASS m=17 pivot_pairs=56 uncertified=0 paired=2 direct=6469 attempts=519 verified_flows=497 joint_attempts=10 phases=1992 max_distance=14 seconds=9.02
+m=18 p=2 q=3 single=2  t=0.32
+m=18 p=2 q=4 single=2  t=0.52
+m=18 p=2 q=5 single=2  t=0.69
+m=18 p=2 q=6 single=2  t=0.84
+m=18 p=2 q=7 single=3  t=1.02
+m=18 p=2 q=8 single=3  t=1.15
+m=18 p=2 q=9 single=3  t=1.29
+m=18 p=2 q=10 single=3  t=1.41
+m=18 p=2 q=11 single=4  t=1.54
+m=18 p=2 q=12 single=4  t=1.65
+m=18 p=2 q=13 single=4  t=1.78
+m=18 p=2 q=14 single=5  t=1.88
+m=18 p=2 q=15 single=6  t=1.98
+m=18 p=2 q=16 single=7  t=2.05
+m=18 p=2 q=17 single=9  t=2.09
+m=18 p=3 q=4 single=3  t=2.43
+m=18 p=3 q=5 single=3  t=2.72
+m=18 p=3 q=6 single=3  t=2.97
+m=18 p=3 q=7 single=4  t=3.19
+m=18 p=3 q=8 single=4  t=3.38
+m=18 p=3 q=9 single=4  t=3.54
+m=18 p=3 q=10 single=4  t=3.72
+m=18 p=3 q=11 single=5  t=3.87
+m=18 p=3 q=12 single=5  t=4.01
+m=18 p=3 q=13 single=6  t=4.14
+m=18 p=3 q=14 single=7  t=4.26
+m=18 p=3 q=15 single=8  t=4.37
+m=18 p=3 q=16 single=9  t=4.47
+m=18 p=4 q=5 single=4  t=4.85
+m=18 p=4 q=6 single=4  t=5.19
+m=18 p=4 q=7 single=4  t=5.49
+m=18 p=4 q=8 single=5  t=5.74
+m=18 p=4 q=9 single=5  t=5.95
+m=18 p=4 q=10 single=6  t=6.15
+m=18 p=4 q=11 single=6  t=6.34
+m=18 p=4 q=12 single=7  t=6.51
+m=18 p=4 q=13 single=7  t=6.67
+m=18 p=4 q=14 single=8  t=6.84
+m=18 p=4 q=15 single=9  t=6.99
+m=18 p=5 q=6 single=5  t=7.35
+m=18 p=5 q=7 single=5  t=7.68
+m=18 p=5 q=8 single=6  t=7.96
+m=18 p=5 q=9 single=6  t=8.20
+m=18 p=5 q=10 try=6(1) single=7  t=8.60
+m=18 p=5 q=11 single=7  t=8.80
+m=18 p=5 q=12 try=7(2) single=8  t=9.20
+m=18 p=5 q=13 single=8  t=9.39
+m=18 p=5 q=14 single=9  t=9.58
+m=18 p=6 q=7 single=6  t=10.01
+m=18 p=6 q=8 try=6(1) single=7  t=10.74
+m=18 p=6 q=9 single=7  t=11.02
+m=18 p=6 q=10 single=7  t=11.28
+m=18 p=6 q=11 single=8  t=11.50
+m=18 p=6 q=12 try=8(1) single=9  t=11.94
+m=18 p=6 q=13 single=9  t=12.13
+m=18 p=7 q=8 try=7(1) try=8(4)  row 7 (2,0) + 8 (0,2) multipliers 1 1
+  row 7 (2,0) + 8 (0,3) multipliers 1 1
+  row 7 (2,0) + 8 (0,4) multipliers 1 1
+  row 7 (2,0) + 8 (0,5) multipliers 1 1
+ choices=7,8  t=16.17
+m=18 p=7 q=9 try=7(2) single=8  t=16.94
+m=18 p=7 q=10 single=8  t=17.27
+m=18 p=7 q=11 try=8(2) single=9  t=17.82
+m=18 p=7 q=12 single=9  t=18.12
+m=18 p=8 q=9 try=8(2) try=9(3)  row 8 (2,0) + 9 (0,2) multipliers 1 1
+  row 8 (2,0) + 9 (0,3) multipliers 1 1
+  row 8 (2,0) + 9 (0,4) multipliers 1 1
+  row 8 (3,0) + 9 (0,2) multipliers 1 1
+  row 8 (3,0) + 9 (0,3) multipliers 1 1
+  row 8 (3,0) + 9 (0,4) multipliers 1 1
+ choices=8,9  t=24.04
+m=18 p=8 q=10 try=8(3) single=9  t=24.75
+m=18 p=8 q=11 try=9(1) try=8(4) try=10(1)  row 9 (3,0) + 10 (0,3) multipliers 1 1
+ choices=9,10  t=29.96
+m=18 p=9 q=10 try=9(3) try=10(3)  row 9 (2,0) + 10 (0,2) multipliers 1 1
+  row 9 (2,0) + 10 (0,3) multipliers 1 1
+  row 9 (2,0) + 10 (0,4) multipliers 1 1
+  row 9 (3,0) + 10 (0,2) multipliers 1 1
+  row 9 (3,0) + 10 (0,3) multipliers 1 1
+  row 9 (3,0) + 10 (0,4) multipliers 1 1
+  row 9 (4,0) + 10 (0,2) multipliers 1 1
+  row 9 (4,0) + 10 (0,3) multipliers 1 1
+  row 9 (4,0) + 10 (0,4) multipliers 1 1
+ choices=9,10  t=37.37
+PASS m=18 pivot_pairs=64 uncertified=0 paired=4 direct=8337 attempts=737 verified_flows=694 joint_attempts=29 phases=3175 max_distance=15 seconds=37.38
+m=19 p=2 q=3 single=2  t=0.74
+m=19 p=2 q=4 single=2  t=1.24
+m=19 p=2 q=5 single=2  t=1.66
+m=19 p=2 q=6 single=2  t=2.00
+m=19 p=2 q=7 try=3(3) single=2  t=2.79
+m=19 p=2 q=8 single=3  t=3.15
+m=19 p=2 q=9 single=3  t=3.40
+m=19 p=2 q=10 single=3  t=3.65
+m=19 p=2 q=11 single=3  t=3.88
+m=19 p=2 q=12 single=4  t=4.13
+m=19 p=2 q=13 single=4  t=4.38
+m=19 p=2 q=14 single=5  t=4.63
+m=19 p=2 q=15 single=5  t=4.84
+m=19 p=2 q=16 single=6  t=5.04
+m=19 p=2 q=17 single=8  t=5.20
+m=19 p=2 q=18 single=9  t=5.31
+m=19 p=3 q=4 single=3  t=6.14
+m=19 p=3 q=5 single=3  t=6.82
+m=19 p=3 q=6 single=3  t=7.43
+m=19 p=3 q=7 single=4  t=8.05
+m=19 p=3 q=8 single=4  t=8.62
+m=19 p=3 q=9 single=4  t=9.03
+m=19 p=3 q=10 single=4  t=9.43
+m=19 p=3 q=11 single=5  t=9.79
+m=19 p=3 q=12 single=5  t=10.12
+m=19 p=3 q=13 single=6  t=10.48
+m=19 p=3 q=14 single=6  t=10.82
+m=19 p=3 q=15 single=7  t=11.14
+m=19 p=3 q=16 single=8  t=11.44
+m=19 p=3 q=17 single=9  t=11.68
+m=19 p=4 q=5 single=4  t=12.69
+m=19 p=4 q=6 single=4  t=13.59
+m=19 p=4 q=7 single=4  t=14.31
+m=19 p=4 q=8 single=5  t=14.96
+m=19 p=4 q=9 single=5  t=15.51
+m=19 p=4 q=10 single=5  t=16.02
+m=19 p=4 q=11 single=6  t=16.51
+m=19 p=4 q=12 single=6  t=17.06
+m=19 p=4 q=13 single=7  t=17.52
+m=19 p=4 q=14 single=8  t=17.97
+m=19 p=4 q=15 single=8  t=18.38
+m=19 p=4 q=16 single=9  t=18.77
+m=19 p=5 q=6 single=5  t=19.80
+m=19 p=5 q=7 single=5  t=20.68
+m=19 p=5 q=8 single=6  t=21.48
+m=19 p=5 q=9 single=6  t=22.12
+m=19 p=5 q=10 try=6(1) single=7  t=23.48
+m=19 p=5 q=11 single=7  t=24.07
+m=19 p=5 q=12 single=7  t=24.67
+m=19 p=5 q=13 single=8  t=25.16
+m=19 p=5 q=14 single=9  t=25.65
+m=19 p=5 q=15 try=9(1) single=10  t=26.59
+m=19 p=6 q=7 single=6  t=27.72
+m=19 p=6 q=8 try=6(1) try=7(1)  row 6 (2,0) + 7 (0,4) multipliers 1 1
+ choices=6,7  t=30.76
+m=19 p=6 q=9 single=7  t=31.48
+m=19 p=6 q=10 single=7  t=32.13
+m=19 p=6 q=11 single=8  t=32.73
+m=19 p=6 q=12 single=8  t=33.35
+m=19 p=6 q=13 single=9  t=33.88
+m=19 p=6 q=14 try=9(2) single=10  t=34.97
+m=19 p=7 q=8 try=7(1) try=8(5)  row 7 (2,0) + 8 (0,2) multipliers 1 1
+  row 7 (2,0) + 8 (0,3) multipliers 2 1
+  row 7 (2,0) + 8 (0,4) multipliers 1 1
+  row 7 (2,0) + 8 (0,5) multipliers 1 1
+  row 7 (2,0) + 8 (0,6) multipliers 1 1
+ choices=7,8  t=51.58
+m=19 p=7 q=9 try=7(2) single=8  t=53.36
+m=19 p=7 q=10 single=8  t=54.06
+m=19 p=7 q=11 try=8(2) single=9  t=55.43
+m=19 p=7 q=12 single=9  t=56.12
+m=19 p=7 q=13 try=9(3) single=10  t=57.34
+m=19 p=8 q=9 try=8(2) try=9(4)  row 8 (2,0) + 9 (0,2) multipliers 1 1
+  row 8 (2,0) + 9 (0,3) multipliers 1 1
+  row 8 (2,0) + 9 (0,4) multipliers 1 1
+  row 8 (2,0) + 9 (0,5) multipliers 1 1
+  row 8 (3,0) + 9 (0,2) multipliers 1 1
+  row 8 (3,0) + 9 (0,3) multipliers 1 1
+  row 8 (3,0) + 9 (0,4) multipliers 1 1
+  row 8 (3,0) + 9 (0,5) multipliers 1 1
+ choices=8,9  t=73.65
+m=19 p=8 q=10 try=8(2) single=9  t=75.21
+m=19 p=8 q=11 single=9  t=75.89
+m=19 p=8 q=12 try=9(3) single=10  t=77.09
+m=19 p=9 q=10 try=9(2) try=10(3)  row 9 (2,0) + 10 (0,2) multipliers 1 1
+  row 9 (2,0) + 10 (0,3) multipliers 1 1
+  row 9 (2,0) + 10 (0,4) multipliers 1 1
+  row 9 (3,0) + 10 (0,2) multipliers 1 1
+  row 9 (3,0) + 10 (0,3) multipliers 1 1
+  row 9 (3,0) + 10 (0,4) multipliers 1 1
+ choices=9,10  t=90.36
+m=19 p=9 q=11 try=9(3) single=10  t=91.91
+PASS m=19 pivot_pairs=72 uncertified=0 paired=4 direct=10470 attempts=918 verified_flows=875 joint_attempts=22 phases=4327 max_distance=17 seconds=91.91
+m=20 p=2 q=3 single=2  t=1.63
+m=20 p=2 q=4 single=2  t=3.24
+m=20 p=2 q=5 single=2  t=4.88
+m=20 p=2 q=6 single=2  t=6.16
+m=20 p=2 q=7 single=2  t=7.41
+m=20 p=2 q=8 single=3  t=8.69
+m=20 p=2 q=9 single=3  t=9.65
+m=20 p=2 q=10 single=3  t=10.61
+m=20 p=2 q=11 single=3  t=11.91
+m=20 p=2 q=12 single=4  t=13.07
+m=20 p=2 q=13 single=4  t=14.02
+m=20 p=2 q=14 single=4  t=14.78
+m=20 p=2 q=15 single=5  t=15.56
+m=20 p=2 q=16 single=6  t=16.32
+m=20 p=2 q=17 single=7  t=16.99
+m=20 p=2 q=18 single=8  t=17.51
+m=20 p=2 q=19 single=10  t=17.86
+m=20 p=3 q=4 single=3  t=20.07
+m=20 p=3 q=5 single=3  t=21.78
+m=20 p=3 q=6 single=3  t=23.18
+m=20 p=3 q=7 single=4  t=25.14
+m=20 p=3 q=8 single=4  t=26.35
+m=20 p=3 q=9 single=4  t=27.42
+m=20 p=3 q=10 single=4  t=28.59
+m=20 p=3 q=11 single=5  t=29.68
+m=20 p=3 q=12 single=5  t=30.79
+m=20 p=3 q=13 single=5  t=32.07
+m=20 p=3 q=14 single=6  t=33.17
+m=20 p=3 q=15 single=7  t=34.28
+m=20 p=3 q=16 single=7  t=35.46
+m=20 p=3 q=17 single=9  t=36.47
+m=20 p=3 q=18 single=10  t=37.13
+m=20 p=4 q=5 single=4  t=39.89
+m=20 p=4 q=6 single=4  t=42.42
+m=20 p=4 q=7 single=4  t=44.69
+m=20 p=4 q=8 single=5  t=47.72
+m=20 p=4 q=9 single=5  t=50.40
+m=20 p=4 q=10 single=5  t=52.42
+m=20 p=4 q=11 single=6  t=53.68
+m=20 p=4 q=12 single=6  t=54.94
+m=20 p=4 q=13 single=7  t=56.17
+m=20 p=4 q=14 single=7  t=57.37
+m=20 p=4 q=15 single=8  t=58.49
+m=20 p=4 q=16 single=9  t=59.63
+m=20 p=4 q=17 single=10  t=60.65
+m=20 p=5 q=6 single=5  t=63.31
+m=20 p=5 q=7 single=5  t=65.49
+m=20 p=5 q=8 single=6  t=67.30
+m=20 p=5 q=9 single=6  t=68.72
+m=20 p=5 q=10 single=6  t=70.21
+m=20 p=5 q=11 single=7  t=71.55
+m=20 p=5 q=12 single=7  t=72.90
+m=20 p=5 q=13 single=8  t=74.18
+m=20 p=5 q=14 try=8(1) single=9  t=76.70
+m=20 p=5 q=15 single=9  t=77.91
+m=20 p=5 q=16 single=10  t=78.92
+m=20 p=6 q=7 single=6  t=81.41
+m=20 p=6 q=8 try=6(1) try=7(3)  row 6 (2,0) + 7 (0,3) multipliers 1 1
+  row 6 (2,0) + 7 (0,4) multipliers 1 1
+  row 6 (2,0) + 7 (0,5) multipliers 1 1
+ choices=6,7  t=95.26
+m=20 p=6 q=9 single=7  t=97.03
+m=20 p=6 q=10 single=7  t=98.67
+m=20 p=6 q=11 try=7(2) single=8  t=101.47
+m=20 p=6 q=12 single=8  t=102.87
+m=20 p=6 q=13 single=9  t=104.30
+m=20 p=6 q=14 try=9(1) single=10  t=107.21
+m=20 p=6 q=15 single=10  t=108.32
+m=20 p=7 q=8 single=7  t=111.03
+m=20 p=7 q=9 try=7(2) single=8  t=115.36
+m=20 p=7 q=10 single=8  t=116.97
+m=20 p=7 q=11 try=8(2) single=9  t=120.34
+m=20 p=7 q=12 single=9  t=121.90
+m=20 p=7 q=13 try=9(2) single=10  t=124.91
+m=20 p=7 q=14 try=10(1) try=9(3) try=11(1)  row 10 (3,0) + 11 (0,3) multipliers 1 1
+ choices=10,11  t=154.95
+m=20 p=8 q=9 try=8(1) try=9(5)  row 8 (2,0) + 9 (0,2) multipliers 1 1
+  row 8 (2,0) + 9 (0,3) multipliers 2 1
+  row 8 (2,0) + 9 (0,4) multipliers 1 1
+  row 8 (2,0) + 9 (0,5) multipliers 1 1
+  row 8 (2,0) + 9 (0,6) multipliers 1 1
+ choices=8,9  t=192.00
+m=20 p=8 q=10 try=8(2) single=9  t=196.11
+m=20 p=8 q=11 single=9  t=197.73
+m=20 p=8 q=12 try=9(3) single=10  t=200.75
+m=20 p=8 q=13 try=10(1) try=9(3) try=11(1)  row 10 (3,0) + 11 (0,3) multipliers 1 1
+ choices=10,11  t=233.83
+m=20 p=9 q=10 try=9(2) try=10(4)  row 9 (2,0) + 10 (0,2) multipliers 1 1
+  row 9 (2,0) + 10 (0,3) multipliers 1 1
+  row 9 (2,0) + 10 (0,4) multipliers 1 1
+  row 9 (2,0) + 10 (0,5) multipliers 1 1
+  row 9 (3,0) + 10 (0,2) multipliers 1 1
+  row 9 (3,0) + 10 (0,3) multipliers 1 1
+  row 9 (3,0) + 10 (0,4) multipliers 1 1
+  row 9 (3,0) + 10 (0,5) multipliers 1 1
+ choices=9,10  t=274.67
+m=20 p=9 q=11 try=9(3) single=10  t=279.24
+m=20 p=9 q=12 try=10(1) try=9(5) try=11(1)  row 10 (3,0) + 11 (0,3) multipliers 1 1
+ choices=10,11  t=309.16
+m=20 p=10 q=11 try=10(3) try=11(3)  row 10 (2,0) + 11 (0,2) multipliers 1 1
+  row 10 (2,0) + 11 (0,3) multipliers 1 1
+  row 10 (2,0) + 11 (0,4) multipliers 1 1
+  row 10 (3,0) + 11 (0,2) multipliers 1 1
+  row 10 (3,0) + 11 (0,3) multipliers 1 1
+  row 10 (3,0) + 11 (0,4) multipliers 1 1
+  row 10 (4,0) + 11 (0,2) multipliers 1 1
+  row 10 (4,0) + 11 (0,3) multipliers 1 1
+  row 10 (4,0) + 11 (0,4) multipliers 1 1
+ choices=10,11  t=368.58
+PASS m=20 pivot_pairs=81 uncertified=0 paired=7 direct=13460 attempts=1222 verified_flows=1136 joint_attempts=57 phases=6465 max_distance=19 seconds=368.58
+m=21 p=2 q=3 single=2  t=5.65
+m=21 p=2 q=4 single=2  t=9.57
+m=21 p=2 q=5 single=2  t=12.87
+m=21 p=2 q=6 single=2  t=15.75
+m=21 p=2 q=7 single=2  t=18.43
+m=21 p=2 q=8 single=3  t=21.23
+m=21 p=2 q=9 single=3  t=23.53
+m=21 p=2 q=10 single=3  t=25.48
+m=21 p=2 q=11 single=3  t=27.52
+m=21 p=2 q=12 single=3  t=29.55
+m=21 p=2 q=13 single=4  t=31.52
+m=21 p=2 q=14 single=4  t=33.70
+m=21 p=2 q=15 single=5  t=35.52
+m=21 p=2 q=16 single=5  t=37.35
+m=21 p=2 q=17 single=6  t=39.02
+m=21 p=2 q=18 single=7  t=40.61
+m=21 p=2 q=19 single=8  t=41.86
+m=21 p=2 q=20 single=10  t=42.70
+m=21 p=3 q=4 single=3  t=48.37
+m=21 p=3 q=5 single=3  t=53.25
+m=21 p=3 q=6 single=3  t=57.40
+m=21 p=3 q=7 single=3  t=61.01
+m=21 p=3 q=8 single=4  t=64.49
+m=21 p=3 q=9 single=4  t=67.34
+m=21 p=3 q=10 single=4  t=70.26
+m=21 p=3 q=11 single=4  t=73.30
+m=21 p=3 q=12 single=5  t=75.92
+m=21 p=3 q=13 single=5  t=78.78
+m=21 p=3 q=14 single=6  t=81.37
+m=21 p=3 q=15 single=6  t=84.27
+m=21 p=3 q=16 single=7  t=86.89
+m=21 p=3 q=17 single=8  t=89.48
+m=21 p=3 q=18 single=9  t=91.89
+m=21 p=3 q=19 single=10  t=93.80
+m=21 p=4 q=5 single=4  t=100.22
+m=21 p=4 q=6 single=4  t=105.03
+m=21 p=4 q=7 single=4  t=109.75
+m=21 p=4 q=8 single=5  t=114.56
+m=21 p=4 q=9 single=5  t=118.32
+m=21 p=4 q=10 single=5  t=121.75
+m=21 p=4 q=11 single=6  t=125.19
+m=21 p=4 q=12 single=6  t=128.13
+m=21 p=4 q=13 single=6  t=131.27
+m=21 p=4 q=14 single=7  t=134.42
+m=21 p=4 q=15 single=8  t=138.76
+m=21 p=4 q=16 single=8  t=142.89
+m=21 p=4 q=17 single=9  t=146.08
+m=21 p=4 q=18 single=10  t=148.65
+m=21 p=5 q=6 single=5  t=155.53
+m=21 p=5 q=7 single=5  t=162.22
+m=21 p=5 q=8 single=6  t=168.32
+m=21 p=5 q=9 single=6  t=173.22
+m=21 p=5 q=10 single=6  t=177.89
+m=21 p=5 q=11 single=7  t=181.96
+m=21 p=5 q=12 single=7  t=186.12
+m=21 p=5 q=13 try=7(2) single=8  t=194.07
+m=21 p=5 q=14 single=8  t=198.06
+m=21 p=5 q=15 single=9  t=201.88
+m=21 p=5 q=16 single=10  t=205.88
+m=21 p=5 q=17 try=10(2) single=11  t=212.91
+m=21 p=6 q=7 single=6  t=221.31
+m=21 p=6 q=8 try=6(1) try=7(4)  row 6 (2,0) + 7 (0,3) multipliers 1 1
+  row 6 (2,0) + 7 (0,4) multipliers 1 1
+  row 6 (2,0) + 7 (0,5) multipliers 1 1
+  row 6 (2,0) + 7 (0,6) multipliers 1 1
+ choices=6,7  t=264.31
+m=21 p=6 q=9 single=7  t=269.62
+m=21 p=6 q=10 single=7  t=274.22
+m=21 p=6 q=11 try=7(2) single=8  t=283.06
+m=21 p=6 q=12 single=8  t=287.15
+m=21 p=6 q=13 try=8(2) single=9  t=295.49
+m=21 p=6 q=14 try=9(1) try=8(3) try=10(2)  row 9 (3,0) + 10 (0,3) multipliers 1 1
+  row 9 (3,0) + 10 (0,4) multipliers 1 1
+ choices=9,10  t=373.86
+m=21 p=6 q=15 single=10  t=377.68
+m=21 p=6 q=16 try=10(2) single=11  t=385.15
+m=21 p=7 q=8 single=7  t=392.44
+m=21 p=7 q=9 try=7(2) try=8(1)  row 7 (2,0) + 8 (0,4) multipliers 1 1
+  row 7 (3,0) + 8 (0,4) multipliers 1 1
+ choices=7,8  t=420.07
+m=21 p=7 q=10 single=8  t=424.76
+m=21 p=7 q=11 try=8(2) try=9(2)  row 8 (2,0) + 9 (0,3) multipliers 1 1
+  row 8 (2,0) + 9 (0,4) multipliers 1 1
+  row 8 (3,0) + 9 (0,3) multipliers 1 1
+  row 8 (3,0) + 9 (0,4) multipliers 1 1
+ choices=8,9  t=448.12
+m=21 p=7 q=12 single=9  t=452.33
+m=21 p=7 q=13 try=9(2) try=10(2)  row 9 (2,0) + 10 (0,3) multipliers 1 1
+  row 9 (2,0) + 10 (0,4) multipliers 1 1
+  row 9 (3,0) + 10 (0,3) multipliers 1 1
+  row 9 (3,0) + 10 (0,4) multipliers 1 1
+ choices=9,10  t=466.55
+m=21 p=7 q=14 single=10  t=470.22
+m=21 p=7 q=15 try=10(3) single=11  t=477.07
+m=21 p=8 q=9 try=8(1) try=9(5)  row 8 (2,0) + 9 (0,2) multipliers 1 1
+  row 8 (2,0) + 9 (0,3) multipliers 2 1
+  row 8 (2,0) + 9 (0,4) multipliers 1 1
+  row 8 (2,0) + 9 (0,5) multipliers 1 1
+  row 8 (2,0) + 9 (0,6) multipliers 1 1
+ choices=8,9  t=582.65
+m=21 p=8 q=10 try=8(2) single=9  t=595.46
+m=21 p=8 q=11 single=9  t=600.89
+m=21 p=8 q=12 try=9(2) single=10  t=609.91
+m=21 p=8 q=13 single=10  t=614.25
+m=21 p=8 q=14 try=10(3) single=11  t=622.57
+m=21 p=9 q=10 try=9(2) try=10(4)  row 9 (2,0) + 10 (0,2) multipliers 1 1
+  row 9 (2,0) + 10 (0,3) multipliers 2 1
+  row 9 (2,0) + 10 (0,4) multipliers 1 1
+  row 9 (2,0) + 10 (0,5) multipliers 1 1
+  row 9 (3,0) + 10 (0,2) multipliers 1 1
+  row 9 (3,0) + 10 (0,3) multipliers 1 1
+  row 9 (3,0) + 10 (0,4) multipliers 1 1
+  row 9 (3,0) + 10 (0,5) multipliers 1 1
+ choices=9,10  t=778.30
+m=21 p=9 q=11 try=9(3) single=10  t=791.81
+m=21 p=9 q=12 try=10(1) try=9(4) try=11(3)  row 10 (3,0) + 11 (0,2) multipliers 1 1
+  row 10 (3,0) + 11 (0,3) multipliers 1 1
+  row 10 (3,0) + 11 (0,4) multipliers 1 1
+ choices=10,11  t=868.74
+m=21 p=9 q=13 try=10(3) single=11  t=878.41
+m=21 p=10 q=11 try=10(3) try=11(3)  row 10 (2,0) + 11 (0,2) multipliers 1 1
+  row 10 (2,0) + 11 (0,3) multipliers 1 1
+  row 10 (2,0) + 11 (0,4) multipliers 1 1
+  row 10 (3,0) + 11 (0,2) multipliers 1 1
+  row 10 (3,0) + 11 (0,3) multipliers 1 1
+  row 10 (3,0) + 11 (0,4) multipliers 1 1
+  row 10 (4,0) + 11 (0,2) multipliers 1 1
+  row 10 (4,0) + 11 (0,3) multipliers 1 1
+  row 10 (4,0) + 11 (0,4) multipliers 1 1
+ choices=10,11  t=1009.23
+m=21 p=10 q=12 try=10(4) single=11  t=1022.07
+PASS m=21 pivot_pairs=90 uncertified=0 paired=9 direct=16773 attempts=1501 verified_flows=1401 joint_attempts=63 phases=8558 max_distance=20 seconds=1022.07
+m=22 p=2 q=3 single=2  t=9.95
+m=22 p=2 q=4 single=2  t=16.54
+m=22 p=2 q=5 single=2  t=22.11
+m=22 p=2 q=6 single=2  t=27.32
+m=22 p=2 q=7 single=2  t=31.91
+m=22 p=2 q=8 try=3(4) single=2  t=39.16
+m=22 p=2 q=9 single=3  t=43.52
+m=22 p=2 q=10 single=3  t=47.59
+m=22 p=2 q=11 single=3  t=51.07
+m=22 p=2 q=12 single=3  t=54.69
+m=22 p=2 q=13 single=4  t=58.56
+m=22 p=2 q=14 single=4  t=62.30
+m=22 p=2 q=15 single=4  t=66.24
+m=22 p=2 q=16 single=5  t=69.83
+m=22 p=2 q=17 single=5  t=73.47
+m=22 p=2 q=18 single=6  t=76.90
+m=22 p=2 q=19 single=7  t=79.97
+m=22 p=2 q=20 single=9  t=82.33
+m=22 p=2 q=21 single=11  t=83.87
+m=22 p=3 q=4 single=3  t=95.19
+m=22 p=3 q=5 single=3  t=104.90
+m=22 p=3 q=6 single=3  t=112.50
+m=22 p=3 q=7 single=3  t=119.51
+m=22 p=3 q=8 single=4  t=126.38
+m=22 p=3 q=9 single=4  t=131.86
+m=22 p=3 q=10 single=4  t=137.23
+m=22 p=3 q=11 single=4  t=142.35
+m=22 p=3 q=12 single=5  t=147.01
+m=22 p=3 q=13 single=5  t=152.43
+m=22 p=3 q=14 single=5  t=158.07
+m=22 p=3 q=15 single=6  t=163.28
+m=22 p=3 q=16 single=7  t=168.16
+m=22 p=3 q=17 single=7  t=173.27
+m=22 p=3 q=18 single=8  t=178.02
+m=22 p=3 q=19 single=9  t=182.15
+m=22 p=3 q=20 single=11  t=185.43
+m=22 p=4 q=5 single=4  t=198.62
+m=22 p=4 q=6 single=4  t=209.60
+m=22 p=4 q=7 single=4  t=219.39
+m=22 p=4 q=8 single=5  t=228.13
+m=22 p=4 q=9 single=5  t=235.90
+m=22 p=4 q=10 single=5  t=242.95
+m=22 p=4 q=11 try=5(1) single=6  t=255.24
+m=22 p=4 q=12 single=6  t=261.64
+m=22 p=4 q=13 single=6  t=268.35
+m=22 p=4 q=14 single=7  t=274.76
+m=22 p=4 q=15 single=7  t=281.18
+m=22 p=4 q=16 single=8  t=287.56
+m=22 p=4 q=17 single=9  t=293.31
+m=22 p=4 q=18 single=10  t=298.85
+m=22 p=4 q=19 single=11  t=303.45
+m=22 p=5 q=6 single=5  t=317.15
+m=22 p=5 q=7 single=5  t=328.70
+m=22 p=5 q=8 try=5(1) single=6  t=347.72
+m=22 p=5 q=9 single=6  t=354.92
+m=22 p=5 q=10 single=6  t=361.79
+m=22 p=5 q=11 try=6(1) single=7  t=375.21
+m=22 p=5 q=12 single=7  t=382.66
+m=22 p=5 q=13 try=7(1) try=8(2)  row 7 (2,0) + 8 (0,4) multipliers 1 1
+  row 7 (2,0) + 8 (0,5) multipliers 1 1
+ choices=7,8  t=399.89
+m=22 p=5 q=14 single=8  t=406.74
+m=22 p=5 q=15 try=8(2) single=9  t=419.88
+m=22 p=5 q=16 try=9(1) try=10(2)  row 9 (3,0) + 10 (0,4) multipliers 1 1
+  row 9 (3,0) + 10 (0,5) multipliers 1 1
+ choices=9,10  t=431.28
+m=22 p=5 q=17 single=10  t=438.00
+m=22 p=5 q=18 try=11(1) try=10(3) try=12(1)  row 11 (4,0) + 12 (0,4) multipliers 1 1
+ choices=11,12  t=452.39
+m=22 p=6 q=7 single=6  t=466.41
+m=22 p=6 q=8 try=6(1) try=7(4)  row 6 (2,0) + 7 (0,3) multipliers 1 1
+  row 6 (2,0) + 7 (0,4) multipliers 1 1
+  row 6 (2,0) + 7 (0,5) multipliers 1 1
+  row 6 (2,0) + 7 (0,6) multipliers 1 1
+ choices=6,7  t=545.03
+m=22 p=6 q=9 single=7  t=554.40
+m=22 p=6 q=10 single=7  t=563.41
+m=22 p=6 q=11 try=7(1) try=8(2)  row 7 (2,0) + 8 (0,4) multipliers 1 1
+  row 7 (2,0) + 8 (0,5) multipliers 1 1
+ choices=7,8  t=585.28
+m=22 p=6 q=12 single=8  t=593.10
+m=22 p=6 q=13 try=8(2) try=9(2)  row 8 (2,0) + 9 (0,4) multipliers 1 1
+  row 8 (2,0) + 9 (0,5) multipliers 1 1
+  row 8 (3,0) + 9 (0,4) multipliers 1 1
+  row 8 (3,0) + 9 (0,5) multipliers 1 1
+ choices=8,9  t=613.05
+m=22 p=6 q=14 single=9  t=620.87
+m=22 p=6 q=15 try=9(3) single=10  t=633.79
+m=22 p=6 q=16 try=10(2) try=11(2)  row 10 (3,0) + 11 (0,3) multipliers 1 1
+  row 10 (3,0) + 11 (0,4) multipliers 1 1
+  row 10 (4,0) + 11 (0,3) multipliers 1 1
+  row 10 (4,0) + 11 (0,4) multipliers 1 1
+ choices=10,11  t=647.70
+m=22 p=6 q=17 try=11(2) try=10(4) try=12(2)  row 11 (3,0) + 12 (0,3) multipliers 1 1
+  row 11 (3,0) + 12 (0,4) multipliers 1 1
+  row 11 (4,0) + 12 (0,3) multipliers 1 1
+  row 11 (4,0) + 12 (0,4) multipliers 1 1
+ choices=11,12  t=664.86
+m=22 p=7 q=8 single=7  t=679.95
+m=22 p=7 q=9 try=7(2) try=8(3)  row 7 (2,0) + 8 (0,3) multipliers 1 1
+  row 7 (2,0) + 8 (0,4) multipliers 1 1
+  row 7 (2,0) + 8 (0,5) multipliers 1 1
+  row 7 (3,0) + 8 (0,3) multipliers 1 1
+  row 7 (3,0) + 8 (0,4) multipliers 1 1
+  row 7 (3,0) + 8 (0,5) multipliers 1 1
+ choices=7,8  t=798.58
+m=22 p=7 q=10 single=8  t=809.09
+m=22 p=7 q=11 try=8(1) try=9(3)  row 8 (2,0) + 9 (0,3) multipliers 1 1
+  row 8 (2,0) + 9 (0,4) multipliers 1 1
+  row 8 (2,0) + 9 (0,5) multipliers 1 1
+ choices=8,9  t=849.91
+m=22 p=7 q=12 single=9  t=858.17
+m=22 p=7 q=13 try=9(1) try=10(3)  row 9 (3,0) + 10 (0,3) multipliers 1 1
+  row 9 (3,0) + 10 (0,4) multipliers 1 1
+  row 9 (3,0) + 10 (0,5) multipliers 1 1
+ choices=9,10  t=877.84
+m=22 p=7 q=14 single=10  t=885.11
+m=22 p=7 q=15 try=10(2) single=11  t=897.08
+m=22 p=7 q=16 try=11(2) try=10(4) try=12(2)  row 11 (3,0) + 12 (0,3) multipliers 1 1
+  row 11 (3,0) + 12 (0,4) multipliers 1 1
+  row 11 (4,0) + 12 (0,3) multipliers 1 1
+  row 11 (4,0) + 12 (0,4) multipliers 1 1
+ choices=11,12  t=915.99
+m=22 p=8 q=9 try=8(1) try=9(6)  row 8 (2,0) + 9 (0,2) multipliers 1 1
+  row 8 (2,0) + 9 (0,3) multipliers 2 1
+  row 8 (2,0) + 9 (0,4) multipliers 2 1
+  row 8 (2,0) + 9 (0,5) multipliers 1 1
+  row 8 (2,0) + 9 (0,6) multipliers 1 1
+  row 8 (2,0) + 9 (0,7) multipliers 1 1
+ choices=8,9  t=1190.40
+m=22 p=8 q=10 try=8(2) single=9  t=1210.09
+m=22 p=8 q=11 single=9  t=1219.49
+m=22 p=8 q=12 try=9(2) try=10(1)  row 9 (2,0) + 10 (0,4) multipliers 1 1
+  row 9 (3,0) + 10 (0,4) multipliers 1 1
+ choices=9,10  t=1246.26
+m=22 p=8 q=13 single=10  t=1254.63
+m=22 p=8 q=14 try=10(3) single=11  t=1268.42
+m=22 p=8 q=15 try=11(2) try=10(4) try=12(2)  row 11 (3,0) + 12 (0,3) multipliers 1 1
+  row 11 (3,0) + 12 (0,4) multipliers 1 1
+  row 11 (4,0) + 12 (0,3) multipliers 1 1
+  row 11 (4,0) + 12 (0,4) multipliers 1 1
+ choices=11,12  t=1290.96
+m=22 p=9 q=10 try=9(2) try=10(5)  row 9 (2,0) + 10 (0,2) multipliers 1 1
+  row 9 (2,0) + 10 (0,3) multipliers 2 1
+  row 9 (2,0) + 10 (0,4) multipliers 1 1
+  row 9 (2,0) + 10 (0,5) multipliers 1 1
+  row 9 (2,0) + 10 (0,6) multipliers 1 1
+  row 9 (3,0) + 10 (0,2) multipliers 1 1
+  row 9 (3,0) + 10 (0,3) multipliers 1 1
+  row 9 (3,0) + 10 (0,4) multipliers 1 1
+  row 9 (3,0) + 10 (0,5) multipliers 1 1
+  row 9 (3,0) + 10 (0,6) multipliers 1 1
+ choices=9,10  t=1590.18
+m=22 p=9 q=11 try=9(3) single=10  t=1610.05
+m=22 p=9 q=12 single=10  t=1620.56
+m=22 p=9 q=13 try=10(3) single=11  t=1636.91
+m=22 p=9 q=14 try=11(2) try=10(4) try=12(2)  row 11 (3,0) + 12 (0,3) multipliers 1 1
+  row 11 (3,0) + 12 (0,4) multipliers 1 1
+  row 11 (4,0) + 12 (0,3) multipliers 1 1
+  row 11 (4,0) + 12 (0,4) multipliers 1 1
+ choices=11,12  t=1671.73
+m=22 p=10 q=11 try=10(3) try=11(4)  row 10 (2,0) + 11 (0,2) multipliers 1 1
+  row 10 (2,0) + 11 (0,3) multipliers 2 1
+  row 10 (2,0) + 11 (0,4) multipliers 1 1
+  row 10 (2,0) + 11 (0,5) multipliers 1 1
+  row 10 (3,0) + 11 (0,2) multipliers 1 1
+  row 10 (3,0) + 11 (0,3) multipliers 1 1
+  row 10 (3,0) + 11 (0,4) multipliers 1 1
+  row 10 (3,0) + 11 (0,5) multipliers 1 1
+  row 10 (4,0) + 11 (0,2) multipliers 1 1
+  row 10 (4,0) + 11 (0,3) multipliers 1 1
+  row 10 (4,0) + 11 (0,4) multipliers 1 1
+  row 10 (4,0) + 11 (0,5) multipliers 1 1
+ choices=10,11  t=1970.59
+m=22 p=10 q=12 try=10(3) single=11  t=1986.44
+m=22 p=10 q=13 try=11(3) try=10(5) try=12(3)  row 11 (2,0) + 12 (0,2) multipliers 1 1
+  row 11 (2,0) + 12 (0,3) multipliers 1 1
+  row 11 (2,0) + 12 (0,4) multipliers 1 1
+  row 11 (3,0) + 12 (0,2) multipliers 1 1
+  row 11 (3,0) + 12 (0,3) multipliers 1 1
+  row 11 (3,0) + 12 (0,4) multipliers 1 1
+  row 11 (4,0) + 12 (0,2) multipliers 1 1
+  row 11 (4,0) + 12 (0,3) multipliers 1 1
+  row 11 (4,0) + 12 (0,4) multipliers 1 1
+ choices=11,12  t=2086.48
+m=22 p=11 q=12 try=11(3) try=12(3)  row 11 (2,0) + 12 (0,2) multipliers 1 1
+  row 11 (2,0) + 12 (0,3) multipliers 1 1
+  row 11 (2,0) + 12 (0,4) multipliers 1 1
+  row 11 (3,0) + 12 (0,2) multipliers 1 1
+  row 11 (3,0) + 12 (0,3) multipliers 1 1
+  row 11 (3,0) + 12 (0,4) multipliers 1 1
+  row 11 (4,0) + 12 (0,2) multipliers 1 1
+  row 11 (4,0) + 12 (0,3) multipliers 1 1
+  row 11 (4,0) + 12 (0,4) multipliers 1 1
+ choices=11,12  t=2304.12
+PASS m=22 pivot_pairs=100 uncertified=0 paired=20 direct=18461 attempts=1839 verified_flows=1702 joint_attempts=103 phases=11631 max_distance=21 seconds=2304.14

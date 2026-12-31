@@ -1,0 +1,160 @@
+Verified the LF-normalized SHA-256 of 7 Lean sources against 1 driver. No Lean compilation here.
+
+[1/10] check_cube.py
+Q1: 3 sets, P(balance at lambda=1, theta=1/10) = 0
+Q2: 7 sets, P(balance at lambda=1, theta=1/10) = 0
+Q3: 35 sets, P(balance at lambda=1, theta=1/10) = 4/35
+Q4: 743 sets, P(balance at lambda=1, theta=1/10) = 232/743
+Q5: 254475 sets, P(balance at lambda=1, theta=1/10) = 58076/254475
+Q6 first face: 151 orbits, 9895936 representative pairs.
+Q6: 19768832143 sets, P(balance at lambda=1, theta=1/10) = 2582368512/19768832143
+PASS: exact parity counts, strict threshold and independent enumeration checks.
+
+[2/10] check_deletion.py
+Q1: 8 capped identities, including 2 nonzero cap corrections.
+Q2: 60 capped identities, including 14 nonzero cap corrections.
+Q3: 400 capped identities, including 112 nonzero cap corrections.
+Q4: 2448 capped identities, including 848 nonzero cap corrections.
+Distinct-coordinate paths (all lengths through dimension 8): 125672
+Transitive ordered triples in Q2,...,Q6: [4, 24, 96, 320, 960]
+PASS: capped odds, two missing-neighbour cases, parity-preserving symmetries.
+
+[3/10] check_expansion.py
+Q3 through depth 7: 46 prefixes, 0 shortened suffixes with repeats
+Q4 through depth 9: 2065 prefixes, 108 shortened suffixes with repeats
+Q5 through depth 9: 75307 prefixes, 6090 shortened suffixes with repeats
+Q6 through depth 8: 229882 prefixes, 111000 shortened suffixes with repeats
+Q7 through depth 7: 222881 prefixes, 183330 shortened suffixes with repeats
+Q8 through depth 6: 111225 prefixes, 61320 shortened suffixes with repeats
+Word counts: 1021081 words, 1548 partition counts, d=2..7.
+PASS: deletion sets match suffixes on 641406 prefixes. Partition multiplicities exact.
+
+[4/10] check_faces.py
+Q4 via Q3 faces: 35 multisets, 35 ordered choices, 81 coefficients.
+Q5 via Q3 faces: 630 multisets, 1225 ordered choices, 289 coefficients.
+Q6 via Q3 faces: 73815 multisets, 1500625 ordered choices, 1089 coefficients.
+PASS: independent face products match all 1,459 parity coefficients on Q4 to Q6.
+
+[5/10] check_geometry.py
+Q1: 2 even subsets, 1 matching directions.
+Q2: 4 even subsets, 2 matching directions.
+Q3: 16 even subsets, 3 matching directions.
+Q4: 256 even subsets, 4 matching directions.
+Q5: 65536 even subsets, 5 matching directions.
+PASS: 328762 individual projections, one-sided inequalities and radical histograms.
+
+[6/10] check_sorting.py
+Couplings: 72 one-parity including 48 with positive gain, 15 full; 105 erasures.
+PASS: rational marginal, size, support and availability checks. Log comparisons use float tolerance 1e-11.
+
+[7/10] check_threshold.py
+Rational certificate for 10^24 * (x exp(-x/5) - log 5):
+x=2.84053224172356047116: (-951,-950)
+x=2.84053224172356047117: (1496,1497)
+At the smaller root: ell=0.2 and 0.566597304826765 < u < 0.566597304826766
+24.57287504164 < H < 24.57287504165
+2.85649114089 < kappa < 2.85649114090
+8.60246849354 < h_star < 8.60246849355
+2.10510767649 < (1-q) H < 2.10510767650
+7.34683040405 < rate at h=0 < 7.34683040406
+PASS: enclosing intervals evaluated only with integer fractions.
+
+[8/10] check_volume.py
+Q1: 36 set pairs and exchange regions, 4 requiring repairs.
+Q2: 784 set pairs and exchange regions, 188 requiring repairs.
+Q3: 313600 set pairs and exchange regions, 132220 requiring repairs.
+Conditional telescoping identities: 394
+Binomial cap comparisons: 8320
+PASS: exact two-sample restorations, conditional identities and cap comparisons.
+
+[9/10] order-two.py
+Depths 0..20: all distinct words and 1330 single-repeat patterns passed
+c            [2.840532241723560471163885, 2.840532241723560471163886]
+q            [0.914332056264264511222694, 0.914332056264264511222695]
+h_star       [8.602468493541811273942899, 8.602468493541811273942900]
+g            [3.028470639122919792056366, 3.028470639122919792056367]
+L_0          [-2.272425793378848376931109, -2.272425793378848376931108]
+C_0          [82.563791178838242115873597, 82.563791178838242115873598]
+Z            [84.281846987258202639135517, 84.281846987258202639135518]
+rate         [86.428337456090987725647294, 86.428337456090987725647295]
+k_star       [29.505376642200095643189967, 29.505376642200095643189968]
+
+[10/10] second-tail.py
+Direct random deletion vs survival formula: all 363 words on 3 labels, lengths 1..5.
+
+Order: independent
+j = 2 loss = 1 delta = 0  
+j = 3 loss = 5/2 delta = 1/4   (i,k,alive,mean,bias) = [(1, 3, '1/2', '2', '1/4')]
+j = 4 loss = 4 delta = 17/12   (i,k,alive,mean,bias) = [(1, 3, '1/2', '11/6', '1/6'), (1, 4, '1', '9/4', '3/4'), (2, 4, '1/2', '5/2', '1/2')]
+j = 5 loss = 11/2 delta = 17/12  
+j = 6 loss = 7 delta = 17/12  
+j = 7 loss = 17/2 delta = 17/12  
+j = 8 loss = 10 delta = 17/12  
+j = 9 loss = 23/2 delta = 17/12  
+j = 10 loss = 13 delta = 17/12  
+j = 11 loss = 29/2 delta = 17/12  
+j = 12 loss = 16 delta = 17/12  
+
+Order: common
+j = 2 loss = 1 delta = 0  
+j = 3 loss = 5/2 delta = 1/4   (i,k,alive,mean,bias) = [(1, 3, '1/2', '2', '1/4')]
+j = 4 loss = 4 delta = 4/3   (i,k,alive,mean,bias) = [(1, 3, '1/2', '5/3', '1/12'), (1, 4, '1', '7/3', '5/6'), (2, 4, '1/2', '7/3', '5/12')]
+j = 5 loss = 11/2 delta = 4/3  
+j = 6 loss = 7 delta = 4/3  
+j = 7 loss = 17/2 delta = 4/3  
+
+Independent orders
+a        [0.568106448344, 0.568106448345]
+b        [1.609437912434, 1.609437912435]
+q        [0.914332056264, 0.914332056265]
+A        [24.257440088783, 24.257440088784]
+C        [-12.767275993931, -12.767275993930]
+A0       [22.300449248264, 22.300449248265]
+H        [24.572875041643, 24.572875041644]
+hstar    [8.602468493541, 8.602468493542]
+ap       [-1.422791036783, -1.422791036782]
+bp       [2.856491140896, 2.856491140897]
+qp       [-0.667102799287, -0.667102799286]
+bpp      [-8.769358025167, -8.769358025166]
+Hp       [-65.924419137476, -65.924419137475]
+Z        [592.114520588453, 592.114520588454]
+J        [628.830627898618, 628.830627898619]
+D        [84.281846987258, 84.281846987259]
+rate     [86.428337456090, 86.428337456091]
+rstar    [29.505376642200, 29.505376642201]
+G0       [213.458648446785, 213.458648446786]
+G1       [106.590714447190, 106.590714447191]
+G2       [227.344805209917, 227.344805209918]
+G3       [109.915872982526, 109.915872982527]
+G4       [229.624842252531, 229.624842252532]
+G5       [110.578663838928, 110.578663838929]
+
+Common order
+a        [0.568106448344, 0.568106448345]
+b        [1.609437912434, 1.609437912435]
+q        [0.914332056264, 0.914332056265]
+A        [24.257440088783, 24.257440088784]
+C        [-12.767275993931, -12.767275993930]
+A0       [22.300449248264, 22.300449248265]
+H        [24.572875041643, 24.572875041644]
+hstar    [8.602468493541, 8.602468493542]
+ap       [-1.422791036783, -1.422791036782]
+bp       [2.856491140896, 2.856491140897]
+qp       [-0.667102799287, -0.667102799286]
+bpp      [-8.769358025167, -8.769358025166]
+Hp       [-65.924419137476, -65.924419137475]
+Z        [592.114520588453, 592.114520588454]
+J        [628.830627898618, 628.830627898619]
+D        [84.281846987258, 84.281846987259]
+rate     [86.428337456090, 86.428337456091]
+rstar    [29.505376642200, 29.505376642201]
+G0       [213.458648446785, 213.458648446786]
+G1       [106.590714447190, 106.590714447191]
+G2       [227.467435266242, 227.467435266243]
+G3       [109.959159477283, 109.959159477284]
+G4       [229.613352482821, 229.613352482822]
+G5       [110.574608129657, 110.574608129658]
+
+All checks passed.
+
+PASS: 10 verification programs completed.

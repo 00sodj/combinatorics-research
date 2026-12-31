@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[top=24mm,bottom=25mm,left=26mm,right=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Two defects of the Rajchgot index},pdfsubject={Exact degrees and poles for Conjecture 5.11 of Dugan, Park and Selover}}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\textsc{Two defects of the Rajchgot index}\hfill Research note\hspace{10pt}}
+\newcommand{\raj}{\operatorname{raj}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\maj}{\operatorname{maj}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\head}[2]{\par\bigskip\noindent{\color{ink}\large\bfseries #1.\quad #2}\par\medskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{cor}{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\allowdisplaybreaks
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Enumerative combinatorics}\hfill 28 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink} Two defects of the Rajchgot index}
+\par\medskip\noindent{\large Exact degrees and poles for Conjecture 5.11 of Dugan, Park and Selover}
+\par\bigskip
+\noindent\textbf{Abstract.}
+We count permutations for which the Rajchgot index exceeds the inversion number by \(i\)
+and the major index by \(j\). The ordinary generating function has reduced denominator
+\((1-2x)^{i+1}(1-x)^j\) and numerator of degree \(2(i+j)+1\).
+The key observation is that an ascent top can lie below an earlier letter only if
+that earlier letter is among the first \(i+j\) positions.
+This gives an explicit finite formula and an exact threshold for polynomial-exponential enumeration.
+
+\head{1}{The statement}
+For \(w=w_1\cdots w_n\in S_n\), let \(\ell_a(w)\) be the length of a longest strictly
+increasing subsequence starting at and including \(w_a\). Write
+\[
+ \raj(w)=\sum_{a=1}^n(n-a+1-\ell_a(w)),\quad
+ \inv(w)=\#\{a<b:w_a>w_b\},\quad
+ \maj(w)=\sum_{\substack{1\le a<n\\w_a>w_{a+1}}}a.
+\]
+Define the two defects \(I=\raj-\inv\) and \(J=\raj-\maj\).
+Their joint ordinary generating function is
+\[
+ V_{i,j}(x)=\sum_{n\ge1} a_n(i,j)x^n,\qquad
+ a_n(i,j)=\#\{w\in S_n:(I(w),J(w))=(i,j)\}.
+\]
+
+\begin{theorem}\label{thm:main}
+For all nonnegative integers \(i,j\), the reduced form of \(V_{i,j}\) is
+\begin{equation}\label{main}
+ V_{i,j}(x)=\frac{P_{i,j}(x)}{(1-2x)^{i+1}(1-x)^j},\qquad
+ P_{i,j}\in\mathbb Z[x],\quad \deg P_{i,j}=2(i+j)+1.
+\end{equation}
+\end{theorem}
+
+Rationality with the indicated denominator, allowing cancellation, is
+\cite[Conjecture 5.11]{DPS}. An earlier public report \cite{Omega} gives this result
+with degree bound \(3i+2j+1\), using the same positional cutoff and
+deletion of descending steps as the derivation below. We additionally establish
+both pole orders and the exact numerator degree. We omit the empty permutation.
+Including it adds \(1\) to \(V_{0,0}\) and leaves the theorem unchanged.
+
+\begin{cor}
+There are polynomials \(p,q\in\mathbb Q[n]\) with \(\deg p=i\) and \(\deg q=j-1\)
+(\(q=0\) for \(j=0\)) such that
+\[
+ a_n(i,j)=2^n p(n)+q(n)\qquad(n\ge i+j+1).
+\]
+The identity fails at \(n=i+j\), taking \(a_0=0\).
+\end{cor}
+\begin{proof}
+Polynomial division in \eqref{main} gives a polynomial of degree \(i+j\)
+plus a proper fraction. Partial fractions give the stated coefficients and exact
+degrees for the proper fraction. The leading coefficient of the polynomial part
+is nonzero.
+\end{proof}
+
+\noindent\textit{Scope.} Sections 2--4 prove the proposed denominator.
+Section 5 proves it is reduced. Sections 6--7 determine the numerator degree.
+This AI-assisted research draft has not been peer reviewed.
+
+\newpage
+\head{2}{A bound on the position of an earlier larger letter}
+Appending a letter of rank \(k\) to \(w\in S_m\) increments all old letters
+at least \(k\) and places \(k\) last. This gives a unique construction from
+the singleton. We use two kinds of append operations, following
+\cite[Lemma 5.3]{DPS}:
+\begin{align}
+ L_s:\quad k\le w_m,\ \ s=k-1
+ &\quad\Longrightarrow\quad(\Delta I,\Delta J)=(s,0),\label{lower}\\
+ U_d:\quad k>w_m,\ \ d=m+1-k
+ &\quad\Longrightarrow\quad(\Delta I,\Delta J)=(e,e+d).\label{upper}
+\end{align}
+Here \(e\) counts the old positions smaller in value than the new letter
+whose longest increasing subsequence starting there does not get longer.
+Indeed, for \(L_s\), a subsequence from an old position that uses the new
+letter can replace it by the old last letter. Thus all old lengths stay fixed
+and \((\raj,\inv,\maj)\) increase by \((m,m+1-k,m)\). For \(U_d\), exactly
+\(d+e\) old lengths stay fixed and the remaining ones increase by one.
+The three statistics increase by \((d+e,d,0)\). In particular, neither defect
+decreases.
+
+\begin{lemma}\label{position}
+If \(w_{q-1}<w_q\) and \(p<q\) satisfies \(w_p>w_q\), then \(p\le I(w)+J(w)\).
+\end{lemma}
+\begin{proof}
+Put \(d=\#\{a<q:w_a>w_q\}\). By \eqref{upper}, \(J(w)\ge d\).
+On the other hand,
+\[
+ I(w)=\sum_a\big(\#\{b>a:w_b>w_a\}-(\ell_a(w)-1)\big).
+\]
+All summands are nonnegative. For every \(a<p\) with \(w_a<w_q\), the
+summand is positive since \(w_p,w_q\) are both larger than \(w_a\) and
+cannot both be used. There are at least \(p-d\) such indices \(a\).
+Thus \(I(w)\ge p-d\).
+\end{proof}
+
+\head{3}{Deleting descending steps}
+Fix \(N\ge i+j+1\). For a permutation counted by \(a_n(i,j)\) with \(n\ge N\),
+standardize the first \(N\) letters to obtain \(\pi\in S_N\).
+Divide the suffix starting \emph{at} \(N\) into maximal decreasing runs.
+By Lemma~\ref{position}, their first letters increase strictly, and every
+new run starts above all earlier letters of this suffix. Delete all but
+the first letter in each of these runs and standardize.
+
+\begin{lemma}\label{deletion}
+The deletion leaves the parameters \(d,e\) of every \(U_d\) after position
+\(N\) unchanged. This holds whenever the run starts of the indicated
+suffix increase strictly, regardless of the values of \(i,j,N\).
+\end{lemma}
+\begin{proof}
+All deleted letters preceding an ascent top are smaller than that top,
+so \(d\) is unchanged. For a starting position at most \(N\), in any prefix
+of length at least \(N\), an increasing subsequence uses at most one letter
+of each run. Replace every used letter of a run by its first letter.
+The replacements preserve strict increase because the first letters
+increase and the first replacement can only raise the selected value.
+If the subsequence starts at \(N\), its initial letter is already retained.
+Thus the longest lengths from the first \(N\) positions are preserved
+before and after every ascent.
+
+For a starting position beyond \(N\), a longest choice takes exactly
+the starting letter and the first letter of each subsequent run.
+Every new ascent therefore lengthens it by one. Such positions do
+not contribute to \(e\).
+\end{proof}
+
+\newpage
+\head{4}{The finite formula}
+The retained \(U_d\)'s have weakly decreasing parameters. In fact, the
+letters larger than a new run start form a subset of those larger than
+the preceding run start. Write the positive parameters as
+\(\lambda=(d_1,\ldots,d_r)\), followed by arbitrarily many zero parameters.
+Set \(\sigma=\pi U_{d_1}\cdots U_{d_r}\). The conditions on the pair
+\((\pi,\lambda)\) are
+\begin{equation}\label{conditions}
+ N-\pi_N\ge d_1\ge\cdots\ge d_r\ge1,\qquad
+ I(\sigma)\le i,\quad J(\sigma)=j.
+\end{equation}
+We allow \(\lambda\) empty. By \eqref{upper}, \(r\le\sum_\nu d_\nu\le j\).
+
+Each deleted segment consists of \(L_s\)'s with weakly decreasing
+parameters \(s\ge0\), since the new final rank is \(s+1\).
+In the first segment the parameters are bounded by \(\pi_N-1\).
+In every other segment the bound \(i\) suffices, as each \(U_d\)
+has rank at least \(N+1-j\ge i+2\) when inserted. Conversely, these
+bounds make every descending step legal. Inserting a descending segment
+does not change the number of earlier letters larger than its run start.
+Thus \eqref{conditions} ensures that the next run starts strictly above
+the previous one. Lemma~\ref{deletion} applies in reverse. The sum of
+the descending parameters must be \(i-I(\sigma)\). Uniqueness of the
+insertion ranks gives a bijection.
+
+Use \(x\) for length and \(u\) for the sum of the descending parameters.
+Let
+\[
+ H_b=H_b(x,u)=\prod_{s=1}^b(1-xu^s)^{-1},\qquad
+ H=\prod_{s\ge1}(1-xu^s)^{-1},\qquad H_0=1.
+\]
+A weakly decreasing segment with parameters bounded by \(b\) has weight
+\(H_b/(1-x)\), including the trailing zeros. Each retained step after \(N\)
+together with its following segment has weight \(xH/(1-x)\).
+Summing a geometric series for the final \(U_0\)'s gives
+\begin{equation}\label{finite}
+\boxed{\displaystyle
+ V_{i,j}(x)=\sum_{1\le n<N}a_n(i,j)x^n+
+ \sum_{(\pi,\lambda)}
+ \frac{x^{N+r}}{(1-x)^r}
+ [u^{i-I(\sigma)}]\frac{H_{\pi_N-1}H^r}{1-x-xH}.}
+\end{equation}
+The sum is over \eqref{conditions}. All products can be truncated at \(s=i\).
+Since \(H-1\) has zero constant term in \(u\),
+\begin{equation}\label{geo}
+ \frac1{1-x-xH}=\sum_{m\ge0}
+ \frac{x^m(H-1)^m}{(1-2x)^{m+1}}.
+\end{equation}
+Only \(m\le i-I(\sigma)\) contribute. Each remaining \(u\)-coefficient is an
+integer polynomial in \(x\) apart from the displayed denominators.
+Since \(r\le j\), this proves the conjectured form.
+
+For example, \eqref{finite} yields
+\[
+ V_{1,1}=\frac{x^4(2-3x)}{(1-2x)^2(1-x)},\qquad
+ V_{2,2}=\frac{x^5(4+x-45x^2+66x^3-20x^4)}{(1-2x)^3(1-x)^2}.
+\]
+The latter starts with \(4x^5+33x^6+119x^7+345x^8\).
+
+\smallskip\noindent\textit{Checks.}
+The companion script \texttt{check\_rajchgot.py} evaluates \eqref{finite}
+over integer polynomials. An independent dynamic program prepends letters
+by tracking the smallest tails of increasing subsequences of the reversed
+complement. The two computations agree for \(i+j\le6\) and \(0\le n\le80\).
+Direct enumeration through \(n=9\) also agrees.
+
+\newpage
+\head{5}{Exact pole orders}
+At \(x=1/2\) the term of order \(i+1\) in \eqref{geo} requires \(I(\sigma)=0\)
+and \(m=i\). Since \([u]H=x\), each such pair contributes \(2^{-N-2i}\)
+to \(\lim_{x\to1/2}(1-2x)^{i+1}V_{i,j}\).
+Take \(\pi\) decreasing and \(\lambda=(j)\) for \(j>0\), or empty for
+\(j=0\). This pair works since every old letter below the new one can
+extend its singleton subsequence. Hence the limit is positive.
+
+Suppose \(j>0\). Only \(r=j\), hence \(\lambda=(1,\ldots,1)\), contributes
+to the order-\(j\) term at \(x=1\). Each contribution to
+\(\lim_{x\to1}(1-x)^jV_{i,j}\) is
+\[
+ -[u^{i-I(\sigma)}]H_{\pi_N-1}(1,u)H(1,u)^{j-1}\le0.
+\]
+For \(i=0\) take \(\pi\) decreasing. For \(i>0\) start with a decreasing
+permutation of length \(i\), append a new maximum, then append rank \(i+1\)
+just below this maximum. Append minima to length \(N\).
+This gives \(I(\pi)=i,\ J(\pi)=0\).
+At the first \(U_1\) every subsequence ending at the maximum and starting
+earlier can replace that maximum by its immediate successor, the second
+largest letter. Thus every eligible starting position extends, and continues
+to extend at each further \(U_1\). We have \(I(\sigma)=i\), giving a
+contribution of \(-1\). This proves that neither factor cancels.
+
+\head{6}{Moving the cut by one position}
+It remains to prove the exact numerator degree. Introduce a variable \(v\)
+marking \(J\), and write
+\[
+ Q=1-x-xH,\qquad K=\frac{xH}{1-x}.
+\]
+For \(\pi\in S_M\), set \(\delta=M-\pi_M\) and let
+\[
+ S(\pi)=\sum_{\lambda}u^{I(\pi U_\lambda)}v^{J(\pi U_\lambda)}K^{\len(\lambda)}.
+\]
+Here \(\lambda\) ranges over all weakly decreasing sequences of positive
+integers at most \(\delta\), including the empty sequence.
+For fixed \(v\)-degree the sum is finite. For every \(M\ge1\) put
+\begin{equation}\label{FM}
+ F_M=\sum_{1\le n<M}x^n\sum_{w\in S_n}u^{I(w)}v^{J(w)}
+     +\frac{x^M}{Q}\sum_{\pi\in S_M} H_{\pi_M-1} S(\pi).
+\end{equation}
+Equation \eqref{finite} says that \([u^iv^j]F_M=V_{i,j}\) when
+\(M\ge i+j+1\). Smaller cuts still give well-defined formal series.
+For \(0\le s<\pi_M\), let \(T(\pi,s)\) be the sum of terms of
+\(S(\pi L_s)\) whose sequence is nonempty and begins above \(\delta\).
+We claim that
+\begin{equation}\label{diff}
+ F_{M+1}-F_M=
+ \frac{x^{M+1}}Q\sum_{\pi\in S_M}
+ \left(\sum_{s=0}^{\pi_M-1}H_s T(\pi,s)
+ +\sum_{d=0}^{\delta}(H_{M-d}-H)S(\pi U_d)\right).
+\end{equation}
+
+To verify \eqref{diff}, split \(F_M\) by the first step after \(M\).
+If there is none, the term is absorbed by the first sum in \(F_{M+1}\).
+After a first step \(L_s\), the new cut admits the extra terms
+\(T(\pi,s)\). Terms whose first positive parameter is at most
+\(\delta\), or whose sequence is empty, agree by Lemma~\ref{deletion}.
+In other words \(S(\pi L_s)=u^s S(\pi)+T(\pi,s)\).
+After \(U_d\), the following descending segment was counted with \(H\)
+but now has bound \(M-d\). This gives the second correction.
+Write \(A_\pi=u^{I(\pi)}v^{J(\pi)}\). Since \(S(\pi U_0)=A_\pi\) and
+\(S(\pi)=A_\pi+K\sum_{d=1}^{\delta}S(\pi U_d)\), the cancellations are
+\[
+ xH\sum_{d=0}^{\delta} S(\pi U_d)=(1-x)S(\pi)-Q A_\pi,\qquad
+ x\sum_{s=0}^b u^s H_s=H_b-(1-x).
+\]
+
+\newpage
+\head{7}{The degree at infinity}
+Substitute \(u=z/x\) and work at infinity in
+\(\mathbb Q[[z,v]]((x^{-1}))\). Set \(h=(1-z)^{-1}\).
+Then \(H\to h,\ H_b\to h\) for \(b\ge1\), \(H_0=1\),
+\(K\to-h\), and \(Q/x\to-(1+h)\), a unit of \(\mathbb Q[[z,v]]\).
+The first missing factor of \(H_b\) gives, for \(b\ge1\),
+\begin{equation}\label{missing}
+ H_b-H=-x^{-b}z^{b+1}h+O(x^{-b-1}).
+\end{equation}
+
+Consider a term of \(v\)-degree \(j\) in the first correction of
+\eqref{diff}. Write \(\tau=\pi L_s U_\lambda,\ a=I(\tau)\)
+and let \(d\) be the first entry of \(\lambda\).
+Position \(M+2\) is an ascent top below the letter at \(M\).
+Lemma~\ref{position} gives \(a\ge M-d\) and \(j\ge d\).
+The term is therefore \(O(x^{M-a})=O(x^j)\), where the latter
+bound is attained only if \(d=j\) and \(a=M-d\).
+Then \(\len(\lambda)=1\). Its coefficient of \(x^j\) is
+\[
+ z^a\frac{h}{1+h}\lim_{x\to\infty} H_s(x,z/x)
+  =\frac{z^a}{2-z}\begin{cases}1,&s=0,\\h,&s>0.\end{cases}
+\]
+This is coefficientwise nonnegative in \(z\).
+
+In the second correction, put \(b=M-d\ge1\), and let \(a\) be the
+\(I\)-value of the resulting permutation. By \eqref{missing}, the degree
+is at most \(M-b-a=d-a\le j\).
+Equality requires \(d=j,\ a=0\) and no further positive parameters.
+The coefficient of \(x^j\) is \(z^{b+1}/(2-z)\), again nonnegative.
+
+Finally \(F_1=x/Q\) contributes only at \(j=0\) and tends to
+\(-(1-z)/(2-z)\). Its constant term is \(-1/2\) and every
+positive-degree coefficient is positive. The corrections cannot affect
+this constant term when \(j=0\). When \(j>0\), take \(M=j\),
+\(\pi\) decreasing, \(s=0\) and \(\lambda=(j)\) in the first correction.
+This has \(a=0\) and contributes \(1/(2-z)\), positive in every degree.
+
+Telescoping \eqref{diff} through \(M=i+j\) now shows that
+\([z^iv^j]F_{i+j+1}(x,z/x,v)=x^{-i}V_{i,j}(x)\)
+has degree exactly \(j\) at infinity. The denominator has degree
+\(i+j+1\), proving \eqref{main}. \hfill\(\square\)
+
+\begin{thebibliography}{9}
+\bibitem{DPS}
+W.~T.~Dugan, G.~Park, and J.~Selover.
+\emph{A note on enumerating permutations by their Rajchgot index}.
+Preprint, 17 December 2026.
+\href{https://arxiv.org/abs/2612.29788v1}{arXiv:2612.29788v1 [math.CO]}.
+\bibitem{Omega}
+ElonSG.
+\href{https://github.com/the-omega-institute/trureturing/issues/46265\#issuecomment-7905491541}
+{All-parameter proof report} and
+\href{https://github.com/the-omega-institute/trureturing/issues/46265\#issuecomment-7906982574}
+{subsequent Lean verification report},
+the-omega-institute/trureturing, GitHub issue \#46265, 21 December 2026.
+We have not rerun that formalization.
+\end{thebibliography}
+\end{document}
+

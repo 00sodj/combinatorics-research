@@ -1,0 +1,50 @@
+n, f'Df, f'f, 1'D1, 47nQ-50UN
+(125, 926981416192, 465242960, 234112, 67827552000)
+(136, 98458416, 46360, 271440, 148275072)
+Short-arm polynomial: 10000 substitutions passed
+n= 2, degree sequences=1, cumulative=1
+n= 3, degree sequences=1, cumulative=2
+n= 4, degree sequences=2, cumulative=4
+n= 5, degree sequences=3, cumulative=7
+n= 6, degree sequences=5, cumulative=12
+n= 7, degree sequences=7, cumulative=19
+n= 8, degree sequences=11, cumulative=30
+n= 9, degree sequences=15, cumulative=45
+n=10, degree sequences=22, cumulative=67
+n=11, degree sequences=30, cumulative=97
+n=12, degree sequences=42, cumulative=139
+n=13, degree sequences=56, cumulative=195
+n=14, degree sequences=77, cumulative=272
+n=15, degree sequences=101, cumulative=373
+n=16, degree sequences=135, cumulative=508
+n=17, degree sequences=176, cumulative=684
+n=18, degree sequences=231, cumulative=915
+n=19, degree sequences=297, cumulative=1212
+n=20, degree sequences=385, cumulative=1597
+n=21, degree sequences=490, cumulative=2087
+n=22, degree sequences=627, cumulative=2714
+n=23, degree sequences=792, cumulative=3506
+n=24, degree sequences=1002, cumulative=4508
+n=25, degree sequences=1255, cumulative=5763
+n=26, degree sequences=1575, cumulative=7338
+n=27, degree sequences=1958, cumulative=9296
+n=28, degree sequences=2436, cumulative=11732
+n=29, degree sequences=3010, cumulative=14742
+n=30, degree sequences=3718, cumulative=18460
+n=31, degree sequences=4565, cumulative=23025
+n=32, degree sequences=5604, cumulative=28629
+n=33, degree sequences=6842, cumulative=35471
+n=34, degree sequences=8349, cumulative=43820
+n=35, degree sequences=10143, cumulative=53963
+n=36, degree sequences=12310, cumulative=66273
+n=37, degree sequences=14883, cumulative=81156
+n=38, degree sequences=17977, cumulative=99133
+n=39, degree sequences=21637, cumulative=120770
+n=40, degree sequences=26015, cumulative=146785
+n=41, degree sequences=31185, cumulative=177970
+n=42, degree sequences=37338, cumulative=215308
+n=43, degree sequences=44583, cumulative=259891
+n=44, degree sequences=53174, cumulative=313065
+n=45, degree sequences=63261, cumulative=376326
+PASS. 376326 sequences, 14806760 strict prefix comparisons.
+Explicit edge subdivisions and cut identities on 915 sequences.

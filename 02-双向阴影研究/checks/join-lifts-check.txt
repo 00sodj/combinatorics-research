@@ -1,0 +1,5 @@
+adjacent bridge tails 173550 strict 111930
+joint negative-sign comparisons 789824
+products per version 511575 ordered lifts per version 39495110
+checks including maximal deletions 78990220
+PASS

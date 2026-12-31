@@ -1,0 +1,5 @@
+All exact checks passed for m = 1 through 20.
+Equation (3) checked in 46,740 cells.
+Range, total variation and point-isolating tests passed.
+Equation (9) checked in 2,280 cases.
+Opposite increments in Section 6 checked in 1,140 cases.

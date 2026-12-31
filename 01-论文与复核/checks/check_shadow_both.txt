@@ -1,0 +1,14 @@
+Sign parameters, functions, gap extensions, common indices, strict cases, balanced self-dual: 80 43840 87200 14864 13710 100
+Exploratory rescaled single-coordinate witnesses: 43840 of 43840
+Cutoff identity, low paths and high sign masses: 4706 1538
+n= 2 all    :  1 parameter pairs,         3 families,      2 selectors,     2 profiles,      5 rays
+n= 3 all    :  1 parameter pairs,         4 families,      0 selectors,     2 profiles,      7 rays
+n= 4 all    :  3 parameter pairs,        39 families,      8 selectors,     9 profiles,     28 rays
+n= 5 all    :  3 parameter pairs,        93 families,      0 selectors,    10 profiles,     38 rays
+n= 6 all    :  6 parameter pairs,     59546 families,   1024 selectors,   134 profiles,     95 rays
+n= 7 all    :  6 parameter pairs,   1279965 families,      0 selectors,   328 profiles,    128 rays
+n= 8 shifted: 10 parameter pairs,      4290 families,     72 selectors,  3491 profiles,    288 rays
+n= 9 shifted: 10 parameter pairs,     37684 families,      0 selectors, 25919 profiles,    358 rays
+n=10 shifted: 10 parameter pairs,    300735 families,      0 selectors,172500 profiles,    400 rays
+Totals (R <= min(n/2, 4), complements available): 50 1682359
+All finite inequalities and equality checks passed.

@@ -1,0 +1,4 @@
+Exact vertex bounds for 5150 pairs (n,t) through 100 sites.
+45 nested layer couplings and 25 strict thresholds through 9 sites.
+Tree probability 1259/10080 and exact leaf weights 126/1793 126/1793 63/1793 280/1793 210/1793 168/1793 420/1793 280/1793 120/1793
+PASS. All probability, coupling and upward-flow checks succeeded.

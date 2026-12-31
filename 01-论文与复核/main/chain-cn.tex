@@ -1,0 +1,127 @@
+\beginpart{chainpart}{增补一　有链长限制的全部等号族}
+\fontsize{12.1}{20.6}\selectfont
+\sect{chaincls}{非一致族的等号}{有链长限制时，哪些族达到最大值}{21 \quad 增补一。这里改用并集的表述，最后取补即可回到第 20 页。}
+设 $n\ge2R$，$2\le k\le R-1$，令 $b=R-k$，记 $\mathcal L_i=\binom{[n]}i$，$\mathcal K_s=\bigcup_{i=0}^s\mathcal L_i$。设 $\mathcal F\subseteq 2^{[n]}$ 中任意两集的并至多有 $2R-1$ 个点，且不存在由 $k+1$ 个不同成员组成的包含链。
+
+令 $g=\max_j V_k(\HH_j)$，$\mathcal J=\{j:V_k(\HH_j)=g\}$。这里 $j=1,\ldots,R$，$\HH_j(K)$ 表示将 $\HH_j$ 的指定块改成 $K$，其中 $|K|=2j-1$。
+\key{\emphb{定理四}\quad 最大规模为 $\sum_{i=b}^{R-1}\binom ni+g$。所有达到最大规模的族恰为
+\[
+  \mathcal F(\HH)=
+     \HH\ \cup\!\!\bigcup_{i=b+1}^{R-1}\!\mathcal L_i
+       \ \cup\ (\mathcal L_b\setminus\partial^k\HH),
+   \qquad \HH=\HH_j(K),\quad j\in\mathcal J .
+\]
+在带标号的 $[n]$ 上，不同的最优族恰有 $\sum_{j\in\mathcal J}\binom n{2j-1}$ 个。}
+给每个集合取补，并集条件就变为至少有 $t=n-2R+1$ 个公共点，包含链的方向反转。因此，\pg{application}{第 20 页的构造}在允许任意最优下标和任意指定块之后，恰好给出全部最优族。
+
+\sub{一个可以直接数出来的结论}
+第 2 页算例 $n=22,R=10,k=2$ 中唯一最优下标为 9。因此全部 $3$ 相交、$2$-Sperner 的最大族共有 $\binom{22}{17}=26\,334$ 个，每个有 $836\,638$ 个成员。若取 $n=27,R=12,k=2$，两个最优下标都要计入，共有
+\[
+                  \binom{27}{19}+\binom{27}{21}=2\,516\,085
+\]
+个带标号的最大族。不会重复计数，因为在 $\HH_j(K)$ 中，块内点的出现次数严格多于块外点。把一个块外点换成块内点给出单射，恰卡在阈值的集合表明这个单射不满。由顶层便能恢复 $K$。
+
+\evidence{本增补依赖 Li 与 Wu 的\href{https://arxiv.org/pdf/2612.34910v1\#page=8}{成对压缩}和\href{https://arxiv.org/pdf/2612.34910v1\#page=11}{宽度公式}。以下给出从极值到全部等号族的附加论证。对应英文稿为 \tfile{chains.pdf}。本增补未做 Lean 形式化。}
+
+\sect{chaindown}{非一致族的等号}{压缩之后，顶层完全确定}{22 \quad 先把极值族放进一个对取子集封闭的集合族中}
+若 $D$ 中每个成员的全部子集也在 $D$ 中，称 $D$ 为下闭族。记 $w(D)$ 为 $D$ 中最大的 $k$-Sperner 子族的大小。把最高层以下各层都包含在内的下闭族称为完整下闭族。
+
+\sub{所用的两项已有结果}
+\tagg{一、成对压缩。} 选一点 $v$ 和一个固定 $v$ 的对合置换 $\pi$。每个不含 $v$ 的 $X$ 与 $\pi X\cup\{v\}$ 配成一对。若恰有一个入选，就让入选者占据前一个位置。其他情形不动。记这个操作为 $C$。
+
+Li 与 Wu 引理 3.1、3.3 保证，若满足并集限制的下闭族尚不完整，可选一次有效的 $C$，保持并集限制及下闭性，并使 $w$ 不减。每次有效操作都严格减少成员大小之和，故最终得到完整下闭族。
+
+\tagg{二、宽度公式。} 对任意 $H\subseteq\mathcal L_R$，该文引理 4.1 与命题 4.2 给出
+\[
+  w(\mathcal K_{R-1}\cup H)=
+   \sum_{i=b}^{R-1}\binom ni+
+   \max_{G\subseteq H}\big(|G|-|\partial^k G|\big).
+\]
+达到该宽度的子族只使用第 $b$ 到第 $R$ 层。
+
+\sub{将定理一用在最后的下闭族}
+定理四所列的族显然可行，且
+$g\ge\binom{2R-1}R-\binom{2R-1}b>0$。任取最大族 $\mathcal F$，加入它的所有子集后再反复压缩。因并集限制一直成立，宽度不可能超过 $|\mathcal F|$，故每一步都保持宽度。
+
+所得完整下闭族 $D$ 的最高层至多为 $R$，否则会包含两个不交的 $R$ 元集。若不到 $R$，令宽度公式中 $H=\varnothing$，与 $g>0$ 矛盾。故 $D=\mathcal K_{R-1}\cup H$，其中 $H$ 相交。由宽度公式和定理一，最大值为定理四所述，$H$ 包含某个最佳 $\HH=\HH_j(K)$。
+
+任何不属于 $\HH$ 的 $R$ 元集在 $K$ 上留下至少 $j$ 个点。选出其中 $j$ 个，再利用 $n\ge2R$ 补成与原集不交的 $\HH$ 成员。所以 $H$ 不能多出任何成员，必有 $H=\HH$。
+\evidence{在 $n=2R$ 的情形，因 $k<R$，加权等号分类仍给出唯一最佳下标 $j=R$，详见\pg{edges}{第 15 页}。}
+
+\sect{chainlaw}{非一致族的等号}{在每层都均匀的随机链}{23 \quad 顶层以下，只允许选那些确实能延伸到顶层的集合}
+记 $w=|K|=2j-1$，$z=n-w$，$u=R-j$。$\HH$ 在第 $i$ 层的下阴影是
+\[
+ \mathcal P_i=\{X\in\mathcal L_i:|X\setminus K|\le u\},
+ \qquad p_i=|\mathcal P_i|,\qquad 0\le i\le R .
+\]
+\key{\emphb{引理}\quad 存在一条随机包含链 $X_0\subset X_1\subset\cdots\subset X_R$，使 $X_i$ 均匀分布在 $\mathcal P_i$ 上。并且对每个 $b<i\le R$，都有 $p_i>p_b$。}
+\sub{先耦合每一层的块外点数}
+从 $\mathcal P_i$ 均匀选取，设块外点数为 $L_i$。在 $0\le l\le u$ 时
+\[
+  \Pr(L_i=l)=\frac{\binom zl\binom w{i-l}}{p_i},\qquad
+  \frac{\Pr(L_{i+1}=l)}{\Pr(L_i=l)}
+     =\frac{p_i}{p_{i+1}}\frac{w-i+l}{i+1-l}.
+\]
+第二式用在两分布的共同支集上。它随 $l$ 增加，支集的左右端点也不向左移。所以新旧概率之差只可能从负变正，任意截点上新分布的累积概率都不超过旧分布。换言之，块外点数在随机序下不减。
+
+同理，对于块内点数 $i-L_i$，共同支集上的概率比将上式的 $w$ 换成 $z$，也随 $l$ 增加。于是随机序满足
+\[
+                    L_i\le_{\rm st}L_{i+1}\le_{\rm st}L_i+1.
+\]
+用同一个均匀数在每层取分位数，即可保证 $L_{i+1}-L_i$ 总是 0 或 1。再将块内、块外各自独立地随机排列，分别选取前 $i-L_i$ 个和前 $L_i$ 个点。各层均匀，且恰好形成一条链。
+
+\sub{再数每个集合能有多少个直接扩张}
+块外点数已达上限时有 $z-u$ 个扩张不允许。其余扩张均允许，所以
+\[
+              \frac{p_{i+1}}{p_i}
+              =\frac{n-i-(z-u)\Pr(L_i=u)}{i+1}.
+\]
+由随机序，触及上限的概率不减，故上式递减。于是 $\log p_i$ 离散凹。两端相差 $p_R-p_b=g>0$，所以 $p_i\ge p_b^{(R-i)/k}p_R^{(i-b)/k}>p_b$，引理得证。
+
+\sect{chainomit}{非一致族的等号}{每条链必须少一个成员}{24 \quad 同样少选一个集合，位于最底层时能拦住最多的链}
+在 $D=\mathcal K_{R-1}\cup\HH$ 中任取达到宽度的子族 $\mathcal B$。它包含在
+\[
+            U=\mathcal L_b\cup\cdots\cup\mathcal L_{R-1}\cup\HH
+\]
+中。令 $M=U\setminus\mathcal B$，$m_i=|M\cap\mathcal P_i|$。由宽度公式，必有 $|M|=|\HH|-g=p_b$。上页的随机链在第 $b$ 到第 $R$ 层共 $k+1$ 项，必漏掉至少一项。计算漏掉项数的期望，
+\[
+         1\le \sum_{i=b}^R\frac{m_i}{p_i}
+           \le \frac{\sum_{i=b}^R m_i}{p_b}
+           \le\frac{|M|}{p_b}=1 .
+\]
+因为每个 $i>b$ 都满足 $p_i>p_b$，上式取等强迫 $m_i=0$。所以全部 $p_b$ 个缺项恰为 $\mathcal P_b$，即 $\mathcal B=\mathcal F(\HH)$。这里也允许一开始把顶层成员列入缺项。
+
+\sub{最后一次压缩还能保留这个最大值吗}
+假设有最后一次有效压缩 $C(E)=D$。沿用 Li 与 Wu 引理 3.1 的乘积偏序。规定 $(X,i)\le(Y,j)$ 当且仅当 $X\subseteq Y$ 且 $i\le j$，其中 $i,j\in[k]$。
+
+乘积中的反链投影为 $k$-Sperner 族，因为同一集合不能出现两次，且沿任何严格包含链，第二坐标须严格递减。反过来，把每个成员的第二坐标取为由它开始的最长链的成员数，便把 $k$-Sperner 族提升成同样大小的反链。
+
+在 $E\times[k]$ 取最大反链，记其下闭包为 $I$，并在每个第二坐标分别压缩，令 $J=CI\subseteq D\times[k]$。用 $\delta I$ 表示全部直接前驱，即删一个点或将第二坐标减一所能得到的合法元素。由原文式 (5)，$\delta J\subseteq C(\delta I)$。因最大元恰为下闭族中不属于直接前驱的部分，
+\[
+   w(D)\ge|\operatorname{Max}J|=|I|-|\delta J|
+          \ge |I|-|\delta I|=w(E)=w(D).
+\]
+\key{每个不等号都取等，特别是 $\delta J=C(\delta I)$，且 $\operatorname{Max}J$ 的投影恰为本页开头已经确定的唯一最大族 $\mathcal F(\HH)$。}
+
+\sect{chaingoback}{非一致族的等号}{逆推最后一次压缩}{25 \quad 只要顶层缺失一个集合，这种缺失就会沿着单点交换传播}
+对每个 $B\in\HH$，从 $B$ 的某个 $(b+1)$ 元子集开始逐点添加，直到 $B$，得到 $\mathcal F(\HH)$ 里长为 $k$ 的链。提升到 $\operatorname{Max}J$ 上时，第二坐标必须是 $k,k-1,\ldots,1$。所以 $(B,1)$ 是 $J$ 的最大元。因 $J\subseteq D\times[k]$，得到
+\[
+                      \delta J\cap(\mathcal L_R\times\{1\})=\varnothing .
+\]
+\sub{避开压缩点的成员不可能缺失}
+假设有 $B\in\HH$ 满足 $v\notin B$ 且 $(B,1)\notin I$。因为压缩后出现了它，必有 $(\pi B\cup\{v\},1)\in I$。于是对每个 $Y\in\binom B{R-1}$ 都有
+\[
+                 (\pi Y\cup\{v\},1)\in\delta I .
+\]
+若 $(Y,1)$ 也在 $\delta I$ 中，这一对会全部留在 $C(\delta I)=\delta J$ 里。前者的第一坐标大小为 $R$，与上式的空交结论矛盾。故 $(Y,1)\notin\delta I$。
+
+这意味着每个与 $B$ 相差一次交换且不含 $v$ 的 $B'\in\HH$，也都满足 $(B',1)\notin I$。否则删去 $B'$ 中的一点就会得到刚才不可能出现的前驱。
+
+$\HH$ 中不含 $v$ 的部分由单点交换连通。要把一个集合变成另一个，先补入目标集合缺少的块内点，每次换掉一个不属于目标的点，块内点数不会降低。然后补齐块外点，保留所有目标块内点。因此缺失会传播到整个部分。
+
+但由 $I$ 下闭可知 $(\pi B,1)\in I$。它不含 $v$，经压缩后仍在 $J$，故 $\pi B\in\HH$，矛盾。
+
+\sub{最后一步只能是恒等操作}
+对于含 $v$ 的 $B\in\HH$，压缩不能凭空增加这种集合，所以 $(B,1)\in I$。至此 $E$ 包含 $\HH$。因 $E$ 的第 $R$ 层相交而 $\HH$ 已极大，这层只能等于 $\HH$。
+
+若有集合从第 $s$ 层移到第 $s-1$ 层，$s<R$ 会在输出的完整低层留下空缺。$s=R$ 或 $R+1$ 会改变第 $R$ 层。$s>R+1$ 又会让输出出现高于 $R$ 的成员。三种情形都不可能，故没有最后一次有效压缩。原下闭包就是 $D$。由上页，定理四得证。\hfill$\square$

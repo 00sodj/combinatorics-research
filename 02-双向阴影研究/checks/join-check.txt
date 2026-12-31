@@ -1,0 +1,4 @@
+sign products and all cut rows 17371 1017320
+path products, height-sensitive, strict thinnings, rows per test 240 92 96 5600
+first-hit transition checks to size 32 290224
+PASS

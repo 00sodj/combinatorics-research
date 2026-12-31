@@ -1,0 +1,5 @@
+Plain condition through 51 rows 138125
+Truncated condition through 86, rows 1125740
+At 87 only the sufficient test fails on 4 rows
+One such (m, s, i, h) (87, 41, 31, 37)
+PASS

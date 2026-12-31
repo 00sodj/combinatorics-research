@@ -1,0 +1,1122 @@
+% Self-contained source. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,pict2e}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{162937}
+\definecolor{teal}{HTML}{04635E}
+\definecolor{rust}{HTML}{A94923}
+\definecolor{muted}{HTML}{4C6372}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={The analytic four-variable threshold},
+  pdfsubject={Two turning points and sharp quadratic tests}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textit{Javaheri's cyclic inequality}}
+\fancyhead[R]{\small\color{muted}The four-variable threshold}
+\fancyfoot[L]{\footnotesize\color{muted}Research note \enspace\textperiodcentered\enspace 28 December 2026}
+\fancyfoot[R]{\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead[L,R]{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.0pt}
+\linespread{1.10}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Nstar}{N^{*}}
+\newcommand{\sinp}{\sin(\pi/n)}
+\newcommand{\cosp}{\cos(\pi/n)}
+\newcommand{\pheading}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{\(\square\)}
+\allowdisplaybreaks[1]
+\begin{document}
+
+
+\thispagestyle{opening}
+\noindent\textcolor{teal}{\small\textsc{Classical inequalities}\hfill Research draft}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.65pt}}\par\bigskip
+\noindent{\LARGE\bfseries\color{ink} The analytic four-variable threshold}\par
+\medskip\noindent{\large\color{muted}Two turning points and sharp quadratic tests}\par
+\bigskip
+\noindent
+The nonuniform equality probabilities on the boundary of Javaheri's
+four-variable cyclic inequality form a single real analytic family
+up to rotation, with two changes in the order of the entries. We
+prove this by continuation and integer interval certificates.
+The normalized threshold product has exactly two turning points.
+Its maximum yields the optimal sufficient coefficient
+\(3.9722797679706535\ldots\) in the quadratic test.
+This supplement uses the companion studies~\cite{boundary,sym}.
+It is an AI-assisted research draft without external peer review or
+a priority claim.
+
+\sect{Statement}
+For \(a\ge b>0\) let \(s=a+b,\ c=(1+s)/2\).
+The proposed inequality~\cite{J} is
+\[
+ \left(\sum_i x_i\right)\left(\sum_i x_i^a x_{i+1}^b\right)
+       \le\left(\sum_i x_i^c\right)^2
+ \qquad (x_i\ge0,\ \text{indices modulo }4).
+\]
+Omit the zero input. Set
+\[
+ P_i=\frac{x_i^c}{\sum_j x_j^c},\quad
+ u=\frac{1-s}{1+s},\quad d=\frac{2(a-b)}{1+s},\quad
+ R=1+u,\quad T=\frac{1-u+d}{2},\quad V=\frac{1-u-d}{2}.
+\]
+The test is \(F(u,d;P)\le1\) for all probabilities \(P\), where
+\[
+ A=\sum_i P_i^R,\qquad B=\sum_i P_i^T P_{i+1}^V,\qquad F=AB.
+\]
+Put \(u_*=(p_4-1)/(p_4+1)\), with \(p_4=1.997805241333\ldots\)
+from~\cite[Theorem 1]{sym}. For \(-1<u\le u_*,\ u\ne0\), let
+\(d_4(u)\) be the largest admissible \(d\). Extend by
+\(d_4(-1)=0,\ d_4(0)=1\). Then \(d_4(u_*)=0\). There is no
+admissible \(d\) for \(u>u_*\).
+
+\begin{theorem}\label{main}
+The function \(d_4\) is real analytic on \([-1,u_*)\) with
+\(d_4''<0\). For each \(-1<u\le u_*,\ u\ne0\), at \(d=d_4(u)\)
+there is exactly one nonuniform equality probability up to cyclic
+shifts. This probability is positive, with negative definite simplex
+Hessian of \(F\). Its entries can be labelled analytically in \(u\)
+on \([-1,u_*)\). At \(u_*\) the inverse function \(u(d)\) extends
+analytically as an even function with \(u''(0)<0\).
+\end{theorem}
+
+
+\newpage
+\sect{The threshold and the order of the entries}
+Define the normalized threshold product
+\begin{equation}\label{zdef}
+ z_*(u)=\frac{(1-u)^2-d_4(u)^2}{4u^2}=\frac{TV}{u^2}
+       \quad\text{at }d=d_4(u).
+\end{equation}
+Here \(z_*(-1)=1\), and the removable value at zero is
+\(\Gamma_4=1.00288096727629139412\ldots\)
+from~\cite[Sections 7 and 11]{boundary}. Write
+\[
+ p=\sqrt{1+125R},\qquad
+ \beta=p\,d/R\quad(R>0).
+\]
+On the threshold, \(\beta\) extends continuously to \(p=1\) with
+value \(21.982737500093\ldots\), by~\cite[Sections 13--17]{boundary}.
+
+\begin{theorem}\label{order}
+There are two values \(u_A<u_B\) satisfying
+\[
+ 2.59368<\sqrt{1+125(1+u_A)}<2.59369,\qquad
+ -0.600200<u_B<-0.600198.
+\]
+After rotating a largest entry to the first position, the limiting
+or actual nonuniform contact has the following orders.
+\[
+\begin{array}{c|l}
+ [-1,u_A)   &P_1>P_4>P_2>P_3\\
+ (u_A,u_B)  &P_1>P_2>P_3>P_4\\
+ (u_B,u_*)  &P_1>P_2>P_4>P_3
+\end{array}
+\]
+At \(u_A\) the two largest entries agree, at \(u_B\) the two
+smallest agree, and at \(u_*\) the two middle entries agree.
+Each of the first two crossings is transverse. The spread
+\(\log(\max_i P_i/\min_i P_i)\) strictly decreases on \([-1,u_*]\).
+\end{theorem}
+
+\noindent
+At the limiting parameters \(u=-1,0\) these statements describe
+continuation of the contact alone. In particular at \(u=-1,d=0\),
+\(F=4(P_1+P_3)(P_2+P_4)\) on positive inputs, so all probabilities
+with equal alternating sums give equality.
+
+\pheading{Earlier results used here.}
+By~\cite[Sections 2--5, 11 and 13]{boundary}, the threshold is
+continuous and concave, with \(d_4'(0)=-1\). At each
+\(-1<u\le u_*,\ u\ne0\), there is a nonuniform contact, and any such
+contact is positive with
+\begin{equation}\label{base}
+ F=1,\qquad \nabla_{\!\Delta}F=0,
+\end{equation}
+where differentiation on the simplex uses any three independent
+entries. The threshold and contact have local analytic extensions
+through \(u=0,-1\), with explicit limiting values in
+\cite[Sections 11 and 15--17]{boundary}. At \(u=u_*\), the
+symmetric result~\cite[Theorem 1]{sym} gives a single nonconstant
+contact modulo rotations, with \(P_1>P_2=P_4>P_3\).
+
+
+\newpage
+\sect{Charts for the stationary equations}
+Rotate a largest entry to position 1 and choose any smallest entry
+\(m\in\{2,3,4\}\). Set \(L=\log(P_1/P_m)\) and use
+\[
+ P_i=\frac{e^{-Ly_i}}{\sum_j e^{-Ly_j}},\qquad y_1=0,\quad y_m=1.
+\]
+Call the two remaining \(y_i\), in increasing index order,
+\(t,v\in[0,1]\). Thus \(L>0\). At ties, allowing \(t,v\) outside
+the unit interval gives analytic coordinates in an open neighborhood.
+
+\pheading{The middle and right charts.}
+Use \(z=TV/u^2\), independently of~\eqref{zdef}, with the removable
+interpretation below. Take \(X=(L,z,t,v)\) and a free parameter
+\(\xi\) as follows.
+\[
+\begin{array}{c|c|c}
+\text{mode}&\xi&\text{other parameter}\\ \hline
+0&u\in[-0.95,0.30]&d=\sqrt{1-2u+(1-4z)u^2}\\
+2&d\in[0,0.40]&u=(1-d^2)/(1+\sqrt{1+(4z-1)(1-d^2)})
+\end{array}
+\]
+Use \(1.001\le z\le1.009\), so all radicals are positive.
+Define
+\[
+ E(x)=\int_0^1 e^{rx}\,dr,\quad x_{ij}=y_i-y_j,\quad
+ \rho_i=\frac{P_i^R}{A},\quad H_i=-\sum_j\rho_j x_{ij} E(-uL x_{ij}).
+\]
+With \(j=i+1,\ k=i-1\) locally, put
+\[
+ D_i=x_{ij}E(VLx_{ij})+x_{ik}E(TLx_{ik}).
+\]
+Our four analytic equations are
+\begin{equation}\label{eq}
+       f_i=H_i(2+RLH_i)+zD_i=0 \qquad(1\le i\le4).
+\end{equation}
+In fact \(Q_i=P_i^u/A=1+uLH_i\), by summing
+\(\rho_j e^{-uLx_{ij}}\). Multiplication and \(TV=zu^2\) give
+\begin{align}
+ u^2 L f_i&=R Q_i^2-2 Q_i+T e^{VLx_{ij}}+V e^{TLx_{ik}},\label{qrow}\\
+ g_i:=u^2 L f_i/Q_i&=R Q_i-2+A\,\partial_i B
+                    =\partial_i F-2-R Q_i(F-1).\label{g}
+\end{align}
+Here \(\partial_i\) is ambient differentiation. The weighted mean
+\(\sum_i P_i g_i=(1-u)(F-1)\). Taking this mean and three
+independent differences proves the equivalence with~\eqref{base}
+for \(u\ne0,\ L>0\), by a transformation invertible to first order
+at a root.
+
+At \(u=0\), \(H_i=\sum_j P_j y_j-y_i,\ T=1,\ V=0\).
+These are the stationary equations of the varentropy inequality in
+\cite[Sections 8--9]{boundary}, with value \(z\).
+
+
+\newpage
+\sect{A regular chart at the left endpoint}
+At \(R=0\), equation~\eqref{base} has a continuum of solutions.
+Use instead \(\xi=p\in[1,2.7]\) and
+\(X=(L,\beta,t,v)\), with \(21.55\le\beta\le22.25\).
+This is mode 3. Write
+\[
+ R=\frac{p^2-1}{125},\quad \alpha=\frac{\beta}{p},\quad
+ d=R\alpha,\quad \tau=\frac{\alpha-1}{2},\quad
+ \sigma=-\frac{\alpha+1}{2},\quad T=1+R\tau,\quad V=1+R\sigma.
+\]
+Here \(R\le0.05032\) and both powers are positive. The normalized
+product is
+\begin{equation}\label{zleft}
+ z=1+\frac{R}{(1-R)^2}\left(1-\frac R4(3+\alpha^2)\right).
+\end{equation}
+It exceeds one at \(R>0\), since \(R(3+\beta^2/(1+125R))\)
+increases in \(R\) and is below \(3.57\) throughout this chart.
+At \(p=2.7\) the whole strip gives \(1.00602<z<1.00898\).
+
+Put
+\begin{align*}
+ a_i&=e^{-Ly_i},&w_i&=e^{-RLy_i},&
+ Z&=\sum_i a_i,&W&=\sum_i w_i,\\
+ c_i&=y_i E(-Ly_i),&K&=\sum_i c_i,&
+ U&=-\sum_i y_i E(-RLy_i),&B_i&=(K-4c_i)/Z .
+\end{align*}
+Thus \(L B_i=4P_i-1,\ RL U=W-4\).
+For each neighbor \(j=i+1,i-1\), respectively, take
+\((\tau_j,\sigma_j)=(\tau,\sigma),(\sigma,\tau)\) locally
+and set \(b_{ij}=-\tau_j y_i-\sigma_j y_j\). Define
+\begin{align*}
+ G&=B_2+B_4,\\
+ J_i&=\sum_l\frac{w_l}{W}(1-R)x_{il} E\big(L(1-R)x_{il}\big)\\
+ &\quad+\sum_{j=i\pm1}
+   \left[\tau_j B_j+P_j(1+R\tau_j)
+                   \left(U+W b_{ij} E(RL b_{ij})\right)\right].
+\end{align*}
+The first sum is \((Q_i-1)/L\). In \(A\,\partial_i B\) the
+contribution of a neighbor \(j\) is \(P_j W(1+R\tau_j)e^{RLb_{ij}}\).
+Expand \(W e^{RLb}=4+RL(U+W b E(RLb))\). Using
+\(\tau+\sigma=-1\), we obtain from~\eqref{g}
+\[
+                 g_i/L=(-1)^{i+1}G+R J_i .
+\]
+Thus our new equations are
+\begin{equation}\label{left}
+  G+R J_1=0,\qquad J_1-J_3=0,\qquad J_2-J_4=0,\qquad \sum_i J_i=0.
+\end{equation}
+For \(L,R>0\) the linear row transformation is invertible.
+All four expressions extend analytically to \(R=0\) and \(L=0\).
+
+
+\newpage
+\sect{Uniform bounds on the spread}
+We prove \(L<7\) for all roots with \(L>0,\ R>0\) in these parameter
+strips, including their edges and the middle chart at \(u=0\).
+No preliminary bound on \(L\) is assumed.
+
+\pheading{A quadratic estimate.}
+By completing the square in~\eqref{eq}, \(RLzD_i\le1\).
+The inequality \(e^x\ge1+x\) gives
+\[
+              RLz(2y_i-y_{i+1}-y_{i-1})\le1.
+\]
+If the largest and smallest probabilities are adjacent, use \(i=m\)
+to get \(RLz\le1\). If \(m=3\), add the inequality at \(m\)
+and half of each at its two neighbors, obtaining
+\begin{equation}\label{spread}
+                              RLz\le2 .
+\end{equation}
+Since \(z>1\), this suffices for \(R\ge0.30\). In particular, at
+\(u=0\) we have \(L<2\).
+
+\pheading{A logarithmic estimate.}
+For \(u<0\), equation~\eqref{qrow} at the smallest probability
+gives \(R Q_m^2-2Q_m+1-u\le0\), since both exponentials are at
+least one. Hence
+\[
+           \tfrac14 e^{-uL}\le Q_m\le(1-u)/R ,
+\]
+using \(Q_m=e^{-uL} Z/W\) for the first inequality.
+For \(R\in[0.02,0.05], [0.05,0.25], [0.25,0.30]\), respectively,
+\(L\ge7\) would imply
+\[
+                e^{6.65}\le400,\qquad e^{5.25}\le160,\qquad
+                e^{4.90}\le32
+\]
+in the corresponding case. Each is impossible.
+
+\pheading{Near the endpoint.}
+For \(0<R\le0.02\), only mode 3 is needed.
+Set \(L_0=-\log P_m\) and \(\omega_i=P_i^T P_{i+1}^V/B\).
+By~\eqref{base} we have
+\(2P_i=R\rho_i+T\omega_i+V\omega_{i-1}\).
+Taking alternating sums yields
+\[
+ |P_1+P_3-P_2-P_4|\le(R+d)/2\le C R,
+ \qquad C=11.625.
+\]
+In particular \(P_{i-1}+P_{i+1}\ge(1-CR)/2\).
+Also \(A\ge4e^{-RL_0}\), both \(T,V\ge1-CR\), and
+\(P_i^{R\tau_j}P_j^{R\sigma_j}\ge e^{-(C-1)RL_0}\).
+Thus \(A\,\partial_i B\ge2(1-CR)^2e^{-CRL_0}\) and
+\[
+    R e^{(1-R)L_0}/4\le RQ_m=2-A\,\partial_m B
+                          \le 2CR(2+L_0).
+\]
+This fails at \(L_0=7\) and thereafter by logarithmic
+differentiation. Hence \(L\le L_0<7\).
+All strict exponential comparisons here follow by retaining
+the terms through degree ten of the positive series.
+
+
+\newpage
+\sect{Certified facts about the closed boxes}
+Use the equations of Sections 3--4 in their stated parameter strips
+and \(0\le L\le7,\ 0\le t,v\le1\). In the lemma a prime denotes the
+derivative with respect to the free parameter \(\xi=u,d,p\) in the
+respective chart, keeping the coordinate labels fixed.
+
+\begin{lemma}\label{cert}
+At every root in these closed boxes the Jacobian in \(X\) is
+nonsingular, \(0<L<7\), and \(z\) in modes 0 and 2, or \(\beta\)
+in mode 3, is strictly inside its strip. No root has \(m=2\).
+In addition, the following hold.
+\begin{enumerate}
+\item In mode 0, \(0<t<v\le1\). At \(u=0\) we have \(z>1.002\).
+At \(v=1\), \(-0.600200<u<-0.600198\), with \(v'<0\)
+for \(m=3\) and \(v'>0\) for \(m=4\).
+\item In mode 2, \(m=3,\ t>0,\ v<1\).
+Either \(t<v\), or \(0\le d<0.001\) and \(v'-t'>0\).
+\item In mode 3, \(0\le v<t<1\) for \(m=3\), and \(0\le t<v<1\)
+for \(m=4\). At \(v=0\) in the former case or \(t=0\) in the
+latter, \(2.59368<p<2.59369\), with \(v'<0\) in the former
+case and \(t'>0\) in the latter.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The exhaustive check is in \texttt{verify\_four.cpp}. Compile with
+GCC or Clang supporting signed 128-bit integers, for instance
+\begin{center}\small
+\texttt{g++ -std=c++20 -O3 -ffp-contract=off verify\_four.cpp -o verify\_four}
+\end{center}
+Run the executable without arguments for all charts. We give the
+differential formulas, enclosures and stopping tests.
+
+\pheading{Derivatives.}
+In~\eqref{eq}, set \(m_l=-x_{il}E(-uLx_{il})\),
+\(\mu=\sum_l\rho_l y_l\),
+\(M_i=\sum_l\rho_l m_l(y_l-\mu)\),
+\(N_i=\sum_l\rho_l x_{il}^2E'(-uLx_{il})\).
+For \(x=x_{ij},\ h=x_{ik}\), dots in any direction give
+\begin{align*}
+ \dot H_i={}&(-R M_i+u N_i)\dot L+L(N_i-M_i)\dot u\\
+   &-\sum_l\rho_l e^{-uLx_{il}}\dot x_{il}
+        -RL\sum_l\rho_l(m_l-H_i)\dot y_l ,\\
+ \dot D_i={}&e^{VLx}\dot x+e^{TLh}\dot h\\
+   &+x^2 E'(VLx)(V\dot L+L\dot V)
+     +h^2 E'(TLh)(T\dot L+L\dot T),\\
+ \dot f_i={}&2(1+RLH_i)\dot H_i+(R\dot L+L\dot u)H_i^2
+                 + D_i\dot z+z\dot D_i .
+\end{align*}
+In mode 0, \(d\dot d=(u-1-4zu)\dot u-2u^2\dot z\).
+In mode 2,
+\(\dot u=-(d\dot d+2u^2\dot z)/\sqrt{1+(4z-1)(1-d^2)}\).
+For mode 3 use direct automatic differentiation of~\eqref{left},
+with
+\((xE(ax))^{\boldsymbol{\cdot}}=e^{ax}\dot x+x^2 E'(ax)\dot a\).
+
+
+\newpage
+\pheading{Dyadic intervals.}
+Take \(S=2^{41}\), storing endpoints as integers in units of
+\(1/S\). Round outwards for every arithmetic operation. Products use
+signed 128-bit integers before rounding. An interval endpoint larger
+in absolute value than \(2^{61}\) grid units triggers subdivision
+of the original box without retaining any conclusions of that trial.
+In particular products before rounding are at most \(2^{122}\)
+in magnitude and sums or differences before range checks are
+bounded by \(2^{62}\). The integer square root corrects any initial
+estimate by exact square comparisons.
+
+For \(e^x,E(x),E'(x)\), use monotonicity and endpoint evaluation.
+On \(|x|\le1\) evaluate by interval Horner arithmetic through degree
+16 using the respective coefficients
+\[
+ \frac1{j!},\qquad \frac1{(j+1)j!},\qquad \frac1{(j+2)j!}.
+\]
+Enclose each coefficient between its grid floor and the next grid
+point. The Taylor remainder in each case is at most \(e/17!<1/S\).
+Enlarge by one grid unit at both ends. For \(|x|>1\) use halving
+and squaring for the exponential, then
+\[
+ E(x)=(e^x-1)/x,\qquad E'(x)=((x-1)e^x+1)/x^2.
+\]
+Exponential arguments beyond \(64\) in magnitude also trigger
+subdivision. Thus at most six halvings are needed. Before division,
+the largest coefficient denominator is \(18\cdot16!<2^{49}\),
+and each rounded Horner accumulator is bounded by \(17S+40<2^{46}\)
+since the reduced argument has modulus at most one.
+
+Floating-point operations merely propose a preconditioner, a
+subdivision or pivot order, and a square-root seed. All decisions
+certifying absence of roots, nonsingularity or derivative signs use
+only integer bounds. A failed range or denominator check invalidates
+the entire trial, even if a later interval would permit exclusion.
+The run-time checks remain active with \texttt{NDEBUG} defined.
+
+\pheading{Discarding and contracting boxes.}
+Start with each whole box for \(X\) and successive closed hundredths
+of the free parameter interval, rounded outwards. Use the elementary
+estimates of Section 5 for early exclusions in modes 0 and 2.
+Write \(f\) for either four-equation system, \(c\) for the vector
+of grid midpoints rounded down, \(r_i\) for the corresponding radii,
+and \([J]\) for the interval Jacobian in all five variables. Discard
+a box if any residual interval misses zero. A root requires
+\begin{equation}\label{mv}
+           0=f(c)+Jw,\qquad J\in[J],\qquad
+           w=(X,\xi)-c\in\prod_{i=1}^5[-r_i,r_i].
+\end{equation}
+Indeed integrate the Jacobian along the segment from \(c\) to
+the root. Check this system row by row and after interval
+Gauss--Jordan elimination on the augmented matrix
+\(([J]\mid[f(c)])\), pivoting only on entries in the first four
+columns that exclude zero.
+
+In a scaled pivot row the pivot may be set exactly to one and
+eliminated entries in other rows exactly to zero. For each fixed
+matrix these identities are exact. The interval operations enclose
+the remaining entries of every such elimination. Use pivot rows
+to contract individual coordinates by isolating them and intersecting
+the resulting bounds with the original box.
+
+
+\newpage
+\pheading{Regularity and slopes.}
+For a trial dyadic inverse \(K\) of the first four columns, also use
+the inclusion from~\eqref{mv}
+\[
+ X\in c_X-K[f(c)]+\big([I_4\ \ 0]-K[J]\big)
+                                  \prod_{i=1}^5[-r_i,r_i].
+\]
+Empty intersections discard the box. A regular box must place
+\(L\) and \(z\) or \(\beta\) strictly inside their bounds after
+contraction. It must also have
+\[
+        \kappa=\max_i\sum_{j=1}^4\sup|(I_4-K[J_X])_{ij}|<1.
+\]
+Thus \(J_X\) is nonsingular and the local derivative
+\(X'=-J_X^{-1}J_\xi\) exists at every root. For a trial dyadic vector
+\(b\) the derivative lies within
+\[
+      \|X'-b\|_\infty\le
+        \frac{\sup\|K([J_\xi]+[J_X]b)\|_\infty}{1-\kappa}
+\]
+of \(b\), by the geometric series estimate. Use this bound twice
+for a difference of two coordinates. Require all remaining assertions
+in the lemma before accepting a regular box. As extra cross-checks
+the program requires \(z<1.00697\) in modes 0 and 2, and
+\(z<1.006977\) in mode 3 outside \(2.49\le p\le2.59\).
+
+\pheading{Completion.}
+For subdivision, weight the five radii by
+\((1,1,1,1,0.35)\) in modes 0 and 2 and \((1,0.15,3,3,1)\)
+in mode 3. Retry a contraction if the sum of the first four weighted
+radii falls below \(70\%\) of its old value. Otherwise bisect a
+largest weighted radius and retain both closed halves.
+The program fails at depth 80. The following are the counts in a
+reference run. Minor changes in subdivision order are harmless.
+\[
+\begin{array}{cc|r|r|r|r}
+\text{mode}&m&\text{boxes tested}&\text{regular}&\text{retries}
+ &\text{max. depth}\\ \hline
+0&2&10\,380&0&181&19\\
+0&3&2\,987\,162&25\,196&91\,157&59\\
+0&4&3\,033\,811&100\,505&69\,658&57\\ \hline
+2&2&4\,622&0&86&18\\
+2&3&486\,421&1\,778&17\,331&38\\
+2&4&5\,804&0&118&18\\ \hline
+3&2&147\,058&0&6&17\\
+3&3&1\,949\,206&13\,335&32\,646&49\\
+3&4&539\,826&871&3\,332&49
+\end{array}
+\]
+The \(9\,164\,290\) checks certify regularity and exclusion.
+Existence and the number of roots require the continuation argument that follows.
+\end{proof}
+
+
+\newpage
+\sect{Continuation through the ties}
+\pheading{Keeping the threshold in the strips.}
+Start at \(u=0\), where \(1.001<z_*(0)<1.009\).
+If \(z_*(u)\) reached either edge for \(-0.95\le u\le u_*\),
+some nonuniform contact there would satisfy~\eqref{eq}
+with \(L<7\), by Section 5. For \(u\le0.30\), mode 0 applies.
+For \(u\ge0.30\), the edge values give
+\[
+ d^2=(1-u)^2-4zu^2\le(0.70)^2-4(1.001)(0.30)^2<0.40^2,
+\]
+so mode 2 applies. Both contradict Lemma~\ref{cert}. By continuity
+the threshold stays in the strip. Similarly at \(p=1\) the limiting
+value of \(\beta\) is strictly interior. Any first meeting of an edge
+for \(1<p\le2.7\) contradicts mode 3 of the same lemma, using
+\eqref{left} and Section 5. Thus all true nonuniform contacts in
+these ranges lie in the checked regions.
+
+\pheading{Counting with fixed labels.}
+For each parameter in a chart count the distinct pairs of a
+\emph{labelled} probability and the second unknown \(z\) or \(\beta\).
+Include all cyclic placements of the maximum and all allowed choices
+of the minimum. This counts a probability only once at a tie. The
+resulting union of root sets is compact, being the continuous image
+of a finite union of closed bounded sets. At each root, with a
+specific chosen maximum and minimum, \(L>0\) and the coordinates
+\((L,t,v)\) remain analytic local coordinates even at a tie. The
+implicit function theorem, by Lemma~\ref{cert}, gives a single local
+analytic branch in these coordinates.
+
+Changing the chosen maximum or minimum does not cut off this branch.
+For \(R>0,\ u\ne0\) the equations in any placement are equivalent to
+\eqref{base}. At \(u=0\) the underlying stationary equations of the
+varentropy ratio likewise have no dependence on that choice.
+For \(R=0\) one may take the limit along the local branch from
+\(R>0\). Thus a nearby solution in the open coordinates can always
+be put back into a closed box by choosing its actual extreme entries.
+Here we use the strict margins on \(L,z,\beta\) at the original root,
+and continuity of the true spread.
+
+It follows that each fibre of labelled roots is finite, by isolation
+and compactness. Each root persists locally, and no additional roots
+can approach the given parameter outside the selected neighborhoods,
+again by compactness. The number is constant on each connected
+parameter interval.
+
+\pheading{Why labels matter.}
+A single extreme-entry chart can lose a solution when a different
+coordinate becomes extremal. On an overlap the transition amounts
+to rotating the display and replacing
+\[
+ y_i\ \longmapsto\ \frac{y_i-\min_j y_j}{\max_j y_j-\min_j y_j},
+ \qquad L\ \longmapsto\ L\big(\max_j y_j-\min_j y_j\big).
+\]
+The range is positive and the underlying labelled probability is
+unchanged. Counting in the full simplex avoids spurious changes in
+multiplicity.
+
+
+\newpage
+\pheading{Anchoring the count.}
+At \(u=0\), Lemma~\ref{cert} gives \(z>1.002\), and
+\eqref{spread} gives \(L<2\). The independent certificate in
+\cite[Section 9]{boundary} gives precisely one root up to rotation
+in the larger range \(L\le3.4,\ 1.002\le z\le16\).
+Its entries are distinct, so the labelled count is four.
+Thus mode 0 has exactly four labelled roots at every \(u\), consisting
+of the threshold contact and its rotations. Indeed no nonuniform root
+can have period two, since it would allow the minimum \(m=2\),
+excluded by Lemma~\ref{cert}.
+
+At \(d=0.4\) the strip of mode 2 gives \(0<u<0.30\) throughout.
+Every such root is therefore a true threshold contact by mode 0.
+Since \(d_4\) decreases strictly from 1 to 0 on \([0,u_*]\), by
+concavity and \(d_4'(0)=-1\), there are exactly four labelled roots
+at this \(d\). The count persists down to \(d=0\) and each root is a
+true contact at the corresponding inverse parameter. Likewise at
+\(p=2.7\), \(u=-0.94968\) and the entire strip of mode 3 maps into
+mode 0 by~\eqref{zleft}. At this \(R>0\) the map \(\beta\mapsto z\)
+is injective. The count is four there and hence on \(1<p\le2.7\).
+The limiting branch at \(p=1\) is the one from
+\cite[Sections 15--17]{boundary}.
+
+\pheading{Order of the entries.}
+Near \(p=1\) the companion result gives \(P_1>P_4>P_2>P_3\).
+At \(p=2.7\) mode 3 must have \(m=4\), since the inequalities
+for \(m=3\) in modes 3 and 0 conflict. The two possible strict
+orders in mode 3 can change only at a tie of the largest entries.
+In the \(m=3\) chart, \(v=0\) with \(v'<0\) then changes the
+largest entry from 1 to 4. Rotating 4 to the front gives
+\(P_1>P_2>P_3>P_4\) in the new labels. Every crossing has this
+direction, so there is exactly one, in the range for \(u_A\).
+
+At \(u=0\) mode 0 has \(m=3\). The two orders in mode 0 can change
+only at \(v=1\), a tie of the two smallest entries. In the \(m=4\)
+chart \(v'>0\) changes the minimum from 4 to 3. Again every crossing
+has the same direction, giving exactly one in the range for \(u_B\).
+In mode 2, \(v=t\) at \(d=0\) by symmetry. At any such equality
+\(v'-t'>0\), so \(v>t\) at every \(d>0\). This proves the order
+assertions in Theorem~\ref{order}.
+
+\medskip
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(140,39)
+\color{muted}
+\put(1.5,8){\color{muted}\line(1,0){32}}
+\put(5.5,8){\makebox(0,0)[b]{\color{ink}\rule{5.1mm}{24.538mm}}}
+\put(5.5,34.838){\makebox(0,0){\scriptsize\color{ink}$.491$}}
+\put(5.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_1$}}
+\put(13.5,8){\makebox(0,0)[b]{\color{muted}\rule{5.1mm}{5.591mm}}}
+\put(13.5,15.891){\makebox(0,0){\scriptsize\color{ink}$.112$}}
+\put(13.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_2$}}
+\put(21.5,8){\makebox(0,0)[b]{\color{rust}\rule{5.1mm}{0.462mm}}}
+\put(21.5,10.762){\makebox(0,0){\scriptsize\color{ink}$.009$}}
+\put(21.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_3$}}
+\put(29.5,8){\makebox(0,0)[b]{\color{teal}\rule{5.1mm}{19.409mm}}}
+\put(29.5,29.709){\makebox(0,0){\scriptsize\color{ink}$.388$}}
+\put(29.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_4$}}
+\put(17.5,1){\makebox(0,0){\small\color{ink}$u=-1$}}
+\put(36.5,8){\color{muted}\line(1,0){32}}
+\put(40.5,8){\makebox(0,0)[b]{\color{ink}\rule{5.1mm}{16.889mm}}}
+\put(40.5,27.189){\makebox(0,0){\scriptsize\color{ink}$.338$}}
+\put(40.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_1$}}
+\put(48.5,8){\makebox(0,0)[b]{\color{muted}\rule{5.1mm}{7.489mm}}}
+\put(48.5,17.789){\makebox(0,0){\scriptsize\color{ink}$.150$}}
+\put(48.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_2$}}
+\put(56.5,8){\makebox(0,0)[b]{\color{rust}\rule{5.1mm}{6.029mm}}}
+\put(56.5,16.329){\makebox(0,0){\scriptsize\color{ink}$.121$}}
+\put(56.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_3$}}
+\put(64.5,8){\makebox(0,0)[b]{\color{teal}\rule{5.1mm}{19.593mm}}}
+\put(64.5,29.893){\makebox(0,0){\scriptsize\color{ink}$.392$}}
+\put(64.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_4$}}
+\put(52.5,1){\makebox(0,0){\small\color{ink}$u=-0.80$}}
+\put(71.5,8){\color{muted}\line(1,0){32}}
+\put(75.5,8){\makebox(0,0)[b]{\color{ink}\rule{5.1mm}{12.914mm}}}
+\put(75.5,23.214){\makebox(0,0){\scriptsize\color{ink}$.258$}}
+\put(75.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_1$}}
+\put(83.5,8){\makebox(0,0)[b]{\color{muted}\rule{5.1mm}{9.289mm}}}
+\put(83.5,19.589){\makebox(0,0){\scriptsize\color{ink}$.186$}}
+\put(83.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_2$}}
+\put(91.5,8){\makebox(0,0)[b]{\color{rust}\rule{5.1mm}{10.792mm}}}
+\put(91.5,21.092){\makebox(0,0){\scriptsize\color{ink}$.216$}}
+\put(91.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_3$}}
+\put(99.5,8){\makebox(0,0)[b]{\color{teal}\rule{5.1mm}{17.005mm}}}
+\put(99.5,27.305){\makebox(0,0){\scriptsize\color{ink}$.340$}}
+\put(99.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_4$}}
+\put(87.5,1){\makebox(0,0){\small\color{ink}$u=0$}}
+\put(106.5,8){\color{muted}\line(1,0){32}}
+\put(110.5,8){\makebox(0,0)[b]{\color{ink}\rule{5.1mm}{11.846mm}}}
+\put(110.5,22.146){\makebox(0,0){\scriptsize\color{ink}$.237$}}
+\put(110.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_1$}}
+\put(118.5,8){\makebox(0,0)[b]{\color{muted}\rule{5.1mm}{9.430mm}}}
+\put(118.5,19.730){\makebox(0,0){\scriptsize\color{ink}$.189$}}
+\put(118.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_2$}}
+\put(126.5,8){\makebox(0,0)[b]{\color{rust}\rule{5.1mm}{11.846mm}}}
+\put(126.5,22.146){\makebox(0,0){\scriptsize\color{ink}$.237$}}
+\put(126.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_3$}}
+\put(134.5,8){\makebox(0,0)[b]{\color{teal}\rule{5.1mm}{16.879mm}}}
+\put(134.5,27.179){\makebox(0,0){\scriptsize\color{ink}$.338$}}
+\put(134.5,5.7){\makebox(0,0){\scriptsize\color{muted}$P_4$}}
+\put(122.5,1){\makebox(0,0){\small\color{ink}$u=u_*$}}
+\end{picture}
+\end{center}
+\noindent{\small\color{muted}
+Illustrative contact probabilities in fixed cyclic labels, rounded
+to three places. The largest entry changes from 1 to 4, then the
+smallest from 3 to 2. The limiting contacts are used at \(-1\)
+and zero.}
+
+
+
+\newpage
+\sect{Analyticity and nondegeneracy}
+In mode 0 for \(u\ne0\), the change of variables from \(X\) to
+three simplex coordinates and \(d\) is locally invertible since
+\(L>0,\ d_z=-2u^2/d\ne0\). For mode 3 at \(R>0\), use
+\(d_\beta=R/p>0\). In mode 2 use simplex coordinates and \(u\), since
+\[
+                  u_z=-\frac{2u^2}{\sqrt{1+(4z-1)(1-d^2)}}<0.
+\]
+By the row transformations and Lemma~\ref{cert}, the Jacobian of
+\eqref{base} in the indicated variables is nonsingular. Its first
+row vanishes in the three simplex columns. It follows that the
+simplex Hessian \(H\) of \(F\) at a nonuniform contact is
+nonsingular, hence negative definite since the contact is a maximum.
+
+For \(-1<u<u_*,\ u\ne0\), strictness at \(d=0\) and convexity in
+\(d\) give \(F_d>0\). Thus the implicit function theorem for
+\eqref{base}, with unknowns \(d\) and the three simplex coordinates,
+gives analyticity in \(u\). The four labelled contacts are distinct
+at every parameter, so local analytic labels extend along the full
+interval. At zero and at the left endpoint use the analytic extensions
+of Section 2.
+
+For fixed positive nonuniform \(P\), the Hessian of \(F\) in
+\((u,d)\) is positive definite. Indeed \(F\) is a sum of exponentials
+of affine functions with linear parts
+\[
+ \left(\log P_i-\tfrac12\log(P_jP_{j+1}),
+                   \tfrac12\log(P_j/P_{j+1})\right).
+\]
+Differences obtained by varying \(i\) span the horizontal axis and
+some \(j\) has \(P_j\ne P_{j+1}\). With \(w=(1,d_4'(u))\), differentiating
+\eqref{base} gives
+\[
+        F_d\, d_4''(u)
+          =-w^\top F_{(u,d)(u,d)}w+(P')^\top H P'<0,
+\]
+where \(P'\) denotes the derivatives in the three chosen simplex
+coordinates. At zero, \eqref{zdef} gives \(d_4''(0)=-4\Gamma_4\).
+At the other endpoint use
+\(d_4(-1+R)=21.9827375\ldots R+c_4 R^2+O(R^3)\),
+with \(c_4=-1583.25415\ldots\) by~\cite[Section 17]{boundary}.
+
+At \(u=u_*,d=0\), strictness at \(u=0,d=0\) gives \(F_u>0\) by
+convexity. Reversal fixes the contact with \(P_2=P_4\) and exchanges
+\(d,-d\). The analytic inverse branch is therefore even by local
+uniqueness. Differentiating in \(d\) gives
+\(F_u u''(0)=-F_{dd}+(P')^\top H P'<0\).
+Thus
+\[
+ d_4(u)=\sqrt{2/(-u''(0))}\sqrt{u_*-u}+O((u_*-u)^{3/2}).
+\]
+This proves Theorem~\ref{main}. \hfill\(\square\)
+
+
+\newpage
+\sect{The two turning points}
+The inverse near \(d=0\) is analytic in \(d^2\) with nonvanishing
+first derivative in that variable. Inverting once more, \(d_4^2\)
+is analytic at \(u_*\). Thus \(z_*\) is real analytic on
+\([-1,u_*]\), by~\eqref{zdef} and the removable value at zero.
+
+\begin{theorem}\label{turns}
+There are exactly two stationary points of \(z_*\).
+They are \(u_M<u_m\), with
+\[
+\begin{array}{rcl}
+ |u_M+0.956319740241981069421116|&\le&10^{-23},\\
+ |u_m+0.419563621371119562080384|&\le&10^{-23}.
+\end{array}
+\]
+Its derivative is positive before \(u_M\), negative between the two
+and positive after \(u_m\), including the one-sided derivatives at
+the endpoints. Both turning points are nondegenerate.
+Writing \(Z_M=z_*(u_M)\) and \(Z_m=z_*(u_m)\), we have
+\[
+\begin{array}{rcl}
+ 1.006978418854799872817518648 &< Z_M <&1.006978418854799872817518649,\\
+ 1.001948636672010436545182605 &< Z_m <&1.001948636672010436545182606 .
+\end{array}
+\]
+\end{theorem}
+
+\noindent
+In particular the order of the five relevant levels is
+\[
+ 1=z_*(-1)<Z_m<z_*(0)=\Gamma_4
+       <z_*(u_*)=\frac{1}{(p_4-1)^2}<Z_M.
+\]
+We prove Theorem~\ref{turns} and the spread assertion of
+Theorem~\ref{order} in Sections 10--11.
+
+\begin{cor}\label{sharp}
+For all \(a,b>0\) the optimal sufficient and necessary quadratic
+bounds are
+\[
+ (s-1)^2\le\frac{4}{Z_M}ab
+ \quad\Longrightarrow\quad\text{validity}
+ \quad\Longrightarrow\quad (s-1)^2\le4ab.
+\]
+The first coefficient satisfies
+\[
+ 3.972279767970653527495047938<4/Z_M<3.972279767970653527495047939.
+\]
+Separating the two sides of \(s=1\) gives the following optimal
+coefficients of \(ab\).
+\[
+ \begin{array}{c|cc}
+    &\text{sufficient}&\text{necessary}\\ \hline
+ 0<s<1&4(p_4-1)^2&4/\Gamma_4\\
+ s>1&4/Z_M&4
+ \end{array}
+\]
+\end{cor}
+
+
+\newpage
+\begin{proof}
+Reverse the cycle if necessary and consider \(s\ne1\). Put
+\[
+                         z=\frac{4ab}{(s-1)^2}.
+\]
+At \(u\le u_*\), validity is equivalent to \(z\ge z_*(u)\).
+For \(u>u_*\) all exponent pairs fail and
+\(z\le(1-u)^2/(4u^2)<z_*(u_*)\).
+Theorem~\ref{turns} gives all the implications, using weighted
+AM--GM at \(s=1\). Approaching either endpoint of a range along
+the valid threshold proves sharpness of the necessary coefficients.
+At a threshold with \(u\ne0\), one can increase \(d\) slightly
+while fixing \(s\), thus decreasing \(z\) and violating the inequality.
+Applying this at \(u_M\) and \(u_*\) proves sharpness of the
+sufficient coefficients.
+\end{proof}
+
+\pheading{A disconnected region on a fixed quadratic level.}
+Fix \(z\) with \(Z_m<z<\Gamma_4\), and vary \(s>1\) with
+\(a\ge b>0,\ 4ab=z(s-1)^2\). In the \(u\) coordinate the possible
+parameters fill
+\[
+                [u_0,0),\qquad u_0=-\frac{1}{2\sqrt z-1},
+\]
+by the condition \(d^2\ge0\).
+Since \(u_0<u_M\) and \(d=0\) at \(u_0\), strict validity there
+gives \(z_*(u_0)<z\).
+There are exactly three distinct solutions \(u_1,u_2,u_3\) in
+increasing order to \(z_*(u)=z\) on this interval. Validity holds
+precisely on
+\[
+                         [u_0,u_1]\ \cup\ [u_2,u_3].
+\]
+At \(z=Z_m\) the second interval shrinks to the isolated point
+\(u_m\).
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(142,41)
+\color{muted}\linethickness{0.3pt}
+\put(13,7){\line(0,1){31}}
+\put(13,7){\line(1,0){123}}
+\put(13.000,7){\line(0,-1){1.4}}
+\put(13.000,3.5){\makebox(0,0){\scriptsize$-1$}}
+\put(39.513,7){\line(0,-1){1.4}}
+\put(39.513,3.5){\makebox(0,0){\scriptsize$-0.99$}}
+\put(68.083,7){\line(0,-1){1.4}}
+\put(68.083,3.5){\makebox(0,0){\scriptsize$-0.95$}}
+\put(90.262,7){\line(0,-1){1.4}}
+\put(90.262,3.5){\makebox(0,0){\scriptsize$-0.85$}}
+\put(115.355,7){\line(0,-1){1.4}}
+\put(115.355,3.5){\makebox(0,0){\scriptsize$-0.5$}}
+\put(129.940,7){\line(0,-1){1.4}}
+\put(129.940,3.5){\makebox(0,0){\scriptsize$0$}}
+\put(136.000,7){\line(0,-1){1.4}}
+\put(136.000,3.5){\makebox(0,0){\scriptsize$u_*$}}
+\put(13,7.000){\line(-1,0){1.0}}
+\put(11,7.000){\makebox(0,0)[r]{\scriptsize$1$}}
+\put(13,17.750){\line(-1,0){1.0}}
+\put(11,17.750){\makebox(0,0)[r]{\scriptsize$1.0025$}}
+\put(13,28.500){\line(-1,0){1.0}}
+\put(11,28.500){\makebox(0,0)[r]{\scriptsize$1.005$}}
+\put(13,37.100){\line(-1,0){1.0}}
+\put(11,37.100){\makebox(0,0)[r]{\scriptsize$1.007$}}
+\put(141,7){\makebox(0,0){\small$u$}}
+\put(13,17.750){\color{rust}\line(1,0){123}}
+\color{rust}\linethickness{2.2pt}
+\put(23.250,17.750){\line(1,0){3.074}}
+\put(107.931,17.750){\line(1,0){19.574}}
+\color{teal}\linethickness{1.05pt}
+\cbezier(13.000,7.000)(13.831,7.677)(14.662,8.353)(15.493,9.030)
+\cbezier(15.493,9.030)(16.236,9.636)(16.979,10.244)(17.723,10.849)
+\cbezier(17.723,10.849)(19.009,11.897)(20.295,12.947)(21.581,13.989)
+\cbezier(21.581,13.989)(22.669,14.869)(23.756,15.747)(24.844,16.615)
+\cbezier(24.844,16.615)(25.786,17.368)(26.728,18.114)(27.670,18.853)
+\cbezier(27.670,18.853)(28.501,19.504)(29.332,20.148)(30.162,20.785)
+\cbezier(30.162,20.785)(30.906,21.355)(31.649,21.916)(32.392,22.471)
+\cbezier(32.392,22.471)(33.065,22.973)(33.737,23.468)(34.409,23.955)
+\cbezier(34.409,23.955)(35.023,24.401)(35.637,24.838)(36.251,25.270)
+\cbezier(36.251,25.270)(36.816,25.667)(37.380,26.057)(37.945,26.442)
+\cbezier(37.945,26.442)(38.468,26.797)(38.991,27.152)(39.513,27.490)
+\cbezier(39.513,27.490)(40.455,28.099)(41.397,28.725)(42.339,29.282)
+\cbezier(42.339,29.282)(43.914,30.212)(45.488,31.125)(47.062,31.949)
+\cbezier(47.062,31.949)(48.348,32.622)(49.634,33.216)(50.921,33.772)
+\cbezier(50.921,33.772)(52.008,34.243)(53.096,34.651)(54.183,35.028)
+\cbezier(54.183,35.028)(55.125,35.354)(56.067,35.631)(57.009,35.882)
+\cbezier(57.009,35.882)(57.840,36.103)(58.671,36.284)(59.502,36.443)
+\cbezier(59.502,36.443)(60.245,36.585)(60.988,36.695)(61.732,36.785)
+\cbezier(61.732,36.785)(62.404,36.867)(63.077,36.920)(63.749,36.961)
+\cbezier(63.749,36.961)(64.316,36.994)(64.882,37.007)(65.449,37.007)
+\cbezier(65.449,37.007)(65.496,37.007)(65.543,37.008)(65.590,37.007)
+\cbezier(65.590,37.007)(66.155,36.990)(66.720,37.039)(67.284,36.953)
+\cbezier(67.284,36.953)(69.773,36.573)(72.262,36.325)(74.752,35.610)
+\cbezier(74.752,35.610)(77.152,34.919)(79.553,33.844)(81.954,32.734)
+\cbezier(81.954,32.734)(83.742,31.908)(85.530,30.835)(87.318,29.801)
+\cbezier(87.318,29.801)(88.743,28.977)(90.169,28.055)(91.594,27.161)
+\cbezier(91.594,27.161)(92.779,26.417)(93.964,25.639)(95.149,24.885)
+\cbezier(95.149,24.885)(96.164,24.240)(97.178,23.591)(98.192,22.963)
+\cbezier(98.192,22.963)(99.079,22.414)(99.966,21.875)(100.852,21.356)
+\cbezier(100.852,21.356)(101.640,20.896)(102.428,20.451)(103.215,20.024)
+\cbezier(103.215,20.024)(103.924,19.641)(104.632,19.275)(105.340,18.927)
+\cbezier(105.340,18.927)(105.984,18.611)(106.628,18.313)(107.272,18.031)
+\cbezier(107.272,18.031)(107.861,17.773)(108.451,17.532)(109.041,17.306)
+\cbezier(109.041,17.306)(109.585,17.097)(110.130,16.895)(110.674,16.726)
+\cbezier(110.674,16.726)(111.497,16.470)(112.320,16.227)(113.144,16.031)
+\cbezier(113.144,16.031)(113.881,15.855)(114.618,15.719)(115.355,15.610)
+\cbezier(115.355,15.610)(116.022,15.512)(116.689,15.460)(117.357,15.410)
+\cbezier(117.357,15.410)(117.734,15.383)(118.111,15.379)(118.489,15.379)
+\cbezier(118.489,15.379)(118.721,15.379)(118.953,15.377)(119.185,15.391)
+\cbezier(119.185,15.391)(119.746,15.426)(120.308,15.456)(120.869,15.524)
+\cbezier(120.869,15.524)(121.388,15.588)(121.908,15.677)(122.428,15.788)
+\cbezier(122.428,15.788)(122.912,15.892)(123.396,16.019)(123.880,16.167)
+\cbezier(123.880,16.167)(124.333,16.305)(124.786,16.466)(125.239,16.646)
+\cbezier(125.239,16.646)(125.664,16.816)(126.090,17.007)(126.516,17.217)
+\cbezier(126.516,17.217)(126.917,17.415)(127.318,17.633)(127.720,17.869)
+\cbezier(127.720,17.869)(128.100,18.092)(128.479,18.335)(128.859,18.595)
+\cbezier(128.859,18.595)(129.220,18.841)(129.580,19.114)(129.940,19.388)
+\cbezier(129.940,19.388)(130.148,19.546)(130.356,19.719)(130.563,19.894)
+\cbezier(130.563,19.894)(130.765,20.063)(130.967,20.238)(131.169,20.419)
+\cbezier(131.169,20.419)(131.365,20.595)(131.561,20.777)(131.757,20.964)
+\cbezier(131.757,20.964)(131.948,21.146)(132.139,21.334)(132.330,21.527)
+\cbezier(132.330,21.527)(132.516,21.715)(132.701,21.908)(132.887,22.106)
+\cbezier(132.887,22.106)(133.068,22.300)(133.249,22.498)(133.430,22.701)
+\cbezier(133.430,22.701)(133.607,22.900)(133.783,23.103)(133.960,23.311)
+\cbezier(133.960,23.311)(134.132,23.514)(134.304,23.722)(134.477,23.934)
+\cbezier(134.477,23.934)(134.645,24.142)(134.813,24.354)(134.981,24.570)
+\cbezier(134.981,24.570)(135.145,24.781)(135.309,24.996)(135.474,25.217)
+\cbezier(135.474,25.217)(135.649,25.452)(135.825,25.697)(136.000,25.937)
+\put(65.449,37.007){\circle*{1.6}}
+\put(118.489,15.379){\circle*{1.6}}
+\put(66.449,40){\makebox(0,0){\small$Z_M$}}
+\put(118.489,11.6){\makebox(0,0){\small$Z_m$}}
+\put(88,37){\makebox(0,0){\small$z_*(u)$}}
+\end{picture}
+\end{center}
+\noindent{\small\color{muted}
+Numerical illustration. The thick portions of the horizontal line
+at \(z=1.0025\) show the two valid intervals for \(s>1\).
+Horizontal distances use \(\log(1+250(1+u))\) to separate the
+crossings near the left endpoint.}
+
+\sect{Certificate for the derivative signs}
+The second program, \texttt{verify\_course.py}, uses integer intervals
+and Taylor expansions. It imports the companion files
+\texttt{verify\_information.py}, \texttt{verify\_unique.py}
+and \texttt{verify\_profile.py}. Only Python's standard library is
+required.
+
+Use \(y=(0,t,1,v)\) everywhere, allowing continuation across ties
+without relabelling. The spread is denoted by \(\mathcal L\).
+On the left, take mode 3 with parameter \(p\). On the small window
+\(2.49\le p\le2.59\), use mode 1, meaning that the equations and
+unknowns of mode 0 are used there with \(u\) free. The program checks
+that the reconstructed \(\beta\) lies inside the mode 3 strip.
+In both left charts it checks \(0<t<1,\ v<t\). Thus
+\(\mathcal L=\max(L,L(1-v))\).
+
+
+\newpage
+In mode 0 the checks give \(0<t<1,\ v>t\), hence
+\(\mathcal L=\max(L,Lv)\). In mode 2 both free shape coordinates
+lie strictly between zero and one, so \(\mathcal L=L\).
+All tubes below require \(0<\mathcal L<7\) and the appropriate
+strict bounds on \(\beta\) or \(z\). When \(L\ne\mathcal L\), choosing
+the actual extreme entries and rescaling \(y\) therefore puts the
+solution in the certified boxes of Section 6. By Section 7 it is
+the unique threshold contact up to rotation.
+
+\pheading{Signs verified.}
+Primes in this table refer to the free variable of the row.
+The letters \(z,L,t,v\) designate the functions along the local solution.
+\[
+\begin{array}{c|l|c|ccc}
+ \text{mode}&\text{free interval}&\text{test on }z&L'&t'&v'\\ \hline
+ 3&p\in[1,2.49]&z'>0&-&+&-\\
+ 1&u\in[-0.9583992,-0.9543352]&-1.7<z''<-1.3&-&+&-\\
+ 3&p\in[2.59,2.70]&z'<0&-&+&-\\ \hline
+ 0&u\in[-0.95,-0.425]&z'<0&-&+&-\\
+ 0&u\in[-0.425,-0.415]&0.01<z''<0.02&-&+&-\\
+ 0&u\in[-0.415,0.30]&z'>0&-&+&-\\ \hline
+ 2&d\in(0,0.40]&z'<0&+&-&+
+\end{array}
+\]
+For mode 3 differentiate~\eqref{zleft}, using
+\(\alpha_R=125(\beta'-\alpha)/(2p^2)\). The sign checked is that of
+\[
+  2(1-R)^3 z_R
+   =2(1+R)-R(3+\alpha^2)-R^2(1-R)\alpha\alpha_R .
+\]
+In modes 1 and 3 also check \((L(1-v))'<0\). For mode 2 the initial
+segment starting at zero checks \(z''<0,\ L''>0\). Since \(z,L\)
+are even near zero by reversal and the distinct extreme entries,
+this gives the stated signs for small \(d>0\). On this chart
+\(d_4'(u)<0\), so increasing \(d\) reverses the direction in \(u\),
+and \(z_*'(u_*)=z''(0)/u''(0)>0\).
+
+These signs prove strict decrease of the spread. In particular
+the maximum of two strictly decreasing functions decreases strictly.
+The intervals cover all parameters, since mode 1 corresponds exactly
+to \(2.49\le p\le2.59\), \(p=2.70\) gives \(u=-0.94968\),
+and \(u=0.30\) has \(d<0.40\).
+The two strict curvature windows each have opposite first derivative
+signs at their endpoints, hence one turning point.
+
+
+\newpage
+\sect{Verification on a parameter segment}
+Use the appropriate four equations \(f(X,\xi)=0\).
+Write \(\xi=\xi_0+q,\ |q|\le r\), and let \(X(q)\) be a trial
+polynomial of degree six in \(q\). The program produces its
+coefficients by Newton iteration for the constant term and successive
+cancellation of higher coefficients. These are only predictions.
+For a rational nonsingular approximate inverse \(K\) of
+\(f_X(X(0),\xi_0)\) bound
+\begin{align*}
+ \kappa &\ge\sup\|I-K f_X(X(q)+\eta,\xi_0+q)\|_\infty ,\\
+ B_0 &\ge\sup\|K f(X(q),\xi_0+q)\|_\infty ,\\
+ B_1 &\ge\sup\left\| K\frac{d}{dq}f(X(q)+\eta,\xi_0+q)\right\|_\infty ,
+\end{align*}
+where \(\|\eta\|_\infty\le\epsilon\), held fixed in the derivative.
+For \(\kappa<1,\ B_0<(1-\kappa)\epsilon\), the map
+\[
+       \eta\longmapsto\eta-Kf(X(q)+\eta,\xi_0+q)
+\]
+contracts the closed box into its interior. Its unique fixed point
+gives an analytic root \(Y(q)=X(q)+\eta(q)\). Differentiating
+\(f(Y(q),\xi_0+q)=0\) and subtracting the derivative with the offset
+held fixed yields
+\[
+                 \|Y'-X'\|_\infty\le e_1:=B_1/(1-\kappa).
+\]
+
+\pheading{Second derivatives.}
+When needed bound
+\[
+ B_2\ge\sup\left\|
+ K\frac{d^2}{dq^2} f(X(q)+\zeta+q\delta,\xi_0+q)\right\|_\infty
+\]
+for fixed offsets satisfying
+\(\|\delta\|_\infty\le e_1,\ \|\zeta\|_\infty\le\epsilon+r e_1\).
+At any particular \(q_0\) choose
+\[
+ \delta=Y'(q_0)-X'(q_0),\qquad
+ \zeta=Y(q_0)-X(q_0)-q_0\delta .
+\]
+Then the two inputs agree through first order at \(q_0\), so their
+second derivatives under \(f\) differ by \(f_X(Y''-X'')\). Therefore
+\[
+                    \|Y''-X''\|_\infty\le B_2/(1-\kappa).
+\]
+
+\pheading{The Jacobian bound.}
+Enclose \(I-K f_X\) at \(q=0\) with the whole error box.
+To bound its change with \(\eta\) fixed, set
+\(w=(X'(q),1)\) and let \(e_j\) be one of the first four basis
+vectors of \(\R^5\). The derivative of column \(j\) of \(f_X\) is
+\[
+ D^2 f[w,e_j]=
+ \tfrac14\left(D^2 f[w+e_j,w+e_j]-D^2 f[w-e_j,w-e_j]\right).
+\]
+
+
+\newpage
+Compute the two directional expressions over the enclosing box using
+twice the quadratic coefficients on straight lines. Multiply the
+resulting interval column by \(K\). Its absolute bounds times \(r\)
+enlarge the corresponding entries at zero. Take the maximum absolute
+row sum for \(\kappa\).
+
+\pheading{Normalized derivatives and remainders.}
+For \(B_j,\ 0\le j\le2\), write \(G\) for the corresponding composed
+residual before multiplying by \(K\), with the allowed offsets fixed.
+Enclose \(G^{(k)}(0)/k!\) for \(0\le k\le6\) and
+\(G^{(7)}(q)/7!\) over the whole segment. Append the last interval
+as the seventh coefficient, differentiate the resulting polynomial
+\(j\) times, and evaluate by interval Horner arithmetic.
+This encloses \(G^{(j)}\) by Taylor's theorem applied directly to
+that derivative through degree \(6-j\).
+
+The grid step is \(10^{-42}\), with unbounded integer arithmetic
+and outward rounding. The rules for exponentials and normalized
+derivatives are as in~\cite[Sections 4 and 8]{three}.
+For completeness, evaluate \(e^{x/8}\) for \(|x|\le4\) by Taylor
+degree 32 with error \(2/(2^{33}33!)<10^{-42}\), then square
+three times. Halve larger arguments before evaluation.
+Use product identities for division and square root and the chain
+rule for exponentials and \(E_j(x)=\int_0^1 t^j e^{tx}\,dt\), with
+\(E_j'=E_{j+1}\). All \(E_j\) are increasing. For endpoint
+arguments \(|x|>1/4\), use \(x E_j(x)=e^x-jE_{j-1}(x)\) for
+\(j\ge1\), starting with \(E_0=E\). Otherwise use
+\(\sum_{k=0}^{34} x^k/(k!(j+k+1))\), with error at most
+\(2/(4^{35}35!)<10^{-42}\).
+
+\pheading{Counts and localization.}
+For the seven rows of Section 10, in table order, the program verifies
+\(1\,240\) contiguous segments with \(\epsilon=10^{-15}\), as shown below.
+A failed trial is retried at a smaller radius, and a run of successful
+trials can increase the next radius.
+\[
+\begin{array}{c|rrrrrrr}
+ \text{row}&1&2&3&4&5&6&7\\ \hline
+ \text{segments}&368&44&119&335&10&308&56\\
+ \text{retries}&6&0&3&4&0&7&1
+\end{array}
+\]
+Finally at each claimed turning point test the stated radius
+\(10^{-23}\) about the displayed center, with
+\(\epsilon=10^{-29}\). Repeating the test at each endpoint
+with \(r=0\) gives opposite strict derivative signs.
+The full tiny segment encloses the reported value and the reciprocal
+coefficient. This completes Theorems~\ref{order} and~\ref{turns}.
+\hfill\(\square\)
+
+
+\begin{thebibliography}{4}\small
+\bibitem{J}
+M. Javaheri, \emph{A new arrangement inequality (revised and extended
+version)}, \href{https://arxiv.org/abs/2610.33653v1}{arXiv:2610.33653v1}.
+\bibitem{boundary}
+\emph{The two exceptional dimensions in Javaheri's cyclic inequality}.
+Companion research draft, 28 December 2026.
+\bibitem{sym}
+\emph{Two sharp cyclic thresholds}. Companion research draft,
+28 December 2026.
+\bibitem{three}
+\emph{The analytic three-variable threshold}. Companion research
+draft, 28 December 2026.
+\end{thebibliography}
+\end{document}

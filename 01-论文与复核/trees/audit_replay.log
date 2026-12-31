@@ -1,0 +1,8 @@
+check_transitions verified 7 lines, 4.5 seconds
+check_uniqueness verified 9 lines, 4.55 seconds
+audit_unique verified 5 lines, 15.06 seconds
+check_last verified 17 lines, 28.49 seconds
+poly_check verified 30 lines, 3.4 seconds
+check_all verified 222 lines, 88.04 seconds
+audit_middle verified 8 lines, 27.28 seconds
+check_minimal verified 149 lines, 70.5 seconds

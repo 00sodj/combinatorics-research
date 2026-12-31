@@ -1,0 +1,119 @@
+SHA256 (LF)  332411b9cabcbe2bf5077b9efad8d78b97baeeb4c73a201b01ed003048f31204  DeepShadows.lean
+SHA256 (LF)  1fd6aa55d5e94c6d21ff0b809bff64ee2055d2456ce6883185f40951efc068e7  MixedLift.lean
+SHA256 (LF)  64f008f2b5aec1a39fde28d2ac6a5d5e9e74fbbc2dcc6553902cb8ae39161a00  MixedSplice.lean
+SHA256 (LF)  80eb99b4f948d2a1053a768fb565ca93a9190e9dc8c20b5984722215aa2e3420  MixedLow.lean
+SHA256 (LF)  697027b94cb2e855c0eefc13aee5ea11650774422d43ee669386bb798617e691  MixedShift.lean
+SHA256 (LF)  9848fe794800742ebdc19964087c603d95cee03e41d0d4b879b63024eb8ac1a6  MixedReduction.lean
+SHA256 (LF)  e5070dde3d21cb5c651a18982cc29cb9f5556ff41f8415970a6fa6a93cf047a3  PivotArith.lean
+SHA256 (LF)  97965fa25fe49922961aec8076a6e58ed61c79de88a7632879a08ce59f8d41d2  PivotEndpoint.lean
+SHA256 (LF)  45c51cae4bdf210dd95f6dfe0f4af190686fbc15ab67b5c67c5b50bfe6885960  PivotPatterns.lean
+SHA256 (LF)  4331cb2a0c8eb1315821f3b6500c825566885189a303bfe0caee1e9fad65aadb  PivotGroup.lean
+SHA256 (LF)  20b1e2eda7d4b0230f7590c8350bb8e3fb6debf68aad208416b9d68401e083ba  PivotCenter.lean
+SHA256 (LF)  5577401912095d9a87d0e44f3513990332e0fd9a90716e31e16be50422bcaa6c  PivotFamily.lean
+SHA256 (LF)  d4fedb8df5981390e5e4dfb2573cd035014b07ffdd10dd7bd0dd5bdd9fb25835  PivotWitness.lean
+SHA256 (LF)  f30e812332417fad3a38363bbc960dd1db7c79733037fd75016e2d3e6de36e4e  PivotMain.lean
++ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j1 -DwarningAsError=true -o DeepShadows.olean DeepShadows.lean
+'Deep.weighted_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.shadow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.exact_shadow_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.explicit_shadow_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.all_extremizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_opt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_nonpos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.simultaneous_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v DeepShadows
+replaying DeepShadows
++ lean -j1 -DwarningAsError=true -o MixedLift.olean MixedLift.lean
+'Mixed.gamma_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.gamma_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.no_reflected_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.sampled_monInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.gamma_lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.template_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.template_gamma_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.counterexample_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.gamma_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.mixed_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedLift
+replaying MixedLift
++ lean -j1 -DwarningAsError=true -o MixedSplice.olean MixedSplice.lean
+'Mixed.Splice.exchange_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Splice.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Splice.exchange_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Splice.ordered_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Splice.stratum_order' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedSplice
+replaying MixedSplice
++ lean -j1 -DwarningAsError=true -o MixedLow.olean MixedLow.lean
+'Mixed.Low.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Low.initial_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Low.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Low.uniform_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedLow
+replaying MixedLow
++ lean -j1 -DwarningAsError=true -o MixedShift.olean MixedShift.lean
+'Mixed.Compression.meets_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Compression.gamma_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Compression.shift_all' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedShift
+replaying MixedShift
++ lean -j1 -DwarningAsError=true -o MixedReduction.olean MixedReduction.lean
+'Mixed.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.family_iff_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.paper_iff_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedReduction
+replaying MixedReduction
++ lean -j1 -DwarningAsError=true -o PivotArith.olean PivotArith.lean
+'Mixed.Pivot.V_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.ratio_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.V_self' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PivotArith
+replaying PivotArith
++ lean -j1 -DwarningAsError=true -o PivotEndpoint.olean PivotEndpoint.lean
+'Mixed.Pivot.gain_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.loss_two' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PivotEndpoint
+replaying PivotEndpoint
++ lean -j1 -DwarningAsError=true -o PivotPatterns.olean PivotPatterns.lean
+'Mixed.Pivot.D_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.B_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.gap_split' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PivotPatterns
+replaying PivotPatterns
++ lean -j1 -DwarningAsError=true -o PivotGroup.olean PivotGroup.lean
+'Mixed.Pivot.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PivotGroup
+replaying PivotGroup
++ lean -j1 -DwarningAsError=true -o PivotCenter.olean PivotCenter.lean
+'Mixed.Pivot.center_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.sign_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PivotCenter
+replaying PivotCenter
++ lean -j1 -DwarningAsError=true -o PivotFamily.olean PivotFamily.lean
+'Mixed.Pivot.shift_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.expected_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PivotFamily
+replaying PivotFamily
++ lean -j1 -DwarningAsError=true -o PivotWitness.olean PivotWitness.lean
+'Mixed.Pivot.sharp_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PivotWitness
+replaying PivotWitness
++ lean -j1 -DwarningAsError=true -o PivotMain.olean PivotMain.lean
+'Mixed.Pivot.pivot_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.pivot_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.pivot_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Pivot.pivot_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PivotMain
+replaying PivotMain
+PASS: all modules compiled and replayed. All printed axiom lists checked.

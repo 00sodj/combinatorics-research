@@ -1,0 +1,3 @@
+m=9: 198 rays, 99 certificates, 49680 disjoint-union terms
+m=10: 448 rays, 232 certificates, 234294 disjoint-union terms
+Every listed coefficient identity passed exact integer verification.

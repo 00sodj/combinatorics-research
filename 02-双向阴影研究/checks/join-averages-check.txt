@@ -1,0 +1,13 @@
+Example 1
+Profile (total, positive, negative) [(1, 1, 0), (2, 2, 0), (6, 4, 0), (20, 11, 6)]
+Accepted words 21 old criterion fails at all 7 joins
+Separate tests [4] paired tests [4, 5] direct tests [3, 4, 5]
+product size 1023 mixed rows 64 strict 63 activated cut rows 64 strict 63
+rule size 942 mixed rows 64 strict 63 activated cut rows 64 strict 63
+Example 2
+Profile (total, positive, negative) [(1, 1, 0), (2, 2, 0), (6, 4, 0), (20, 13, 8)]
+Accepted words 33 old criterion fails at all 7 joins
+Separate tests [] paired tests [4] direct tests [4]
+product size 1151 mixed rows 64 strict 63 activated cut rows 64 strict 63
+rule size 1052 mixed rows 64 strict 63 activated cut rows 64 strict 63
+PASS

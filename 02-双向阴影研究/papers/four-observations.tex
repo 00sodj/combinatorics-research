@@ -1,0 +1,273 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Four signs can force mixing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Four signs can force mixing}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{13pt}
+\linespread{1.08}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Four signs can force mixing}
+\par\medskip\noindent
+Four is the least number of observed signs for which one block
+majority can fail to bound all mixed neighbourhoods after scaling.
+Our four-sign example has a single-position solution through rank
+109 and needs two at every rank from 110 onward. These ranks refer
+to this particular rule. We also give examples with five to eight
+observations. The construction changes the tie rule in
+\emph{Two distant indices are necessary for mixed neighbourhoods}
+to use an already observed bit.
+
+\head{1}{The comparison}
+For \(A\in\binom{[2m]}m\), put
+\(x_i(A)=\ind_{\{|A\cap[2i-1]|\ge i\}}\).
+Let \(f\) be a nonzero increasing Boolean function of some of these
+bits, with any two accepted supports intersecting.
+Write \(\G=\{A:f(x(A))=1\}\) and \(\HH_i=\{A:x_i(A)=1\}\).
+The family \(\Gamma_{kl}\G\) consists of the \((m-k+l)\)-sets \(B\)
+with \(|A\setminus B|\le k\) for some \(A\in\G\). We seek a
+probability vector \(\rho\) on \([m]\) such that
+\begin{equation}
+ |\Gamma_{kl}\G|\ \ge\ \theta\sum_{i=1}^m\rho_i|\Gamma_{kl}\HH_i|,
+ \qquad \theta=\frac{2|\G|}{\binom{2m}m}, \quad 0\le k,l\le m.
+                                                     \label{goal}
+\end{equation}
+The unused mass \(1-\theta\ge0\) goes to the empty family.
+
+For a uniform walk from \(2k\) to \(2l\) in \(2m\) unit steps,
+denote the odd positive sign word by \(x\), its law by \(\Prb_{kl}\),
+and \(p_i(k,l)=\Prb_{kl}(x_i=1)\).
+Then \eqref{goal} is equivalent to
+\[
+ \Prb_{kl}(f=1)\ge\theta\sum_i\rho_i p_i(k,l).
+\]
+Indeed \(B\) specifies the up-steps. Adding its first \(k\)
+missing labels and keeping the first \(m\) labels realizes
+simultaneous maximal prefix counts \(\min(t,m,|B\cap[t]|+k)\).
+The caps do not affect the odd signs.
+
+\begin{thm}
+With at most three observed signs, a single position always
+works in \eqref{goal}. With four observed signs, two positions
+are sometimes necessary, even if only the pure shadows
+\(kl=0\) are compared.
+\end{thm}
+
+\newpage
+\head{2}{Why three signs always suffice for a single position}
+Suppose first all accepted words contain coordinate \(a\).
+Condition the walk on positive height at \(2a-1\). Its height
+there under \(\Prb_{kl}\) stochastically dominates the height
+under \(\Prb_{00}\), with the same conditioning.
+Indeed the number of paths through height \(z>0\) is
+\[
+ \binom{n}{(n+z)/2-k}\binom{2m-n}{(2m-n+z)/2-l},
+                    \qquad n=2a-1.
+\]
+The ratio to the base count increases weakly along the positive
+odd heights in the base support. Each factor has this property
+by the binomial ratios, including a possible initial string of
+zeros. Any extra heights lie above that support. Normalizing
+therefore gives the asserted order.
+
+Couple the two heights in order. Given them, the two path segments
+are independent uniform walks with specified endpoints. Each
+lifted segment can be coupled above its base segment, since both
+endpoints are at least as high. Use one random ordering of step
+locations and take initial segments for the required up-steps.
+With more up-steps the minimum gap occurs at the start, and with
+fewer it occurs at the end. Thus
+\[
+ \Prb_{kl}(f=1\mid x_a=1)\ge
+ \Prb_{00}(f=1\mid x_a=1)=\theta,
+\]
+proving \eqref{goal} at \(a\), even with more than three signs.
+
+In the absence of a common coordinate, for at most three signs
+the only possibility is majority on three positions \(a<b<c\).
+Indeed no singleton can be accepted, and omitting any pair
+would force a common coordinate. Here \(\theta=1\).
+A lifted walk with signs \(-,+,-\) at these positions has zeros
+before the first and after the last. Reflect the stretch between
+its first and last zeros. This injects such walks into those
+with signs \(+,-,+\), since the first and last zeros can be read
+back. These two patterns account for the entire difference
+between majority and bit \(b\). Therefore position \(b\) works.
+
+\head{3}{A rule using only four signs}
+For \(m\ge4\), take
+\begin{equation}
+      f=x_1(x_{m-1}\lor x_m)\lor x_2x_{m-1}x_m.         \label{four}
+\end{equation}
+The three minimal supports intersect pairwise. We prove that
+a single position works precisely when \(m\le109\). For
+\(m\ge110\) the equal mixture of \(1,m\) works.
+
+\newpage
+\head{4}{Density and the two-position upper bound}
+Let \(T_k=\binom{2m}{m-k}\) and write \(u_k\) for the probability
+under \(\Prb_{k0}\) of a positive bit among \(m-1,m\).
+The edge counts, as in the cited construction, are
+\begin{align}
+ \theta&=1-\frac{(m-3)(m-1)(9m-20)}
+                         {4(2m-1)(2m-3)(2m-5)},\label{theta}\\
+ u_k&=1-\frac{m-k}{2m}
+      \left(1-\frac{(m+k)(m+k-1)}{(2m-1)(2m-2)}\right).
+                                                             \label{hit}
+\end{align}
+For \eqref{theta}, exactly one of two opposite words is accepted
+except when one edge is all positive and the other all negative.
+In one such orientation, reading the left edge inward gives two
+triples with two up-steps and one with three. The opposite edge
+read forward gives the same counts. Thus the number excluded
+in that orientation is
+\(4\binom{2m-6}{m-4}+4\binom{2m-6}{m-5}+\binom{2m-6}{m-6}\).
+For \eqref{hit}, if the last step is up, a positive penultimate
+mark requires the two preceding steps both down.
+
+At \(k,l\ge1\) both endpoints are positive, so \eqref{four}
+always accepts. At \((k,0)\), \(k\ge1\), success has probability
+\(u_k\) since \(x_1=1\). At \((0,k)\), \(k\ge2\), the right
+edge is all positive, so the probability is again \(u_k\).
+At \((0,1)\) subtract from \(u_1\) the probability of
+\(x_1=0,x_2=1,x_{m-1}=0\). The first three steps are
+\(-,+,+\), the final three \(+,+,+\). Thus the loss is
+\[
+ \frac{\binom{2m-6}{m-4}}{T_1}
+  =\frac{(m-3)(m^2-1)}{8(2m-1)(2m-3)(2m-5)}<\frac1{20}
+                    \qquad(m\ge20).
+\]
+
+For \(m\ge20\), \eqref{theta} gives \(23/32<\theta<3/4\)
+by \(124m^2-442m+345>0\) and \(m^3-20m^2+61m-45>0\).
+At pure depth \(k>0\), put \(x=k/m\). The target for equal
+weights on the endpoints is \(\theta(3+x)/4\).
+If \(x\le1/3\), this is below \(5/8\le u_0\le u_k\) by
+\eqref{hit}. If \(x>1/3\), it is below \((1+x)/2\le u_k\)
+by the final mark alone. On the exceptional row \((0,1)\)
+the success is greater than \(5/8-1/20\), which exceeds
+\(3(3+1/20)/16\). This proves the two-position assertion.
+
+\newpage
+\head{5}{Exactly when the four-sign rule needs mixing}
+For \(k>0\), \(p_i(k,0)\) decreases weakly in \(i\). Split at
+the first hit of zero. All earlier odd signs are positive
+and each later odd sign is positive with probability one half.
+Also \(p_i(0,k)=p_{m+1-i}(k,0)\) by reversal. Thus with
+\(c=\lceil m/2\rceil\), any \(k\ge2\) satisfying
+\begin{equation}
+                 u_k<\theta p_c(k,0)                       \label{gap}
+\end{equation}
+excludes every position by two pure rows.
+
+For \(m\ge1600\), take \(k=\lfloor m/10\rfloor\). At time
+\(n=2c-1\le m\) the height has mean \(k(2m-n)/m\ge k\)
+and variance \(n(2m-n)(1-k^2/m^2)/(2m-1)\) by sampling
+without replacement. Hence
+\[
+ p_c(k,0)\ge 1-\frac{121}{2m-1}>\frac{24}{25}
+\]
+by Chebyshev's inequality and \(k\ge m/11\). The fraction in
+parentheses subtracted from one inside \eqref{hit} is at most
+\((1.1m)^2/(2m-2)^2<0.31\). Thus
+\(u_k\le1-0.45(1-0.31)<0.69<\theta p_c(k,0)\).
+
+For \(110\le m<1600\) take instead \(k=\lceil2m/15\rceil\).
+The integer check below verifies \eqref{gap} for every such \(m\).
+For \(4\le m\le109\) it verifies that \(c\) passes all pure
+rows including \((0,1)\). All remaining rows pass by Section~4.
+This finishes the proof of the theorem.
+
+\medskip
+\noindent\textbf{Finite verification.}
+Run \texttt{python -I -B -S check\_four\_observations.py}.
+For a general position \(s\) set \(t=2s-1\).
+The count \(T_k(1-p_s(k,0))\) is
+\[
+          \sum_{j=0}^{s-k-1}
+               \binom tj\binom{2m-t}{m-k-j}.
+\]
+In the larger finite range the script starts at the last term
+and multiplies successively by
+\(j(2m-t-y)/((t-j+1)(y+1))\) with \(y=m-k-j\) to move
+from \(j\) to \(j-1\). Every quotient is exact.
+The smaller range uses both the recurrence and the original
+sum, and checks the formulas against an independent path count.
+All comparisons clear denominators.
+
+\newpage
+\head{6}{Examples using five to eight signs}
+More generally choose \(b,d\ge2\), \(b+d\le m\), and let
+\(L=[b]\), \(R=[m-d+1,m]\). For a word with positive support
+\(S\) use the rule
+\[
+ S\cap L\ne\varnothing,\quad S\cap R\ne\varnothing,\qquad
+           L\subseteq S\ \text{or}\ R\subseteq S\
+                         \text{or}\ 1\in S.
+\]
+A word containing an entire edge meets every accepted word.
+Two words accepted only by the last alternative meet at position
+one. For \(b=d=2\) this gives \eqref{four}. In every case both
+ends raised imply success, since the first and last signs are
+then positive.
+
+The following cases all require two positions, and equal weights
+on the endpoints always work. The pure row \((k,0)\) excludes
+positions \(1,\ldots,s\). Row \((0,l)\) excludes \(s+1,\ldots,m\).
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+Signs&\(m\)&\(b\)&\(d\)&\(s\)&\(k\)&\(l\)\\
+\midrule
+4&110&2&2&55&15&15\\
+5&87&2&3&27&9&18\\
+6&70&3&3&35&11&11\\
+7&69&3&4&27&10&14\\
+8&64&4&4&32&11&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+For verification, let \(A_{kl}\) be the accepted count on a
+lifted row and \(C_{kl}(j)\) the count with bit \(j\) positive.
+The script tests the two strict inequalities
+\[
+ \begin{aligned}
+ \binom{2m}m A_{k0} &< 2A_{00} C_{k0}(s),\\
+ \binom{2m}m A_{0l} &< 2A_{00} C_{0l}(s+1).
+ \end{aligned}
+\]
+It also checks all \(34\,231\) mixed rows in the table against
+the equal mixture, with strict comparison away from \((0,0)\).
+To count paths, read \(2b-1\) steps inward from the left and
+\(2d-1\) inward from the right. Keep the terminal heights \(u,v\),
+the two edge tests on each side and the first bit. Each compatible
+pair of edge paths contributes
+\(\binom{w}{(w+v-u)/2}\) completions, where
+\(w=2m-2(b+d-1)\).
+The last line changes the tie bit of the rank-64 example in
+the earlier paper. We make no minimal-rank claim for arbitrary
+rules with a given number of observations.
+\end{document}

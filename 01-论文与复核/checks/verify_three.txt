@@ -1,0 +1,4 @@
+Interval 1: 1569 positive, 31 zero, 0 negative, coefficient sum 361556
+Interval 2: 1570 positive, 30 zero, 0 negative, coefficient sum 25821914
+Interval 3: 2198 positive, 42 zero, 0 negative, coefficient sum 131317556
+All 96 cells and 5440 integer coefficients passed.

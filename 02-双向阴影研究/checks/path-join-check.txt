@@ -1,0 +1,11 @@
+m 1 families by mark 1
+m 2 families by mark 3 3
+m 3 families by mark 15 21 15
+m 4 families by mark 351 898 898 351
+m 5 families by mark 683463 6048338 19919161 6048338 683463
+literal targets with depth 6122
+labelled families 33385319 states 141554
+neighbourhood rows 1201842792
+rows including conditional refinements 5175328379
+ordered transition checks through 22 steps 196185
+PASS

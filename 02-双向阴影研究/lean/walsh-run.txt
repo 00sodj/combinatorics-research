@@ -1,0 +1,11 @@
+SHA256 (LF)  b59305e6c6d0928e3ad345ad7a82139dffaa7ee5b638f46c1346674a2088e0a8  Walsh.lean
++ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j1 -DwarningAsError=true -o Walsh.olean Walsh.lean
+'UniformAllocation.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformAllocation.weight_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformAllocation.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformAllocation.uniform_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Walsh
+replaying Walsh
+PASS: the module compiled and replayed. All printed axiom lists checked.

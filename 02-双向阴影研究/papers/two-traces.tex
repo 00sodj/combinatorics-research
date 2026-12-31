@@ -1,0 +1,409 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Intersecting traces on opposite sides},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Intersecting traces}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\linespread{1.07}
+\setlength{\parskip}{5pt}
+\newcommand{\mU}{U}
+\newcommand{\sg}{\sigma}
+\newcommand{\asin}{\arcsin}
+\newcommand{\Del}{\Delta}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\Ga}{\Gamma_{kl}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\subt}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Intersecting traces on opposite sides}
+
+\par\medskip\noindent
+We give an unordered set version of the companion bridge result.
+All nonempty proper examples have a strict gap at every nonzero
+depth. We bound this gap and compute the exact price, in missing
+sets, of admitting a prescribed exception to the majority rule.
+
+\head{1}{Two tests on an arbitrary family}
+Partition $[2m]$ into $L,R$ with sizes $2s-1,2r-1$, so that
+$m=s+r-1$. For an $m$-set $A$ write $X(A)=A\cap L$ and
+$Y(A)=R\setminus A$. Take any family $\G$ of such sets satisfying
+\[
+ X(A)\cap X(B)\ne\varnothing,\qquad Y(A)\cap Y(B)\ne\varnothing
+                     \qquad(A,B\in\G).                         \tag{1}
+\]
+This includes $A=B$. No order or closure is assumed. Set
+\[
+ N=\frac12\bin{2m}m,\quad \theta=|\G|/N,\quad
+ \HH=\{A:|X(A)|\ge s\}=\{A:|Y(A)|\ge r\}.
+\]
+Here and below $A$ ranges over $m$-sets. By complementation,
+$|\HH|=N$ and $0\le\theta\le1$. Let $\Ga\calF$ consist of
+the $(m-k+l)$-sets $B$ with $|A\setminus B|\le k$ for some
+$A\in\calF$, where $0\le k,l\le m$.
+
+\subt{Theorem 1}
+Put $t=|L|$, $u=|R|$, $b=\max(t,u)$, and set
+\[
+ z_*=\min(t+2k,u+2l),\qquad
+ B_*=\bin t{(t+z_*)/2-k}\bin u{(u+z_*)/2-l}.
+\]
+Then whenever $k+l>0$,
+\[
+ |\Ga\G|-\theta|\Ga\HH|
+ \ \ge\ \frac{b+1}{m(b-m+2)}\,B_*\,\theta(1-\theta).              \tag{2}
+\]
+Thus a single nonempty comparison block works, with strict
+inequality at every nonzero depth if $0<|\G|<N$.
+At $(0,0)$ there is equality. At size $N$ the only possible
+family is $\HH$, by Theorem 2 below.
+
+\subhead{Dependence.}
+The proof of (2) uses the layer estimate of
+\emph{Two projections of a bridge} (\texttt{path-join.pdf}).
+Our exact extremal count in Sections 6--8 is independent of it.
+\page{2}{Compression and projections}
+Label $L$ first. For $i<j$, the elementary shift of a family
+replaces a set $A$ containing $j$ but not $i$ by $A-j+i$ if
+the latter is absent. All these changes are simultaneous.
+
+\subhead{Preservation of (1).}
+Across the two sides the operation only enlarges both traces.
+Within $L$, a new violation on that side would involve a changed
+set and an unchanged set containing $j$ but not $i$, since
+the two old traces could have met only at $j$. The unchanged
+set then had its own shifted mate present originally. This mate
+and the old version of the changed set already violated (1).
+The other side is unaffected. Within $R$ apply the same argument
+to omissions, exchanging the roles of $i,j$.
+
+\subhead{Neighbourhoods do not grow.}
+Write $S$ for the shift. Then
+\[
+                    \Ga(S\calF)\subseteq S(\Ga\calF).
+\]
+To verify this, group sets in each layer by their restriction
+off $\{i,j\}$ and the number of occupied places in that pair.
+Each group has one or two elements. Between two groups the
+relation $|A\setminus B|\le k$ is either empty, complete, or
+a matching of the like singletons $i$ to $i$ and $j$ to $j$.
+In each case the target neighbourhood of a single source group
+after shifting is the shift of its old neighbourhood.
+Taking unions proves the inclusion because shifts preserve
+containment of families.
+
+Repeated changes terminate by decreasing the sum of labels.
+We may therefore suppose that $\G$ is shifted. Its indicator is
+increasing in the heights $Z_j=2|A\cap[j]|-j$, since larger
+prefix counts mean each ordered element has weakly smaller
+index. Opposite paths on one side correspond to complementary
+traces on that side, excluded by (1).
+
+\subhead{The converse for shifted families.}
+If two left traces are disjoint, enlarge one to the complement
+in $L$ of the other. This needs only shifts from $R$ to $L$:
+the target size is at most $m$ since the other member omits at
+most $m$ labels. The resulting two traces are complementary.
+The same argument for omissions works on $R$. Thus for a
+shifted family (1) is exactly the two-projection hypothesis.
+For unshifted families we use only (1).
+\page{3}{What the bridge estimate supplies}
+Replacing sets by complements and exchanging $L$ with $R$
+exchanges $k,l$ and preserves (1), $B_*$ and both counts in (2).
+We can relabel and shift afterwards. Hence suppose $a=t\le u=b$.
+Read the two walks from their outer endpoints to the join.
+Write $f$ for the shifted indicator. For odd $1\le z\le a$ put
+\[
+ B(z)=\bin a{(a+z)/2}\bin b{(b+z)/2},\qquad
+ U(z)=\frac{\bin a{(a+z)/2-k}\bin b{(b+z)/2-l}}{B(z)}.
+\]
+All invalid binomial entries are zero. Use brackets for averages
+with weights $B(z)/N$. Take independent uniform walks $J,K$
+of lengths $a,b$ from zero to $z$. Define
+\[
+ \begin{aligned}
+ F(z)&=\E f(J,K)+\E f(-J,-K),\\
+ T(z)&=\min\{\E f(|J|,K),\E f(J,|K|)\}.
+ \end{aligned}
+\]
+In particular $\langle F\rangle=\theta$. The companion paper
+uses $2N$ in place of our half-layer notation. Its Sections 4--8
+prove $F\le T$, with $T,U$ nondecreasing, and $U\ge C$, where
+\[
+ C=\frac{\bin{a-1}{(a-1)/2-k}\bin{b-1}{(b-1)/2-l}}
+          {\bin{a-1}{(a-1)/2}\bin{b-1}{(b-1)/2}} .
+\]
+Write $H=|\Ga\HH|$. Lifted walks start at $2k$ and end at $2l$.
+A positive height at the join counts towards $H$. Write $H_>$
+for the number above $a$, so $H=N\langle U\rangle+H_>$.
+The accepted count at absolute height $z\le a$ is at least
+\[
+      B(z)\{CF(z)+(U(z)-C)T(z)\}.                               \tag{3}
+\]
+At each height above $a$, the accepted fraction is at least
+$P=T(a)$. Thus after subtracting $\theta H$ the lower bound is
+\[
+ N\operatorname{Cov}(U,T)
+ +N(\langle U\rangle-C)(\langle T\rangle-\theta)
+ + H_>(P-\theta).                                               \tag{4}
+\]
+All three terms are nonnegative. We retain the top height
+separately to improve this estimate.
+\page{4}{Strict gain at the top height}
+Assume $\theta>0$. The all-up then all-down base bridge belongs
+to every nonempty shifted family. At height $a$ the left side is
+the fixed all-up path $J_0$. No accepted base walk can have height
+$-a$, as its left trace would be empty. Thus
+\[
+ P=F(a)=T(a)=\E f(J_0,K)>0
+\]
+with $K$ uniform from zero to $a$ in $b$ steps. Such $K$ are
+parametrized by the $m$ up-steps among $b$ positions. If $b=m$
+then $P=1$.
+
+The highest lifted height $z_*=a+2h$ has
+$h=\min(k,m-a+l)\ge0$. It is feasible since $k,l\le m$.
+Every lifted left walk reaching $z_*$ dominates $J_0$:
+at time $j$ its height is at least $z_*-(a-j)\ge j$.
+The lifted right side has $p=m+h-l$ up-steps and starts at $2l$.
+The comparison already used at this height is exactly $B_*P$,
+using $F(a)=T(a)$ in (3) if $h=0$.
+
+\subt{An adjacent pair}
+Suppose $b>m$. Choose an ordered pair $V,W$ of uniformly
+random adjacent $m$-sets of $[b]$, differing in one element
+on each side. We can choose a uniform $p$-set of lifted up-steps
+whose walk dominates both base walks.
+If $p<m$, choose uniformly inside $V\cap W$. The initial
+advantage $2l$ covers every prefix loss, since $m-p=l-h$.
+If $p>m$, extend $V\cup W$ uniformly. If $p=m$, take $V$.
+In this last case $h=l$, and $l>0$: when $b>m$ and $l=0$,
+$k>0$ would imply $h>0$. Thus the initial advantage covers a
+single exchange. All choices are uniform by permutation symmetry.
+
+Let $I(V)$ be the indicator of success at $(J_0,K_V)$.
+If either endpoint of the pair succeeds, so does the lifted walk.
+Indeed clipping at the base height caps preserves domination
+of a base bridge. For $d=\Prb(I(V)=0,I(W)=1)$ this gives a
+gain of $B_*d$ over (4).
+
+Take two independent uniform $m$-sets. Exchange the differing
+elements in random order along a shortest path between them.
+Given distance $j$, each of the $j$ ordered edges is uniform
+by symmetry. The expected distance is $m(b-m)/b$. A change
+from zero to one needs such an edge. Hence
+\[
+             d\ \ge\ \frac{b}{m(b-m)}\,P(1-P).                   \tag{5}
+\]
+\page{5}{Combining the two gains}
+Put $\rho=(b+1)/(m(b-m+2))$. We have $0<\rho\le1$ and for
+$b>m$ the coefficient in (5) is at least $\rho$.
+If $b=m$, then $P(1-P)=0$. The preceding section therefore
+improves (4) by at least $B_*\rho P(1-P)$ in every case.
+We now show that (4) alone contributes at least
+\[
+                         B_*\rho(P-\theta).                     \tag{6}
+\]
+If $h>0$, then $H_>\ge B_*$ and the last term suffices.
+If $a=1$, the only height is $a$ in the base average and
+$P=\theta$, so (6) is immediate.
+
+\subhead{The case $h=0$ and $a\ge3$.}
+Here either $k=0,l>0$ or $a=b=m,l=0,k>0$.
+By symmetry in the equal-length case take $k=0,l>0$.
+Write $\Delta=U(a)-U(a-2)$. The binomial ratios give
+\[
+ \frac{\Delta}{U(a)}
+     =1-\frac{(m-l)(b-m+1)}{m(b-m+1+l)}
+     =\frac{l(b+1)}{m(b-m+1+l)}\ge\rho .
+\]
+In the covariance of the increasing functions $U,T$, retain
+only pairs of heights involving $a$. This gives
+\[
+ N\operatorname{Cov}(U,T)\ge B(a)\Delta(P-\langle T\rangle).
+\]
+Indeed, in the half expectation of the product of two differences,
+the two orders of a pair give identical contributions.
+Also $N(\langle U\rangle-C)\ge B(a)\Delta$, since
+$U(a-2)\ge C$ and $U(z)\ge C$ everywhere.
+Adding the first two terms of (4) proves (6), as here
+$B(a)U(a)=B_*$.
+
+\subhead{Conclusion.}
+Since $0\le\theta\le P\le1$, the two gains give (2) by
+\[
+        P-\theta+P(1-P)-\theta(1-\theta)
+                  =(P-\theta)(2-P-\theta)\ge0 .
+\]
+The empty family gives equality directly. This proves Theorem 1.
+\Proof
+
+The estimate is uniform in the family. It is not claimed to be
+the largest possible gap at given $m,s,k,l$ and size.
+\page{6}{The exact cost of a prescribed exception}
+We return to arbitrary unordered families with (1).
+Set $D=N-|\G|$. A member $A_0\notin\HH$ has
+\[
+ |X(A_0)|=s-d,\qquad |Y(A_0)|=r-d
+\]
+for an integer $1\le d<\min(s,r)$. The upper restriction follows
+because (1) requires both traces to be nonempty.
+Define, for $1\le i\le\min(s,r)$,
+\[
+ \begin{array}{ll}
+ A_i=\bin{2s-1}{s-i},& B_i=\bin{2r-1}{r-i},\\[3pt]
+ P_i=\bin{s+d-1}{d-i},& Q_i=\bin{r+d-1}{d-i}.
+ \end{array}
+\]
+The last two vanish for $i>d$.
+
+\subt{Theorem 2}
+Among the families satisfying (1) and containing this
+particular $A_0$, the minimum deficit is
+\[
+                  D_d=\sum_{i=1}^d
+               (P_i B_i+Q_i A_i-2P_iQ_i).                      \tag{7}
+\]
+There is a unique attaining family. Put $X_0=X(A_0)$,
+$Y_0=Y(A_0)$. In each layer with $|X|<s$ keep exactly the
+members satisfying $X\supseteq X_0$ and $Y\supseteq Y_0$.
+In each layer with $|X|\ge s$ keep exactly those satisfying
+$X\cap X_0\ne\varnothing$ and $Y\cap Y_0\ne\varnothing$.
+
+\subhead{Immediate consequence.}
+For $s,r\ge2$ any family satisfying (1) with
+\[
+               D<\bin{2s-1}s+\bin{2r-1}r-2                     \tag{8}
+\]
+is contained in $\HH$. The threshold is sharp, by taking $d=1$.
+For $s=1$ or $r=1$ containment follows directly from (1).
+In particular the only possible size-$N$ family is $\HH$.
+
+\subhead{Layer coordinates.}
+For every $m$-set, $|X|-s=|Y|-r$.
+Thus on the low side indexed by $i$, the two sizes are
+$s-i,r-i$. The opposite high side has sizes $s+i-1,r+i-1$.
+The map $A\mapsto(X,Y)$ is a bijection onto the corresponding
+product in each layer, and complementation changes both
+traces to their complements.
+\page{7}{Projection counts and equality}
+Let $\calX$ be the upward closure of the $X$ traces in $2^L$,
+and similarly $\calY$ in $2^R$. Both families are intersecting.
+Write $x_i,y_i$ for their sizes at ranks $s-i,r-i$.
+Since $A_0\in\G$, all supersets of its traces occur in the
+respective closures. Thus $x_i\ge P_i$, $y_i\ge Q_i$.
+
+\subhead{A strict half bound.}
+We have $x_i<A_i/2$ and $y_i<B_i/2$. For example, choose a
+uniform nested pair $U\subset V$ of sizes $s-i,s+i-1$ in $L$.
+The density at the higher size is at least the lower density
+by monotonicity, and at most one minus the latter by taking
+complements and using intersection. Equality at one half
+would require the indicators on $U,V$ to coincide for every
+nested pair. Any two lower sets differing by a single exchange
+lie in a common higher set. Connectivity forces the indicator
+to be constant, which is impossible at density one half.
+The size-zero case is immediate.
+
+\subhead{Counting both sides.}
+There are at most $x_i y_i$ accepted members in the low layer.
+On the high side, complements of the $x_i$ and $y_i$ traces
+cannot occur. Thus there are at most $(A_i-x_i)(B_i-y_i)$
+accepted members there. Each pair of layers accounts for
+$A_iB_i$ complementary pairs. Its contribution to $D$ is at least
+\[
+ A_iB_i-x_iy_i-(A_i-x_i)(B_i-y_i)
+                  =B_i x_i+A_i y_i-2x_i y_i .
+\]
+This is strictly increasing in each argument on the stated
+ranges. Substitution gives (7) as a lower bound.
+
+\subhead{Equality and sharpness.}
+Equality requires every $x_i=P_i$, $y_i=Q_i$ and both products
+to be filled. This forces exactly the family specified in
+Theorem 2. Conversely low members meet through the prescribed
+traces, high members meet by majority in each trace, and the
+cross pairs meet by construction. This proves attainment and
+uniqueness. For $d=1$, (7) gives the threshold in (8).
+For larger $d$ already its first summand is strictly larger by
+the same monotonicity. This proves both assertions. \Proof
+\page{8}{Examples and finite verification}
+Take $s=3,r=4$, so the two sides have five and seven labels,
+$m=6$, and $N=462$. Formula (7) gives
+\[
+ \begin{array}{c|c|c|c}
+ d&(|X_0|,|Y_0|)&D_d&N-D_d\\\hline
+ 1&(2,3)&10+35-2=43&419\\
+ 2&(1,2)&4\cdot35+5\cdot10-2\cdot4\cdot5+5+21-2=174&288 .
+ \end{array}
+\]
+For $d=1$ a single low member is added. On the high side
+one row of length 35 and one column of length 10 are removed,
+counting their intersection only once. This gives
+$462-(35+10-1)+1=419$. At $d=2$ the low side now includes
+all $4\cdot5$ extensions in the adjacent layer as well.
+
+\subhead{How to recognize a valid partition.}
+For a given nonempty family choose any set $L$ of odd size
+hitting all $A\cap B$, subject to $L$ containing none of the
+sets $[2m]\setminus(A\cup B)$ as a subset. This is precisely
+(1) with $R=[2m]\setminus L$. Relabeling does not change
+neighbourhood sizes. Each such size $|L|$ gives a valid index.
+For example, if the members all contain one fixed label and all
+omit another, the first can be kept in $L$ and the second
+in $R$ at every odd size. All indices then work.
+
+\subhead{Checks.}
+Run \texttt{python -B check\_two\_traces.py} in the checks
+directory. For $m=1,2,3$ the script enumerates all nonempty
+families satisfying (1) for each standard side size. For $m=4$
+it enumerates all shifted such families. Targets and edges are
+constructed directly by set difference. The number of families
+per index at $m=4$ is $351$, $898$, $898$, $351$, respectively.
+
+To test (7), the script tries every product of maximal
+intersecting projections for side sizes $(3,3),(3,5),(5,5)$.
+It checks $40\,634$ prescribed exceptions, with $164$ attaining
+the bound, and separately constructs 35 equality examples up
+to side sizes $(11,11)$. This verifies examples and the formulas
+at finite ranks. The arguments in Sections 2--7 are the proof
+for arbitrary sizes.
+
+\subhead{Scope.}
+This is a sufficient partition condition. The unrestricted
+simultaneous mixture question does not impose it.
+\end{document}

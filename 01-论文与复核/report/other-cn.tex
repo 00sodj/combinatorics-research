@@ -1,0 +1,129 @@
+\beginpart{extensions}{四　相关结果}
+\sect{weights}{四　相关结果}{贪心树何时仍然极小}{前面比较的是误差。另一个问题是固定度序列，找谱半径最小的树。}
+\emphb{Goubko 猜想 2} 断言固定度序列的贪心树使叶距离矩阵的最大特征值最小。这一结论成立，且在同构意义下唯一。Chen 已公开给出包含唯一性的证明。这里说明为什么同一种方法还能决定哪些按度数给定的权重可用。
+\par
+令 $D_T$ 为全部顶点距离矩阵。给每个度为 $j$ 的顶点权重 $w_j\ge0$，其中 $w_1>0$。写 $W_i=w_{d_i}$。固定 $1<p<\infty$，定义
+\[
+ \Lambda_p(T)=\max_x\frac{x^\T D_Tx}
+       {\left(\sum_{i:W_i>0}x_i^p/W_i^{p-1}\right)^{2/p}},
+ \qquad x\ge0,\quad x\ne0,\quad W_i=0\Longrightarrow x_i=0 .
+\]
+\key{对每个给定的 $p$，贪心树在所有度序列上都取最小值的充要条件为
+\[
+                     w_j-w_{j+1}\le w_1 \qquad (j\ge2).
+\]
+在此条件下最小树也唯一。取 $p=2$、$w_1=1$、其他权重为零就回到猜想 2。}
+\sub{叶距离情形的比较原理}
+把正的叶特征向量 $x$ 归一化为和 1，内部点补零，$s_v$ 为子树内 $x$ 的总和，$o$ 为根。对任意 $\lambda>0$ 和实向量 $z$，逐边配方得到
+\begin{align*}
+ &\frac12\sum_{u\to v}(z_v-z_u-1)^2+\frac1\lambda\sum_{i\ {\rm leaf}}z_i^2-2z_o\\
+ &=(\rho_T-\lambda)\norm x^2+
+ \frac1\lambda\sum_{i\ {\rm leaf}}(z_i-\lambda x_i)^2
+ +\frac12\sum_{u\to v}(z_v-z_u-1+2s_v)^2 .
+\end{align*}
+在极小树上取 $\lambda=\rho_T$、$z=D_Tx$，两边均为零。若在改造后的树上能让左边变负，就找到了更小的谱半径。用此原则交换逆序分支，再平移移走分支上的 $z$，可证明极小树按广度优先顺序度数不增。
+\evidence{权重条件的必要性、叶子身份改变时的交换及相等情形，见 \tfile{terminal-trees.pdf} 第 2 至 4 节。一般的顶点权重见 \tfile{weighted-trees.pdf}。}
+
+\sect{cuts}{四　相关结果}{同一棵树能否同时优化所有割代价}{顶点给定度数和质量。每切掉一条边，只看质量较轻的一侧。}
+设叶子质量严格为正，内部点质量非负。对每条边 $e$，令 $b_e$ 为删掉这条边后两边总质量的较小值。给定非减凹函数 $\chi$，要使 $\sum_e\chi(b_e)$ 尽量小。若总质量为 $M$，取 $\chi(s)=s(M-s)$ 就是加权 Wiener 指数。
+\par
+现在给定允许的 $(\text{度数},\text{质量})$ 类型，并允许每一类任意有限次重复，只要求最终度数满足树的度数和。记所有允许的叶质量的下确界为 $\lambda$。
+\key{每个实例都存在一棵对所有非减凹函数同时最优的树，当且仅当任意两种内部类型 $(i,\alpha),(j,\beta)$ 满足
+\[
+               \alpha-\beta\le(j-i)\lambda\qquad(2\le i<j).
+\]}
+条件成立时，先选度数最小的内部点，同度优先选较轻者。把它与当前最轻的 $d-1$ 个对象合并为一个新对象。最终只剩一个内部点时，将全部对象接给它。这一 Huffman 合并顺序同时给出所有最优值。
+\sub{六个顶点就能使不同目标相互冲突}
+取内部类型 $(2,4),(2,4),(3,2)$，叶质量 $1,1,4$。三个内部点连成一条路径。忽略每棵树都相同的三条叶边，仅列两个内部割的代价。
+\begin{center}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{cccc}
+\toprule
+中间点度数 & 两个轻侧质量 & $\sum s(16-s)$ & $\sum\min(s,5)$\\
+\midrule
+3 & $(5,5)$ & \textbf{110} & 10\\
+3 & $(5,8)$ & 119 & 10\\
+2 & $(4,8)$ & 112 & \textbf{9}\\
+2 & $(5,7)$ & 118 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+两列最小值发生在不同的行，没有一棵树同时最优。英文稿还证明了这类冲突至少需要六个顶点。
+\evidence{本页结果及一般实例的递归见 \tfile{weighted-cuts.pdf}。这里要求一个类型库中的每种合法实例都可解，单个实例不满足充分条件时仍可能具有共同最优树。}
+
+\sect{cube}{四　相关结果}{布尔立方体的直径、体积与边界}{一个允许正负权重的极值问题。参数变化时，最优形状按可计算的顺序切换。}
+把 $d$ 位二进制串看作 $[d]$ 的子集。用 $\mu(\mathcal A)=|\mathcal A|/2^d$ 表示集合族的体积，$e(\mathcal A)$ 表示族内相差一位的无序对数，$I(\mathcal A)$ 表示翻转每位改变归属的概率之和。对实数 $L$，考虑
+\[
+ \Phi_L(\mathcal A)=L\mu(\mathcal A)-\tfrac12 I(\mathcal A)
+       =2^{-d}\big(2e(\mathcal A)-(d-L)|\mathcal A|\big).
+\]
+设 $2\le t\le d$，要求任意两点最多相差 $d-t$ 位。定义候选族
+\[
+      \mathcal C_i=\{S:|S\cap[t+2i]|\ge t+i\},
+      \qquad 0\le i\le\lfloor(d-t)/2\rfloor .
+\]
+也就是说，在指定的 $t+2i$ 个位置中允许至多 $i$ 个零，其他位置完全自由。
+\key{允许置换坐标和翻转任意坐标后，最优解如下。若 $L<t$，只有空族。若 $L=t$，空族与 $\mathcal C_0$ 均可。若 $L>t$，令
+\[
+ \theta=(t-1)(L-t)/2,\qquad
+ j=\min\big(\lfloor\theta\rfloor,\lfloor(d-t)/2\rfloor\big).
+\]
+$\mathcal C_j$ 最优。仅当 $\theta=j$ 为正整数时，$\mathcal C_{j-1}$ 也最优。}
+\sub{一个可以手工核对的例子}
+令 $d=8,t=3$。只有 $i=0,1,2$ 三种候选。它们的体积依次为 $1/8,6/32,29/128$，半总影响依次为 $3/8,20/32,105/128$。三条直线 $\Phi_L$ 依次在 $L=4,5$ 换位。取 $L=d$ 时目标只剩内部边数，恢复 Ahlswede 与 Khachatrian 的边直径定理。
+\sub{接近最优时}
+固定 $t,L$ 且 $L>t$。若得分距最优值至多 $\varepsilon$，则与某个最优族的对称差体积至多为 $(1+o(1))\varepsilon/\log_2(1/\varepsilon)$。这个界对维数一致，首项系数 1 不能降低。
+\evidence{一般定理、所有等号情形与稳定性证明见 \tfile{cube.pdf}。上述三个候选的直接计算只说明切换位置，排除任意其他族还需要压缩和带符号的交换论证。}
+
+\sect{mixtures}{四　相关结果}{交族的多层下影子}{固定影子深度的充分大情形已有先行解答。这里允许同时对几种不同深度计分。}
+设 $n=2r+1+t$，$t\ge2$。$\mathcal G$ 由 $[n]$ 的 $(r+1)$ 元子集组成，任意两个成员有交。用 $\partial_b\mathcal G$ 表示包含在至少一个成员里的所有 $b$ 元子集，称为第 $b$ 层下影子。
+\par
+在有限个正整数深度 $h\in\mathcal H$ 上给定正权重 $\alpha_h$，总和为 1，最大深度至少是 2。我们希望最大化
+\[
+        \mathcal J(\mathcal G)=|\mathcal G|-
+             \sum_h\alpha_h|\partial_{r+1-h}\mathcal G| .
+\]
+记 $M_s=\sum_h\alpha_h h^s$，$\kappa=M_2/M_1$，$\theta=(t-1)(\kappa-1)/2$，$j=\lfloor\theta\rfloor$。
+\key{固定 $t$、深度和权重。对充分大的 $r$，最优族在置换意义下唯一，形如
+\[
+        \mathcal G_{i,B}=\left\{G\in\binom{[n]}{r+1}:|G\cap B|\le i\right\},
+        \qquad |B|=t+2i .
+\]
+通常 $i=j$。当 $\theta=j$ 是正整数时，还要和 $j-1$ 比较。}
+\sub{同一个矩比可以选出不同的最优族}
+在整数交界处设 $u=r-j+1$，计算
+\[
+ F(u)=\sum_h\alpha_h\left[
+    1-\left(1+\frac{\kappa h}{u}\right)
+    \prod_{v=0}^{h-1}\frac{u-v}{u+1+v}\right].
+\]
+它最终具有固定非零符号。正值选 $j$，负值选 $j-1$。例如 $t=3$，仅用深度 2 时有 $\kappa=2$，选 $i=1$。若改用深度 1 和 5，权重分别为 $15/16,1/16$，仍有 $\kappa=2$，却要选 $i=0$。
+\sub{所有有限参数也能求解}
+若 $r+1\ge\max\mathcal H$，把 $i=0,\ldots,r$ 逐个代入上式取最大值，就得到精确答案。每个候选族都具有另册定理中的 $H_{r+1-i}$ 形式，取 $B$ 为指定坐标块的补集即可。上面的渐近结论额外说明规模增大后，哪一项会一直胜出。
+\evidence{有限参数见《相交族的深层阴影》及 \tfile{weighted-shadow.pdf}。渐近选取规则与独立证明见 \tfile{mixtures.pdf}。}
+
+\sect{raj}{四　相关结果}{两个排列统计量的生成函数}{Dugan、Park、Selover 猜想 5.11 的加强形式。精确次数还决定了计数公式从哪一项开始生效。}
+对排列 $w=w_1\cdots w_n$，记 $\ell_a$ 为从位置 $a$ 开始且包含 $w_a$ 的最长严格递增子序列长度。定义
+\begin{align*}
+ \operatorname{raj}(w)&=\sum_{a=1}^n(n-a+1-\ell_a),\\
+ \operatorname{inv}(w)&=\#\{a<b:w_a>w_b\},\qquad
+ \operatorname{maj}(w)=\sum_{a:w_a>w_{a+1}}a .
+\end{align*}
+令 $I=\operatorname{raj}-\operatorname{inv}$，$J=\operatorname{raj}-\operatorname{maj}$，$a_n(i,j)$ 为 $(I,J)=(i,j)$ 的排列数。
+\key{对所有非负整数 $i,j$，既约生成函数满足
+\[
+ \sum_{n\ge1}a_n(i,j)x^n
+   =\frac{P_{i,j}(x)}{(1-2x)^{i+1}(1-x)^j},\qquad
+             \deg P_{i,j}=2(i+j)+1.
+\]
+分子为整系数多项式。分母两因子的幂次均不能约去。}
+\sub{精确次数有什么用}
+多项式长除法的商恰有 $i+j$ 次。再分解真分式，可知从 $n=i+j+1$ 起，
+\[
+            a_n(i,j)=2^n p(n)+q(n),\qquad
+             \deg p=i,\quad\deg q=j-1 .
+\]
+当 $j=0$ 时 $q=0$。向前再移一项，在 $n=i+j$ 恰好不成立，这里约定 $a_0=0$。例如 $(i,j)=(1,1)$ 时，分子为 $2x^4-3x^5$，起点为 $n=3$。
+\sub{为什么前缀长度是 $i+j$}
+若 $w_{q-1}<w_q$，且更早的 $w_p>w_q$，令 $d$ 为 $w_q$ 前大于它的字母数。插入这个上升顶点至少给 $J$ 增加 $d$。在 $p$ 前至少有 $p-d$ 个小于 $w_q$ 的字母。从每个这样的字母出发，递增子序列都不能同时选入 $w_p,w_q$，故 $I\ge p-d$。于是 $p\le i+j$。后缀的各个递减段首项因此依次增大，允许逐段删除并计数。
+\evidence{早期公开证明已给出有理性及分母上界。本次的约分与精确次数论证见 \tfile{Rajchgot-en.pdf} 第 5 至 7 节，另附中文全文。}

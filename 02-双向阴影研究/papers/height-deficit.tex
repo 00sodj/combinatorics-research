@@ -1,0 +1,555 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp deficits for exclusion at one height}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Exclusion at one height}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\newcommand{\om}{\omega}
+\newcommand{\Ga}{\overline\Phi}
+\newcommand{\Win}{\mathcal I}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\err}{\varepsilon}
+\newcommand{\Mass}{\mathcal M}
+\newcommand{\size}{\mathcal D}
+\newcommand{\asym}{\mathrel{\sim}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Sharp deficits for exclusion\\[3pt]at one height}
+\par\medskip\noindent
+A negative height at a specified time can exclude every witness
+for a mixed neighbourhood. With one such test per window, we
+determine both the largest relative deficit compatible with all
+tests and the largest uniform lower bound on the mass they certify.
+Both leading constants are sharp within this method. For the closest allowed spacing,
+the examples need asymptotically \((\log_2 m)/20\) nonempty blocks.
+
+\head{1}{Families and local tests}
+Write \(n=2m\). For an odd time \(0<t<n\), set
+\[
+ \Hh_t=\{A\in\tbinom{[n]}m:2|A\cap[t]|>t\},\qquad
+ \om_t=\frac{t}{n-t},\qquad \sigma_t=\sqrt{\frac{t(n-t)}n}.
+\]
+For an intersecting family \(\G\subseteq\binom{[n]}m\) let
+\[
+ \Gamma_{kl}\G=\{B\in\tbinom{[n]}{m-k+l}:
+            |A\setminus B|\le k\ \text{for some } A\in\G\},
+ \qquad D=1-\frac{2|\G|}{\binom nm}.
+\]
+A common comparison has \(\lambda_t\ge0\) at the odd times with
+\begin{equation}\label{compare}
+ \sum_t\lambda_t=1-D,\qquad
+ \sum_t\lambda_t|\Gamma_{kl}\Hh_t|\le|\Gamma_{kl}\G|
+                         \quad(0\le k,l\le m).
+\end{equation}
+All odd times are available. Fix a constant \(W\ge2^{20}\) and
+\(r\) odd times \(s_1<\cdots<s_r\) satisfying
+\begin{equation}\label{sep}
+ \om_{s_{i+1}}\ge W^2\om_{s_i},\qquad
+ \min(s_i,n-s_i)\ge(\log r)^6.
+\end{equation}
+Here \(\log\) is natural. The windows
+\(\Win_i=\{t:1/W\le\om_t/\om_{s_i}<W\}\)
+are disjoint. We work uniformly over these lists as \(r\to\infty\).
+\newpage
+\head{2}{What a test certifies}
+For \(B\) uniform on layer \(m-k+l\), put
+\[
+ Q_t=2k+2|B\cap[t]|-t,\qquad
+ \mu_t=\frac{\EE Q_t}{\sigma_t}
+       =\frac2{\sqrt n}\left(\frac{k}{\sqrt{\om_t}}+
+                                      l\sqrt{\om_t}\right).
+\]
+This is the uniform walk from \(2k\) to \(2l\). Use \(\Prb_{kl}\)
+for its law, and \(P_t\) for the walk at the base \(k=l=0\).
+The density of \(\Gamma_{kl}\Hh_t\) is \(\Prb_{kl}(Q_t>0)\) because
+the largest possible \(|A\cap[t]|\) for a witness is
+\(\min(t,m,k+|B\cap[t]|)\), achieved by adding the first \(k\)
+missing labels to \(B\) and retaining the first \(m\) elements.
+
+\subhead{Tests under consideration.}
+At each \(s=s_i\) choose \(H_i\ge0\) such that every \(A\in\G\)
+satisfies \(P_s(A)>-H_i\sigma_s\). Choose one lift \((k,l)\)
+for this mark, freely varying with \(i\), and put
+\[
+ q_i=\Prb_{kl}(Q_s\le-H_i\sigma_s),\quad
+ e_i=\max_{t\notin\Win_i}\Prb_{kl}(Q_t\le0),\quad
+ d_i=\max_{t\in\Win_i}\Prb_{kl}(Q_t\le0).
+\]
+A witness always satisfies \(P_s(A)\le Q_s\). The tested density
+of \(\Gamma_{kl}\G\) is therefore at most \(1-q_i\). In
+\eqref{compare} this gives
+\[
+ q_i-D\le\sum_t\lambda_t\Prb_{kl}(Q_t\le0)
+              \le(1-D)e_i+(d_i-e_i)\lambda(\Win_i).
+\]
+Call a test successful if \(L_i=q_i-D-(1-D)e_i>0\).
+Then \(d_i\ge q_i>e_i\), and each common comparison has
+\begin{equation}\label{force}
+          \lambda(\Win_i)\ge F_i=\frac{L_i}{d_i-e_i}>0 .
+\end{equation}
+The denominator retains the failure probability of candidates
+inside the window. Replacing it by 1 loses a factor tending to infinity
+in the examples below.
+
+\subhead{Scope.}
+Our upper bounds apply to the deficit and guarantees from this
+specific test at each mark. The examples give lower bounds on the
+actual weight of every common comparison. The results do not
+bound what a combination of several tests, or an argument using
+other properties of \(\G\), could force.
+\newpage
+\head{3}{Sharp bounds}
+Use the standard normal upper tail \(\Ga\) and constants
+\[
+ C=\tfrac12(\sqrt W+1/\sqrt W),\qquad
+ c=\frac1{C-1},\qquad B=1+c=Cc,\qquad b=B^2<2.
+\]
+Put \(K=(1-1/C)C^{-c}\), and define \(h=h_r>0\) and the other
+scales by
+\[
+ h\exp((2-b)h^2/2)=\frac{B r^2}{\sqrt{2\pi}K},\qquad
+ p_r=\Ga(h),\quad g_r=r^2p_r^2,\quad u_r=\Ga(ch).
+\]
+For \(y>0\) write \(A(y)=(e^{-By}-e^{-CBy})/K\).
+Its maximum is 1 at \(y_0=(\log C)/C\). Define
+\[
+ \Mass=\max_{x,y>0}
+       \frac{x^b A(y)-x^2}{x^{c^2}e^{-cy}} .
+\]
+Section 9 evaluates this positive finite constant.
+
+\begin{thm}\label{main}
+For every list \eqref{sep}, take the supremum over intersecting
+families admitting a common comparison and successful tests at
+all \(r\) marks. As \(r\to\infty\),
+\begin{equation}\label{limits}
+ \sup D\sim g_r,\qquad
+ \sup\min_i L_i\sim
+    (1-b/2)(b/2)^{b/(2-b)}g_r,\qquad
+ \sup\min_i F_i\sim \Mass\,g_r/u_r.
+\end{equation}
+The three suprema may use different families. The constructions
+are shifted and have minimum nonempty support exactly \(r\).
+For any fixed \(0<x<1\), one may simultaneously attain
+\(D\sim x^2g_r\) and
+\(\min_i F_i\sim (x^b-x^2)e^{cy_0}x^{-c^2}g_r/u_r\).
+\end{thm}
+
+\subhead{Orders of magnitude.}
+Integration by parts gives \(\Ga(z)\sim
+e^{-z^2/2}/(\sqrt{2\pi}z)\) as \(z\to\infty\). Thus
+\begin{align*}
+ h^2&=(4\log r-\log\log r+O(1))/(2-b),\\
+ g_r&\sim K\Ga(Bh)\asymp
+    r^{-2b/(2-b)}(\log r)^{(b-1)/(2-b)},\\
+ g_r/u_r&\asymp
+    r^{-2(b-c^2)/(2-b)}(\log r)^{(b-c^2)/(2(2-b))}.
+\end{align*}
+At \(W=2^{20}\), the powers of \(r\) are about \(-2.015733\)
+and \(-2.015725\). The powers of \(\log r\) are about
+\(0.003933\) and \(0.503931\).
+\newpage
+\head{4}{Uniform bridge estimates}
+All constants may depend on fixed \(W\). Set \(T=\sqrt{\log r}\).
+For \(x\ge0\) the shorter of the two step samples on either side
+of \(t\) gives
+\begin{equation}\label{crude}
+     \Prb_{kl}(Q_t-\EE Q_t\le -x\sigma_t)\le e^{-x^2/4}.
+\end{equation}
+Indeed expose that sample one step at a time. The conditional-mean
+martingale has increments of conditional range length at most two,
+since the effect of changing one step is partly offset by the new
+mean of the remaining sample. A centered variable of range length
+two has log moment generating function at most \(z^2/2\), by
+integrating its second derivative, a tilted variance at most one.
+Iterate and optimize, using \(\min(t,n-t)\le2\sigma_t^2\).
+The upper tail is identical in form.
+
+\subhead{Moderate deviations.}
+Suppose \(\sigma_t\gtrsim T^6\), \(\mu_t=O(T)\). Uniformly for
+\(0\le x=O(T)\),
+\begin{equation}\label{normal}
+ \Prb_{kl}(Q_t-\EE Q_t\le-x\sigma_t)
+                          =(1+o(1))\Ga(x).
+\end{equation}
+Write \(v=n-t,\ p=(m-k+l)/n\). Since
+\(\mu_t=2\sigma_t(k/t+l/v)\),
+\(|p-1/2|=O(T/\sigma_t)\). At an allowed integer height
+\(z=\EE Q_t+w\), \(|w|\le A T\sigma_t\) for any fixed \(A\),
+the probability mass is
+\[
+ \frac{\binom{t}{pt+w/2}\binom{v}{pv-w/2}}{\binom n{pn}}
+  =\frac{2+o(1)}{\sqrt{2\pi}\sigma_t}
+             \exp\big(-w^2/(2\sigma_t^2)\big).
+\]
+For clarity, Stirling's formula gives the prefactor
+\((1+o(1))/(\sqrt{2\pi p(1-p)}\sigma_t)\).
+Taylor expansion of \(-z\log z-(1-z)\log(1-z)\) at \(p\)
+cancels the linear terms and gives exponent
+\[
+ -w^2/(8p(1-p)\sigma_t^2)
+       +O(|w|^3(t^{-2}+v^{-2})).
+\]
+The error and the cost of replacing \(8p(1-p)\) by 2 are
+\(O(T^3/\sigma_t+T^4/\sigma_t^2)=o(1)\).
+Summing on mesh \(2/\sigma_t\) incurs relative error
+\(O((1+x)/\sigma_t)\) in the Gaussian tail by monotonicity.
+Use \eqref{crude} beyond \(AT\) with \(A\) sufficiently large.
+This proves \eqref{normal}, including thresholds between atoms.
+\newpage
+\head{5}{The cost of many extreme events}
+Write \(Z_i=P_{s_i}/\sigma_{s_i}\) and let
+\(p_i=\Prb_{00}(Z_i\ge H_i)\), \(p_*=\min_i p_i\).
+Whenever one \(Z_i\ge H_i\) and another \(Z_j\le-H_j\),
+neither complementary set belongs to \(\G\). The probability of
+this joint occurrence is thus at most \(D\).
+We first establish the needed estimates for that probability.
+
+\subhead{Two dependence bounds.}
+The low bridge heights are associated. Indeed successive heights
+can be generated by fresh uniform quantiles, increasing in the
+current height by parity. The whole path is increasing in the
+independent inputs. Association follows by iterated conditioning,
+so increasing and decreasing functions have nonpositive covariance.
+
+For functions of marks through \(s_i\) and from \(s_j\) onwards,
+\(i<j\), the absolute correlation is bounded by
+\(\sqrt{\om_{s_i}/\om_{s_j}}\le W^{-(j-i)}\).
+Here is a derivation. By the Markov property and contraction of
+conditional expectation it suffices to use only the two heights at
+\(s=s_i,t=s_j\). For \(U_s=(s+P_s)/2\), the conditional mean
+of the falling factorial \((U_s)_k\) given \(U_t\) equals
+\((s)_k(U_t)_k/(t)_k\) by sampling without replacement.
+Reversal gives leading factor \((n-t)_k/(n-s)_k\) in the
+opposite direction. Thus the two conditional expectation operators,
+which are adjoints, have composition on functions of \(U_s\)
+triangular in degree with diagonal
+\[
+                \frac{(s)_k(n-t)_k}{(t)_k(n-s)_k}.
+\]
+Use degrees up to \(\min(s,n-s)\). If \(k>n-t\), the reverse
+falling factorial vanishes and the diagonal is zero.
+The largest nonconstant eigenvalue is at degree 1, proving the
+correlation bound by taking a square root.
+
+\subhead{A preliminary bound.}
+In any consecutive sublist the count \(X\) of high events has
+variance at most \(2\EE X\). Sum the covariance bounds above
+using \(2\sqrt{p_i p_j}\le p_i+p_j\). Thus
+\(\Prb(X>0)\ge\EE X/(2+\EE X)\) by Cauchy--Schwarz.
+Use highs on the first \(a=\lfloor r/3\rfloor\) marks and lows
+on the last \(a\), then apply the correlation bound across the gap to get
+\begin{equation}\label{split}
+          D\ge \left(\frac{a p_*}{2+a p_*}\right)^2-W^{-a}.
+\end{equation}
+\newpage
+\head{6}{Reduction to one critical mark}
+Each lift stochastically raises the path. Choose a common random
+ordering of step positions, using the first \(m\) as base up-steps
+and the first \(m-k+l\) as lifted up-steps. In case \(k>l\)
+the loss of at most \(k-l\) up-steps is covered by the new initial
+height. Consequently \(q_i\le p_i\), so successful tests imply
+\(D<p_*\le1/2\).
+
+\subhead{A bound uniform in the lift.}
+At \(s=s_i\), set \(v=n-s\), \(\mu=\mu_s\), \(H=H_i\).
+For \(x\le0\) in the odd support, the ratio of probabilities at
+\(x-2,x\) in that order is
+\[
+ \frac{(s+x-2k)(v+x-2l)}
+      {(s-x+2k+2)(v-x+2l+2)}
+       \le e^{-4k/s-4l/v}=e^{-2\mu/\sigma_s}.
+\]
+This follows from the binomial expression in Section 4.
+The ratio is also at most the base ratio. Therefore, conditional
+on being negative, the lifted height stochastically dominates the
+base height by monotone likelihood ratios. In addition, summing
+after a shift by \(\max(0,\lceil(H\sigma_s-1)/2\rceil)\)
+lattice steps yields
+\begin{equation}\label{ratio}
+ F_i\le\frac{q_i}{d_i}\le
+ \frac{\Prb_{kl}(Q_s\le-H\sigma_s)}{\Prb_{kl}(Q_s\le0)}
+      \le \min(2p_i,\exp(-\mu(H-1/\sigma_s))).
+\end{equation}
+The first follows by clearing denominators. The difference is
+\(Dd_i(1-e_i)+(d_i-q_i)e_i\ge0\).
+
+\subhead{Range of interest.}
+Choose \(i\) minimizing \(p_i\). If \(p_*<r^{-5}\), all three
+upper bounds in Theorem~\ref{main} hold with little-oh estimates
+by \eqref{ratio}. Otherwise \eqref{split} and \(D<p_*\le1/2\)
+give \(a p_*=O(1)\), then \(p_*=O(r^{-2})\).
+By \eqref{crude} and \eqref{normal} at the base,
+\(H\asymp T\) and \(p_*\sim\Ga(H)\).
+If \(\mu\ge10T\), then \(H\ge T\) for large \(r\) and
+\eqref{ratio} again gives the little-oh estimates, since
+\(D<q_i\le q_i/d_i\). Hence take \(\mu<10T\).
+
+\subhead{The common threshold.}
+Put \(H_*=\max_j H_j\). By the same uniform estimates
+\(\Ga(H_*)\sim p_*\), so using \(H_*\) at every mark gives
+high and low probabilities \((1+o(1))p_*\). These events are
+contained in the corresponding original ones.
+\newpage
+\head{7}{The sharp cost of opposite tails}
+In the range \(r^{-5}\le p_*=O(r^{-2})\), we claim
+\begin{equation}\label{gap}
+                  D\ge (1-o(1))r^2p_*^2.
+\end{equation}
+Moreover, for a common threshold with base tails
+\((1+o(1))p_*\) the probability of at least one high and one
+low is asymptotic to \(r^2p_*^2\).
+
+Use the common threshold \(H_*\) of Section 6, and let \(X,Y\)
+count highs and lows. Association in opposite directions bounds
+\(\EE XY\) above by \((1+o(1))r^2p_*^2\). For the reverse bound
+take only ordered pairs separated by at least \(\lceil\log r\rceil\)
+indices. The covariance error per pair is \(O(W^{-\log r}p_*)\),
+which is \(o(p_*^2)\), and almost all pairs remain.
+
+\subhead{Excluding multiple highs.}
+Uniformly for \(i<j\),
+\[
+          \Prb(Z_i\ge H_*, Z_j\ge H_*)=o(p_*).
+\]
+Indeed \(Z_i>2H_*\) has probability \(o(p_*)\) by \eqref{normal}.
+Conditional on an earlier \(Z_i\in[H_*,2H_*]\), the later
+standardized mean is at most \(2H_*/W\) by bridge interpolation.
+The conditional variance is at most 2, from sampling the remaining
+steps without replacement. Explicitly, with \(s=s_i,t=s_j\),
+its unscaled value is at most
+\((t-s)(n-t)/(n-s-1)\le2\sigma_t^2\).
+Chebyshev's inequality gives the assertion.
+
+For any fixed number of adjacent diagonals in the pair sum this
+gives \(o(rp_*)\). Beyond distance \(J\), the correlation bound
+leaves at most \(O(r^2p_*^2+W^{-J}rp_*)\).
+First let \(r\to\infty\), then \(J\to\infty\), obtaining
+\(\EE X(X-1)=o(rp_*)\), and similarly for \(Y\).
+Since these factorials are increasing in their respective counts,
+opposite association gives
+\[
+ 0\le\EE XY-\Prb(XY>0)
+ \le\EE[X(X-1)Y+XY(Y-1)]=o(r^2p_*^2).
+\]
+This proves both assertions, including the leading constant.
+\newpage
+\head{8}{The drift at the two edges}
+Keep the minimizing mark \(s\), and \(H,\mu\) from Section 6.
+There is an odd index just outside each window edge with odds
+ratio \(\om_t/\om_s\) equal to \(W\) or \(1/W\) up to relative
+\(O_W(T^{-12})\). Indeed the two real solutions are at distance
+\(\gtrsim_W T^{12}\) from either endpoint, and the derivative of
+\(\log\om_t\) is \(1/\sigma_t^2\). The average standardized mean
+at these two indices is \(C\mu+O_W(T^{-11})\).
+Using the smaller one in \eqref{normal} gives
+\begin{equation}\label{edge}
+ q_i\sim\Ga(H+\mu),\qquad
+ e_i\ge(1-o(1))\Ga(C\mu),\qquad
+ d_i\ge(1-o(1))\Ga(\mu).
+\end{equation}
+All limiting comparisons are uniform. In particular \(q_i>e_i\)
+requires \(\mu\ge cH-o(1/H)\). Otherwise
+\(C\mu\le H+\mu-\epsilon/H\) along a subsequence for some
+\(\epsilon>0\), contradicting the Gaussian ratios.
+Write \(y=H(\mu-cH)\), so \(y\ge-o(1)\).
+
+\subhead{Compactness for the optimization.}
+By \eqref{gap} and \eqref{edge},
+\[
+   (1-o(1))r^2\Ga(H)^2\le D < q_i
+                     \le(1+o(1))\Ga(BH).
+\]
+Using the defining equation of \(h\), this implies
+\[
+     (h/H)\exp\big((2-b)(h^2-H^2)/2\big)=O(1),
+\]
+so \(H^2\ge h^2-O(1)\) because \(H,h\asymp T\).
+If \(H^2-h^2\to\infty\) or \(y\to\infty\), then
+\(q_i=o(g_r)\). Also, by \eqref{ratio} and \eqref{edge},
+\[
+ F_i\le(1+o(1))\frac{\Ga(H+\mu)}{\Ga(\mu)}
+      \lesssim\exp\left(-\frac{(1+2c)H^2}2-y\right)
+                 =o(g_r/u_r),
+\]
+since \(1+2c=b-c^2\). Thus for upper limits it suffices to
+pass to subsequences with \(y\to y'\ge0\) finite and
+\(p_*/p_r\to x\in(0,\infty)\).
+Then \(H^2-h^2\to-2\log x\). Below we denote the limiting
+value \(y'\) again by \(y\).
+\newpage
+\head{9}{Two scalar optimizations}
+Equations \eqref{gap} and \eqref{edge} now give
+\begin{align*}
+ D/g_r&\ge x^2-o(1),&
+ q_i/g_r&=x^b e^{-By}/K+o(1),\\
+ e_i/g_r&\ge x^b e^{-CBy}/K-o(1),&
+ d_i/u_r&\ge x^{c^2}e^{-cy}-o(1).
+\end{align*}
+For instance \((H+\mu)^2=B^2H^2+2By+o(1)\), and
+\(g_r\sim K\Ga(Bh)\). Since \(e_i<q_i=O(g_r)=o(u_r)\)
+and \(D=O(g_r)\), we get
+\begin{align}
+ x^2-o(1)&\le D/g_r\le x^b A(y)+o(1),\label{xy}\\
+ L_i/g_r&\le x^b A(y)-x^2+o(1),\\
+ F_i/(g_r/u_r)&\le
+         \frac{x^b A(y)-x^2}{x^{c^2}e^{-cy}}+o(1).
+\end{align}
+As \(A(y)\le1\), the first inequality forces \(x\le1\).
+Maximizing \(x^b-x^2\) gives the middle constant of
+\eqref{limits}, at \(x=(b/2)^{1/(2-b)}\).
+
+\subhead{Optimizing the window mass.}
+Set \(P=b-c^2=1+2c\), \(R=2-c^2>P\). The final expression to
+maximize is
+\[
+     a(y)x^P-e^{cy}x^R,\qquad
+     a(y)=\frac{e^{-y}-e^{-(C+1)y}}{K}.
+\]
+For any \(y>0\) the maximizing \(x\) is
+\[
+ x(y)=\left(\frac{P a(y)}{R e^{cy}}\right)^{1/(R-P)}.
+\]
+It remains to maximize \(a(y)^R e^{-Pcy}\).
+Its logarithmic derivative is
+\(R(-1+C/(e^{Cy}-1))-Pc\), strictly decreasing from positive
+infinity to a negative limit. Thus, with
+\[
+     y_*=\frac1C\log\left(1+\frac{CR}{R+Pc}\right),
+     \qquad \Mass=(1-P/R)a(y_*)x(y_*)^P ,
+\]
+all three upper estimates follow. In particular
+\(0<x(y_*)<1\), and \(x(y_*)^b A(y_*)>x(y_*)^2\).
+\newpage
+\head{10}{Matching shifted families}
+Fix \(x,y>0\) with \(x^b A(y)>x^2\).
+Choose \(H\) by \(\Ga(H)=x p_r\). Use all marks as voters if
+\(r\) is odd, and the first \(r-1\) otherwise. The family consists
+of sets satisfying
+\[
+ \begin{gathered}
+     Z_i>-H\quad\text{for all }i,\qquad\text{and}\\
+     Z_i\ge H\ \text{for some }i
+         \quad\text{or a strict majority of the votes is positive}.
+ \end{gathered}
+\]
+It is shifted by monotonicity in the prefix heights.
+Given any two members, their two heights sum to a positive number
+at some mark. Indeed if either attains \(H\), use that mark.
+Otherwise the two majorities intersect. This gives intersection
+and verifies the witness assumption of Theorem 1 of
+\emph{A fixed spacing condition for simultaneous mixed shadows}.
+By \eqref{sep} that theorem provides a common comparison using
+only the \(r\) listed times.
+
+A complementary pair has exactly one member except when both
+a high and a low occur, in which case it has none. By
+Sections 4 and 7,
+\[
+                       D\sim x^2 g_r .
+\]
+For each mark \(s\) set \(v=cH+y/H\), and take
+\[
+ k=\left\lfloor v\sqrt{n\om_s}/4\right\rfloor,\qquad
+ l=\left\lfloor v\sqrt{n/\om_s}/4\right\rfloor.
+\]
+Their sum is \(O(vn/\sigma_s)=o(n)\).
+Both square roots are at least \(\sigma_s\), so uniformly over
+all \(t\), writing \(z=\om_t/\om_s\),
+\[
+       \mu_t=(1+O_W(T^{-7}))v(\sqrt z+1/\sqrt z)/2 .
+\]
+Its minimum over odd indices in the window is \(v+o(1/H)\)
+and outside is \(Cv+o(1/H)\), by Section 8.
+
+For \(\mu_t\le8H\) the odds ratio \(z\) stays in a compact
+subinterval of \((0,\infty)\) depending on \(W\), so
+\eqref{normal} applies uniformly. For \(\mu_t>8H\) use
+\eqref{crude}, giving at most \(e^{-16H^2}=o(g_r)\).
+Consequently \(d_i\sim\Ga(v)\), \(e_i\sim\Ga(Cv)\) and
+\(q_i\sim\Ga(H+v)\) for all marks. Thus the upper bounds for \(L_i/g_r\) and
+\(F_i/(g_r/u_r)\) from Section 9 hold with equality to leading
+order, and the strict slack ensures successful tests.
+\newpage
+\head{11}{Consequences and scope}
+Take \(y=y_0\) and let fixed \(x<1\) approach 1 for the
+supremum of \(D\). For \(\min_i L_i\) and \(\min_i F_i\)
+use their respective maximizing parameters from Section 9.
+This proves Theorem~\ref{main}. Disjointness and \eqref{force}
+require at least \(r\) nonempty candidates in any comparison,
+and the cited existence theorem supplies that many.
+
+\subhead{Support at a fixed middle rank.}
+For \(W=2^{20}\) start at the first odd time at least
+\((\log n)^2\) and repeatedly take the first odd time whose odds
+are at least \(2^{40}\) times the preceding odds. Stop before
+exceeding \(n-(\log n)^2\). In this range the derivative of
+\(\log_2\om_t\) is \(O(1/(\log n)^2)\), hence each completed
+log-odds step has length \(40+o(1)\).
+The available range is \((2+o(1))\log_2 n\), and the unused
+final portion has bounded length. Thus \(r\sim(\log_2 m)/20\)
+and \eqref{sep} holds. At this support size choose \(x=x(y_*)\)
+and \(y=y_*\). The resulting family has
+\[
+ D\sim x(y_*)^2g_r,\qquad
+ \lambda(\Win_i)\ge (1-o(1))\Mass\,g_r/u_r
+                   \quad(1\le i\le r)
+\]
+for every common comparison.
+
+\subhead{Spacing and deficit.}
+For any \(\epsilon>0\), choose a sufficiently large fixed \(W\).
+The power \(2b/(2-b)\) then lies strictly between 2 and
+\(2+\epsilon\). The preceding construction with log-odds
+steps \(2\log_2 W+o(1)\) gives \(r\sim\log m/\log W\).
+Both the deficit and the forced mass on every window can
+simultaneously exceed \(r^{-2-\epsilon}\) for large \(r\).
+Conversely a fixed positive deficit is incompatible with arbitrarily
+many successful tests of the specified form. This conclusion uses
+only the test hypotheses and intersection.
+
+\subhead{Dependencies and checks.}
+The family and the window argument refine
+\emph{Sharp support for separated prefix witnesses} in the file
+\texttt{height-witnesses.tex}. The existence result used in
+Section 10 is in \texttt{fixed-spacing.tex}. The accompanying \texttt{check\_height.py} verifies finite
+bridge identities and evaluates the asymptotic constants.
+These checks do not replace the limiting arguments.
+\end{document}

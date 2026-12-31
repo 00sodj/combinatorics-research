@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={An exponential deficit for mixed neighbourhoods},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}An exponential deficit}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Hplus}{H_+}
+\newcommand{\R}{\mathcal R}
+\newcommand{\wt}{\widetilde}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Bp}{B^+}
+\newcommand{\Bm}{B^-}
+\newcommand{\Bh}{\widehat B}
+\newcommand{\cw}{\mathcal W}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\Proj}{\mathcal B}
+\newcommand{\ag}{\asymp}
+\newcommand{\cc}{\lesssim}
+
+\newcommand{\early}{s_*}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\EP}{E^*}
+\newcommand{\QP}{Q^*}
+\newcommand{\Pstar}{P^*}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Bstar}{\widetilde{\mathcal B}}
+\newcommand{\CD}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A common comparison of mixed neighbourhoods\\[3pt]with exponentially many missing pairs}
+\par\medskip\noindent
+One distribution on block majorities and the empty family suffices for all mixtures of deletions and additions from a nearly maximum intersecting family. The permissible deficit is exponential in the rank. We keep track of the actual tail of the walk after a cut, then sum over all possible lengths using the successive differences of two decreasing sequences.
+
+\head{1}{Statement}
+Put $N=\binom{2m}m/2$. For $1\le j\le m$ and $0\le k,l\le m$ write
+\[
+ \HH_j=\{A\in\tbinom{[2m]}m:|A\cap[2j-1]|\ge j\},\qquad
+ \HH_0=\varnothing,
+\]
+\[
+ \Gamma_{kl}\G=\{B\in\tbinom{[2m]}{m-k+l}:
+                    |A\setminus B|\le k\text{ for some }A\in\G\}.
+\]
+The choices $(k,0)$ and $(0,l)$ give lower and upper shadows. When $k=l$ the sets lie in a union of closed Johnson balls.
+
+\subhead{Theorem.}
+There is an absolute $C$ with the following property. Let $\G\subseteq\binom{[2m]}m$ be intersecting and suppose some positive integer $\ell$ satisfies
+\[
+        D=N-|\G|<2^\ell,\qquad m\ge C\ell.
+\]
+There is one random index $J\in\{0,\dots,m\}$, independent of the choice of $k,l$, such that
+\begin{equation}
+     \E|\HH_J|=|\G|,\qquad \E|\Gamma_{kl}\HH_J|\le|\Gamma_{kl}\G|
+                           \qquad(0\le k,l\le m).                 \tag{1}
+\end{equation}
+In particular there is an absolute $c>0$ for which $D\le 2^{c m}$ suffices for all sufficiently large $m$. Take $\ell=1+\lfloor\log_2\max(1,D)\rfloor$ and, for instance, $c=1/(2C)$ with $m\ge2C$.
+
+\subhead{Why the tail matters.}
+The preliminary bound in \texttt{log-deficit.pdf} treats each distance separately. This costs one factor of $\log(2\ell)$. For the stronger bound we treat a long positive continuation as an event in a free walk, with a cost that depends on its length. When the same prefix is used at several distances, the resulting bounds form a geometric sum.
+
+\subhead{Scope.}
+The constants are independent of the rule and of the cuts and are not optimized. We write $X\lesssim Y$ for $X\le C_0Y$ with an absolute constant which may change from line to line, and $X\asymp Y$ for bounds in both directions. The unrestricted comparison is not settled by this argument. This is a research draft without external peer review.
+\page{2}{The sign rule and its two cuts}
+We use companion lemmas listed in Section 8. A low bridge of size $n$ is a uniform walk of $2n$ steps of size $\pm1$ from zero to zero, with law $\Prb_n$. Write $\Prb=\Prb_m$ and let $W_r$ collect the indices $s\le r$ where the height $Z_{2s-1}$ is positive. Consider a nonzero increasing Boolean rule $f$ on $2^{[m]}$ with pairwise intersecting accepted words. Set
+\[
+     \gamma=\Prb(f(W_m)=1),\quad
+     p=\max_{f(T)=1}\min T,\qquad q=\min_{f(T)=1}\max T .
+\]
+Assume that fewer than $2^\ell$ unordered complementary word pairs are rejected on both sides. By [M, Section 3], $p\le q$ and $q-p\le\ell$.
+
+A cut of lengths $i,h\in\{0,\ldots,m\}$ forces the positions in
+\[
+ [R_i]\cup[V+1,m],\qquad
+ R_i=\min\{r\ge i:Z_{2r}=0\},\quad V=\max\{v\le m-h:Z_{2v}=0\}
+\]
+positive. Let $A_s$ be the event that position $s$ is forced, called active below. Write $\Delta$ for the gain in $f$ due to forcing. It suffices to find weights $u_s\ge0$ depending on the rule alone, with
+\begin{equation}
+ \sum_{s=1}^m u_s=\gamma,\qquad
+        \E\Delta\ge\sum_{s=1}^m u_s\Prb(A_s)
+                          \quad(0\le i,h\le m).                  \tag{2}
+\end{equation}
+Indeed [M, Sections 2--4] samples rules after shifting the family, each with at most $D$ missing complementary word pairs. The zero rule contributes zero weights. By the cut identity [L, Section 9], (2) implies (1) with $\Prb(J=s)=2\E_f u_s$ for $s\ge1$ and the remaining probability at zero.
+
+\subhead{Reduction to a pivot near the start.}
+For $p=q$ put all the mass at $p$. Activation forces acceptance, and reflection bounds the original conditional acceptance by $1/2$. Otherwise reverse time if necessary so that $p+q\le m+1$. If $q\ge3\ell$ and $m\ge40\ell$, [M, Section 5] gives gains at least $1/2-\ell/(m-p+1)$ and $1/2-\ell/q$ when just the respective pivot is active. They sum to at least $1/2\ge\gamma$. Activation of both pivots forces acceptance. Thus (2) follows by dividing the mass between them. It remains to treat
+\begin{equation}
+                 p<q\le3\ell,\qquad m\ge40\ell.                 \tag{3}
+\end{equation}
+Here $\gamma\ge c_0>0$ for an absolute $c_0$ by [A, Section 11].
+\page{3}{The common continuation}
+For $p\le v<q$ define $Y_v(X)=f(X\cup[v+1,m])$ on $X\subseteq[v]$ and let $\Proj_v$ denote acceptance of both $W_v$ and $[v]\setminus W_v$ by $Y_v$. At a left return $r\in[p,q-1]$, append the signs $X$ of a new independent fair walk from zero, indexed by $r+1,\ldots,q-1$. No terminal value is prescribed for this new walk. Define the event
+\[
+ \Proj_r^\#=\{Y_{q-1}(W_r\cup X)=Y_{q-1}(([r]\setminus W_r)\cup X)=1\}.
+\]
+The two orientations use \emph{the same} $X$. In particular $\Proj_r^\#\subseteq\Proj_r$. Set $\nu_t(r)=\Prb(R_t=r)$ and $B^\#_{r,t}=\Prb(\Proj_r^\#\mid R_t=r)$, using zero if impossible.
+
+\subhead{Groups of endpoints.}
+Let $\DD$ be the powers of two $d\le q-p$. For $d\in\DD$ put
+\[
+ n_d=\min(q-1,p+2d-2),\qquad I_d=[p+d-1,n_d],\qquad
+ \Lambda_t(d)=\sum_{r=p}^{n_d}\nu_t(r).
+\]
+For $1\le t\le n_d$, put $a=\max(t,p)$ and use this $t$ only if $d<2a$. Define
+\[
+ J_d(t)=
+ \begin{cases} I_d & d<a,\\ [p+d-1,q-1] & d\ge a,\end{cases}
+ \qquad
+ C_d^\#=\max_{t}\frac{\sum_{r\in J_d(t)}\nu_t(r) B^\#_{r,t}}{\Lambda_t(d)} .
+\]
+There is always an admissible $t$, for example $t=n_d$. Set
+$T_d=\max_{b\in\DD,\ b\ge d} C_b^\#$ and put $T_{2d}=0$ beyond the last scale.
+
+\subhead{The cost on the first pivot.}
+The continuation estimate [F, Theorems 1--2] gives $T_1\le C_T$ and
+\begin{equation}
+ \E[\Delta\ind_{A_p}]\ge\gamma\Prb(A_p)
+  -C_L\frac{\ell}m\sum_{d\in\DD}(T_d-T_{2d})\Prb(p\le R_i\le n_d,\ V\ge q) .   \tag{4}
+\end{equation}
+Both constants are absolute. The point of the common continuation is that if a forced prefix fails, its remaining walk has fewer than $\ell$ positive signs. The joint probability of this restriction and any sign event up to $q-1$ is bounded by a constant times $\ell/m$ times its probability in a free walk. This retains the dependence on the event in both terms of the localization argument [L, (9)].
+\page{4}{The cost of moving weight}
+For $p<z\le q$ put
+\[
+ U(z)=\Prb(p\le R_i<z\le V),\qquad P(z)=\Prb(R_i<p\le V<z).
+\]
+Moving unit mass from $p$ to $z$ changes the expected active mass by $P(z)-U(z)$. Indeed these two events are precisely the two ways the activation indicators can differ. The probabilities in the sum in (4) are at most $U(n_d+1)$.
+
+When $R_i<p\le v$, let $\Bstar_v$ mean that $Y_v$ accepts both orientations of $W_v$ after $[R_i]$ is adjoined to each. Use the earlier position $\early$ of [E], defined by
+\[
+ \early=\min\{s\in[1,p]: H_r\ge19/25\text{ for all }s\le r<p\},
+\]
+where $H_r$ is acceptance after $[r]$ followed by a fresh bridge of size $m-r$. Define
+\[
+ \begin{aligned}
+ Q^*&=\Prb(R_i<p\le V<q,\ \Bstar_V),\\
+ E^*&=\Prb(\early\le R_i<p\le V)+\Prb(R_i<\early\le V<p).
+ \end{aligned}
+\]
+The earlier position is fixed before choosing the cuts. For $0\le w\le1/200$, [E, (4)] gives
+\begin{equation}
+ \E[\Delta\ind_{A_p^c}]-w\big(\Prb(A_{\early})-\Prb(A_p)\big)
+                         \ \ge\ Q^*/4+wE^*.                      \tag{5}
+\end{equation}
+If $\early=p$ both terms involving $w$ vanish.
+
+\subhead{Intermediate positions.}
+Let $\CD$ be the powers of two $c\le\min(p,q-p)$. On a new size-$u$ bridge define
+\[
+       M_c=\max_{0\le u\le p-c}\Prb_u(Y_{p+c-1}(W_u)=1),\qquad
+       \Delta_c=M_c-M_{2c},
+\]
+with $M_{2c}=0$ beyond the list. The signs in $(u,p+c-1]$ are negative. The $M_c$ decrease, so $\Delta_c\ge0$ with sum at most one. Write $S_c=U(p+c)$ and $P'_c=P(p+c)$. By [E, (2)] there is an absolute $B\ge1$ with
+\begin{equation}
+                  \sum_c\Delta_c P'_c\le B(Q^*+E^*).              \tag{6}
+\end{equation}
+
+\subhead{The required sum.}
+Put $P_d=\Prb(p\le V\le n_d)$ and $P_d^*=P(n_d+1)$. We will prove
+\begin{equation}
+          \sum_d(T_d-T_{2d})P_d^*
+          \le K_0\left(Q^*+E^*+\sum_c\Delta_c S_c\right)           \tag{7}
+\end{equation}
+for an absolute $K_0\ge1$. The same two sequences of differences work for every cut. In particular their definitions do not depend on the relative sizes of $i$ and $h$.
+\page{5}{Reducing a sum of differences to sampled walks}
+To prove (7), suppose $0\le i<p$, $h>0$ and $j=m-h+1>p$. Otherwise every $P_d^*$ vanishes. Set
+\[
+     J_0=j-p,\qquad e=\min(d,J_0),\qquad
+     L_e=\frac{\sqrt{p+e}}{e},\qquad a_v=4^{-v}\tbinom{2v}v .
+\]
+Here $J_0$ is the parameter called $J$ in [F] and [S]. By [S, (2)] we have
+\begin{equation}
+      P_d^*\asymp\frac{h a_h}{m a_m\sqrt{J_0}}
+                        \sqrt{\frac{p-i}p}\frac{e}{\sqrt{p-i+e}} . \tag{8}
+\end{equation}
+On any sublist with at most one $d\ge J_0$, the sum of the $P_d^*$ is bounded by an absolute constant times its largest term. Indeed the last factor grows by at least $\sqrt2$ at each doubling before truncation. There may be one additional term after truncation.
+
+For $d<J_0$ retain just the indices with $T_d>T_{2d}$. These have $T_d=C_d^\#$. For $d\ge J_0$ all $P_d^*$ are equal since $n_d\ge j-1$. If this part exists, include one index where $C_d^\#$ is maximal over it. Denote the resulting sublist by $\DD_0$. Telescoping gives
+\[
+             \sum_d(T_d-T_{2d})P_d^*
+                           \le\sum_{d\in\DD_0} C_d^\# P_d^*.
+\]
+Choose a maximizing $t$ at each retained index. Give $r\in J_d(t)$ mass $\nu_t(r)/\Lambda_t(d)$ and sample the prefix conditional on $R_t=r$, omitting zero weights. Include the independent continuation of Section 3. This defines a measure $\mu_d$ of bounded total mass by [F, Section 5]. In particular
+\[
+                        \mu_d(\Proj_r^\#)=C_d^\# .
+\]
+The cut probabilities on the right of (7) refer to the original bridge, independently of these auxiliary samples.
+
+\subhead{Returns before the pivot.}
+The summation lemma [F, Theorem 3] gives
+\begin{equation}
+       \sum_{d\in\DD_0} P_d^*\mu_d(\Proj_r^\#,R_i<p)
+                               \lesssim Q^*+E^*.                 \tag{9}
+\end{equation}
+This is the step that uses the independent continuation. We summarize its main mechanism next and give the proof for the complementary returns in Section 7.
+
+\page{6}{Why the same prefix can be used at several distances}
+The following description explains the transfer in [F, Sections 9--13]. At large $e$ sample $y$ uniformly from
+\[
+          [p+\lfloor e/4\rfloor,\ p+\lfloor e/2\rfloor]
+\]
+and write $u$ for the last zero index through $y$. Thus $u\le y<r$, $u<t$ and, before looking at the acceptance event, the prefix through $u$ is an ordinary bridge. For $t\ge p/2$ its endpoint weights satisfy [F, (10)]
+\begin{equation}
+                        \lambda_u:=\mu_d(U_y=u)\lesssim L_e a_u. \tag{10}
+\end{equation}
+For $t<p/2$ one always has $u<t<p/2$.
+
+The delicate case for (9) occurs when $d<J_0$ and $|u-p|<d/8$. Orient the source excursion following $u$ negatively and write $T$ for its oriented positive prefix through $u$. Then $\Proj_r^\#$ requires $Y_y(T)=1$. Fix this prefix and let
+\[
+     L=\max\{v\in[u,\min(q-1,j-1)]:Y_v(T)=1\},\qquad D'=L-u .
+\]
+For a fixed $u,T$ the endpoint $L$ depends on the right cut alone. Suppose $D'\ge4d$ and $r\le L$. The other orientation requires
+\[
+     Y_L\big(([u]\setminus T)\cup[u+1,r]\cup X_{r+1:L}\big)=1 ,
+\]
+where $X_{r+1:L}$ comes from the free continuation. Start a free walk at $u$. Making it strictly positive through $2r$ in the original clock costs a probability factor $a_{r-u}/2$. From there its heights dominate the free continuation when the increments agree. This converts the displayed test to one on a free walk with no return through $b_d=p+\lfloor d/2\rfloor$.
+
+Average its last zero $v$ over observation indices in the second half of $[u,L]$. Its unconditioned mass is at most $C a_{v-u}/\sqrt{D'}$. When $v>b_d$, the resulting bridge through $v$ identifies $u$ uniquely as its last zero through $b_d$. Reassembling this bridge as in [F, Section 13] avoids a multiplicity factor for the possible values of $u$.
+
+Including extended groups, the resulting coefficient is bounded by a constant times
+\[
+       \sqrt{d/D'}\,\bigl(1+\log(D'/d)\bigr)\lesssim(d/D')^{1/4}.
+\]
+For $v=u$ the value $D'$ is fixed. For $v>b_d$ it is at least $3(v-p)/4$ and $d<2(v-p)$. Either way the geometric series is bounded. The other ranges and the transfer of the two acceptances are proved in [F, Sections 8--13].
+\page{7}{Returns at or after the pivot}
+We bound $\sum_{d\in\DD_0}P_d^*\mu_d(\Proj_r^\#,R_i\ge p)$. When $e<64$, [F, (7)--(9)] gives $P_d^*\mu_d(\Proj_r^\#)\lesssim Q^*$ with only a bounded number of such indices. For $i=0$ the remaining sum is empty. Otherwise set $w=R_i$ in each auxiliary sample. We have $w\le r$ since $r\ge p>i$ is a zero.
+
+\subhead{Long intervals.}
+If a sample counted in this sum has $w\ge p+\lfloor e/16\rfloor$, choose its orientation negative on $i,\ldots,w$. These signs are constant because there is no intervening zero. The inclusion $\Proj_r^\#\subseteq\Proj_r$ implies
+\[
+                        f([i]\cup[w+1,m])=1 .
+\]
+Thus in the original cut both orientations pass after forcing whenever $R_i<p$ and $p\le V\le\min(w,n_d)$. By [B, (3)] this has probability at least $P_d^*/70$. Hence $P_d^*\le70Q^*$. All indices with such a sample cost $O(Q^*)$ in total, by (8) and the uniform mass bound.
+
+\subhead{Short intervals.}
+For each remaining sample $w=p+x$ with $0\le x<\lfloor e/16\rfloor$. Thus $y\ge w$ and $u\ge w$ in Section 6. This excludes $t<p/2$, so (10) applies. Let $b(x)$ be the greatest power of two at most $\min(x+1,p-i)$. In the orientation negative on $i,\ldots,w$, the event requires $Y_{p+b(x)-1}(W_{i-1})=1$.
+
+Given $R_i=w$ in the initial size-$u$ bridge, reflect if needed to get this orientation. Conditional on its height at $2i-2$, which is nonpositive, the prefix to that time is uniform with that endpoint. Indeed the zero and sign restrictions concern only subsequent steps. Its increasing probabilities are bounded by those of a size-$(i-1)$ bridge by coupling nested up-step sets. The test therefore has probability at most $M_{b(x)}$ as $i-1\le p-b(x)$.
+
+In a size-$u$ bridge the probability of $R_i=w$ is $c_i(w)a_{u-w}/a_u$ where $c_i(w)=i a_i a_{w-i}/w$. Thus (10) bounds the short-interval mass by
+\[
+ C L_e\sum_{0\le x< e/16}c_i(p+x)M_{b(x)}
+       \sum_{u=p+x}^{p+\lfloor e/2\rfloor}a_{u-p-x}
+ \ \lesssim\ F_d:=\sqrt{\frac{p+e}e}
+           \sum_{x=0}^{e-1}c_i(p+x)M_{b(x)} .
+\]
+By [S, (1)], $\sum_{d\in\DD_0}P_d^*F_d\lesssim\sum_c\Delta_c(S_c+P'_c)$. Use (6) and (9) to obtain (7).\Proof
+\page{8}{A single distribution}
+Let
+\[
+        \beta=C_L\ell/m,\qquad b=K_0\beta,\qquad w=(1+B)b .
+\]
+Start with mass $\gamma$ at $p$. Make the following moves, adding weights at coincident destinations and allowing a move from $p$ to itself.
+\[
+\begin{array}{c|c|c}
+  \text{destination}&\text{amount from }p&\text{index set}\\ \hline
+  n_d+1 & \beta(T_d-T_{2d}) & d\in\DD\\
+  p+c & b\Delta_c & c\in\CD\\
+  \early & w & \text{once}
+\end{array}
+\]
+All quantities are fixed before specifying the cuts. Since the two sequences of differences have sums at most $C_T$ and $1$, respectively, the total moved is at most $\beta C_T+b+w$. Choose the absolute $C$ in the theorem large enough that $m\ge C\ell$ guarantees (3) in the remaining range and
+\[
+                  \beta C_T+b+w\le c_0,\qquad w\le1/200 .
+\]
+This is possible since $\beta\le C_L/C$. The weights are nonnegative by Section 2.
+
+For any cut the savings in the first row cover (4). Its cost outside $A_p$ is bounded by (7) as follows.
+\[
+     \beta\sum_d (T_d-T_{2d})P_d^*
+          \le b(Q^*+E^*)+b\sum_c\Delta_c S_c .
+\]
+The last term is the saving from the second row. The cost of that row is at most $bB(Q^*+E^*)$ by (6). Together the two rows require at most $w(Q^*+E^*)$, which is available by (5) after the third move. This proves (2), hence (1).\Proof
+
+\subhead{Companion lemmas.}
+The proof uses the following notes in the same directory. In particular [F] proves all the estimates for the common continuation.
+\par\smallskip\noindent\begin{tabular}{@{}l l l@{}}
+{[M]}&\texttt{near-maximum.pdf}&Reduction to sign rules\\
+{[L]}&\texttt{local-defect.pdf}&Convolution and cut identity\\
+{[A]}&\texttt{both-axes.pdf}&Sampling the earlier zero\\
+{[E]}&\texttt{early-mixed.pdf}&Earlier position and local estimates\\
+{[B]}&\texttt{short-interval.pdf}&Initial fraction of a right boundary\\
+{[S]}&\texttt{mixed-summation.pdf}&Summation on short intervals\\
+{[F]}&\texttt{free-continuation.pdf}&Tail probabilities and paired prefixes
+\end{tabular}
+\end{document}

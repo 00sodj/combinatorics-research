@@ -1,0 +1,364 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Negative members under trace intersection},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Negative members under trace intersection}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Bstar}{\widetilde{\mathcal B}}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\Xcal}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\free}{\mathbb P_{\rm free}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\early}{s_*}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\cmp}[1]{\mathrel{\asymp_{#1}}}
+\linespread{1.07}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\FX}{\mathcal X}
+\newcommand{\FY}{\mathcal Y}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\cas}{\mathcal C}
+\newcommand{\nlev}{\mathcal N}
+\newcommand{\plev}{\mathcal P}
+\newcommand{\ul}[3]{U_{#1,#2}(#3)}
+\newcommand{\Nmin}{D_{\min}}
+\newcommand{\Dleft}{D_{\rm L}}
+\newcommand{\Dboth}{D_{\rm LR}}
+\newcommand{\inc}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+How many members can lie below\\[3pt]a majority threshold?}
+\par\medskip\noindent
+We prescribe the number of exceptions to a block majority in a uniform family with intersecting traces. For two trace conditions, if the exceptions fit into the first negative layer, every extremizer places them all in that layer. With only one trace condition a deeper layer can be strictly better. An exact integer formula covers every number of exceptions and also prescribed counts in each layer.
+
+\head{1}{Setting and the first-layer theorem}
+Let $s,r\ge1$ and $m=s+r-1$. Split a set of $2m$ points into $L,R$ of sizes $2s-1,2r-1$. For an $m$-set $A$ put
+\[
+              X(A)=A\cap L,\qquad Y(A)=R\setminus A .
+\]
+Write $\GG$ for a family of such sets. In the two-sided problem we require pairwise intersection for the $X$ traces and separately for the $Y$ traces. In the one-sided problem impose only the $X$ condition. Both conventions include pairing a member with itself. Either problem already forces $\GG$ to be intersecting by its $X$ traces. No order or shifting hypothesis is imposed.
+
+Call $A$ negative if $|X(A)|<s$, equivalently $|Y(A)|<r$, and positive otherwise. Put $e=\#\{A\in\GG:A\text{ is negative}\}$ and $D=\binom{2m}m/2-|\GG|$. Write
+\[
+ a=\binom{2s-1}{s-1},\quad b=\binom{2r-1}{r-1},\quad
+ c=\binom{2s-2}{s-2},\quad d=\binom{2r-2}{r-2}
+\]
+with invalid lower indices giving zero.
+
+\subhead{Theorem 1.}
+Under both trace conditions, for $1\le e\le cd$ the minimum deficit is
+\begin{equation}\label{first}
+ \Dboth(e)=
+   \min_{\substack{1\le x\le c,\ 1\le y\le d\\xy\ge e}}
+                     (b x+a y-xy-e).
+\end{equation}
+Every minimizer has all its negative members at $|X|=s-1$, $|Y|=r-1$. Section 8 gives all equality cases. At $e=0$ the minimum is zero, attained only by the full positive family. When $cd=0$ no negative member is possible.
+
+This self-contained research draft gives the general formula first and then proves the strict concentration assertion, including integer rounding.
+\page{2}{All layers, with one or both trace conditions}
+Let $h=\min(s,r)$. Negative layer $i$, for $1\le i\le h$, consists of pairs $(X,Y)$ with sizes $s-i,r-i$. The corresponding positive layer has sizes $s+i-1,r+i-1$. Both have $a_i b_i$ elements, where
+\[
+ a_i=\binom{2s-1}{s-i},\quad b_i=\binom{2r-1}{r-i},\quad
+ c_i=\binom{2s-2}{s-i-1},\quad d_i=\binom{2r-2}{r-i-1}.
+\]
+Index one recovers $a,b,c,d$. These layers partition the whole middle level, since $|X|-|Y|=s-r$. Their total positive size is $\binom{2m}m/2$ by complementation.
+
+Write $\ul nkz$ for the number of $(k+1)$-subsets of $[n]$ containing one of the first $z$ $k$-subsets in lexicographic order. Among two different sets the earlier one contains the least differing point. Say that nonnegative integer vectors $x,y$ of length $h$ are admissible if
+\begin{align}
+ x_i&\le c_i,\quad x_{i-1}\ge \ul{2s-1}{s-i}{x_i}\quad (i\ge2),\notag\\
+ y_i&\le d_i,\quad y_{i-1}\ge \ul{2r-1}{r-i}{y_i}\quad (i\ge2).
+                                                               \label{admiss}
+\end{align}
+The caps apply also at $i=1$. In the one-sided problem use the $x$ constraints only.
+
+\subhead{Theorem 2.}
+For any feasible $e$, the exact minimum deficits in the two problems are
+\begin{align}
+ \Dboth(e)&=\min_{\substack{x,y\ {\rm admissible}\\\sum_i x_i y_i\ge e}}
+       \sum_i (b_i x_i+a_i y_i-x_i y_i)-e,                  \label{both}\\
+ \Dleft(e)&=\min_{\substack{x\ {\rm admissible}\\\sum_i b_i x_i\ge e}}
+       \sum_i b_i x_i-e.                                  \label{single}
+\end{align}
+The feasible intervals start at zero and end at $\sum_i c_i d_i$ and $\sum_i c_i b_i$, respectively. For either problem, prescribing the negative counts $e_i$ in every layer replaces the capacity constraint by $x_i y_i\ge e_i$ or $b_i x_i\ge e_i$ for each $i$, with $e=\sum_i e_i$.
+
+For the versions prescribing only $e$ there is always an extremizer shifted in some ordering with $L$ first. Prescribing the vector $(e_i)$ need not permit the same choice. The equality test for arbitrary families is given in Section 5.
+\page{3}{Two elementary extremal facts}
+We include proofs of the particular forms of the Erd\H{o}s--Ko--Rado and Kruskal--Katona results needed here.
+
+\subhead{The intersecting cap.}
+A pairwise intersecting family of $k$-subsets of $[n]$ with $0\le k\le n/2$ has at most $\binom{n-1}{k-1}$ members. For $k=0$ this follows from the self-pair convention. For $k\ge1$ consider cyclic intervals of length $k$. If one accepted interval starts at $0$, every other accepted start belongs to $\{1-k,\ldots,k-1\}$ modulo $n$. Pair each negative start $j$ with $j+k$. The two intervals are disjoint. At most $k$ intervals are accepted. Averaging a uniformly random cyclic ordering proves the cap because the expected number of accepted intervals is $n|\Fam|/\binom nk$. All $k$-sets through one point realize it.
+
+\subhead{The shadow bound.}
+The upper shadow of $z$ $k$-sets, the collection of $(k+1)$-sets containing one of them, has size at least $\ul nkz$. The upper shadow of a lexicographic initial segment is an initial segment. To see both assertions, take complements and reverse the ground order. This sends lexicographic order to colexicographic order, in which the later set contains the greatest differing point. It sends upper shadows to lower shadows. We prove that the first $z$ $k$-sets in colexicographic order minimize the lower shadow, which itself is initial in this order.
+
+For $k\ge1$ the $k$-sets are grouped in colexicographic order by their $k-1$ largest elements. In each such block the least element runs in increasing order starting at $1$. The grouping indices are the $(k-1)$-subsets of $\{2,\ldots,n\}$ in colexicographic order. For $k=1$ there is just one block.
+
+We prove the assertion by induction on $n$, with $k=1$ and the empty family immediate. We may first shift the family to the left. For labels $a<b$, replace any member containing $b$ but missing $a$ by its exchange, unless the exchange is already present. This preserves size. Such shifts cannot increase the lower shadow, as the next page verifies. Iterating reaches a shifted family, since every change reduces the sum of all labels. A shifted family contains every possible leftward exchange of a member.
+\page{4}{Why the lexicographic constraints are exact}
+Write $\partial$ for the lower shadow. Under a shift as in Section 3, any new member $T$ of the lower shadow contains $a$ and misses $b$. Its exchange $T'$ lay in the old shadow. If any member after shifting contains $T'$, then it contains $b$ and hence was stationary. If it contains $a$ too, it already contained $T$. Otherwise its exchange was present before shifting and contained $T$. Both contradict newness, so the map $T\mapsto T'$ injects the new shadow elements into the lost ones.
+
+For a shifted family split the members into those containing $1$, with $1$ removed to form a family $\mathcal A$, and the rest, forming $\mathcal B$. The latter have $\partial\mathcal B\subseteq\mathcal A$ by shiftedness. The size of the original lower shadow is exactly
+\[
+                 |\mathcal A|+|\partial\mathcal A|.
+\]
+On the set $\{2,\ldots,n\}$ replace $\mathcal A,\mathcal B$ by initial colexicographic segments $\mathcal A',\mathcal B'$ of the same respective sizes. The induction hypothesis gives $|\partial\mathcal A'|\le|\partial\mathcal A|$ and $\partial\mathcal B'\subseteq\mathcal A'$, since that shadow is initial and has size at most $|\mathcal A|$.
+
+Now take all $k$-sets whose $k-1$ largest elements belong to $\mathcal A'$. They form a colexicographic initial segment by the grouping on the previous page. It includes every member of $\mathcal B'$ and every set obtained by adjoining $1$ to a member of $\mathcal A'$. Its lower shadow has size $|\mathcal A'|+|\partial\mathcal A'|$, because for a set not containing $1$ each deletion belongs to $\mathcal A'$ by the colexicographic order. Truncating this segment to the original family size proves the desired bound.
+
+For completeness, initial segments have initial lower shadows because the earliest $k$-set containing a given $(k-1)$-set is obtained by adding its smallest missing point. This map is weakly increasing in colexicographic order. Indeed, for two sets differing last at $j$, both added points lie below $j$ unless the earlier set contains $[j-1]$. In that exceptional case the two enlarged sets coincide. This proves the induction and the upper-shadow assertion of Section 3.\done
+
+\subhead{Application to traces.}
+In each layer $i$, let $\FX_i$ consist of all $(s-i)$-sets containing the $X$ trace of some negative member from layer $j\ge i$. Define $\FY_i$ analogously when required. These are the upward closures of the negative projections within the available negative trace levels. Taking supersets preserves intersection. Thus $x_i=|\FX_i|$ and $y_i=|\FY_i|$ satisfy the caps and shadow constraints \eqref{admiss}.
+\page{5}{Forbidden positive members and completion}
+In positive layer $i$ an $X$ trace is forbidden by some negative member exactly when its complement in $L$ lies in $\FX_i$. Indeed the complement has size $s-i$, and any negative trace contained in it comes from a layer $j\ge i$. The same test applies to $Y$ in the two-sided problem. Any two positive traces already intersect on each side by size. Thus at most $(a_i-x_i)(b_i-y_i)$ positive members are allowed in that layer, or $(a_i-x_i)b_i$ in the one-sided problem. Negative capacity is at most $x_i y_i$ or $x_i b_i$, respectively. This proves the lower bounds in Theorem 2.
+
+\subhead{Constructing the family.}
+Given admissible counts, take on each required side the lexicographic initial segment of that size at each negative level. By the caps, every nonempty segment consists of sets containing the same first point on that side. The shadow constraints make the chosen segments closed under enlargements through negative levels. Use their products as the available negative rectangles. In the one-sided problem the second factor is the full corresponding layer. Take every positive member whose required trace complements avoid the chosen segments. These positives meet the trace conditions with each other and with every available negative member.
+
+For an unordered problem choose any $e$ available negative pairs of traces, respecting the prescribed $e_i$ if specified. This construction attains the stated objective. The full stars at every layer are admissible, so every total up to the maximum in Section 2 is feasible.
+
+\subhead{Exact equality test.}
+For an arbitrary family, compute its actual closures as in Section 4. It is extremal if and only if these counts minimize the corresponding integer formula and every permitted positive member is present. Indeed the difference between the actual deficit and the objective for these counts is exactly the number of permitted positive members omitted.
+
+\subhead{Shifted attainment for a total $e$.}
+Order $L$ first in its lexicographic ground order and $R$ next in the reverse of its own ground order, since $Y$ records omissions. A leftward exchange within a side makes the corresponding trace lexicographically earlier. For a positive trace its complement then becomes later, preserving permission. An exchange from $R$ to $L$ enlarges both traces. Within the negative levels it stays in the available rectangles, and within the positive levels it preserves permission. On crossing to positive, both enlarged traces still meet every required negative trace. Hence any leftward exchange from an available negative either stays available or reaches an accepted positive.
+
+For $e$ alone, select the first $e$ available negatives in increasing order of their total label sum, breaking ties arbitrarily. Any leftward exchange strictly reduces the sum. This choice makes the whole family shifted, proving Theorem 2.\done
+\page{6}{How much a deeper layer costs}
+We turn to Theorem 1. Suppose $1\le e\le cd$. If all negatives are in layer one, the formula \eqref{first} follows from Theorem 2 with the other counts zero. We show that any deeper negative makes the cost strictly larger, even after integer rounding.
+
+Work with the actual closures of Section 4 and suppose some negative member occurs at depth at least two. Interchanging the roles of the two traces if needed, take $s\ge r$, hence $a\ge b$. Since every required trace is nonempty, $s,r\ge3$. Write
+\[
+  x=x_1,\quad y=y_1,\qquad
+  F(x,y)=b x+a y-xy,\qquad
+  Z=\sum_{i=2}^h(b_i x_i+a_i y_i-x_i y_i).
+\]
+The total forbidden positive count is $F(x,y)+Z$. The numerical facts we need are
+\begin{align}
+ &s+1\le x\le c,\qquad r+1\le y\le d,\qquad
+  c/a,\ d/b\in[2/5,1/2),                               \label{sizes}\\
+ &a_2\ge a/2,\quad b_2\ge b/2,\quad b\ge10,\quad
+                         a_2+1\ge a-c .                        \label{next}
+\end{align}
+Indeed the nonempty second-layer closures force the stated numbers of immediate supersets. Also $c/a=(s-1)/(2s-1)$ and $a_2/a=(s-1)/(s+1)$, with analogous right formulas. The last inequality in \eqref{next} holds with equality when $s=3$ and follows from $a_2\ge a-c$ for $s\ge4$.
+
+If $e\le xy$, the first-layer counts $x,y$ already suffice and the positive cost $Z$ is strictly wasted. Otherwise put
+\[
+                  t=e-xy>0,\qquad P=a/x+b/y-1 .
+\]
+The deeper negative layers have total size at least $t$. We claim
+\begin{equation}\label{budget}
+                  Z\ge Pt,\qquad Z>b-y .
+\end{equation}
+Indeed $x_i/a_i$ and $y_i/b_i$ decrease weakly with $i$ by upward closure. For instance a uniformly random $(s-i)$-subset contained in a uniform $(s-i+1)$-subset tests these two consecutive densities. When $x_i y_i>0$, division by $x_i y_i$ gives
+\[
+             (b_i x_i+a_i y_i-x_i y_i)/(x_i y_i)\ge P.
+\]
+Sum and use $\sum_{i\ge2}x_i y_i\ge t$. Also $Z\ge a_2+b_2-1\ge b-1>b-y$ since both second-layer projections are nonempty.
+\page{7}{Paying for integer rounding}
+We need one further consequence of the second layer. If $y_2\ge2$, then $Z\ge2a_2\ge a>a-x$. If $y_2=1$, no negative can occur in a layer $j\ge3$, since that would force at least two distinct right traces into $\FY_2$. Hence $x_2\ge t$, so
+\begin{equation}\label{one}
+           y_2=1\quad\Longrightarrow\quad Z\ge a_2+(b_2-1)t .
+\end{equation}
+We will enlarge the first-layer rectangle to capacity at least $e$ at an additional cost strictly less than $Z$.
+
+\subhead{Case 1.}
+Suppose $t\le T:=(c-x)y$. Increasing $x$ by $\lceil t/y\rceil$ is possible and costs
+\[
+        (b-y)\lceil t/y\rceil<(b-y)+(b-y)t/y .
+\]
+If $ta/x\ge b-y$, this is below $Pt\le Z$. Otherwise $t<(b-y)x/a<x$. If $y=d$ then $t<(b-y)/2<y$ by \eqref{sizes}. One extra row suffices and costs less than $Z$ by \eqref{budget}. If $y<d$ and $y_2\ge2$, increase $y$ by one instead, at cost $a-x<Z$.
+
+In the remaining case $y_2=1$, use $a_2+b_2-1>b-y$ and $b_2-1\ge b/4\ge(b-y)/y$. By \eqref{one},
+\[
+     Z>(b-y)+(t-1)(b-y)/y\ \ge\ (b-y)\lceil t/y\rceil ,
+\]
+where the last inequality uses that $t$ is a positive integer.
+
+\subhead{Case 2.}
+Suppose $t>T$, which implies $y<d$ since $e\le cd$. If $t\le x$, one extra column costs $a-x$. We have seen $Z>a-x$ when $y_2\ge2$. If $y_2=1$, use $t>c-x$, $b_2\ge5$ and $a_2\ge a-c-1$ in \eqref{one} to obtain the same strict bound.
+
+Finally take $t>x$. Use $c$ rows and $y+\lceil(t-T)/c\rceil\le d$ columns. The increase in forbidden positives is strictly below
+\[
+           T(b/y-1)+(t-T)(a/c-1)+(a-c).
+\]
+Subtracting the first two terms from $Pt$ gives
+\[
+                 T a/x+(t-T)(a/x-a/c+b/y)\ge 2t .
+\]
+Since $t>x$ and $t>(c-x)y$, we have $2t>2cy/(y+1)\ge8c/5>a-c$ by \eqref{sizes}. Thus the increase is below $Pt\le Z$. In every case a first-layer construction with the same $e$ is strictly better. This proves Theorem 1.\done
+\page{8}{Extremizers and a stability inequality}
+For $1\le e\le cd$ the minimum in \eqref{first} is a one-dimensional integer minimum. For fixed $x$ the cost strictly increases with $y$, since $x<a$. Thus
+\[
+  \Dboth(e)=
+       \min_{\lceil e/d\rceil\le x\le c}
+           \left(bx+(a-x)\lceil e/x\rceil-e\right).
+\]
+The analogous reduction with $y$ fixed also holds.
+
+\subhead{All equality cases in Theorem 1.}
+Take any minimizing pair $x,y$. Choose arbitrary intersecting systems of $x$ left $(s-1)$-sets and $y$ right $(r-1)$-sets. Such systems exist by the star construction. Include any $e$ distinct pairs from their product as negative members. Every row and column is used because $(x-1)y<e$ and $x(y-1)<e$, by strict increase of the objective in either variable. In the first positive layer take exactly the pairs whose two trace complements avoid the respective systems. Include all deeper positive layers.
+
+These and only these families attain equality. Indeed they satisfy both intersection conditions by construction. Conversely Section 7 excludes deeper negatives. The first-layer systems are then the actual projections, and equality requires all allowed positives by Section 5. Arbitrary choices of the $e$ pairs in this description concern families without a shifting requirement.
+
+\subhead{A stability inequality for every $e$.}
+Write $N_i=a_i b_i$. The actual negative densities of an arbitrary unordered family need not be monotone. Instead use $q_i=x_i y_i/N_i$ from the closures. The densities $q_i$ decrease weakly and are at most $1/4$. For $E=\sum_i x_i y_i\ge e$ the positive losses satisfy
+\[
+  D+e\ge\sum_i N_i(2\sqrt{q_i}-q_i)
+                \ge 2\sqrt{ab E}-E
+\]
+when $E>0$, since $q_i\le q_1\le E/(ab)$ and hence $\sqrt{q_i}\ge q_i\sqrt{ab/E}$. In all cases
+\begin{equation}\label{stab}
+                      D\ge2\sqrt{ab e}-2e .
+\end{equation}
+For $E\le ab/4$ use the increase of $2\sqrt{ab E}-E$. For $E\ge ab/4$ the first bound gives $D+e\ge3E$. Thus $D\ge2e$, which proves \eqref{stab} when $e\ge ab/4$. If $e<ab/4\le E$, use $D+e\ge3ab/4$ and monotonicity up to $ab/4$.
+\page{9}{The exact lower convex envelope}
+The two-sided minimum as a function of the integer $e$ need not follow a simple filling rule. Its lower convex envelope has an explicit description. If $h=1$ only $e=0$ is possible, so take $h\ge2$. For $1\le i<h$ put
+\[
+        w_i=c_i d_i,\qquad
+        \lambda_i=\frac{a_i}{c_i}+\frac{b_i}{d_i}-2
+                  =\frac{2s-1}{s-i}+\frac{2r-1}{r-i}-2 .
+\]
+These slopes strictly increase and are greater than two. Define
+\[
+        E_j=\sum_{i=1}^j w_i,\qquad
+        D_j=\sum_{i=1}^j\lambda_i w_i
+                       \quad(0\le j<h),
+\]
+with $(E_0,D_0)=(0,0)$.
+
+\subhead{Theorem 3.}
+The lower convex envelope of $(e,\Dboth(e))$ is the polygonal line with successive vertices $(E_j,D_j)$. The only families attaining this line are the following ones, up to permutations within the two sides. Fix one point of $L$ and one of $R$. In each of the first $j$ negative layers take every pair of traces containing the respective points. Use no deeper negatives and include every compatible positive member.
+
+\subhead{Proof.}
+Let $e_i$ be the number of actual negatives in layer $i$. For nonzero $x_i y_i$, the positive cost in that layer satisfies
+\[
+ b_i x_i+a_i y_i-x_i y_i
+     =x_i y_i\left(\frac{a_i}{x_i}+\frac{b_i}{y_i}-1\right)
+     \ge (1+\lambda_i)e_i .
+\]
+This inequality is immediate if a projection is empty. Layer $h$ has zero negative capacity. Summing gives $D\ge\sum_{i<h}\lambda_i e_i$. Subject to $0\le e_i\le w_i$ and $\sum e_i=e$, the last sum is minimized by filling the layers in order, since moving mass to an earlier unfilled layer strictly reduces the cost. This gives the stated convex lower bound.
+
+The proposed families attain every vertex. No convex lower bound can exceed the chord between two consecutive attained vertices. In addition, equality in a used layer requires $x_i=c_i$, $y_i=d_i$ and $e_i=x_i y_i$. Thus there is no contact strictly between consecutive vertices. The equality test of Section 5 requires all allowed positives. It remains to show that the two maximal systems in each used layer must be stars with the same centres across layers.
+\page{10}{Rigidity at the vertices}
+We prove the equality case of the intersecting cap from Section 3 for $n>2k$ and $k\ge1$. First suppose the family is shifted. The case $k=1$ is immediate. For larger $k$ split by the last label $n$, writing $\Fam_0$ for the sets missing $n$ and $\Fam_1$ for the sets containing $n$ after deleting it.
+
+The family $\Fam_1$ is intersecting. Otherwise two disjoint members of $\Fam_1$ leave a free point of $[n-1]$. Exchanging $n$ for that point in the original first set creates a disjoint pair. Since $\Fam_0$ is also intersecting,
+\[
+  |\Fam_0|\le\binom{n-2}{k-1},\qquad
+  |\Fam_1|\le\binom{n-2}{k-2}.
+\]
+Equality in the total forces equality in both bounds. Induction on $k$ applies to $\Fam_1$ since $n-1>2(k-1)$. Thus it is the full star with centre $1$, the only centre compatible with shiftedness. Every member of $\Fam_0$ must contain $1$ as well. Otherwise its complement in $[n-1]$ contains a $(k-1)$-set through $1$ and we get a disjoint pair. The whole family is the full star.
+
+\subhead{Undoing one shift.}
+If a shift replacing label $b$ by $a<b$ turns an intersecting family into a full star centred outside $\{a,b\}$, the original was that same star. A star at $b$ is impossible as the result is stable under this exchange. Suppose the resulting centre is $a$. All sets containing both labels were already present. For each $(k-1)$-set $T$ outside $\{a,b\}$, exactly one of $T\cup\{a\}$ and $T\cup\{b\}$ was present. The choice of label must be identical for any two disjoint $T$'s. For $k=1$ there is only one choice to make. For $k>1$ the disjointness graph of these sets is connected. Indeed two sets differing by one exchange have a common disjoint $(k-1)$-set since $n-2\ge2(k-1)+1$, and arbitrary sets are joined by a sequence of single exchanges. Thus the original family was a star. Leftward shifts preserve intersection. Two moved sets share $a$, and any stationary set disjoint from a moved one must contain $b$ alone of the two labels. Its exchange was present and disjoint from the original moved set. Reversing the whole sequence proves rigidity.
+
+In each used negative layer both ground sizes strictly exceed twice the corresponding trace sizes. The upper shadow of a full star at the next deeper layer is the full star through the same point. By nesting this fixes the centre across the used layers. This completes Theorem 3.\done
+\page{11}{Small deficit and the one-sided transition}
+Section 9 gives $D\ge2e$ for every $e$. In particular $D<ab/2$ implies $e<ab/4$. Solving \eqref{stab} on this increasing branch yields
+\[
+               e\le\frac{\big(\sqrt{ab}-\sqrt{ab-2D}\big)^2}{4}.
+\]
+Thus the two-sided family differs from the positive majority in $D+2e$ members, with an explicit quadratic bound on the excess above $D$. For $e>0$, equality in \eqref{stab} requires $E=e$, $q_1=E/(ab)$, and $b x=a y$. Indeed the caps are strictly below $1/2$ on nonzero layers, so the bound $D+e\ge3E$ is strict when $E>0$. Equality in the square-root estimate forces all nonzero $q_i$ to equal $E/(ab)$, leaving just the first layer. Conversely complete rectangles in Section 8 with $x/a=y/b$ attain equality.
+
+\subhead{One-sided families.}
+Now require only the left trace condition. That condition still implies that all members intersect. The minimum $\Dleft(e)$ equals the smallest admissible weighted sum $\sum_i b_i x_i$ at least $e$, minus $e$. In particular $\Dleft(e)=0$ exactly when $e$ itself is such a sum. This has a simple interpretation. Every forbidden positive row can be replaced by a full negative row of equal size.
+
+Suppose $s\ge3$, $r\ge2$. For the first two ranges one obtains
+\[
+ \Dleft(e)=
+ \begin{cases}
+    b\lceil e/b\rceil-e &0\le e\le(s+1)b,\\
+    (s+1)b+b_2-e &(s+1)b<e\le(s+1)b+b_2 .
+ \end{cases}
+\]
+Indeed $c\ge s+1$ since $c=\binom{2s-2}{s-2}\ge2s-2$. A member in the second or a deeper layer forces $x_1\ge s+1$ and $x_2\ge1$. The lower endpoint cost for such a family is attained with $x_2=1$, $x_1=s+1$ and other counts zero. Since $0<b_2<b$, this beats any purely first-layer construction throughout the second range. This is one reason the strict first-layer conclusion needs the two trace conditions.
+
+For example take $s=r=4$. Then $a=b=35$, $c=d=15$, $b_2=21$. At $e=176$ the one-sided minimum is $20$, while the first-layer cost would be $34$. With both conditions $e\le225$ forces first-layer concentration at every optimum, giving minimum $587$ at $(x,y)=(13,14)$ or its reverse.
+\page{12}{A larger profile need not fill the first layer}
+Theorem 1 does not imply a greedy rule of filling the first layer before using later ones. There is a two-sided example in which even the projected counts of the first negative layer cannot both be maximal at optimum.
+
+Take $s=9$, $r=8$ so $m=16$. The data are
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$i$ & $a_i$ & $b_i$ & $c_i$ & $d_i$\\\midrule
+1 & 24310 & 6435 & 11440 & 3003\\
+2 & 19448 & 5005 & 8008 & 2002\\
+3 & 12376 & 3003 & 4368 & 1001\\\bottomrule
+\end{tabular}
+\end{center}
+Prescribe
+\[
+        e=11439\cdot3003+8001\cdot2002=50\,369\,319.
+\]
+Take the first two negative rectangles with these dimensions and no deeper members. On the left use a fixed star, omitting one $8$-set from its first layer. In the second layer omit the seven $7$-subsets of that $8$-set still containing the centre. All required upper shadows fit, so this gives admissible traces. On the right use the full stars in layers one and two. Include all compatible positives.
+
+\subhead{Lower bound for saturated first projections.}
+Suppose $x_1=c_1$, $y_1=d_1$. There must be at least
+\[
+          t=e-c_1d_1=16\,014\,999
+\]
+negative members in layers two and below. Compare their forbidden positive count to the minimum two-variable cost $b_2 x+a_2 y-xy$ subject to $x\le c_2$, $y\le d_2$ and $xy\ge t$. It is at least this minimum. Indeed apply the rounding proof of Sections 6--7 with the first index replaced by 2, the next by 3 and $t$ as the required capacity. It uses only the numerical properties \eqref{sizes}--\eqref{next} and the nesting and density bounds. We verify these conditions explicitly.
+
+Both fractions $c_2/a_2,d_2/b_2$ lie in $[2/5,1/2)$, $a_3\ge\max(a_2/2,a_2-c_2)$ and $b_3\ge b_2/2$. The relevant lower bounds on $x,y$ in the presence of a deeper member come from the upper shadows of a single third-level trace. They are $11$ and $10$, both at least four. A single right third-level trace still precludes any deeper member. All density bounds follow from upward closure as before. If the actual capacity is larger than $t$, the argument uses only that at least $t-xy$ further slots are present when $xy<t$.
+\page{13}{Finishing the example and checking the formulas}
+In the two-variable comparison on the preceding page the only possible values of $y$ are $2000$, $2001$ and $2002$, since $x\le8008$. For each such $y$ choose $x=\lceil t/y\rceil$. The costs are
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$y$ & $x$ & $5005x+19448y-xy$\\\midrule
+2000 & 8008 & 62\,960\,040\\
+2001 & 8004 & 62\,959\,464\\
+2002 & 8000 & 62\,958\,896\\\bottomrule
+\end{tabular}
+\end{center}
+Relative to the lower bound with $(x,y)=(8000,2002)$, the construction in Section 12 saves one row in the first positive cost and spends one row in the second. The saving is
+\[
+                    (6435-3003)-(5005-2002)=429.
+\]
+Both families being compared have the same prescribed total $e$, so this is also a strict deficit improvement. No claim is needed about the optimality of the displayed construction among unsaturated families. The example rules out simultaneous saturation of both first projections, and thus rules out filling the whole first negative rectangle, at any optimum.
+
+\subhead{Evaluation of the formula.}
+The upper-shadow counts in Theorem 2 require only a binomial recurrence. Use $U_{n,k}(0)=0$ and $U_{n,n}(z)=0$. For $n\ge1$, $U_{n,0}(1)=n$. Otherwise put $v=\binom{n-1}{k-1}$ and split lexicographic order according to membership of the first point. Then
+\[
+ U_{n,k}(z)=
+ \begin{cases}
+     U_{n-1,k-1}(z)&z\le v,\\
+     \binom{n-1}{k}+U_{n-1,k}(z-v)& z>v.
+ \end{cases}
+\]
+The first case uses only sets containing that point, while the second fills every possible superset containing it.
+
+\subhead{Independent arithmetic checks.}
+The accompanying \nolinkurl{check_trace_profile.py} checks this recurrence against direct shadows on ground sets up to size nine. For all $1\le s,r\le4$ and $(s,r)=(5,3),(3,5)$ it evaluates the formulas for every feasible $e$ by the admissible arrays, testing the one-sided transition, the stability inequalities, the full lower convex envelope, and strict exclusion of later layers in Theorem 1. It also checks the arithmetic of the larger example. No such finite verification is needed for the proofs.
+\end{document}

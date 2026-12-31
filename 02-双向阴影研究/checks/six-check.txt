@@ -1,0 +1,22 @@
+Signed tests verified. 469 linear and 29 quadratic identities.
+Four-mark projections checked for (3, 5, 7, 10, 11, 21, 26) with 57 tables.
+Four-mark projections checked for (3, 5, 7, 10, 11, 21, 26, 28) with 139 tables.
+Orbit size 12 H 123 124 135 245 345 236 146 346 156 256 Q -
+Orbit size 120 H 123 124 135 245 236 146 346 156 256 Q -
+Orbit size 180 H 123 124 135 236 146 346 156 256 Q -
+Eight-triple orbit. Uncoloured tables 2 profile IDs [0, 1]
+Orbit size 180 H 123 124 135 236 146 346 156 256 Q 16
+Eight-triple orbit. Uncoloured tables 1 profile IDs [0]
+Orbit size 30 H 123 145 246 356 Q 34 25 16
+Checked 1,278,686 labelled rules in 3,023 orbits.
+Sent to the design and Pasch checks 162 labelled rules in 3 orbits.
+10 triples. Verified all 96 uncoloured half-tables.
+9 triples. Verified all 126 uncoloured half-tables.
+Symmetry group of order 6 checked 607 quadratic terms with denominator 1608683077467840674
+Pasch edits, six projections and all 24 triple permutations checked.
+Symmetry group of order 24 checked 142 quadratic terms with denominator 817998
+Symmetry group of order 6 checked 617 quadratic terms with denominator 3459080984154933003964335138069
+Symmetry group of order 4 checked 938 quadratic terms with denominator 6894102936209949238443644842299814650903088071636
+Symmetry group of order 6 checked 586 quadratic terms with denominator 13671411483288574284203080554
+Symmetry group of order 24 checked 169 quadratic terms with denominator 49531425348
+PASS. All certificates and all six-mark cases checked.

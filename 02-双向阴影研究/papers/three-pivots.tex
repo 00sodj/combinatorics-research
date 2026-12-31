@@ -1,0 +1,605 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Three marks for a pivot gap of two}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A pivot gap of two}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\scriptname}{\texttt{check\_sign\_flows.py}}
+\linespread{1.07}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\bp}{\beta}
+\newcommand{\om}{\omega}
+\newcommand{\one}{{\bf1}}
+\newcommand{\Sk}{\mathcal S}
+\newcommand{\negw}[1]{\overline{#1}}
+\newcommand{\fr}{\tfrac}
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Three marks for a pivot gap of two}
+\par\medskip\noindent
+We prove a common comparison for all mixed neighbourhoods when
+the shortest accepted prefix and suffix overlap in three marks.
+No restriction on the density or number of missing pairs is needed.
+The proof splits a bridge according to the returns on either side
+of the central mark. A loss on the double return is paid from the
+density deficit, using exact bounds for all four return probabilities.
+
+\head{1}{Statement}
+For \(m\ge3\) and \(A\in\binom{[2m]}m\) put
+\(x_i(A)=\ind_{\{|A\cap[2i-1]|\ge i\}}\), \(1\le i\le m\).
+Identify signs with their positive support. Let \(f\) be a nonzero
+increasing Boolean function on the \(m\) signs, with
+\(f(x)+f(-x)\le1\) for every \(x\), where \(-x\) negates all signs.
+The accepted words are pairwise intersecting. Put
+\[
+ p=\max_{f(x)=1}\min x,\qquad q=\min_{f(x)=1}\max x .
+\]
+Thus \([p,m]\) and \([q]\) are accepted and \(p\le q\).
+Write \(\G=\{A:f(x(A))=1\}\), \(\HH_s=\{A:x_s(A)=1\}\),
+\(M=\binom{2m}m/2\) and \(\theta=|\G|/M\le1\).
+For a family \(\mathcal F\) in this layer let
+\[
+ \Gamma_{kl}\mathcal F
+  =\{B\in\tbinom{[2m]}{m-k+l}:
+               |A\setminus B|\le k\text{ for some }A\in\mathcal F\}.
+\]
+
+\subhead{Theorem.}
+If \(q=p+2\), some probability vector \(\lambda\) on
+\(\{p,p+1,q\}\) satisfies
+\begin{equation}
+   |\Gamma_{kl}\G|
+       \ge\theta\sum_{s=p}^q \lambda_s|\Gamma_{kl}\HH_s|
+                   \qquad (0\le k,l\le m).                       \tag{1}
+\end{equation}
+For the size-matching version, put mass \(\theta\lambda_s\)
+at each mark and the remaining mass at the empty family.
+The two boundary hypotheses used below are only the acceptance
+of \([q]\) and \([p,m]\) when \(p\ge2,\ m+1-q\ge2\).
+No pairwise intersection on projected intervals is assumed.
+
+\page{2}{Reduction to an activity budget}
+A walk of \(2m\) unit steps from \(2k\) to \(2l\) specifies a target
+set by its up-steps. It belongs to \(\Gamma_{kl}\G\) precisely when
+the odd signs are accepted by \(f\). Indeed adding the first \(k\)
+missing labels and retaining the first \(m\) labels gives a greatest
+possible witness in prefix order, without changing the signs.
+
+\subhead{A common positive sign.}
+If every accepted word contains \(s\in[p,q]\), use only \(\HH_s\).
+Condition the walk on positive height at time \(2s-1\).
+This height stochastically dominates the corresponding conditional
+height on a base bridge from 0 to 0. Indeed the count at positive
+odd height \(z\) is
+\[
+   \binom{n}{(n+z)/2-k}\binom{2m-n}{(2m-n+z)/2-l},
+                    \qquad n=2s-1 .
+\]
+Dividing by the base count gives two nondecreasing binomial ratios
+on its support, with any extra support above that range. Given
+ordered heights the two half walks can be coupled in order.
+For equal-length walks with ordered endpoints of matching
+parities, take nested up-step sets from a common random permutation.
+The height gap is monotone and nonnegative at both ends.
+Thus conditional acceptance is at least \(\theta\), as required.
+
+Write \(c=p+1,\ r=m-c\), so \(q=c+1\). If \(p=1\) or \(r=1\),
+the corresponding endpoint is common by the definitions of \(p,q\).
+If \((\one,-,\one)\) is rejected, mark \(c\) is common. Hence we
+may assume \(p,r\ge2\) and that the all-positive word with mark
+\(c\) negated is accepted.
+
+\subhead{Cuts.}
+On a uniform base bridge make positive all excursions touching
+the first \(i\) or last \(h\) signs, \(0\le i,h\le m\). Let \(A_s\)
+denote activity of mark \(s\), meaning that its excursion is
+affected regardless of its original sign. Let \(\Delta\) be the
+increase in \(f\) and put
+\[
+          P=\sum_{s=p}^q \lambda_s\Prb(A_s),\qquad
+          \delta=1-\theta.
+\]
+It suffices to prove, with the same \(\lambda\) for all cuts,
+\begin{equation}
+                       P-2\E\Delta\le\delta P .                 \tag{2}
+\end{equation}
+Indeed a coordinate rule has cut mean \((1+\Prb(A_s))/2\),
+and \(f\) has original mean \(\theta/2\). Apply the nonnegative
+cut decomposition in \emph{Adjacent pivots without a deficit
+bound}, Section~5. Its remaining all-positive term also satisfies
+the comparison since \(\theta\le1\).
+
+\page{3}{The four parts of the base bridge}
+Look for returns to zero at times \(2p\) and \(2c\).
+Write \(\mathcal B,\mathcal L,\mathcal R,\mathcal O\) for both
+returns, only the first, only the second, and neither.
+Set
+\[
+  s=\frac{p}{p+1},\quad t=\frac r{r+1},\qquad
+  \om=\frac{2\binom{2p}p\binom{2r}r}{\binom{2m}m}.
+\]
+The four probabilities in order are
+\begin{equation}
+        \om,\quad \om t,\quad \om s,\quad 1-\om(1+s+t).        \tag{3}
+\end{equation}
+Indeed the two outer bridges have lengths \(2p,2r\) on
+\(\mathcal B\), joined by a two-step bridge. Taking just the first
+return gives mass
+\(\binom{2p}p\binom{2(r+1)}{r+1}/\binom{2m}m=\om(1+t)\).
+
+We will use
+\begin{equation}
+   \Prb(\mathcal O)\ge\fr13,\qquad
+   \om(1+s)\le\fr12,\qquad \om(1+t)\le\fr12.                    \tag{4}
+\end{equation}
+When \(p\) increases by one, \(\om\) is multiplied by
+\[
+     R=\frac{(2p+1)(m+1)}{(p+1)(2m+1)}
+       =1-\frac{r+1}{(p+1)(2m+1)}.
+\]
+Since \((r+1)(p+2)\ge2m+1\) and \(s\) increases only by
+\(1/((p+1)(p+2))\), each of \(\om(1+s+t),\om(1+s),\om(1+t)\)
+decreases. The symmetric argument applies to \(r\).
+At \(p=r=2\) the three quantities are \(2/3,10/21,10/21\).
+
+\subhead{Conditional budgets.}
+A subscript \(\mathcal S\) indicates conditioning on a part.
+Write
+\[
+   \delta_{\mathcal S}=1-2\E_{\mathcal S} f,\quad
+   P_{\mathcal S}=\sum_{u=p}^q\lambda_u\Prb_{\mathcal S}(A_u),
+   \quad L_{\mathcal S}=P_{\mathcal S}-2\E_{\mathcal S}\Delta .
+\]
+All conditional deficits are nonnegative by reflection and their
+weighted sum is \(\delta\). On \(\mathcal O\), the three marks
+share an excursion. If active it forces \([q]\) or \([p,m]\).
+The old mean conditional on any zero set is at most \(1/2\).
+Thus \(L_{\mathcal O}\le0\). The same argument proves (2)
+immediately for \(i\ge q\) or \(h\ge r+2\).
+
+\page{4}{Orientations and weights}
+Read each outer piece from its outside endpoint towards the centre.
+In \(f(X,z,Y)\), the last argument is reversed back to the
+original order and \(z\) is the sign at \(c\).
+Take independent uniform outer bridges of lengths \(2p,2r\),
+conditioned to have positive last signs. Denote their sign words
+by \(X,Y\). Their full negatives have the opposite conditional
+laws. On \(\mathcal B\), the original bridge thus has the form
+\((\pm X,\pm,\pm Y)\), with three independent fair signs.
+
+Let \(X_*,Y_*\) be independent sign words of uniform walks of the
+same lengths from 0 to 2. On \(\mathcal L\) the two rightmost
+marks are in one excursion, giving words
+\((\pm X,+,Y_*)\) or \((\pm X,-,-Y_*)\) with fair orientations.
+Indeed the right walk from the outside reaches height \(2\) or
+\(-2\) and is followed by the two forced steps back to zero.
+On \(\mathcal R\) the corresponding words are
+\((X_*,+,\pm Y)\) and \((-X_*,-,\pm Y)\).
+Each starred word dominates the ordinary one in stochastic order.
+Its penultimate height is 1 or 3, while in the ordinary positive
+bridge it is 1. Apply the ordered coupling of Section~2.
+
+\subhead{Truth table.}
+Use the following names for rule values before taking expectations.
+\[
+\begin{array}{c|cccc}
+ & (+,Y)&(+,-Y)&(-,Y)&(-,-Y)\\
+\hline
+ X    & A&B&C&D\\
+ -X   & E&F&G&H
+\end{array}
+\]
+Write
+\[
+ \eta=f(-X,+,\one),\quad \bp=f(\one,+,-Y),\quad
+ D_*=f(X,-,-Y_*),\quad G_*=f(-X_*,-,Y).
+\]
+The endpoint weights and the middle weight are
+\begin{equation}
+  \alpha=\frac{1-\E\eta+\E D_*}{2},\qquad
+  \gamma=\frac{1-\E\bp+\E G_*}{2},\qquad
+  \lambda=(\alpha,1-\alpha-\gamma,\gamma).                     \tag{5}
+\end{equation}
+These are nonnegative since
+\(\E D_*\le\E D\le\E\bp\) and \(\E G_*\le\E G\le\E\eta\).
+The letters \(s,t\) in (3) denote ratios, not positions in (5).
+
+\page{5}{The two single returns}
+We first record the order property of a side under activation.
+On a positive ordinary side of length \(2d\), a positive cut
+of length \(u\le d\) reaches the last sign if every even height
+from \(2u\) through \(2d-2\) is positive. On a starred side the
+same criterion applies because the endpoint has height 2.
+A cut also reaching the adjoining central sign in its excursion
+is covered by this criterion. A longer cut activates with certainty.
+
+These events are increasing. The ordinary positive bridge before
+its final step is a uniform walk to 1, and a starred side is a
+uniform walk to 2. Each can be generated increasingly from
+independent uniforms using a common quantile for the next step.
+At unequal heights order holds automatically by parity, and at
+equal heights the transition is identical. Positive association
+of increasing functions of the uniforms follows by induction
+using the one-variable covariance inequality. Thus activity biases
+the positive representative up, and inactivity biases it down.
+The negative orientations obey the reversed orders. Statements
+conditioned on events of mass zero are always omitted.
+
+\subhead{On \(\mathcal L\).}
+If \(i\ge p+1\), activation forces acceptance and the comparison
+holds. Otherwise the two sides have independent activity events
+\(I,J\), affecting mark \(p\) and the pair \(c,q\), respectively.
+Activation makes the entire corresponding side positive.
+Ignore changes on inactive sides.
+
+For fixed \(Y_*\), suppose only the left side is forced, conditional
+on \(I\). Average over the four orientations. With the right side
+positive the new value is always one, by acceptance of \([q]\).
+With the right side negative the new value is
+\(V=f(\one,-,-Y_*)\). If \(V=1\), the mean gain is at least
+\(1/2\) by reflection. If \(V=0\) the negative-right entries
+vanish even before forcing. Of the two positive-right entries,
+one has mean at most one, and the negative-left one has mean at
+most \(\E_X f(-X,+,Y_*)\) by the activity order.
+In either case four times the gain is at least
+\[
+              1+V-\E_X f(-X,+,Y_*).
+\]
+This decreases in \(Y_*\), so still gives its unconditional
+mean as a lower bound when \(J\) fails. The latter is at least
+\(1+\E D_*-\E\eta=2\alpha\).
+
+\page{6}{The double return and outer cuts}
+For right-only activation in \(\mathcal L\) the same four
+orientations give a lower bound
+\(1+\eta-\E_{Y_*}D_*\) for four times the gain given \(X\).
+This decreases in \(X\), and its overall mean is \(2(1-\alpha)\).
+With both sides active the gain is at least \(1/2\) on average.
+Hence \(L_{\mathcal L}\le0\), and reflection in time gives
+\(L_{\mathcal R}\le0\) by the same argument with \(\gamma\).
+
+\subhead{Outer cuts.}
+Assume \(0\le i\le p,\ 0\le h\le r\). On \(\mathcal B\) let
+\(I,J\) denote activity of the last sign on the two ordinary
+sides. These independent events have probabilities \(a,b\).
+The centre sign remains untouched. Define the four probabilities
+of missing an antipodal pair of orientations by
+\[
+ U=\E(1-D-E),\quad V=\E(1-B-G),\quad
+ T=\E(1-C-F),\quad Z=\E(1-A-H).
+\]
+Each is nonnegative and \(U+V+T+Z=4\delta_{\mathcal B}\).
+
+When \(I,J\) both occur the modified word is accepted with
+either central sign by Section~2. The conditional gain has mean
+at least \(1/2\), enough since \(\alpha+\gamma\le1\).
+With neither event there is no cost. We claim the left-only
+part of \(L_{\mathcal B}\) is at most
+\begin{equation}
+        \frac a4\min\{(1-b)U,(1-b)V,T\}.                        \tag{6}
+\end{equation}
+The right-only bound exchanges \(a,b\) since reversal exchanges
+\(U,V\) and preserves \(T\).
+
+\subhead{A lower bound for left-only gain.}
+Suppose \(a(1-b)>0\). Write \(K\) for eight times the mean
+gain from forcing just the left side given \(I,J^c,\mathcal B\).
+Take \(X\) in the ordinary positive law and \(Y\) conditional
+on \(J^c\), writing \(\E'\) for this product expectation.
+Below all rule values use the table of Section~4.
+We prove that
+\begin{align}
+ K&\ge \E'[1+D-E+(1-\eta)(B+D)],                               \tag{7}\\
+ K&\ge \E'[1+D-E+(1-\eta)(B+C)].                               \tag{8}
+\end{align}
+The proof uses the conditioning on \(I\) to replace negative
+left orientations by their less negative ordinary law.
+
+\page{7}{Three ways to pay for one side}
+In the first and last columns of the table, left forcing
+gives 1 and \(V_-=f(\one,-,-Y)\). The argument of Section~5
+gives at least \(1+\E_X D-\E_X E\) for the sum of the four
+mean gains at fixed \(Y\), since \(V_-\ge D\).
+
+In the middle two columns the forced values are
+\(\bp\) and \(V_+=f(\one,-,Y)\). Count only gains in the
+negative-left entries. Those old entries are at most \(\eta\)
+in the corresponding orientation, and activity biases that
+orientation down. Their total mean gain is therefore at least
+\(\E_X[(1-\eta)(\bp+V_+)]\). Using \(\bp\ge B,\ V_+\ge C\)
+gives (8). Also \(\E' V_+\ge\E' V_-\). Indeed, conditional
+on inactivity the last excursion sign can still be flipped from
+negative to positive, increasing the word and preserving the
+other signs. Since \(V_\pm\) depend only on \(Y\) and \(\eta\)
+only on \(X\), we may substitute \(V_-\ge D\) in this expectation.
+This gives (7).
+
+\subhead{Two unconditional bounds.}
+The integrand in (7) decreases in \(Y\), so \(K\) exceeds or
+equals its unconditioned expectation. By (5),
+\(4\alpha\le 2\E(1-\eta+D)\).
+Subtracting the integrand from \(2(1-\eta+D)\) gives
+\[
+ \begin{cases}
+  1-B,&\eta=0,\\
+  D+E-1,&\eta=1 .
+ \end{cases}
+\]
+When \(\eta=0\), \(E=F=G=H=0\) and \(B\ge D\). When
+\(\eta=1\), the difference is nonpositive. Thus
+\(4\alpha-K\le\min(U,V)\).
+
+\subhead{A conditional bound.}
+We also have \(4\alpha\le2\E'(1-\eta+D)\) since \(D\)
+decreases in \(Y\). Subtract the integrand in (8) inside this
+expectation. At \(\eta=0\) the difference is
+\(1+D-B-C\le1-C-F\), while at \(\eta=1\) it is again
+nonpositive. Hence \((1-b)(4\alpha-K)\le T\).
+Multiplying by \(a/4\) and combining the three estimates
+proves (6).
+
+\page{8}{Paying the combined loss}
+For \(0\le b\le1\) and \(U,V,T\ge0\),
+\[
+ \min\{(1-b)U,(1-b)V,T\}
+  \ \le\ \frac{1-b}{3-b}(U+V+T)
+  \ \le\ \frac{1-b/2}{3}(U+V+T).
+\]
+The first inequality follows by adding the three implied lower
+bounds on \(U,V,T\) when \(b<1\), and holds trivially at 1.
+For the second use \(6(1-b)\le(2-b)(3-b)\).
+Apply (6) and its reversal. Their sum gives
+\[
+ L_{\mathcal B}
+  \ \le\ \frac{a(1-b/2)+b(1-a/2)}3\,\delta_{\mathcal B}
+  \ =\ \frac{a+b-ab}{3}\,\delta_{\mathcal B}.
+\]
+
+\subhead{Enough activation elsewhere.}
+On \(\mathcal O\) condition on the two nonzero even heights
+at \(2p,2c\). They have the same sign. The two outer walks are
+independent under this conditioning. After a simultaneous
+reflection if necessary, both end heights when read from the
+outside are at least 2. The chance of the left cut reaching
+the common central excursion is at least \(a\). Indeed, the
+left half has penultimate height at least 1, hence dominates
+the ordinary positive bridge up to that time by the ordered
+coupling. Its activity event is the same increasing test for
+absence of intermediate zeros as in Section~5.
+The right chance is at least \(b\). Thus
+\[
+          P_{\mathcal O}\ge a+b-ab,\qquad
+          P\ge (a+b-ab)/3
+\]
+by (4). Using the nonpositive losses on the other parts,
+\[
+ P-2\E\Delta\le\om L_{\mathcal B}
+       \le\om\delta_{\mathcal B}\,P\le \delta P.
+\]
+This proves (2) for the outer cuts, including cuts of zero length
+on either side.
+
+\subhead{The remaining cuts.}
+If both cuts reach the centre, the whole word is forced.
+By symmetry we need only consider \(i=p+1,\ h\le r\).
+The left side and centre are now forced. To pay the possible
+loss on \(\mathcal B\) we use the deficit of \(\mathcal R\)
+as well as that of \(\mathcal B\).
+
+\page{9}{A cut entering the centre}
+The probability \(P\) is at least the probability of no return
+at \(2c\), since then all three marks are active. Thus by (4)
+\begin{equation}
+                    P\ge1-\om(1+s)\ge\fr12.                    \tag{9}
+\end{equation}
+Consider \(\mathcal B\). If \(J\) occurs there is no loss.
+Conditional on \(J^c\) the cost is \(1-\gamma\) and we may
+ignore any partial right forcing. At fixed \(Y\), if \(\bp=1\),
+all eight orientations are accepted after left and centre forcing.
+The sum of their gains is at least 4. If \(\bp=0\), the negative
+right orientation is never accepted, while the positive one
+is always accepted after forcing. Its four old entries sum to
+at most \(2+C+G\). Consequently a lower bound on eight times
+the gain, averaged over \(X\), is
+\[
+             4\bp+(1-\bp)(2-\E_X(C+G)).
+\]
+This decreases in \(Y\) and so its unconditioned mean bounds
+the conditional gain from below. By (5),
+\(4(1-\gamma)=2(1+\E\bp-\E G_*)\). Subtracting the above
+mean and discarding the nonpositive part at \(\bp=1\) gives
+an upper bound
+\[
+    \E[(1-\bp)(C+G-2G_*)]\le
+    \E[(1-\bp)(1+G-2G_*)]=2y-x,
+\]
+where
+\[
+       x=\E[(1-\bp)(1-G)],\qquad
+       y=\E[(1-\bp)(1-G_*)].
+\]
+These products use a common \(Y\) with the indicated independent
+left samples. By order, \(0\le x\le y\), so \(2y-x\ge0\).
+Multiplying the bound by \(\Prb_{\mathcal B}(J^c)/4\) yields
+\begin{equation}
+  4L_{\mathcal B}\le2y-x,\qquad
+  4\delta_{\mathcal B}\ge x,\qquad
+  2\delta_{\mathcal R}\ge y .                                  \tag{10}
+\end{equation}
+Indeed \(\bp=0\) implies \(B=0\), so \(V\ge x\) on averaging
+the term \(1-B-G\). On \(\mathcal R\) it also implies
+\(f(X_*,+,-Y)=0\), opposite the orientation defining \(G_*\).
+One missing pair among the four orientations contributes \(1/2\)
+to the deficit there.
+
+\page{10}{The last run and the endpoint comparison}
+For the positive word \(X\) let \(n\in[1,p]\) be its last
+positive run length. The ratio of the probability of that
+word under \(X_*\) to its probability under \(X\) equals
+\begin{equation}
+             \frac{3n}{2s(n+2)}
+             \ \le\ \frac{3(p+1)}{2(p+2)}.                    \tag{11}
+\end{equation}
+To check this, if the run does not fill the word, the preceding
+change of sign forces a zero at its start. The count of the
+earlier segment is identical for both laws. The last run is a
+nonnegative walk from 0 of length \(2n\), ending at 0 or 2.
+By reflection at its first visit to \(-1\), the respective counts
+are
+\[
+  \binom{2n}n-\binom{2n}{n-1},\qquad
+  \binom{2n}{n-1}-\binom{2n}{n-2}.
+\]
+The count ratio is \(3n/(n+2)\), with invalid entries taken as
+zero. The ratio of normalizing totals is
+\(\binom{2p}{p-1}/(\binom{2p}p/2)=2s\), proving (11).
+
+Apply (11) to the indicator \(1-f(-X,-,Y)\) at fixed \(Y\)
+and then multiply by \(1-\bp\) and average. This gives
+\[
+       x\ge\frac{2(p+2)}{3(p+1)}y=\frac{4-2s}{3}y,
+       \qquad 2y-x\le\frac{x+2sy}{2}.
+\]
+Together with (9)--(10) and (3),
+\[
+ \begin{aligned}
+ P-2\E\Delta
+   &\le \om L_{\mathcal B}
+     \le\frac{\om}{8}(x+2sy)\\
+   &\le \half\om(\delta_{\mathcal B}+s\delta_{\mathcal R})
+     \le P\delta .
+ \end{aligned}
+\]
+This covers the cut entering the centre from the left and its
+time reversal. All cuts have now been considered. By Section~2
+this completes the proof of the theorem. \hfill\(\square\)
+
+\subhead{Scope.}
+No choice of a single mark has been assumed. The proof uses
+the full three-term probability vector (5), except in the common
+coordinate cases. It does not settle larger gaps.
+
+\page{11}{Short gaps and a transfer to shifted families}
+\subhead{Corollary.}
+For any interval \([u,v]\subseteq[m]\) with \(v-u\le2\), suppose
+a rule as in Section~1 accepts \([v]\) and \([u,m]\).
+There are weights proving (1) supported on \([u,v]\).
+
+Indeed \(u\le p\le q\le v\). If \(p=q\), activity at \(p\) from
+either side forces acceptance. Given the zero set the old
+acceptance is at most \(1/2\), proving (2) with all mass at \(p\).
+If \(q=p+1\), use the result of \emph{Adjacent pivots without
+a deficit bound}. The only remaining possibility is the theorem
+of this paper.
+
+\subhead{General shifted families.}
+Suppose an intersecting shifted family \(\mathcal F\) of
+\(m\)-sets contains every member whose positive sign word contains
+\([v]\) or \([u,m]\), for the same \(u,v\).
+The ordered sample of bridges from \emph{Integer flows for mixed
+shadows through rank sixteen}, Sections~9--10, gives random
+increasing intersecting rules with
+\[
+  \E|\G_f|=|\mathcal F|,\qquad
+  \E|\Gamma_{kl}\G_f|\le|\Gamma_{kl}\mathcal F|.
+\]
+Each such rule satisfies the corollary. Assign mass
+\(\E[|\G_f|\lambda_s(f)]/M\) to \(\HH_s\), \(u\le s\le v\),
+and \(1-|\mathcal F|/M\) to the empty family. Averaging proves
+the required size and all neighbourhood inequalities at once.
+This also works for a family shifting to \(\mathcal F\).
+
+\subhead{A class with many relevant signs.}
+For \(p\ge3,\ q=p+2,\ m\ge q+1\), use the four minimal supports
+\[
+             [q],\qquad [p,m],\qquad \{1,q+1\},
+                    \qquad \{2,q+1\}.
+\]
+They meet pairwise and have the indicated pivots. They have no
+common sign, and every sign is relevant. Moreover, no pair of
+adjacent marks \(j,j+1\) has the property that all pairs of
+accepted words meet both in \([j+1]\) and in \([j,m]\).
+Indeed the first and third supports force \(j=1\), while the
+last two do not meet in \([2]\). Both \([p]\) and its complement
+are rejected. Counting these paths gives a deficit at least
+\(\binom{2p}p\binom{2m-2p}{m-p}/((p+1)(m-p+1))\),
+unbounded even for fixed \(p\).
+
+\page{12}{Integer checks on the four parts}
+The accompanying script checks the following affine inequalities
+without relying on the estimates used to derive them. Run
+\begin{center}
+\texttt{python -I -B -S check\_three\_pivots.py}
+\end{center}
+with assertions enabled. The script lists base bridges by their
+up-steps, records all zeros and evaluates the four conditional
+costs directly for every pair of cuts. The coefficients of (5)
+are obtained on these lists. For example, \(\E D_*\) is the
+mean of \(f\) on \(\mathcal L\) with mark \(p\) positive and
+mark \(c\) negative. To compute \(\E\eta\), take the bridges
+on \(\mathcal B\) with mark \(p\) negative and set every sign
+from \(c\) onwards positive.
+
+\subhead{The inequalities.}
+Along with nonnegativity of the three weights, the checks are
+\(L_{\mathcal S}\le0\) on \(\mathcal O,\mathcal L,\mathcal R\).
+For \(\mathcal B\) they are
+\[
+ L_{\mathcal B}\le
+ \begin{cases}
+  (a+b-ab)\delta_{\mathcal B}/3,&i\le p,\ h\le r,\\
+  (\delta_{\mathcal B}+s\delta_{\mathcal R})/2,&i=p+1,\ h\le r,\\
+  (\delta_{\mathcal B}+t\delta_{\mathcal L})/2,&i\le p,\ h=r+1,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+Clearing denominators gives integer affine forms in the truth
+table. Minimize each separately over all monotone tables excluding
+complements and accepting \([q],[p,m],(\one,-,\one)\).
+As in \emph{Adjacent pivots without a deficit bound}, Section~7,
+branch on a maximal free word, storing the remaining free set.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Rank & Left size \(p\) & Rules & Subproblems & Forms\\
+\midrule
+5 & 2 & 2,196 & 314 & 147\\
+6 & 2 & 1,092,311 & 15,645 & 199\\
+6 & 3 & 1,092,311 & 14,369 & 199\\
+\bottomrule
+\end{tabular}
+\end{center}
+All \(435{,}062{,}590\) inequalities represented here pass.
+The script also checks (4) and the count ratios in (11) for
+side sizes from 2 through 100. The argument for arbitrary sizes
+is the proof in Sections~2--10.
+\end{document}

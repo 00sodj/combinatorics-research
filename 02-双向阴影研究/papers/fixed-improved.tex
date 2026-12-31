@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A stronger fixed spacing bound for mixed shadows}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A stronger fixed spacing bound}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A stronger fixed spacing bound\\[3pt]for simultaneous mixed shadows}
+\par\medskip\noindent
+This supplement to \texttt{fixed-spacing.tex} replaces the
+disjoint-interval proof in Sections~3--4 by a union bound for pairs
+of reflected failure events. It permits \(2^{-13}\) in place of
+\(2^{-20}\) in Theorem~1 of that draft, retaining the bridge estimates
+and the cut argument with their original numerical coefficients.
+We give the new interval lemma in full and check the numerical
+hypotheses of every subsequent step. A separate refinement in
+Sections~5--6 permits \(2^{-9}\) with tighter coefficients.
+
+\head{1}{Statement}
+Let \(n=2m\), choose odd times \(1\le s_1<\dots<s_r<n\),
+and put
+\[
+ \rho(s,t)=\sqrt{\frac{s(n-t)}{t(n-s)}},\qquad
+ \eta=\max_{i<r}\rho(s_i,s_{i+1}),
+\]
+using zero for an empty maximum. For an \(m\)-uniform family on
+\([n]\) let
+\[
+ \Gamma_{kl}(\mathcal A)=
+ \{B\in\tbinom{[n]}{m-k+l}: |A\setminus B|\le k
+                              \text{ for some } A\in\mathcal A\},
+ \qquad
+ \Hh_i=\{A\in\tbinom{[n]}m:2|A\cap[s_i]|>s_i\}.
+\]
+
+\begin{thm}\label{imp}
+Suppose for every \(A,B\in\G\subseteq\binom{[n]}m\), including
+\(A=B\), there exists \(i\) such that
+\[
+                    |A\cap[s_i]|+|B\cap[s_i]|>s_i .
+\]
+If \(\eta\le2^{-13}\), then fixed nonnegative weights of sum at
+most one satisfy
+\[
+ |\G|=\sum_i\lambda_i|\Hh_i|,\qquad
+ |\Gamma_{kl}(\G)|\ge\sum_i\lambda_i|\Gamma_{kl}(\Hh_i)|
+                       \qquad(0\le k,l\le m).
+\]
+\end{thm}
+
+The required ratio of consecutive odds \(s_i/(n-s_i)\) thus
+decreases from \(2^{40}\) to \(2^{26}\). For example, one may take
+\(s_i=(2^{26}+1)^{i-1}<n\). The conclusion concerns the stated
+prefix witnesses and imposes no separate bound on their number.
+
+\subhead{Proof dependencies.}
+We use the unchanged probabilistic arguments of Sections~5--10
+of the companion \texttt{fixed-spacing.tex}, the deterministic cut
+identity in \texttt{excursion-cuts.tex}, and the finite sign
+reduction in \texttt{separated-marks.tex}, Sections~12--13.
+All claims about the interval allocation below are proved directly.
+This AI-assisted draft has not been externally peer reviewed.
+
+\newpage
+\head{2}{A stronger interval allocation}
+Let \(\mu\) be any law on subsets of \([r]\) invariant under
+complementation. Suppose that for events \(U,V\) on opposite sides
+of any split of \([r]\),
+\begin{equation}\label{mix}
+ |\mu(U\cap V)-\mu(U)\mu(V)|
+             \le\beta\mu(U)\mu(V), \qquad 0\le\beta\le1/2000.
+\end{equation}
+For a nonzero increasing intersecting Boolean function \(f\), set
+\[
+ p=\EE_\mu f,\; M=2p,\; e=1-M,\quad
+ F_T=\EE_\mu f(S\cup T),\quad g_T=2(F_T-p),\quad
+ v_T=\min(g_T,e+1-F_T).
+\]
+Here \(e\) is the probability that both \(S\) and \(S^c\) are rejected.
+
+\begin{lem}\label{alloc}
+There are nonnegative \(\lambda_i\) of sum \(M\) satisfying
+\begin{equation}\label{weight}
+     \lambda(T):=\sum_{i\in T}\lambda_i
+         \le g_T-\delta v_T,\qquad \delta=1/20 ,
+\end{equation}
+whenever \([r]\setminus T\) is an interval, possibly empty.
+\end{lem}
+\begin{proof}
+For \(I=[r]\setminus T\) put \(b(I)=M-g_T+\delta v_T\).
+Each requirement is at most \(M\), and \(b(\varnothing)\le0\).
+It suffices to prove \(\sum_j b(I_j)\le M\) for disjoint nonempty
+intervals of positive requirement. Indeed, write \(H_t\) for the
+largest sum of positive requirements of a disjoint list in
+\([t]\), with \(H_0=0\). Then \(H_b-H_{a-1}\ge b([a,b])\),
+so use the increments of \(H\) and add any remaining mass to
+one coordinate.
+
+Consider such intervals \(I_1,\ldots,I_q\) in spatial order,
+\(q\ge2\). Abbreviate \(T_j=[r]\setminus I_j\),
+\(x_j=F_{T_j}\), \(y_j=1-x_j\), \(v_j=v_{T_j}\).
+Let \(B_j=\{S:f(S\cup T_j)=0\}\) be the failure event in \(I_j\),
+of probability \(y_j\). Positivity of \(b(I_j)\) gives
+\(M>0\) and \(x_j<(39/38)M\) since \((1-\delta)g_{T_j}<M\).
+As acceptance excludes all failures, \eqref{mix} gives
+\(M/2\le(1+\beta)x_i x_j\) for \(i\ne j\). Hence
+\[
+            M>\frac{(38/39)^2}{2(1+\beta)}>0.47,\qquad e<0.53 .
+\]
+
+Let \(U,V\) be unions of failures in two groups on opposite
+sides of a split, with probabilities \(u,v\). A bar denotes
+reflection under \(S\mapsto S^c\). Both \(U\cap\overline V\)
+and \(\overline U\cap V\) imply double rejection. Their overlap
+is \((U\cap\overline U)\cap(V\cap\overline V)\). Each of these
+two factors itself implies double rejection, so the overlap has
+probability at most \((1+\beta)e^2\). Therefore
+\[
+             e\ge2(1-\beta)uv-(1+\beta)e^2.
+\]
+
+\newpage
+In particular, with the same constant in both estimates,
+\begin{equation}\label{pair}
+ uv\le ce,\qquad \mu(U\cap V)\le ce,\qquad
+ c=\frac{(1+\beta)(1+(1+\beta)e)}{2(1-\beta)}.
+\end{equation}
+We have \(c\le0.77\) in general and \(c\le0.56\) when \(e<0.1\).
+
+Put
+\[
+ d=\mu\Big(\bigcup_j B_j\Big),\qquad S_0=\sum_j y_j,\qquad
+ z=(q-1)e,\qquad D=\sum_j x_j-(q-\half)M .
+\]
+Adding the failures in order, apply \eqref{pair} to each new
+failure and the union of previous ones. Thus \(S_0-d\le cz\).
+Since \(d\le1-p\),
+\begin{equation}\label{margin}
+ D=\half+\half e+z-S_0=(1-p-d)+z-(S_0-d)
+                     \ge 1-p-d+(1-c)z .
+\end{equation}
+We need \(\delta\sum v_j\le 2D\), exactly the disjoint-list
+inequality. For a first bound use \(e\le z\) and
+\[
+             \sum_j v_j\le S_0+qe\le\half+3.5z-D .
+\]
+
+\subhead{Case \(e\ge0.1\).}
+Here \(D\ge0.23z\) and \(z\ge0.1\).
+Thus \(\sum v_j\le8.5z-D\le36D\).
+
+\subhead{Case \(e<0.1,\ d<0.45\).}
+Now \eqref{margin} gives \(D\ge0.05+0.44z\), so
+\(\sum v_j\le9D\).
+
+\subhead{Case \(e<0.1,\ d\ge0.45\).}
+Take the first \(h\) at which the probability of the union of
+the first \(h\) failures is at least \(d/2\). The union starting
+at \(h\) also has probability at least \(d/2\), since the union
+strictly before \(h\) has smaller probability. Apply the first
+bound of \eqref{pair} at each of the two cuts next to \(h\).
+The unions strictly to its left and strictly to its right thus
+have probability at most \(2ce/d\) each, including empty sides.
+Adding individual failure probabilities on those two sides costs
+at most \(cz\) more by the same union argument. Hence
+\[
+           S_*=\sum_{j\ne h} y_j\le 4ce/d+cz\le5.54z .
+\]
+Use \(v_h\le2(x_h-p)\), \(v_j\le e+y_j\) elsewhere, and
+\(x_h-p=D+S_*-z\). This gives
+\[
+             \sum_j v_j\le2D+3S_*-z
+                         \le 2D+15.62z\le38D,
+\]
+where \(D\ge0.44z\). All three bounds suffice for \(\delta=1/20\).
+\end{proof}
+
+\newpage
+\head{3}{Checking the bridge estimates at the new spacing}
+For the rest of the proof assume \(\eta\le 1/8192\). Use the sign
+word of a uniform walk \(P\) of length \(n\) from zero to zero
+at the marks \(s_i\) as the law \(\mu\).
+It is invariant under complementation. The section numbers in
+parentheses refer to \texttt{fixed-spacing.tex}.
+
+\subhead{Word probabilities (Section 5).}
+For a word ending at a mark, the conditional density of its
+height with respect to its marginal has centered \(L^2\) norm
+at most two. The induction uses the hypergeometric contraction
+by \(\rho\) between consecutive heights and the bound
+\[
+                  \frac{1/2+2\eta}{1/2-\eta}\le2,
+\]
+valid through \(\eta=1/8\). This applies in both directions.
+The two boundary densities at a split give \eqref{mix} with
+\(\beta=4\eta\le1/2048<1/2000\). If one side is a single mark
+the relative error is at most \(2\eta\).
+
+\subhead{Subbridge changes (Section 6).}
+Move the starting zero to an even time \(u\) before the first
+mark and retain the original final zero. With at least two marks, at the second one
+\(t\) the height density ratio is
+\[
+ L(z)=\frac{K_{t-u}(z)K_n(0)}{K_t(z)K_{n-u}(0)},\qquad
+ K_h(z)=2^{-h}\binom h{(h+z)/2}.
+\]
+The binomial ratio bound
+\(\sup L=L(1)\le(1-\rho(u,t)^2)^{-1/2}\)
+has no small-spacing assumption. Hence
+\(\|L-1\|_2^2\le\sup L-1\le\eta^2\), since
+\(\rho(u,t)\le\eta\) and \((1-\eta^2)^{-1/2}\le1+\eta^2\)
+in our range. Removing the first mark, then reinstating it,
+gives a word probability ratio in
+\[
+ \left[\frac{(1-2\eta)^2}{1+2\eta},
+       \frac{(1+2\eta)^2}{1-2\eta}\right]
+                            \subseteq [1-10\eta,1+10\eta].
+\]
+The same holds at the other end, and a single mark is unchanged.
+
+Moving endpoints inward only decreases \(\rho\) for retained
+marks. For up to five consecutive groups sampled independently
+on subbridges, with endpoints in \([0,n]\) enclosing the respective
+marks, the new density relative to the original one therefore lies in
+\[
+ \left[\frac{(1-10\eta)^{10}}{(1+4\eta)^4},
+       \frac{(1+10\eta)^{10}}{(1-4\eta)^4}\right]
+ \ \subseteq\
+ [1-116\eta,(1-116\eta)^{-1}]
+ \ \subseteq\
+ [1-\kappa,1+\kappa],\qquad \kappa=150\eta .
+\]
+The first inclusion follows from Bernoulli's inequality and
+\((1+x)^{-1}\ge1-x\) for \(x\ge0\). The last uses
+\(116/(1-116/8192)<150\).
+
+\newpage
+\head{4}{Checking the excursion and gain estimates}
+A cut forces positive all excursion blocks meeting the first \(a\)
+or last \(b\) odd times. Write \(T\) for the forced marks.
+When \(a+b<m\), expose the two boundary blocks, omitting absent
+ones. Among marks in the left block retain just the last and
+among those in a distinct right block just the first. A shared
+block counts as left. Let \(A\) be the discarded marks. All
+other marks are retained, and \([r]\setminus T\) is an interval.
+
+\subhead{Discarded marks (Sections 7--9).}
+The reach estimates in (10) of the companion note use contraction,
+reflection and a fourth moment bound, independently of \(\eta\).
+In the comparison for a single side the probability of reaching
+a specified mark but excluding a further nondeterministic reach
+is bounded below using
+\[
+                   1/12-\eta\ge 1/13 .
+\]
+For two distinct boundary blocks both contributing discards, the
+corresponding lower bound uses positive association of the zero set
+and the ordered reach estimates, with
+\[
+       1/144-2\eta\ge1/150
+                    \quad\text{since}\quad2/8192\le1/3600 .
+\]
+The overlap multiplicities are unchanged, at most three on each
+side. Consequently every increasing nonnegative set function \(v\)
+vanishing at the empty set still satisfies
+\[
+ \EE v(A)\le (2\cdot3\cdot13\eta+9\cdot150\eta^2)\EE v(T)
+                         \le100\eta\,\EE v(T).
+\]
+
+\subhead{Conditional gain (Sections 9--10).}
+For fixed exposed blocks \(\pi\) the old retained signs have at
+most five independent groups, so Section~3 applies.
+Copying each retained boundary sign to its discarded positions
+preserves intersection. The companion note bounds the
+doubled conditional gain \(D_\pi\) by
+\[
+ D_\pi\ge g_T-\min(g_A,e)-\min\{\kappa g_T,2\kappa(e+1-F_T)\}.
+\]
+Here \(\kappa<1\), as required for the
+lower density estimate. Taking the better bound and applying the
+discard estimate to \(v(S)=\min(g_S,e)\) gives
+\[
+ \EE D_\pi\ge\EE[g_T-(100\eta+2\kappa)v_T]
+       \ge\EE\lambda(T),\qquad
+       400\eta\le400/8192<1/20 .
+\]
+The second step uses Lemma~\ref{alloc}. Since each coordinate's
+doubled gain is its activation probability and the weights sum
+to \(2p\), the cut comparison follows. Cuts with \(a+b\ge m\)
+force every sign and are immediate.
+
+The deterministic cut identity transfers the same weights to
+every simultaneous endpoint lift. Averaging the resulting sign
+comparisons by the finite sign reduction proves
+Theorem~\ref{imp}. Neither of these transfers requires spacing.
+\hfill\(\square\)
+
+
+\newpage
+\head{5}{A further improvement with tighter coefficients}
+\begin{thm}\label{strong}
+The conclusion of Theorem~\ref{imp} holds whenever
+\(\eta\le2^{-9}\). Thus a ratio \(2^{18}\) of consecutive odds
+suffices. In particular one may use \(s_i=(2^{18}+1)^{i-1}<n\).
+\end{thm}
+
+This section and the next give the changes to the preceding proof.
+Decimal constants below are exact rationals.
+
+\subhead{Allocation with \(\beta\le1/400,\ \delta=1/10\).}
+We prove Lemma~\ref{alloc} with these two substituted parameters.
+The positive requirements now give \(x_j<(19/18)M\), hence
+\(M>(18/19)^2/(2(1+\beta))>0.44\) and \(e<0.56\). The proof of
+\eqref{pair} is unchanged and
+\[
+           c\le\frac{(1+\beta)^2}{2(1-\beta)}(1+e)
+                                      \le0.504(1+e).
+\]
+For \(0.1\le e\le0.56\) one has
+\[
+                  0.5+3.5e\le21e(0.496-0.504e).
+\]
+Indeed the left side minus the right is convex and negative at
+both endpoints. Since \(z\ge e\), we obtain
+\(\sum_j v_j\le0.5+3.5z-D\le21(1-c)z-D\le20D\).
+
+If \(e<0.1\), then \(c\le0.56\) as before. The case \(d<0.45\)
+still gives \(9D\). For \(d\ge0.45\), use the index \(h\) of
+Section~2. Let \(k\) be the number of nonempty sides strictly
+before and strictly after \(h\), so \(k\le q-1\).
+Each nonempty side has failure union of probability at most
+\(2ce/d\). Within the two sides together there are precisely
+\(q-1-k\) further additions of events to nonempty unions.
+Consequently
+\[
+       S_*\le 2kce/d+(q-1-k)ce\le 2cz/d\le2.49z .
+\]
+Thus \(\sum_jv_j\le2D+3S_*-z\le2D+6.47z\le17D\).
+This proves the revised allocation in every case.
+
+\subhead{Filtering and shortening.}
+Suppose \(\eta\le1/512\) throughout. Use centered norm bound
+\(C=1.01\) in place of two. The initial norm is one and
+\((1+2C\eta)/(1-C\eta)\le C\) proves the induction. The split
+error is at most \(\beta=C^2\eta\le1.03\eta\le1/400\), or
+\(C\eta\) on a singleton side. The second-mark density estimate
+\(\|L-1\|_2\le\eta\) is unchanged. Put \(a=C\eta\).
+The probability ratio for moving one endpoint lies in
+\[
+       [(1-a)^2/(1+a),(1+a)^2/(1-a)]
+                                   \subseteq [1-3.1\eta,1+3.1\eta]
+\]
+since \(C(3+a)/(1-a)<3.1\).
+
+\newpage
+\head{6}{The exposed blocks at spacing \(2^{-9}\)}
+\subhead{Only four endpoints move.}
+For two distinct exposed blocks the ordinary subbridges are
+the left part, the middle part and the right part. Relative to
+the original interval \([0,n]\), the left part retains zero as
+its start, the right part retains \(n\) as its end, and only
+the middle can have both endpoints moved. This costs at most
+\(1+2+1=4\) changes. A shared block or a missing cut reduces the
+number of changes. A singleton in an exposed block is already
+fair and requires no change. The at most five independent groups
+cost at most four split factors. Therefore the density of the
+retained signs is within \(1\pm\kappa\) for \(\kappa=18\eta\),
+since
+\[
+ \left[\frac{(1-3.1\eta)^4}{(1+1.03\eta)^4},
+       \frac{(1+3.1\eta)^4}{(1-1.03\eta)^4}\right]
+ \subseteq [1-16.52\eta,(1-16.52\eta)^{-1}]
+ \subseteq [1-18\eta,1+18\eta].
+\]
+
+\subhead{Fourth moment and reach.}
+For \(n\ge4\) write \(b=s(n-s)\). The uniform low bridge has
+\(\EE P_s^2=b/(n-1)\) and
+\[
+ \EE P_s^4=3s^2-2s-\frac{4(s)_2+6(s)_3}{n-1}
+        +\frac{3(s)_4}{(n-1)(n-3)}
+        =\frac{b(3b-2n)}{(n-1)(n-3)} .
+\]
+The falling factorial formula follows by expanding the fourth
+power. The expected products of two and four distinct increments
+are \(-1/(n-1)\) and \(3/((n-1)(n-3))\), respectively, by taking
+coefficients in \((1-x^2)^{n/2}\) and dividing by the corresponding
+binomial coefficients. Thus
+\(\EE P_s^4/(\EE P_s^2)^2\le3\), since
+\(b\le n^2/4\le n(n-1)/3\).
+For \(n=2\) the sole possible mark has height \(\pm1\), so the
+normalized fourth moment is one. The same contraction and
+Cauchy--Schwarz argument as in Section~7 of the companion note
+now gives the reach lower bound \(\rho(s,t)/3\).
+
+\subhead{Discard estimate.}
+On one side there are at most two candidates with deterministic
+reach, each costing at most \(\eta\,\EE v(T)\). For the others
+the comparison events on that side are disjoint, with reach
+factor at least \(1/3-\eta\ge1/3.1\). For double discards
+the factor is at least \(1/9-2\eta\ge1/10\), with multiplicity
+at most nine. Thus
+\[
+  \EE v(A)\le[2(2+3.1)\eta+90\eta^2]\,\EE v(T)
+                                      \le11\eta\,\EE v(T).
+\]
+Section~4 now applies with total error coefficient
+\(11\eta+2\kappa=47\eta\le47/512<1/10\).
+This proves Theorem~\ref{strong}.\hfill\(\square\)
+\end{document}

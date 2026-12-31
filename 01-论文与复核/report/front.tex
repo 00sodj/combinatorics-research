@@ -1,0 +1,60 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{封面}{front}
+{\sffamily\bfseries\color{teal}数 学 研 究 札 记\hfill 2026 年 12 月 28 日\par}
+\vspace{4mm}
+{\color{teal}\hrule height 1.3pt}
+\vspace{14mm}
+{\sffamily\bfseries\color{ink}\fontsize{31}{41}\selectfont 树上的距离与环上的不等式\par}
+\vspace{2mm}
+{\sffamily\fontsize{14.2}{22}\selectfont\color{quiet}两个具名猜想的证明、反例与精确界\par}
+\vspace{12mm}
+\begin{center}
+\begin{tikzpicture}[scale=1.02,line cap=round,line join=round]
+  \begin{scope}[shift={(0,0)}]
+    \foreach \i in {0,...,8}{
+      \pgfmathsetmacro\an{90+40*\i}
+      \draw[ink!74,line width=1.3pt] (0,0)--(\an:1.36);
+      \fill[teal] (\an:1.36) circle(3.3pt);
+    }
+    \foreach \i in {0,3,6}{
+      \pgfmathsetmacro\an{90+40*\i}
+      \draw[ochre,line width=1.55pt] (0,0)--(\an:2.72);
+      \fill[ochre] (\an:2.72) circle(3.6pt);
+      \filldraw[fill=white,draw=ochre,line width=1pt] (\an:1.36) circle(3pt);
+    }
+    \fill[ink] (0,0) circle(4.5pt);
+    \node[font=\large,ink] at (0,-2.65) {$S_{9,3}$};
+    \node[font=\sffamily\small,quiet] at (0,-3.36) {三条长臂，六条短臂};
+  \end{scope}
+  \draw[rulec] (3.75,-3.56)--(3.75,2.8);
+  \begin{scope}[shift={(7.6,.22)}]
+    \foreach \a/\b in {90/210,210/330,330/90}{
+      \draw[teal,line width=1.55pt,-{Stealth[length=3mm,width=2.4mm]},shorten <=14pt,shorten >=15pt] (\a:2.03)--(\b:2.03);
+    }
+    \foreach \a/\c/\k in {90/5/ink,210/6/teal,330/7/ochre}
+      {\node[circle,draw=\k,fill=white,text=\k,minimum size=9.2mm,line width=1.25pt,font=\sffamily\bfseries\Large] at (\a:2.03) {\c};}
+    \node[font=\large,ink] at (0,-2.87) {$(a,b)=(2,9)$};
+    \node[font=\sffamily\small,quiet] at (0,-3.58) {三个整数给出严格反例};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{9mm}
+{\large\color{ink}同一棵树上，只看叶子或看全部顶点，平均距离对最大特征值的估计会差多少？两个最优的相对误差上界分别约为 $2.94\%$ 和 $7.18\%$。}
+\par\vspace{4mm}
+{\large\color{ink}一个从常数向量附近推导出的必要条件，能否保证整条循环不等式成立？三维中三个小整数就能否定它。五维起，这个条件又足够了。}
+\vfill
+{\color{rulec}\hrule height .6pt}
+\vspace{3mm}
+\smallnote{本册由 OpenAI Codex 整理，附英文论证、Lean 4 源码与可复算的精确算术程序。已有文献结论与本次推导分列。全稿未经同行评审，不主张首证。}
+
+\beginpart{guide}{阅读指南}
+\sect{guide}{阅读指南}{怎样核对这些结论}{点击左栏可以直接跳到相应论证。只读一个反例，建议从循环不等式开始。}
+\mpage{cycex}{整数反例}{\emphb{Javaheri 猜想 1.3 为假。} 取 $(a,b)=(2,9)$，猜想给出的最大维数为 3，实际为 2。三个数 $5,6,7$ 使左端超出右端 $31\,951\,886$。连同二维成立、所有更高维失败，均已由 Lean 检查。}
+\mpage{tree}{具名定理}{\emphb{Goubko 猜想 3 成立。} 给定任意具有 $m$ 片叶的贪心树，取 $m$ 条长臂和 $2m$ 条短臂的星形细分树，就能严格增大叶距离误差。证明从树的父节点编号出发，已由 Lean 检查。}
+\mpage{fixed}{固定叶数}{\emphb{要求比较树仍有 $m$ 片叶，也能确定最大误差。} 对 $m\ge3$，最大者的各臂长均为 1 或 2。只有 $m=37$ 会出现两个不同的最优长臂数。这里给出完整的纸笔证明。}
+\mpage{ordinary}{全部顶点}{\emphb{推广到全部顶点，$6\%$ 的一般估计不成立。} 最小反例有 125 个顶点，反例本身有 Lean 证书。临界阶与\pg{spider}{所有阶数的最优形状}另有证明。上确界为 $7-4\sqrt3$。最大误差\pg{last}{恰好下降 200 次}。}
+\mpage{cycmain}{修正判据}{\emphb{维数估计至多偏大 1。} 五维及以上，猜想的必要判据也是充分判据。这里给出证明路线，英文稿含归约细节和可复算的有理数证书。三、四维另有\pg{bestthree}{最佳二次}\pg{bestfour}{系数}。}
+\mpage{cube}{组合问题}{\emphb{组合问题选读。} 介绍布尔立方体、交族下影子与排列统计量。全参数下影子定理及其完整证明，另见同套的《相交族的深层阴影》。}
+\sub{“验证”分别指什么}
+\emphb{Lean 形式证明}表示内核接受所列定义下的定理。定义与论文原题的对应仍需读者核对。\emphb{精确证书}用整数或有理数完成证明中的有限步骤，归约本身由人阅读。\emphb{枚举}只用于交叉检查，不单独推出无限范围结论。
+\evidence{\pg{notes}{复核说明及文献线索}列出了先行结果的来源。上述两个具名猜想已有解答或先行公告。本次工作重点在可复核的证明、精确的强化与适用范围。}

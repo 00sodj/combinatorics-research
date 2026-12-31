@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>数学研究成果总览</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#142f46;--body:#223d4f;--muted:#526a79;--sea:#006f68;--line:#c9d8dc;--ice:#edf6f5;--rust:#924421}
+html{background:#f1f4f4;color:var(--body);font:16px/1.7 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;scroll-padding-top:20px}
+body,h1,h2,h3,p,figure{margin:0}body{padding:18px 22px 52px}main,nav{max-width:1000px;margin:auto}main{background:white;border:1px solid #d5e0e1;border-top:5px solid var(--sea);box-shadow:0 7px 27px #15344708}
+section{padding:36px 5.5%}section+section{border-top:1px solid var(--line)}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--rust)}a:focus-visible,summary:focus-visible{outline:3px solid #bf662c;outline-offset:4px}a:visited{color:#3f657d}
+nav,.meta,.links,summary,.pair,.docline,.buttons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{margin:0 auto 16px;font-size:14px}nav a{text-decoration:none;font-weight:600}.links{gap:22px;justify-content:flex-start}.links a{white-space:nowrap}
+nav .share,nav .share:visited{color:#fff;background:#096760;padding:8px 16px;border-radius:4px}nav .share:hover{background:#164057}
+h1,h2,h3,b,strong{color:var(--ink)}h1{font-size:38px;letter-spacing:.02em;margin:11px 0 6px;line-height:1.25}h2{font-size:23px;line-height:1.38;margin-bottom:11px}h3{font-size:18px;line-height:1.4}
+.meta{font-size:13px;color:var(--sea);font-weight:700;letter-spacing:.06em}.meta span:last-child{color:var(--muted);font-weight:400;letter-spacing:0}
+.deck{font-size:16px;color:var(--muted);margin-bottom:24px}.section-head{margin:24px 0 11px}.k{font:700 .83em "Cambria",serif;color:var(--sea);margin-right:11px;font-variant-numeric:tabular-nums}
+p+p{margin-top:9px}.calc{display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:22px;margin:16px 0 14px;background:var(--ice);border-left:4px solid var(--sea);padding:17px 20px;break-inside:avoid}
+.equation{font:700 25px/1.35 Cambria,Georgia,serif;color:var(--ink);white-space:nowrap;margin:3px 0}.equation strong{color:var(--sea)}
+.calc p{font-size:14px;line-height:1.6}.calc svg{display:block;width:100%;height:auto}.calc h3{font-size:15px;color:var(--sea)}
+.note{font-size:14px;color:var(--muted);line-height:1.67}
+.row{display:grid;grid-template-columns:152px 1fr;align-items:baseline;column-gap:18px;padding:11px 0;border-top:1px solid var(--line);break-inside:avoid}.row dt{color:var(--ink);font-weight:700;font-size:15px}.row dd{margin:0;font-size:15px;line-height:1.65}.row em{display:block;font-size:12px;color:var(--muted);font-style:normal;font-weight:400}
+dl{margin:0}.source{border-top:1px solid var(--line);padding-top:13px;margin-top:14px;font-size:13px;color:var(--muted)}.source b{color:var(--sea)}
+.buttons{justify-content:flex-start;gap:12px;margin:20px 0 0}.buttons a{border:1px solid #b9cfd1;padding:6px 13px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600}.buttons a:hover{border-color:var(--rust)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:15px}.book{background:#f6f9f9;padding:20px 22px;border-top:2px solid #688892}.book p{font-size:14px;line-height:1.7;margin-top:10px}.jump{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:16px;font-size:14px}.jump a{text-decoration:none}
+.code,code{font-family:Consolas,"Microsoft YaHei",monospace;color:var(--ink)}pre{margin:13px 0;padding:16px 18px;background:#edf2f5;line-height:1.65;font-size:14px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:baseline;border-bottom:1px solid var(--line);padding:10px 10px 10px 0}th{color:var(--muted);font-weight:600}td:last-child{padding-right:0}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{font-weight:700;color:var(--ink);padding:14px 0;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto}summary::before{content:"＋";color:var(--sea)}details[open] summary::before{content:"－"}summary small{font-weight:400;color:var(--muted)}.docline{border-top:1px dotted var(--line);padding:9px 0 9px 25px;font-size:15px;display:grid;grid-template-columns:1fr 50px 53px}.docline a{text-decoration:none}.docline small{color:var(--muted);text-align:right}.docline>a:last-child{text-align:right;font-size:13px}
+.catalog{margin-top:16px}.pair{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.pair b{font-weight:600}.pair:last-of-type{border-bottom:0}.tail{font-size:13px;color:var(--muted);margin:20px 0 0}.tail a{float:right}
+@media screen and (max-width:780px){body{padding:10px 8px 30px}section{padding:24px 5%}h1{font-size:30px}h2{font-size:20px}.row{grid-template-columns:1fr;gap:4px}.row em{display:inline;margin-left:8px}.grid,.calc{grid-template-columns:1fr}.grid{gap:14px}.calc{padding:14px;gap:8px}.calc svg{max-width:460px}.equation{font-size:23px}.links{gap:9px 16px}nav{padding:6px}nav .share{padding:6px 12px}.book{padding:16px}.jump{grid-template-columns:1fr}.docline{grid-template-columns:1fr 35px 40px;padding-left:0;gap:6px}.meta{font-size:12px;gap:1px 12px}th,td{font-size:13px;padding-right:6px}td:first-child a{overflow-wrap:anywhere}.proof{overflow:auto}.proof table{min-width:540px}.note,.deck{font-size:14px}p{font-size:15px}}
+@media screen and (max-width:620px){
+  pre.code{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:13px;padding:12px}
+  .calc{grid-template-columns:minmax(0,1fr)}.equation{font-size:clamp(16px,5.8vw,24px)}.meta{flex-direction:column;align-items:flex-start}
+  .proof table{min-width:0}.proof thead{display:none}.proof tr{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.proof td{padding:0;border:0;line-height:1.65}.proof td:first-child{font-weight:700}.proof td:nth-child(2){grid-row:2;grid-column:1/-1}.proof td:last-child{grid-row:1;grid-column:2}.pair{gap:4px}.pair span{font-size:13px}.tail a{float:none;display:block;margin-bottom:8px}
+}
+@page{size:A4;margin:15mm 17mm 14mm}
+@media print{
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  html{background:white;font-size:10.35pt;line-height:1.61}body{padding:0}.web,nav{display:none!important}
+  main{border:none;box-shadow:none;max-width:none}section{padding:0}#summary{border-top:3pt solid var(--sea);padding-top:9pt}
+  .meta{font-size:9pt}h1{font-size:25pt;margin:8pt 0 4pt}.deck{font-size:10pt;margin-bottom:13pt}
+  h2{font-size:14pt;margin-bottom:5pt}.section-head{margin:14pt 0 6pt}.calc{gap:12pt;padding:10pt 12pt;margin:10pt 0;border-left-width:2pt}
+  .calc h3{font-size:10pt}.calc p{font-size:9.2pt}.equation{font-size:16pt}.note{font-size:9.4pt}
+  .row{grid-template-columns:98pt 1fr;gap:10pt;padding:7pt 0}.row dt{font-size:10.3pt}.row em{font-size:8.7pt;line-height:1.55}.row dd{font-size:10pt;line-height:1.57}p+p{margin-top:4pt}
+  .source{font-size:8.9pt;margin-top:8pt;padding-top:6pt}.source p+p{margin-top:3pt}a{color:inherit;text-decoration:none}
+}.current{background:var(--ice);padding:22px 24px 24px;margin:23px 0 32px;border-left:4px solid var(--sea)}.current .meta{margin-bottom:13px}.current .buttons{gap:9px}.current .buttons a{background:white}.current .buttons a:first-child{background:#096760;color:white;border-color:#096760}.current .buttons a:first-child:hover{background:var(--ink)}@media(max-width:600px){.current{padding:16px}.current .buttons a{padding:6px 9px;font-size:13px}}
+#follow{border-left-color:#5e788a;background:#f1f5f8}#follow .buttons a:first-child{background:#36566d;border-color:#36566d}
+@media print{.current.web,.firsttitle.web{display:block!important}.current .buttons{display:none}.firsttitle{break-before:page}.current{break-inside:avoid}.current p{font-size:11pt;line-height:1.65}}
+</style></head><body>
+<nav class="web" aria-label="目录"><div class="links"><a href="#cube">第三期</a><a href="#follow">第二期</a><a href="#phase-one">第一期摘要</a><a href="#books">中文报告</a><a href="#papers">专题文稿</a><a href="#proof">证明与复核</a><a href="#folders">文件位置</a></div><a class="share" href="https://github.com/00sodj/combinatorics-research/releases/download/v2026.12.30/03-hypercube-balance.zip">下载第三期复核包</a></nav>
+<main><section id="summary">
+<div class="meta"><span>组合数学　/　图论　/　不等式</span><span>2026.12.28 － 2026.12.30</span></div>
+<h1>数学研究成果总览</h1>
+<div class="web current" id="cube">
+<div class="meta"><span>第三期　/　概率组合学</span><span>2026.12.30　研究稿，尚未经外部同行评审</span></div>
+<h2>超立方体上的独立集有多大概率保持平衡？</h2>
+<p><strong>Hadas 与 Peled 猜想 14.5 的完整候选证明</strong>覆盖了<a href="https://arxiv.org/pdf/2603.27144#page=36">原题的两个活动度区间</a>。在超立方体上选点，任意两个相邻顶点不能同时入选。若入选奇点数和偶点数各自都严格超过 pn/10，就称为平衡，其中 n = 2<sup>d</sup>，p = λ/(1+λ)。</p>
+<p>固定 c &gt; 0，精确取 λ = c/d。分界常数 c<sub>∗</sub> ≈ 2.8405322417。当 c ≤ c<sub>∗</sub> 时，平衡概率趋于 1。当 c &gt; c<sub>∗</sub> 时，平衡概率趋于 0。四篇论文从原猜想推到临界点两侧的概率估计。</p>
+<div class="buttons"><a href="超立方体平衡猜想合订本.pdf">中文合订本</a><a href="Hypercube-proofs.pdf">英文合订本</a><a href="../03-超立方体平衡猜想/index.html">目录与试算</a><a href="../03-超立方体平衡猜想/README.md">复核说明</a></div>
+</div>
+<div class="web current" id="follow">
+<div class="meta"><span>第二期　/　双向阴影</span><span>2026.12.30　研究稿，尚未经外部同行评审</span></div>
+<h2>同时删点和添点，一组权重能管所有深度吗？</h2>
+<p>从 2m 个点中选 m 元集。<strong>当 m ≤ 22，也就是底集至多 44 个点时，所有相交族都有解。</strong>不限制点数时，距最大规模至多缺 636 个集合也有解。一般情形仍未解决。</p>
+<p>第二期用 715 组位置对的整数流计算推进到了第 22 阶。可从八点例子开始，切换五种方案，比较 25 组深度。</p>
+<div class="buttons"><a href="../02-双向阴影研究/index.html">打开第二期目录</a><a href="双向阴影的进一步研究.pdf">中文报告</a><a href="../02-双向阴影研究/index.html#demo">试算八点例子</a><a href="https://github.com/00sodj/combinatorics-research/releases/download/v2026.12.30/02-two-sided-shadows.zip">下载第二期复核包</a></div></div>
+<h2 class="web firsttitle">第一期　单向阴影、树与循环不等式</h2>
+<p class="deck" id="phase-one">两册中文报告与 27 篇英文专题稿，共 366 页。另附 4 份 Lean 形式证明及复算程序。</p>
+<h2><span class="k">01</span>相交集合族的最大得分，只需比较 R 个候选</h2>
+<p>从 n 个点中选出一批大小为 R 的集合，要求任意两个集合都有公共点。从每个集合中删去 k 个点，把所有可能的结果去重，称为下阴影。Li 与 Wu 问，原集合数减去下阴影大小，最多能得多少分？</p>
+<p><b>对所有 n ≥ 2R、1 ≤ k ≤ R，</b>对每个 j = 1, …, R，固定 2j − 1 个点，收集从中至少取 j 个点的全部 R 元集。比较这 R 个候选即可。当 n &gt; 2R 且 k ≥ 2 时，最优族都来自胜出候选的重新标号。</p>
+<figure class="calc"><div><h3>算例　n = 22，R = 10，k = 2</h3><div class="equation">140,998 − 121,550 = <strong>19,448</strong></div><p>固定 17 个点，每个集合至少取其中 9 个。与固定一个公共点相比，集合少了 152,932 个，下阴影少了 198,220 个。</p></div><svg viewBox="0 0 420 162" role="img" aria-label="横轴为候选下标 j。前五项为负，第九项得分最高，达到 19,448。"><g font-size="14" font-family="Microsoft YaHei,Arial,sans-serif" text-anchor="middle"><text x="4" y="16" text-anchor="start" font-size="13" fill="#3c5664">10 个候选的得分</text><text x="354" y="18" font-size="16" font-weight="bold" fill="#006f68">19,448</text><rect x="14" y="58" width="24" height="44.4448" fill="#9cadb9" rx="1.5"/><text x="26" y="151" fill="#314b5c" font-weight="400">1</text><rect x="55" y="58" width="24" height="73.33391999999999" fill="#9cadb9" rx="1.5"/><text x="67" y="151" fill="#314b5c" font-weight="400">2</text><rect x="96" y="58" width="24" height="56.60864" fill="#9cadb9" rx="1.5"/><text x="108" y="151" fill="#314b5c" font-weight="400">3</text><rect x="137" y="58" width="24" height="34.47224" fill="#9cadb9" rx="1.5"/><text x="149" y="151" fill="#314b5c" font-weight="400">4</text><rect x="178" y="58" width="24" height="13.8116" fill="#9cadb9" rx="1.5"/><text x="190" y="151" fill="#314b5c" font-weight="400">5</text><rect x="219" y="54.10248" width="24" height="3.89752" fill="#64948f" rx="1.5"/><text x="231" y="151" fill="#314b5c" font-weight="400">6</text><rect x="260" y="39.79896" width="24" height="18.20104" fill="#64948f" rx="1.5"/><text x="272" y="151" fill="#314b5c" font-weight="400">7</text><rect x="301" y="29.46864" width="24" height="28.53136" fill="#64948f" rx="1.5"/><text x="313" y="151" fill="#314b5c" font-weight="400">8</text><rect x="342" y="24.549440000000004" width="24" height="33.450559999999996" fill="#006f68" rx="1.5"/><text x="354" y="151" fill="#006f68" font-weight="700">9</text><rect x="383" y="29.11088" width="24" height="28.88912" fill="#64948f" rx="1.5"/><text x="395" y="151" fill="#314b5c" font-weight="400">10</text><line x1="4" x2="414" y1="58" y2="58" stroke="#526978" stroke-width="1"/><text x="257" y="100" font-size="13" fill="#526a79">横线表示零分</text></g></svg></figure>
+<p class="note"><b>进一步的结果</b>　同一套方法可以同时处理多个删除深度和非负权重。另用书面证明讨论了完整星族的最优范围。例如，删去若干点后恰好保留 100 个点时，从 R = 113 起，对每个 n ≥ 2R + 1，固定一个公共点的完整星族都最优。</p>
+<h2 class="section-head"><span class="k">02</span>另外四项结果</h2>
+<dl>
+<div class="row"><dt>树的叶距离<em>第二册 · 第 3 至 10 页</em></dt><dd>证明 Goubko 猜想 3。对任意贪心树，都能构造一棵树，使平均行和估计叶距离矩阵最大特征值的相对误差更大。上确界约为 2.94%。</dd></div>
+<div class="row"><dt>树的全部顶点<em>第二册 · 第 11 至 23 页</em></dt><dd>从同一中心伸出 4 条长 15 和 4 条长 16 的臂，误差超过 6%。另证最小反例有 125 个顶点，误差上确界为 7 − 4√3，约 7.18%。</dd></div>
+<div class="row"><dt>循环不等式<em>第二册 · 第 24 至 35 页</em></dt><dd>用整数 (5, 6, 7) 否定 Javaheri 猜想 1.3。指数取 (2, 9) 时，原判据预测最大维数为 3，实际为 2。代入三维不等式，左边比右边大 <b>31,951,886</b>。</dd></div>
+<div class="row"><dt>排列计数<em>第二册 · 第 40 页</em></dt><dd>设 Rajchgot 指数与逆序数、主指标的差分别为 i、j。既约生成函数的分子次数为 <span style="white-space:nowrap">2(i + j) + 1</span>，计数公式恰从 n = i + j + 1 起成立。</dd></div>
+</dl>
+<h2 class="section-head"><span class="k">03</span>哪些结论经过了机器检查</h2>
+<p>Lean 4 编译及内核重放覆盖相交族主定理、加权结果与等号分类，叶距离的显式比较及严格上界，125 阶矩阵反例，以及循环不等式的维数反例。<b>35 项 Python 检查均已通过。</b>完整星族分界、最小反例阶数和排列计数等另有书面论证，未在本项目中完成 Lean 形式化。</p>
+<div class="source"><p><b>查阅原稿</b>　《相交族的深层阴影》第 1、2、21、36 至 42 页。第二册《树上的距离与环上的不等式》第 2、41、42 页。</p>
+<p>OpenAI Codex 协作研究稿。部分问题已有公开解答或相关进展。未经同行评审，不主张首证。</p></div>
+<div class="buttons web"><a href="研究成果摘要.pdf">打开一页摘要 PDF</a><a href="相交族的深层阴影.pdf#page=2">十个候选的完整得分表</a><a href="树上的距离与环上的不等式.pdf#page=24">查看三个整数的反例</a></div>
+</section><section class="web" id="books">
+<h2>两册中文报告</h2><p class="note">每册 42 页。点击下方页码可在支持跳转的 PDF 阅读器中直接定位。</p>
+<div class="grid"><article class="book"><h3><a href="相交族的深层阴影.pdf">相交族的深层阴影</a></h3><p>从第 2 页的完整例子入手。第 3 至 10 页证明为什么只需比较 R 个候选，第 11 至 17 页给出加权结论及等号分类。</p><div class="jump"><a href="相交族的深层阴影.pdf#page=1">第 1 页　主定理</a><a href="相交族的深层阴影.pdf#page=2">第 2 页　算例表</a><a href="相交族的深层阴影.pdf#page=3">第 3 页　证明起点</a><a href="相交族的深层阴影.pdf#page=21">第 21 页　文献与核验</a><a href="相交族的深层阴影.pdf#page=22">第 22 页　链长限制</a><a href="相交族的深层阴影.pdf#page=27">第 27 页　一般交数</a><a href="相交族的深层阴影.pdf#page=36">第 36 页　完整星族</a><a href="相交族的深层阴影.pdf#page=42">第 42 页　临界值算法</a></div></article>
+<article class="book"><h3><a href="树上的距离与环上的不等式.pdf">树上的距离与环上的不等式</a></h3><p>第 24 页只用三个整数就能核对反例。想看图论结论，可以先对照第 3 页的叶距离与第 11 页的普通距离。</p><div class="jump"><a href="树上的距离与环上的不等式.pdf#page=3">第 3 页　叶距离</a><a href="树上的距离与环上的不等式.pdf#page=11">第 11 页　6% 反例</a><a href="树上的距离与环上的不等式.pdf#page=17">第 17 页　最小反例</a><a href="树上的距离与环上的不等式.pdf#page=22">第 22 页　200 次下降</a><a href="树上的距离与环上的不等式.pdf#page=24">第 24 页　循环反例</a><a href="树上的距离与环上的不等式.pdf#page=25">第 25 页　维数判据</a><a href="树上的距离与环上的不等式.pdf#page=40">第 40 页　排列计数</a><a href="树上的距离与环上的不等式.pdf#page=41">第 41 页　先行工作</a></div></article></div></section>
+<section class="web" id="papers">
+<h2>英文专题稿与源文件</h2><p class="note">共 27 篇、282 页，部分内容与中文报告重叠。展开主题后，点击中文标题打开英文 PDF，点击 TeX 查看对应源文件。</p>
+<div class="catalog"><details><summary>相交族与极值集合论<small>11 篇　90 页</small></summary><div class="docline"><a href="../01-论文与复核/shadows/shadow-all.pdf" title="shadow-all.pdf">单一深度的全参数公式与最优族</a><small>10 页</small><a href="../01-论文与复核/shadows/shadow-all.tex" aria-label="单一深度的全参数公式与最优族 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/weighted-shadow.pdf" title="weighted-shadow.pdf">同时控制全部深度与非负价格</a><small>9 页</small><a href="../01-论文与复核/shadows/weighted-shadow.tex" aria-label="同时控制全部深度与非负价格 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/shadow-frontier.pdf" title="shadow-frontier.pdf">给定并列最优候选，如何选择各层价格</a><small>5 页</small><a href="../01-论文与复核/shadows/shadow-frontier.tex" aria-label="给定并列最优候选，如何选择各层价格 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/chains.pdf" title="chains.pdf">并集与链长受限时的最大集合族</a><small>8 页</small><a href="../01-论文与复核/shadows/chains.tex" aria-label="并集与链长受限时的最大集合族 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/shadow-t.pdf" title="shadow-t.pdf">任意交数 t 下的加权问题</a><small>12 页</small><a href="../01-论文与复核/shadows/shadow-t.tex" aria-label="任意交数 t 下的加权问题 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/shadow-both.pdf" title="shadow-both.pdf">上阴影与下阴影同时收费的特殊情形</a><small>7 页</small><a href="../01-论文与复核/shadows/shadow-both.tex" aria-label="上阴影与下阴影同时收费的特殊情形 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/shadow-small.pdf" title="shadow-small.pdf">至多六个符号位置的混合邻域</a><small>6 页</small><a href="../01-论文与复核/shadows/shadow-small.tex" aria-label="至多六个符号位置的混合邻域 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/mixtures.pdf" title="mixtures.pdf">多个固定深度下的渐近最优选择</a><small>7 页</small><a href="../01-论文与复核/shadows/mixtures.tex" aria-label="多个固定深度下的渐近最优选择 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/cube.pdf" title="cube.pdf">布尔立方体的体积、边界与直径</a><small>9 页</small><a href="../01-论文与复核/shadows/cube.tex" aria-label="布尔立方体的体积、边界与直径 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/shadow-quant.pdf" title="shadow-quant.pdf">早期路线一 · 部分参数的定量界</a><small>5 页</small><a href="../01-论文与复核/shadows/shadow-quant.tex" aria-label="早期路线一 · 部分参数的定量界 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/shadows/shadow-two.pdf" title="shadow-two.pdf">早期路线二 · 两层之间的比较</a><small>12 页</small><a href="../01-论文与复核/shadows/shadow-two.tex" aria-label="早期路线二 · 两层之间的比较 的 LaTeX 源文件">TeX</a></div></details>
+<details><summary>树的距离矩阵<small>10 篇　104 页</small></summary><div class="docline"><a href="../01-论文与复核/trees/terminal-trees.pdf" title="terminal-trees.pdf">叶距离谱与固定叶数的最优树</a><small>10 页</small><a href="../01-论文与复核/trees/terminal-trees.tex" aria-label="叶距离谱与固定叶数的最优树 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/trees/weighted-trees.pdf" title="weighted-trees.pdf">加权贪心树与度数条件</a><small>12 页</small><a href="../01-论文与复核/trees/weighted-trees.tex" aria-label="加权贪心树与度数条件 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/trees/weighted-cuts.pdf" title="weighted-cuts.pdf">加权割代价与同时最优性</a><small>8 页</small><a href="../01-论文与复核/trees/weighted-cuts.tex" aria-label="加权割代价与同时最优性 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/trees/ordinary.pdf" title="ordinary.pdf">普通距离的最优误差上界</a><small>7 页</small><a href="../01-论文与复核/trees/ordinary.tex" aria-label="普通距离的最优误差上界 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/trees/minimal-order.pdf" title="minimal-order.pdf">超过 6% 的最小反例阶数</a><small>6 页</small><a href="../01-论文与复核/trees/minimal-order.tex" aria-label="超过 6% 的最小反例阶数 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/trees/spider-all.pdf" title="spider-all.pdf">每一阶的极值形状都是平衡蜘蛛树</a><small>20 页</small><a href="../01-论文与复核/trees/spider-all.tex" aria-label="每一阶的极值形状都是平衡蜘蛛树 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/trees/uniqueness.pdf" title="uniqueness.pdf">最优臂数的唯一性</a><small>9 页</small><a href="../01-论文与复核/trees/uniqueness.tex" aria-label="最优臂数的唯一性 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/trees/spider-asymptotics.pdf" title="spider-asymptotics.pdf">最优臂数与误差的渐近式</a><small>14 页</small><a href="../01-论文与复核/trees/spider-asymptotics.tex" aria-label="最优臂数与误差的渐近式 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/trees/transitions.pdf" title="transitions.pdf">最优臂数的双向变化</a><small>10 页</small><a href="../01-论文与复核/trees/transitions.tex" aria-label="最优臂数的双向变化 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/trees/last-decrease.pdf" title="last-decrease.pdf">恰好 200 次下降及最后一次的位置</a><small>8 页</small><a href="../01-论文与复核/trees/last-decrease.tex" aria-label="恰好 200 次下降及最后一次的位置 的 LaTeX 源文件">TeX</a></div></details>
+<details><summary>循环不等式<small>5 篇　83 页</small></summary><div class="docline"><a href="../01-论文与复核/cyclic/cyclic-sharp.pdf" title="cyclic-sharp.pdf">维数预测的误差与高维判据</a><small>25 页</small><a href="../01-论文与复核/cyclic/cyclic-sharp.tex" aria-label="维数预测的误差与高维判据 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/cyclic/symmetric-thresholds.pdf" title="symmetric-thresholds.pdf">等指数时的三维与四维判据</a><small>8 页</small><a href="../01-论文与复核/cyclic/symmetric-thresholds.tex" aria-label="等指数时的三维与四维判据 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/cyclic/cyclic-boundary.pdf" title="cyclic-boundary.pdf">一般指数的临界边界与熵常数</a><small>24 页</small><a href="../01-论文与复核/cyclic/cyclic-boundary.tex" aria-label="一般指数的临界边界与熵常数 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/cyclic/three-analytic.pdf" title="three-analytic.pdf">三变量的临界曲线与最佳充分系数</a><small>10 页</small><a href="../01-论文与复核/cyclic/three-analytic.tex" aria-label="三变量的临界曲线与最佳充分系数 的 LaTeX 源文件">TeX</a></div>
+<div class="docline"><a href="../01-论文与复核/cyclic/four-analytic.pdf" title="four-analytic.pdf">四变量的临界曲线与转折点</a><small>16 页</small><a href="../01-论文与复核/cyclic/four-analytic.tex" aria-label="四变量的临界曲线与转折点 的 LaTeX 源文件">TeX</a></div></details>
+<details><summary>排列统计<small>1 篇　5 页</small></summary><div class="docline"><a href="../01-论文与复核/permutations/Rajchgot-en.pdf" title="Rajchgot-en.pdf">Rajchgot 指数计数的精确次数与最早生效项</a><small>5 页</small><a href="../01-论文与复核/permutations/Rajchgot-en.tex" aria-label="Rajchgot 指数计数的精确次数与最早生效项 的 LaTeX 源文件">TeX</a></div></details></div>
+<div class="buttons"><a href="../01-论文与复核/permutations/Rajchgot-zh.md">排列计数中文全文</a><a href="../01-论文与复核/shadows/star-monotone.md">星族的有限比较</a><a href="../01-论文与复核/shadows/star-transition.md">临界值渐近式</a></div></section>
+<section class="web" id="proof">
+<h2>第一期证明与复核</h2>
+<p class="note">四个独立的 Lean 4.36.0 模块合计 8,053 行。下表是此前保存的编译与内核重放记录。另有 <a href="../01-论文与复核/checks/lake-run.txt">完整 Lake 运行记录</a>、<a href="../01-论文与复核/trees/final-audit-zh.md">树的距离谱复核说明</a>及<a href="../01-论文与复核/cyclic/ANALYTIC-AUDIT.md">临界曲线复核说明</a>。</p>
+<div class="proof"><table><thead><tr><th>源文件</th><th>经 Lean 核验的内容</th><th>原始记录</th></tr></thead><tbody><tr><td><a href="DeepShadows.lean">DeepShadows.lean</a></td><td>相交族的全参数公式、权重与等号分类</td><td><a href="../01-论文与复核/checks/DeepShadows-lean.txt">编译</a>　<a href="../01-论文与复核/checks/DeepShadows-replay.txt">重放</a></td></tr>
+<tr><td><a href="Terminal.lean">Terminal.lean</a></td><td>贪心树的叶距离比较及误差上界</td><td><a href="../01-论文与复核/checks/Terminal-lean.txt">编译</a>　<a href="../01-论文与复核/checks/Terminal-replay.txt">重放</a></td></tr>
+<tr><td><a href="Distance.lean">Distance.lean</a></td><td>125 阶距离矩阵的精确整数证书</td><td><a href="../01-论文与复核/checks/Distance-lean.txt">编译</a>　<a href="../01-论文与复核/checks/Distance-replay.txt">重放</a></td></tr>
+<tr><td><a href="Cyclic.lean">Cyclic.lean</a></td><td>指数为 (2, 9) 时的两个最大维数及反例</td><td><a href="../01-论文与复核/checks/Cyclic-lean.txt">编译</a>　<a href="../01-论文与复核/checks/Cyclic-replay.txt">重放</a></td></tr></tbody></table></div>
+<h3 class="section-head">算例与检查记录</h3>
+<div class="pair"><b>相交族</b><span><a href="../01-论文与复核/checks/check_shadow_all.txt">3,963,852 个相交族</a>　<a href="../01-论文与复核/checks/check_phase.txt">80,640 组星族参数</a></span></div>
+<div class="pair"><b>树</b><span><a href="../01-论文与复核/checks/check_trees.txt">205,003 棵无标号树</a>　<a href="../01-论文与复核/checks/check_minimal.txt">最小阶证书</a></span></div>
+<div class="pair"><b>循环不等式与排列</b><span><a href="../01-论文与复核/checks/verify_four.txt">四维区间证书</a>　<a href="../01-论文与复核/checks/check_rajchgot.txt">28 个有理函数</a></span></div>
+<h3 class="section-head">怎样重算主例</h3>
+<p class="note">在项目根目录打开终端。以下三条命令只需 Python 3.10 或更新版本。第一条核对 206 个文件与包内清单，第二条列出算例的十个候选，第三条计算固定阴影层为 100 时的临界值。</p>
+<pre class="code">python "01-论文与复核/integrity.py"
+python "01-论文与复核/shadows/solve.py" 22 10 2 --table
+python "01-论文与复核/shadows/phase.py" bottom 100 1</pre>
+<p class="note">应分别得到校验通过、最大得分 19,448、临界 R = 113。35 项 Python 检查与四份 Lean 证明的完整复核方法见 <a href="../01-论文与复核/README.md">复核说明</a>。部分计算是证明中有限情形的证书，部分只用于交叉检查。任意上下阴影同时收费的一般问题仍未解决。</p>
+</section>
+<section class="web" id="folders">
+<h2>文件放在哪里</h2>
+<div class="pair"><b><a href="../README.md">仓库导读</a>　阅读与分享</b><span>前两期中文报告、第三期中英文合订本和<a href="https://github.com/00sodj/combinatorics-research/releases/download/v2026.12.30/01-proofs-and-checks.zip">第一期原始资料</a></span></div>
+<div class="pair"><b><a href="../01-论文与复核/README.md">01-论文与复核</a>　已解压</b><span>207 个文件和原始 ZIP 逐一对应，含 <a href="../01-论文与复核/SHA256SUMS">校验清单</a></span></div>
+<div class="pair"><b><a href="../02-双向阴影研究/index.html">02-双向阴影研究</a>　已解压</b><span><a href="../02-双向阴影研究/README.md">复核说明</a>、<a href="../02-双向阴影研究/verification.txt">检验记录</a>、<a href="../02-双向阴影研究/SHA256SUMS.txt">清单</a>及<a href="https://github.com/00sodj/combinatorics-research/releases/download/v2026.12.30/02-two-sided-shadows.zip">第二期 ZIP</a></span></div>
+<div class="pair"><b><a href="../03-超立方体平衡猜想/index.html">03-超立方体平衡猜想</a>　已解压</b><span><a href="../03-超立方体平衡猜想/README.md">复核说明</a>、<a href="../03-超立方体平衡猜想/verification.txt">检验记录</a>、<a href="../03-超立方体平衡猜想/SHA256SUMS.txt">清单</a>及<a href="https://github.com/00sodj/combinatorics-research/releases/download/v2026.12.30/03-hypercube-balance.zip">第三期 ZIP</a></span></div>
+<div class="pair"><b><a href="https://github.com/00sodj/combinatorics-research/releases/tag/v2026.12.30">GitHub Releases</a>　独立复核包</b><span>三期原始 ZIP 和<a href="../RELEASE-SHA256.txt">各包 SHA-256 校验值</a></span></div>
+<p class="tail"><a href="#summary">回到开头 ↑</a>论文与目录可离线阅读。下载各期 ZIP 需要联网，并登录有权访问本仓库的 GitHub 账号。</p></section>
+</main></body></html>

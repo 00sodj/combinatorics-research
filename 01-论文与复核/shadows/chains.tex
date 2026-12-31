@@ -1,0 +1,472 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=16pt,footskip=13mm]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={All maximum families in the odd union and chain problem},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Odd union bound and chains}
+\fancyfoot[L]{\small\color{ink}OpenAI Codex \quad / \quad Research draft \quad / \quad 28 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\sh}{\partial^k}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{13pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 28 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+All maximum families in the odd union\\[3pt]and chain problem}
+\par\medskip
+\noindent
+Li and Wu reduce the extremal number for an odd union bound to a
+difference of two uniform family sizes. We determine every equality
+case, using the solution of that uniform problem in the companion
+work. Two steps account for the additional rigidity. Uniform
+chains in a truncated product force all deletions to be on one
+level. Equality in the shadow comparison for a paired compression
+then rules out any nontrivial last compression.
+
+\head{1}{The classification}
+Let \(n\ge2R\), \(2\le k\le R-1\), and \(b=R-k\).
+Write \([n]=\{1,\ldots,n\}\), \(\LL_i=\binom{[n]}i\) and
+\(\KK_s=\bigcup_{i=0}^s\LL_i\).
+A family \(\F\subseteq 2^{[n]}\) is \((2R-1)\)-union if
+\(|A\cup B|\le2R-1\) for all \(A,B\in\F\), and \(k\)-Sperner
+if no \(k+1\) distinct members form a chain under inclusion.
+For \(\G\subseteq\LL_R\), its shadow \(\sh\G\) consists of all
+\(b\)-sets contained in at least one member.
+For \(1\le j\le R\) and \(|K|=2j-1\), set
+\[
+  \HH_j(K)=\{A\in\LL_R:|A\cap K|\ge j\},\qquad
+  C_i(j)=\sum_{u=\max(0,j+i-R)}^i
+               \binom{2j-1}u\binom{n-2j+1}{i-u}.
+\]
+Here \(0\le i\le R\), and an impossible binomial coefficient is zero.
+In this paper \(i\) in \(C_i\) indexes the \emph{size} of a subset,
+not the depth below \(R\). Put
+\[
+ g=\max_{1\le j\le R}\{C_R(j)-C_b(j)\},\qquad
+ \mathcal J=\{j:C_R(j)-C_b(j)=g\}.
+\]
+\begin{thm}\label{class}
+The largest size of a \((2R-1)\)-union \(k\)-Sperner family is
+\(\sum_{i=b}^{R-1}\binom ni+g\).
+Its maximum families are exactly
+\[
+ \boxed{\quad
+ \F(\HH)=\HH\ \cup\!
+        \bigcup_{i=b+1}^{R-1}\LL_i\
+            \cup\ (\LL_b\setminus\sh\HH),\qquad
+ \HH=\HH_j(K),\quad j\in\mathcal J,\quad |K|=2j-1 .
+ \quad}
+\]
+Consequently their number on a labelled ground set is
+\(\sum_{j\in\mathcal J}\binom n{2j-1}\).
+\end{thm}
+
+\newpage
+\subhead{The intersection formulation.}
+Taking complements reverses chains. Set \(t=n-2R+1\) and \(q=n-R\).
+These parameters run over \(n+t\) odd, \(1\le t<n\) and
+\(2\le k\le\lfloor(n-t)/2\rfloor\). Every maximum
+\(t\)-intersecting \(k\)-Sperner family has the form
+\[
+ \mathcal A\ \cup\! \bigcup_{i=1}^{k-1}\LL_{q+i}\
+   \cup\big(\LL_{q+k}\setminus\nabla_{q+k}\mathcal A\big),\qquad
+ \mathcal A=\{[n]\setminus A:A\in\HH\},
+\]
+where \(\nabla_l\mathcal A\) consists of all \(l\)-sets containing a
+member of \(\mathcal A\) and \(\HH\) is as in Theorem~\ref{class}.
+Conversely each family displayed here is maximum. In particular the
+classification respects ties between different block sizes.
+
+\subhead{Prior results and dependencies.}
+Balogh, Linz and Patk\'os~\cite{BLP} posed the odd case of the chain
+problem. Yang and Zhang~\cite{YZ} gave counterexamples to the proposed
+single construction. Li and Wu~\cite{LW} obtained the exact
+reduction for the extremal number. We use the following inputs.
+\begin{enumerate}
+\item The uniform shadow theorem in the companion
+study~\cite{Deep} says that an intersecting \(\G\subseteq\LL_R\)
+satisfies
+\[
+                 |\G|-|\sh\G|\le g,
+\]
+with equality precisely for the listed \(\HH\). At \(n=2R\) the
+unique optimal block size is \(2R-1\). This also follows there from
+Li and Wu~\cite[Theorem 1.10(i)]{LW}.
+\item For a downset \(D\) (a family closed under taking subsets),
+write \(w(D)\) for its largest \(k\)-Sperner subfamily size.
+For \(H\subseteq\LL_R\), Li and Wu~\cite[Lemma 4.1 and
+Proposition 4.2]{LW} give
+\[
+ w(\KK_{R-1}\cup H)=
+ \sum_{i=b}^{R-1}\binom ni+
+ \max_{G\subseteq H} \big\{|G|-|\sh G|\big\}.
+\]
+Every maximum subfamily is contained in ranks \(b,\ldots,R\).
+\item We also use the paired compressions of
+\cite[Section 3]{LW}. The precise properties needed are recalled
+in Section 2, including one intermediate inclusion.
+\end{enumerate}
+All parameter conversions to \cite{LW} use their \(r=R-1\).
+The results concerning the product of a downset with a chain and the
+compression operation come from that paper. The nonuniform equality
+argument below is separate from the formal verification of the
+uniform shadow theorem. This research draft has not been peer reviewed.
+
+\newpage
+\head{2}{What is preserved in the last compression}
+A nonempty downset with largest rank \(h\) is \emph{full} if it contains
+\(\KK_{h-1}\). The empty downset is full as well.
+A paired compression chooses \(v\in[n]\) and an involution \(\pi\)
+of \([n]\) fixing \(v\). For each \(X\) avoiding \(v\), the pair is
+\[
+                       X,\qquad \pi X\cup\{v\}.
+\]
+A single occupied position in the pair is placed at the first
+position. Pairs with zero or two occupied positions are unchanged.
+Write \(C\) for this operator. It preserves cardinality and
+inclusions of families.
+
+For a \((2R-1)\)-union downset \(E\) that is not full,
+\cite[Lemma 3.3]{LW} provides a paired compression to a different
+\((2R-1)\)-union downset. The sum of member sizes strictly decreases.
+Thus we can iterate to a full downset. The width never decreases,
+by \cite[Lemma 3.1]{LW}. We will need the equality information in
+that argument.
+
+Consider the product order on \(2^{[n]}\times[k]\), with
+\((X,i)\le(Y,j)\) when \(X\subseteq Y\) and \(i\le j\).
+In this product use \(\partial I\) for the set of immediate predecessors
+of the elements of \(I\), obtained by either deleting one point or
+decreasing the index by one. Extend \(C\) separately on each copy of
+the Boolean lattice. It takes downsets to downsets. By
+\cite[Section 3.1, equation (5)]{LW},
+\begin{equation}\label{incl}
+                     \partial(CI)\subseteq C(\partial I).
+\end{equation}
+
+\begin{lem}\label{saturation}
+Suppose \(D=CE\) and \(w(D)=w(E)\) for two downsets.
+There is a product downset \(I\subseteq E\times[k]\) such that
+\(J=CI\subseteq D\times[k]\) satisfies
+\begin{equation}\label{equal}
+        \partial J=C(\partial I),\qquad |\Max J|=w(D).
+\end{equation}
+In particular the projection of \(\Max J\) to sets is a maximum
+\(k\)-Sperner subfamily of \(D\).
+\end{lem}
+\begin{proof}
+A product antichain projects injectively, with indices strictly
+decreasing on any chain of its projection. Conversely, lift each
+member of a \(k\)-Sperner family by using as index the maximum
+length of a chain in that family beginning at the member.
+This gives an antichain. Take \(I\) to be the downset generated by
+the lift of a maximum subfamily of \(E\). Then
+\(|\Max I|=w(E)\), and for a downset the complement of its maximal
+elements within it is exactly its immediate shadow.
+Consequently
+\[
+ w(D)\ge |\Max J|=|I|-|\partial J|
+       \ge |I|-|\partial I|=w(E).
+\]
+Equality and~\eqref{incl} give~\eqref{equal}.
+\end{proof}
+
+\newpage
+\head{3}{The full downset and its optimal top level}
+First, every family in the theorem is admissible. Its top members
+intersect. A pair involving a smaller set has union size at most
+\(R+(R-1)\). A chain of length \(k+1\) would connect a retained
+\(b\)-set to a top member, contrary to the deletion rule.
+Its size is the claimed value.
+Furthermore,
+\[
+            g\ge \binom{2R-1}{R}-\binom{2R-1}b>0 ,
+\]
+since \(b\le R-2\).
+
+Take any maximum family \(\F\) and let \(E_0\) be its downset of
+all subsets of its members. Passing to subsets preserves the
+union restriction. Compress \(E_0\) as in Section 2 up to a full
+downset \(D\). At each step the width cannot exceed the global
+maximum, since every \(k\)-Sperner subfamily still has the union
+restriction. Hence the width stays equal to \(|\F|\) throughout.
+
+The largest rank of \(D\) is at most \(R\). Otherwise it contains all
+\(R\)-sets, including a disjoint pair. Its largest rank is at least
+\(R\) by the width formula with \(H=\varnothing\) and the positivity
+of \(g\). Thus
+\[
+                         D=\KK_{R-1}\cup H
+\]
+for some intersecting \(H\subseteq\LL_R\).
+The width formula applied to this \(H\) and the uniform shadow bound
+show that \(|\F|\) equals the asserted maximum and that
+\(H\) contains some \(\HH=\HH_j(K)\), \(j\in\mathcal J\).
+
+\subhead{Maximality.}
+An \(R\)-set outside \(\HH\) leaves at least \(j\) points of \(K\)
+unused. Choose \(j\) such points and extend to an \(R\)-set disjoint
+from it, possible since \(n\ge2R\). The result is in \(\HH\).
+Therefore no other \(R\)-set can be added, and \(H=\HH\).
+
+\subhead{Recovering the block from the family.}
+The degree of a point, meaning its number of occurrences in \(\HH\),
+is constant on \(K\) and constant on its complement. The first
+degree is larger. For \(x\in K,\ y\notin K\), swapping \(y\) for
+\(x\) injects members using only \(y\) of this pair into members
+using only \(x\). It misses those with \(x\), exactly \(j-1\) other
+block points and \(R-j\) points outside \(K\cup\{y\}\). Such choices
+exist since \(n-2j\ge 2(R-j)\). Hence the higher-degree points recover
+\(K\) and then \(j\). This will give the count after the classification
+is proved.
+
+\subhead{Remaining issues.}
+One must still identify the unique largest subfamily inside this
+full downset, and rule out an earlier downset with equal width.
+The next two arguments address these issues in that order.
+\newpage
+\head{4}{A uniform chain through all the shadows of \(\HH\)}
+Write \(w=|K|=2j-1\), \(z=n-w\) and \(u=R-j\).
+For \(0\le i\le R\) let
+\[
+ \PP_i=\{X\in\LL_i:X\subseteq A\text{ for some } A\in\HH\}
+      =\{X\in\LL_i:|X\setminus K|\le u\},
+ \qquad p_i=|\PP_i|=C_i(j).
+\]
+The second description follows by first adding enough block points
+to reach the threshold. In particular all \(p_i\) are positive.
+
+\begin{lem}\label{chain}
+There is a random chain \(X_0\subset\cdots\subset X_R\)
+whose \(i\)-th member is uniform on \(\PP_i\).
+Moreover \(p_i>p_b\) for every \(b<i\le R\).
+\end{lem}
+\begin{proof}
+For a uniform member of \(\PP_i\) the number \(L_i\) of outside
+points has law
+\[
+ \Pr(L_i=l)=p_i^{-1}\binom zl\binom w{i-l}
+                 \quad(0\le l\le u).
+\]
+It increases stochastically with \(i\). Indeed the support runs from
+\(\max(0,i-w)\) to \(\min(u,z,i)\), with both endpoints
+nondecreasing. On the common support the ratio of the mass at rank
+\(i+1\) to that at rank \(i\) is
+\[
+              \frac{p_i}{p_{i+1}}\frac{w-i+l}{i+1-l},
+\]
+which is increasing in \(l\). Thus the difference of the two
+mass functions changes sign at most once, from negative to positive,
+so all cumulative probabilities at the new rank are at most those
+at the old rank. Disjoint supports give the same conclusion.
+The analogous calculation for the number \(i-L_i\) of inside points
+has ratio \((p_i/p_{i+1})(z-i+l)/(i+1-l)\) at inside count \(l\),
+and support \([\max(0,i-u,i-z),\min(i,w)]\).
+Hence the inside count increases stochastically as well.
+
+In particular \(L_i\le_{\rm st}L_{i+1}\le_{\rm st}L_i+1\).
+Realize the \(L_i\) as quantiles of a single uniform variable on \((0,1)\).
+This gives \(L_{i+1}-L_i\in\{0,1\}\) simultaneously.
+Take independent uniform permutations of the block and its complement,
+also independent of the quantile variable. For \(X_i\) take the
+first \(i-L_i\) block points and the first \(L_i\) outside points.
+This gives the stated uniform marginals and inclusions.
+
+Count the one-point extensions from \(\PP_i\) to \(\PP_{i+1}\).
+Exactly when the outside bound is saturated, \(z-u\) extensions
+are unavailable. Every set at the next rank has \(i+1\) predecessors.
+Hence
+\[
+              \frac{p_{i+1}}{p_i}
+     =\frac{n-i-(z-u)\Pr(L_i=u)}{i+1}.
+\]
+\newpage
+The probability in this expression is nondecreasing by the cap and
+stochastic order, so the positive successive ratios decrease.
+In particular \(\log p_i\) is concave on integer ranks.
+For \(b<i\le R\) we now have
+\[
+                  p_i\ge p_b^{(R-i)/k}p_R^{(i-b)/k}>p_b,
+\]
+because \(p_R-p_b=g>0\).
+\end{proof}
+
+\begin{prop}\label{rigid}
+The only maximum \(k\)-Sperner subfamily of
+\(\KK_{R-1}\cup\HH\) is \(\F(\HH)\) of Theorem~\ref{class}.
+\end{prop}
+\begin{proof}
+Let \(\mathcal B\) be such a maximum family.
+By \cite[Lemma 4.1]{LW} it lies in
+\(U=\LL_b\cup\cdots\cup\LL_{R-1}\cup\HH\).
+Its omitted elements \(M=U\setminus\mathcal B\) number exactly
+\[
+                   |M|=|\HH|-g=p_b.
+\]
+Put \(m_i=|M\cap\PP_i|\) for \(b\le i\le R\).
+The chain in Lemma~\ref{chain}, restricted to those ranks, must
+miss \(\mathcal B\) at least once. By taking expectations,
+\begin{equation}\label{loss}
+       1\le\sum_{i=b}^R \frac{m_i}{p_i}
+          \le\frac{\sum_{i=b}^R m_i}{p_b}\le\frac{|M|}{p_b}=1.
+\end{equation}
+Since \(p_i>p_b\) for \(i>b\), equality forces \(m_i=0\) there.
+Thus \(M=\PP_b=\sh\HH\), exactly as required.
+\end{proof}
+
+\subhead{A local stability estimate.}
+For any \(k\)-Sperner family \(\mathcal B\subseteq U\) with
+\(|\mathcal B|=|\F(\HH)|-\delta\), put \(p_*=\min_{b<i\le R}p_i\).
+Writing \(h=|\mathcal B\cap\PP_b|\), we have \(m_b=p_b-h\) and
+\(\sum_{i>b}m_i\le\delta+h\).
+The first inequality in~\eqref{loss} gives
+\[
+          \frac h{p_b}\le\frac{\delta+h}{p_*}.
+\]
+It follows that
+\[
+     |\mathcal B\mathbin{\triangle}\F(\HH)|=\delta+2h
+              \le\left(1+\frac{2p_b}{p_*-p_b}\right)\delta .
+\]
+This bound holds inside the specified set of admissible ranks and
+top family. It makes no stability assertion for reversing many
+compressions at positive loss.
+
+\newpage
+\head{5}{Reversing the last paired compression}
+Suppose there was a last nontrivial compression \(C\) from \(E\)
+to \(D=\KK_{R-1}\cup\HH\). Keep \(v,\pi\) as in Section 2.
+The two widths are equal, so choose \(I,J\) as in
+Lemma~\ref{saturation}.
+By Proposition~\ref{rigid} the projection of \(\Max J\) is
+\(\F(\HH)\).
+
+For each \(B\in\HH\) there is a chain in \(\F(\HH)\) reaching
+\(B\) from rank \(b+1\), of length \(k\). Indeed every intermediate
+rank from \(b+1\) through \(R-1\) is full.
+On a chain of \(k\) projected sets, the lifted indices in \([k]\)
+must be \(k,k-1,\ldots,1\). Thus \((B,1)\in\Max J\).
+No other \(R\)-set can occur in \(J\) since \(J\subseteq D\times[k]\).
+In particular
+\begin{equation}\label{top}
+               \partial J\cap(\LL_R\times\{1\})=\varnothing.
+\end{equation}
+
+\subhead{Propagation of an absence.}
+Write \(\HH^-=\{B\in\HH:v\notin B\}\).
+Assume some \(B\in\HH^-\) has \((B,1)\notin I\).
+Since it appears in \(J\), the paired point
+\((\pi B\cup\{v\},1)\) belongs to \(I\).
+For any \((R-1)\)-subset \(Y\subset B\) this gives
+\[
+                       (\pi Y\cup\{v\},1)\in\partial I.
+\]
+If \((Y,1)\) also belonged to \(\partial I\), both points of the
+pair would survive in \(C(\partial I)=\partial J\).
+The former point has first coordinate of size \(R\), contradicting
+\eqref{top}. Hence
+\[
+            (Y,1)\notin\partial I
+            \qquad\text{for every }Y\in\tbinom B{R-1}.
+\]
+Consequently every \(B'\in\HH^-\) sharing \(R-1\) points with
+\(B\) must also have \((B',1)\notin I\).
+
+\subhead{Connectivity.}
+Any two members of \(\HH^-\) are joined by single exchanges within
+it. To pass from one to the other, first insert any missing target
+block points by replacing points not in the target. This never
+reduces the block count. Then insert the remaining target points,
+which are outside the block. All target block points are retained,
+so the threshold is respected. No step uses \(v\).
+The absence must therefore propagate throughout \(\HH^-\).
+But \((\pi B,1)\in I\) by downward closure. This point avoids
+\(v\), so it stays in \(J\), and hence \(\pi B\in\HH^-\).
+This contradiction proves that every member of \(\HH^-\)
+is present in the first slice of \(I\).
+
+\newpage
+For \(B\in\HH\) containing \(v\), the presence of \((B,1)\) in
+\(J\) already implies its presence in \(I\), since a compression
+cannot create a new member containing \(v\).
+Thus \(E\) contains all of \(\HH\). The rank \(R\) part of \(E\)
+is intersecting by the union restriction. Maximality of \(\HH\)
+gives
+\[
+                           E\cap\LL_R=\HH.
+\]
+A nontrivial pair change would remove a set of size \(s\)
+containing \(v\) and place a previously missing set of size \(s-1\)
+in \(D\). The removed set would be absent in \(D\). For \(s<R\)
+this contradicts fullness of the lower ranks in \(D\).
+For \(s=R\) or \(R+1\) it contradicts the unchanged rank \(R\).
+For \(s>R+1\) it contradicts the maximum rank of \(D\).
+Therefore there was no last nontrivial compression.
+
+We conclude that \(E_0=D\), and Proposition~\ref{rigid} applies
+directly to the original family \(\F\). This proves
+Theorem~\ref{class}, including the endpoint \(n=2R\).
+\hfill\(\square\)
+
+\head{6}{Examples and reproducibility}
+For \(n=22,R=10,k=2\) the unique maximizing index is \(9\).
+Thus \(t=3\) in the intersection formulation. The largest size
+is \(836\,638\), and there are \(\binom{22}{17}=26\,334\)
+different labelled maximum families. For \(n=27,R=12,k=2\)
+the optimal indices are \(10,11\).
+There are \(\binom{27}{19}+\binom{27}{21}=2\,516\,085\) maximum
+families. In both examples \(k=2\), so a maximum family uses three
+ranks, with the middle rank entirely present.
+
+The companion \texttt{solve.py} evaluates the binomial expressions
+using integer arithmetic. Run e.g.
+\[
+             \text{\texttt{python solve.py 22 10 2 --sperner}} .
+\]
+The structural proof uses the input results listed on page 2.
+The separate \texttt{check\_chains.py} tests the uniform-chain
+construction and the conclusions at small orders. These checks
+are supplementary.
+
+\begin{thebibliography}{9}\small
+\bibitem{BLP} J. Balogh, W. B. Linz and B. Patk\'os,
+\href{https://arxiv.org/abs/2209.01656}{On the sizes of \(t\)-intersecting
+\(k\)-chain-free families}, 2023.
+\bibitem{YZ} J.-B. Yang and L. Zhang,
+\href{https://arxiv.org/abs/2607.03026}{Counterexamples to the
+Balogh--Linz--Patk\'os conjecture}, 2026.
+\bibitem{LW} Y. Li and Y. Wu,
+\href{https://arxiv.org/pdf/2612.34910v1}{Proof of Frankl's conjectures
+on \(k\)-Sperner families with bounded unions},
+arXiv:2612.34910v1, 2026.
+\bibitem{Deep} \emph{The finite intersecting shadow problem at every
+depth}, companion note \texttt{shadow-all.pdf}. See also
+\texttt{DeepShadows.lean}, especially \texttt{Deep.all\_extremizers}
+and \texttt{Deep.price\_opt\_iff}.
+\end{thebibliography}
+\end{document}

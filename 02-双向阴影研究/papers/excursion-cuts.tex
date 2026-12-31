@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Deterministic cuts of excursions in a balanced bridge}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Deterministic cuts of excursions}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Deterministic cuts of excursions\\[3pt]in a balanced bridge}
+\par\medskip\noindent
+We express the joint sign law of a simple walk bridge with raised
+endpoints as a positive mixture of deterministic operations on a
+bridge from zero to zero. The operations force excursion signs at
+the two ends. They yield an interval condition on squared Walsh
+coefficients and a common comparison theorem when the last accepted
+suffix starts at most two positions before the first accepted prefix
+ends. Other signs may occur anywhere. The inequalities hold for all
+pairs of endpoint heights at once.
+
+\head{1}{The comparison}
+Let \(m\ge1\). For a walk \(Z\) of \(2m\) unit steps from \(2k\)
+to \(2l\), where \(0\le k,l\le m\), put
+\[
+       S=\{s\in[m]:Z_{2s-1}>0\},\quad x_s=\ind_{\{s\in S\}},
+       \qquad \sigma_s=2x_s-1 .
+\]
+Indices on signs are positions, so consecutive positions are two
+steps apart. Write \(A_{kl}(f)\) for the sum of a real function
+\(f(S)\) over such walks. The \emph{low} law \(\Prb\) is uniform on
+walks from zero to zero. An increasing intersecting family is a
+Boolean \(f\) closed upwards whose accepted sets meet pairwise.
+Assume it is nonempty. Put
+\[
+ \gamma=\Prb(f=1),\qquad
+ p=\max_{f(S)=1}\min S,\qquad q=\min_{f(S)=1}\max S .
+\]
+The suffix \([p,m]\) and prefix \([1,q]\) are accepted, so \(p\le q\).
+Complement symmetry gives \(\gamma\le1/2\).
+
+\begin{thm}\label{main}
+If \(q-p\le2\), there are fixed nonnegative weights supported on
+\([p,q]\) such that
+\begin{equation}\label{goal}
+  \sum_s\lambda_s=2\gamma,\qquad
+  A_{kl}(f)\ge \sum_s\lambda_s A_{kl}(x_s)
+                      \qquad(0\le k,l\le m).
+\end{equation}
+If every accepted set contains a common position \(s\), the same
+holds with weight \(2\gamma\) there, without a bound on \(q-p\).
+In both assertions the comparison also holds for every deterministic
+cut defined below.
+\end{thm}
+
+The remaining weight \(1-2\gamma\) is on the empty family. On the
+low layer equality holds. The theorem imposes no bound on the number
+of relevant coordinates. A sufficient spectral condition for a
+general \(f\) appears in Section~3. Its universal feasibility remains
+open here. This AI-assisted research draft has not been externally
+peer reviewed.
+
+\newpage
+\head{2}{The exact cut identity}
+In a low walk, successive zeros at times \(2u,2v\) give an excursion
+block \([u+1,v]\). Given the resulting partition \(\Pi\) of \([m]\),
+block signs are independent and fair by reflection. For
+\(0\le i,h\le m\), activate every block meeting the first \(i\)
+or last \(h\) positions. Force all active blocks positive and leave
+the other signs unchanged. Write \(F_{i,h}(f)\) for the expectation
+of \(f\) after this operation, averaging over the original low walk.
+Thus \(F_{0,0}(f)=\EE f\), and \(F_{i,h}(f)=f([m])\) if \(i+h\ge m\).
+
+With out-of-range binomials taken as zero, put
+\[
+ D_u(k)=\binom{2u}{u-k},\qquad
+ W_u(k)=\frac{D_u(k)}{D_u(0)},\quad W_{-1}(k)=0,\qquad
+ w_i(k)=W_i(k)-W_{i-1}(k).
+\]
+These weights are nonnegative since for \(u\ge k\ge0\),
+\(W_u(k)=\prod_{r=0}^{k-1}(u-r)/(u+r+1)\).
+
+\begin{prop}\label{cut}
+For every real \(f\), one has
+\begin{equation}\label{identity}
+\begin{aligned}
+ A_{kl}(f)
+    &=D_m(0)\sum_{i,h=0}^m w_i(k)w_h(l)F_{i,h}(f)\\
+    &\quad+\left[D_m(k-l)-\frac{D_m(k)D_m(l)}{D_m(0)}\right]f([m]).
+\end{aligned}
+\end{equation}
+All coefficients are nonnegative.
+\end{prop}
+\begin{proof}
+Let \(c_{i,u}\) count low walks of length \(2u\) whose first zero
+at or after \(2i\) is at \(2u\), with \(0\le i\le u\). Let \(d_u(k)\)
+count walks from \(2k\) to zero first hitting zero at \(2u\).
+Thus \(d_0(0)=1\) and \(d_u(0)=0\) for \(u>0\). For \(s\ge i\),
+\(D_s(0)=\sum_{u=i}^s c_{i,u}D_{s-u}(0)\).
+Weight by \(w_i(k)\) and sum over \(0\le i\le s\). The left side
+is \(D_s(k)\), which is also \(\sum_{u=0}^s d_u(k)D_{s-u}(0)\).
+The triangular convolution has diagonal one, so
+\[
+                 d_u(k)=\sum_{i=0}^u w_i(k)c_{i,u}.
+\]
+
+A lifted walk having a zero splits at its first and last zeros,
+say \(2u,2m-2v\) with \(u+v\le m\). Its outer signs are positive,
+its middle is a low bridge and the outer counts are \(d_u(k),d_v(l)\).
+The cut sum has the same contributions whenever the first zero at
+or after \(2i\) precedes or equals the last zero at or before
+\(2m-2h\), by applying the triangular identity at both ends.
+All remaining cuts force every block. Lifted walks without zeros
+are also entirely positive. Matching total counts gives the bracket
+in \eqref{identity}, nonnegative since \(D_m(k-l)\ge
+\min(D_m(k),D_m(l))\).
+\end{proof}
+Consequently, for weights of sum \(2\gamma\), inequalities for all
+\(F_{i,h}\) imply \eqref{goal}. Only this direction is needed.
+
+\newpage
+\head{3}{A sufficient condition using the Walsh spectrum}
+Consider cuts with \(i+h<m\), write \(j=m+1-h\), and let
+\(I=(i,j)\cap[m]\) be the unforced positions before activation.
+Write \(C_s\) for the block of \(s\).
+Since signs are independent across blocks,
+\[
+  R_{st}=\EE(\sigma_s\sigma_t)=\Prb(C_s=C_t).
+\]
+Set \(R_{st}=0\) if either index is \(0\) or \(m+1\).
+The probability \(r_s(I)=\Prb(C_s\subseteq I)\) vanishes off \(I\)
+and equals \(1-R_{is}-R_{sj}+R_{ij}\) on \(I\), by inclusion and
+exclusion. In particular \(F_{i,h}(x_s)=1-r_s(I)/2\).
+
+There is also an evaluation rule using only the low sign law.
+Write \(f^{i,j}\) for \(f\) with positions outside \(I\) set positive.
+For two nonempty cuts,
+\begin{equation}\label{evaluate}
+ F_{i,h}(f)=4\EE[x_i x_j f^{i,j}]-R_{ij}f([m]).
+\end{equation}
+Indeed, given distinct boundary blocks, the two positive signs
+have probability \(1/4\) and force the remaining affected signs.
+When the blocks coincide they have probability \(1/2\) and all
+signs are forced, giving the correction above. For one nonempty
+cut use twice the expectation with its single boundary factor and
+omit the correction.
+
+Put \(H(S)=f(S)-f([m]\setminus S)\). Then \(\EE H^2=2\gamma\).
+Let \(\mathcal D_I\) reveal \(\Pi\) and the signs of blocks wholly
+inside \(I\), and put \(V_I=\EE[(\EE[H\mid\mathcal D_I])^2]\).
+For each partition the corresponding conditional second moment
+is the sum of squares of the Walsh coefficients of \(H\) whose
+block supports lie wholly inside \(I\). This follows by expanding
+in products of independent fair block signs and averaging out
+the other signs.
+
+\begin{prop}\label{spectrum}
+The deterministic comparisons hold if fixed weights satisfy
+\begin{equation}\label{spectral}
+  \lambda_s\ge0,\qquad \sum_s\lambda_s=2\gamma,\qquad
+       \sum_s r_s(I)\lambda_s\ge V_I\quad\text{for every }I .
+\end{equation}
+\end{prop}
+\begin{proof}
+Condition on \(\mathcal D_I\). Write \(a,b\) for the conditional
+probabilities of accepting \(S\) and its complement. Then
+\(a+b\le1\). Forcing every active sign positive gives acceptance
+exactly when \(a>0\), by monotonicity. Reversing the revealed
+signs gives the analogous indicator for \(b>0\). They have equal
+expectations. Now
+\[
+    \ind_{\{a>0\}}+\ind_{\{b>0\}}\ge 2(a+b)-(a-b)^2
+\]
+by \(a+b\le1\) if both are positive and by \(1\ge 2a-a^2\)
+or its analogue otherwise. Averaging gives
+\(2F_{i,h}(f)\ge4\gamma-V_I\).
+This implies the claim by \eqref{spectral}. Cuts with no unforced
+position are automatic.
+\end{proof}
+
+For a fixed partition one may allocate each squared coefficient
+to any position in its support, since the constant coefficient
+vanishes. For random partitions this generally produces weights
+depending on \(\Pi\), whereas \eqref{spectral} asks for fixed ones.
+
+\newpage
+\head{4}{Positive association and a rectangle bound}
+We give two elementary facts for the comparison proof.
+Throughout, a sign \(+\) means \(x_s=1\) and a sign \(-\) means
+\(x_s=0\).
+
+\subhead{Association of heights.}
+A uniform bridge conditioned on any feasible list of height
+restrictions at specified times is positively associated.
+Indeed, generate each next height by an independent uniform
+quantile, conditional on the current height and all remaining
+constraints. For any two possible current heights \(z<z'\)
+we have \(z+1\le z'-1\) by parity. Thus the next height is
+nondecreasing in the current one and in its uniform input.
+The whole path is an increasing function of independent uniforms.
+Increasing functions of those uniforms have nonnegative covariance,
+by the one-variable identity
+\(2\operatorname{Cov}(g(U),h(U))=
+\EE[(g(U)-g(U'))(h(U)-h(U'))]\) for an independent copy \(U'\),
+followed by induction using conditional covariance.
+In particular, after prescribing one sign, conditioning also on
+an increasing height event can only raise an increasing probability.
+A decreasing event can only lower it.
+
+\subhead{The two projections.}
+Split the signs into consecutive halves \(L,R\) with independent
+laws, each invariant under simultaneous sign reversal on that half.
+The two parts need not have the same length. Let
+\[
+ X=\{f(\ind_L,S_R)=1\},\qquad Y=\{f(S_L,\ind_R)=1\},
+ \qquad x=\Prb(X),\quad y=\Prb(Y),
+\]
+where \(\ind_L\) and \(\ind_R\) mean that all signs in that part are
+positive. Here and below probabilities of projections refer to
+the indicated side laws. Write \(\overline S\) for the sign reversal
+of a word \(S\), and similarly for an event.
+The accepting event lies in \(Y\times X\), whose overlap with
+\(\overline Y\times\overline X\) has probability at least
+\((2x-1)_+(2y-1)_+\) by independence. At most half that overlap
+can be accepted. Hence the acceptance probability is at most
+\[
+    g(x,y)=xy-\half(2x-1)_+(2y-1)_+ .
+\]
+Forcing the entire left part positive therefore gives a gain at
+least
+\begin{equation}\label{L}
+   L(x,y)=x-g(x,y)=
+     \begin{cases}
+        \half-y(1-x),&x,y\ge\half,\\
+        x(1-y),&\text{otherwise}.
+     \end{cases}
+\end{equation}
+It is nondecreasing in \(x\), nonincreasing in \(y\), and at least
+\(x(1-y)\) everywhere. Forcing the right part gives \(L(y,x)\).
+These bounds remain valid when additional signs are forced positive.
+
+We apply this observation after specifying a zero of a low bridge.
+The two parts are then independent uniform low bridges. Further
+conditioning separately on each excursion partition preserves the
+independence and sign symmetry required here.
+
+\newpage
+\head{5}{Common positions and adjacent pivots}
+For a fixed cut denote activation of position \(s\) by \(A_s\),
+and let \(\Delta\) be the value of \(f\) after forcing minus its
+original value. It is always nonnegative. Given the partition,
+the original acceptance probability is at most \(1/2\) by sign
+symmetry. Thus any partition event on which the active signs alone
+ensure acceptance gives a conditional mean gain at least \(1/2\).
+Writing \(\lambda_s=2u_s\), our aim is
+\begin{equation}\label{gain}
+   u_s\ge0,\qquad \sum_s u_s=\gamma,\qquad
+   \EE\Delta\ge\sum_s u_s\Prb(A_s)
+\end{equation}
+for every cut. Indeed \(F_{i,h}(x_s)=(1+\Prb(A_s))/2\).
+
+\subhead{A common position.}
+Suppose \(f\le x_s\). Given \(x_s=1\), activation \(A_s\) is
+increasing in the heights. It requires the path to stay strictly
+positive from the observation at \(s\) to at least one nonempty
+cut, or holds automatically when \(s\) is in a cut.
+By association, \(\Prb(f=1\mid A_s,x_s=1)\ge 2\gamma\) whenever
+the conditioning has positive probability. Given \(A_s\), forcing
+just the block \(C_s\) positive has mean gain
+\(\half\Prb(f=1\mid A_s,x_s=1)\), by independent fair block signs
+and \(f\le x_s\). Thus \(u_s=\gamma\) works.
+
+\subhead{Coinciding pivots.}
+If \(p=q\), activation of \(p\) forces acceptance since either
+the prefix through \(p\) or the suffix from \(p\) becomes positive.
+This gives \eqref{gain} with \(u_p=\gamma\).
+
+\subhead{Adjacent pivots.}
+Let \(q=p+1\). Split at a zero at time \(2p\), with projection
+probabilities \(x,y\) as in Section~4. Both are at least \(1/2\),
+since \(q+\) suffices for \(X\) and \(p+\) for \(Y\).
+Set \(u=L(x,y),\ v=L(y,x)\). They satisfy
+\[
+            u+v=\half+2(x-\half)(y-\half)\ge\half .
+\]
+On \(A_p\cap A_q\) acceptance is forced. On \(A_p\setminus A_q\)
+there must be a zero at \(2p\), and two independent restrictions
+apply. The final left excursion must reach the left cut, and the
+first right excursion must avoid the right cut. A missing right
+cut imposes no restriction. Denote the new projection probabilities
+by \(x^*,y^*\). Then \(x^*\ge x\) and \(y^*\le y\).
+Indeed, given \(p-\), reaching the left cut is decreasing since it
+requires strict negativity throughout the intervening segment.
+Given \(q-\), avoiding the right cut is increasing by the reverse
+argument. Apply association, using automatic acceptance for the
+respective positive signs. Both signs remain fair by symmetry.
+Thus the gain on this event has conditional mean at least
+\(L(x^*,y^*)\ge u\). The other difference event gives \(v\) by
+reversal. Taking \(0\le u_p\le u,0\le u_q\le v\) of sum \(\gamma\)
+proves \eqref{gain}.
+
+\newpage
+\head{6}{Three consecutive positions}
+Let \(q=p+2\), and write \(P=p,\ M=p+1,\ Q=q\).
+The case \(f\le x_M\) is settled, so assume the set of all
+positions except \(M\) is accepted. We analyze the split
+\[
+        Z^0=\{Z_{2P}=0\},\qquad \rho=\Prb(Z^0).
+\]
+The left part ends at \(P\), the right starts at \(M,Q\). Use
+the projections \(X,Y\) of Section~4 under these independent low
+laws. Write \(\Prb_R\) for the right law. Define
+\begin{equation}\label{param}
+\begin{aligned}
+ y&=\Prb(Y\mid Z^0),&
+ \xi&=\half+\half\Prb_R(X\mid Q-),&
+ t&=\Prb_R(M-,Q-,X^c),\\
+ a&=(1-y)\xi,&
+ b&=(1-y)t,& d&=\rho b .
+\end{aligned}
+\end{equation}
+In this notation \(Q-\) denotes a negative sign at \(Q\), and
+\(X^c\) denotes failure of \(X\).
+Use primes for the same definitions after reversing the whole
+order of positions and the function \(f\). The reversed split is
+at the zero between \(M,Q\). In particular \(y'\) is the probability
+of acceptance with the entire prefix through \(M\) positive and
+the rest an ordinary low bridge starting with \(Q\).
+
+Since \(P+\) suffices for \(Y\), we have \(y\ge1/2\), and similarly
+\(y'\ge1/2\). Also \(\xi\le y'\). Indeed, conditional on \(Q-\)
+in the original right bridge, the height at \(Q\) is at most
+\(-1\). In the projection defining \(y'\), conditional on \(Q-\)
+this height is exactly \(-1\), and \(M\) is positive.
+The future bridge from the higher height stochastically dominates
+the lower one. To couple them, choose down-step locations by initial
+segments of one random permutation. Raising the start by two adds
+one down step and preserves the order. Conditional on \(Q+\), the
+projection for \(y'\) always accepts. This proves the assertion.
+
+Consequently \(\xi'\le y\) as well, so
+\[
+ a+a'\le y'(1-y)+y(1-y')
+       =\half-2(y-\half)(y'-\half)\le\half .
+\]
+Use provisional weights
+\[
+        w_P=a,\qquad w_M=\half-a-a',\qquad w_Q=a'.
+\]
+Since \(t\le 1/2\le\xi\), we have \(0\le d\le a\), and likewise
+\(0\le d'\le a'\). The proof will show
+\begin{align}
+ \EE\Delta&\ge
+     (a-d)\Prb(A_P)+w_M\Prb(A_M)+(a'-d')\Prb(A_Q),
+                                                    \label{cost}\\
+          d+d'&\le\half-\gamma.                       \label{budget}
+\end{align}
+This suffices for \eqref{gain}, by reducing the three nonnegative
+coefficients further to sum to \(\gamma\).
+
+\newpage
+\head{7}{Gains on the activation events}
+Active positions form a prefix and a suffix. Among \(P,M,Q\),
+if both \(P,Q\) are active, either an accepted prefix or suffix
+is forced, or every position except possibly \(M\) is forced.
+In all cases the mean gain is at least \(1/2\) given the partition.
+If neither endpoint is active then none of the three is active.
+The other patterns, up to reversal, are \(MQ\) and \(P\) alone.
+In both, a separating zero \(Z^0\) is necessary and each side is
+independently restricted. Ignore zero-probability cases.
+
+\subhead{Exactly \(M,Q\) active.}
+The left cut avoids \(P\), and the right cut reaches \(M\).
+Write \(x^*,y^*\) for the two projections under these restrictions.
+As in Section~5, \(y^*\ge y\), by conditioning on the sign at \(P\).
+We also have \(x^*\le\xi\). If the right cut already contains
+\(M\), the restriction on the right side is vacuous. Otherwise the
+first right excursion must reach the right cut, passing through
+\(Q\). Given \(Q-\), this is decreasing, so it can only lower
+\(\Prb_R(X\mid Q-)\). Given \(Q+\), use the upper bound one.
+Since the signs remain fair, the desired bound follows.
+The suffix from \(M\) is forced. The conditional mean gain is at
+least
+\[
+     L(y^*,x^*)\ge L(y,\xi)=\half-a=w_M+w_Q.
+\]
+
+\subhead{Only \(P\) active.}
+Now the left cut reaches \(P\), so \(y^*\le y\). The right cut
+avoids \(Q\), an event \(E\) on the right bridge. If the suffix
+begins at \(j>Q\), this requires a zero at some time from \(2Q\)
+to \(2j-2\), inclusive. With no right cut \(E\) is certain.
+Given \(Q-\), the event \(E\) is increasing. We claim
+\begin{equation}\label{local}
+       x^*=\Prb_R(X\mid E)\ge\xi-t .
+\end{equation}
+The contribution from \(Q-\) is at least
+\(\half\Prb_R(X\mid Q-)\) by association. For \(Q+\), failure
+of \(X\) requires \(M-\), since \(M+,Q+\) suffice.
+Conditional on \(E,Q+\), the probability of \(M-\) is at most
+\(1/3\). Indeed the height at \(Q\), three steps after the split,
+is \(1\) or \(3\). Of the three paths to \(1\), just one has
+\(M-\), and no path to \(3\) does. The extra restriction \(E\)
+depends only on the future given that height. Hence
+\(\Prb_R(M-,Q+\mid E)\le 1/6\).
+
+Given \(M-,Q+\), the height at \(Q\) is \(1\). The next step is
+down with probability at least \(1/2\) and then \(E\) holds.
+By association conditional on \(M-\), we obtain
+\[
+ \Prb_R(X^c\mid M-,Q+,E)
+       \le 2\Prb_R(X^c\mid M-,Q+)
+       \le 2\Prb_R(X^c\mid M-,Q-).
+\]
+Since \(\Prb_R(M-,Q-)\ge1/3\) by the same three-step count,
+the \(Q+\) failure mass given \(E\) is at most \(t\). This proves
+\eqref{local}. The mean gain is therefore at least
+\(L(x^*,y^*)\ge x^*(1-y^*)\ge a-b\).
+
+\newpage
+\head{8}{Controlling both losses simultaneously}
+Write \(B_P\) for the event that only \(P\) is active among the
+three positions. Then
+\begin{equation}\label{rare}
+                \Prb(B_P)\le\rho\Prb(A_P).
+\end{equation}
+Indeed \(B_P\) requires \(Z^0\) and that the left cut reaches \(P\),
+say event \(T\). Given \(P-\), \(T\) is decreasing or constant.
+Under the same conditioning \(Z^0\) is increasing, since the height
+at time \(2P\) is at most zero. Both events and their intersection
+are invariant under sign reversal. Thus association conditional
+on \(P-\) gives the unconditional bound
+\(\Prb(T\cap Z^0)\le\Prb(T)\rho\). This proves \eqref{rare}
+since \(T\subseteq A_P\).
+
+Averaging the gains of Section~7 and their reversals now gives
+\[
+ \EE\Delta\ge\sum_{s\in\{P,M,Q\}}w_s\Prb(A_s)
+                        -b\Prb(B_P)-b'\Prb(B_Q).
+\]
+Apply \eqref{rare} at both ends to obtain \eqref{cost}.
+
+It remains to verify \eqref{budget}. Under the original low law
+consider the event
+\[
+  D=\{Z^0,\ S_L\notin Y,\ \overline S_R\notin X,\ M+,Q+\}.
+\]
+By independence at the split and reversal symmetry of the right
+law, \(\Prb(D)=\rho(1-y)t=d\). Failure of \(Y\) implies \(P-\).
+Neither \(S\) nor its complement is accepted, because the left
+projection fails for \(S\) and the right projection fails for the
+complement. Define \(D'\) by the reversed construction. The four
+events \(D,\overline D,D',\overline{D'}\) have respective central
+words
+\[
+              -++,\qquad +--,\qquad ++-,\qquad --+ .
+\]
+They are disjoint and all lie in the event that both complementary
+sets are rejected. Thus \(2d+2d'\le1-2\gamma\), proving
+\eqref{budget} and completing the proof of Theorem~\ref{main}.
+\hfill\(\square\)
+
+\subhead{An explicit choice.}
+For the adjacent case divide \(u,v\) by \(u+v\), and for the
+three-position case divide \(a-d,w_M,a'-d'\) by
+\(1/2-d-d'\). Multiply the resulting probability vector by
+\(2\gamma\) to obtain the weights in \eqref{goal}. The denominators
+are positive since a nonempty increasing family accepts the full
+set, which has positive low probability.
+
+\subhead{Scope of the argument.}
+The use of three consecutive observations is essential to the
+local estimate in Section~7. The proof does not require any
+spacing assumption away from those observations. The spectral
+condition in Section~3 is sufficient on its own and is not used
+to prove Theorem~\ref{main}.
+
+\newpage
+\head{9}{Uniform sets and mixed shadows}
+For \(A\in\binom{[2m]}m\) use the walk \(Z_t=2|A\cap[t]|-t\)
+and let \(\G_f\) be the family whose sign sets are accepted by
+\(f\). A common positive sign at position \(s\) forces each of
+two sets to contain at least \(s\) among the first \(2s-1\)
+labels, so \(\G_f\) is intersecting. The corresponding coordinate
+families are
+\[
+          \Hh_s=\{A\in\tbinom{[2m]}m:|A\cap[2s-1]|\ge s\}.
+\]
+For an arbitrary \(m\)-uniform family \(\G\), put
+\[
+ \Gamma_{k,l}(\G)=
+ \{B\in\tbinom{[2m]}{m-k+l}:
+             |A\setminus B|\le k\text{ for some } A\in\G\}.
+\]
+These include lower and upper shadows of every order, and for
+\(k=l\) they give closed Johnson neighbourhoods. The walk
+\(Q_t=2k+2|B\cap[t]|-t\) has endpoints \(2k,2l\).
+
+Among walks corresponding to \(A\) with \(|A\setminus B|\le k\),
+the pointwise largest is \(\min(Q_t,t,2m-t)\). Indeed
+\[
+         |A\cap[t]|\le\min(|B\cap[t]|+k,t,m),
+\]
+with all bounds attained simultaneously in the sense of this
+minimum. Add the first \(k\) missing labels to \(B\), then retain
+the first \(m\) labels of the result. Both fixed caps are positive
+at every odd time. Since \(f\) is increasing, we have exact counts
+\[
+      |\Gamma_{k,l}(\G_f)|=A_{kl}(f),\qquad
+      |\Gamma_{k,l}(\Hh_s)|=A_{kl}(x_s).
+\]
+Theorem~\ref{main} thus gives a single mixture on the indicated
+coordinate families and the empty family. It has the same initial
+size as \(\G_f\) and no larger expected mixed neighbourhood at any
+pair \(k,l\). This consequence concerns families defined through
+the stated sign condition.
+
+\subhead{Exact checks.}
+The companion script \texttt{check\_cuts.py} uses only the Python
+standard library. It enumerates walks and independently computes
+cut counts, compares \eqref{identity} and \eqref{evaluate} for
+individual sign words, and checks the squared conditional moments
+in Proposition~\ref{spectrum}. For \(1\le m\le5\) it enumerates
+all nonempty increasing intersecting families and verifies the
+explicit applicable weights against all deterministic cuts and
+all endpoint lifts. It uses only integer and rational arithmetic.
+These finite checks supplement the proofs.
+
+\end{document}

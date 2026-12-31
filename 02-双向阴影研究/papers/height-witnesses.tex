@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp support for separated prefix witnesses},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Separated prefix witnesses}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\suppsize}{\mathsf{s}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\lgx}{\log_2}
+\newcommand{\od}{\omega}
+\newcommand{\sig}{\sigma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Sharp support for separated\\[3pt]prefix witnesses}
+\par\medskip\noindent
+A family may need all $r$ block majorities supplied by a list of $r$ well-separated prefix witnesses, even if every intermediate block is available. We construct such a family on every sufficiently long list away from the two endpoints. With the spacing below, the worst minimum support in middle rank $m$ is asymptotic to $(\log_2 m)/20$.
+
+\head{1}{Statement}
+Put $n=2m$. For odd $t\in[1,n-1]$ let
+\[
+  P_t(A)=2|A\cap[t]|-t,\qquad
+  \HH_t=\{A\in\tbinom{[n]}m:P_t(A)>0\},\qquad
+  \od_t=\frac{t}{n-t}.
+\]
+Call $s_1<\cdots<s_r$ a separated list of odd times if
+$\od_{s_{i+1}}/\od_{s_i}\ge 2^{40}$. The list witnesses the intersections of $\G\subseteq\binom{[n]}m$ if
+\[
+         \forall A,B\in\G\quad
+                  P_{s_i}(A)+P_{s_i}(B)>0\quad\text{for some }i.   \tag{1}
+\]
+Define $\Gamma_{kl}\G=\{B\in\binom{[n]}{m-k+l}: |A\setminus B|\le k\text{ for some }A\in\G\}$. A common mixture consists of weights $\lambda_t\ge0$ at odd times such that
+\[
+ \sum_t\lambda_t=M:=\frac{2|\G|}{\binom{n}m},\qquad
+ |\Gamma_{kl}\G|\ge\sum_t\lambda_t|\Gamma_{kl}\HH_t|
+                               \quad(0\le k,l\le m).               \tag{2}
+\]
+The remaining probability $1-M$ goes to the empty family. A separated witness list guarantees a common mixture on its $r$ times by Theorem 1 of the companion draft \emph{A fixed spacing condition for simultaneous mixed shadows}.
+
+\subhead{Theorem.}
+For all sufficiently large $r$, consider any separated list with
+$\min(s_i,n-s_i)\ge(\log r)^6$ at every mark, where $\log$ is natural. There exists a shifted family witnessed by this list for which every solution of (2) satisfies
+\[
+       \sum_{\,2^{-18}\le\od_t/\od_{s_i}\le 2^{18}}\lambda_t
+                    \ \ge\ \tfrac12 r^{-8}\qquad(1\le i\le r).    \tag{3}
+\]
+The windows are disjoint, so the least number of positive weights is exactly $r$. If the support is restricted to the prescribed list, every listed weight must be positive.
+
+\page{2}{A rule using the heights}
+Use the scale $\sigma_t=\sqrt{t(n-t)/n}$ for $0<t<n$ and put
+\[
+             H=\sqrt{12\log r},\qquad Z_i(A)=P_{s_i}(A)/\sigma_{s_i}.
+\]
+Choose an odd number of votes by taking all observations if $r$ is odd, and the first $r-1$ if $r$ is even. A vote is positive when $Z_i>0$. Define $\G$ by the following two conditions.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item All $Z_i>-H$.
+\item At least one $Z_i\ge H$, or a strict majority of the votes are positive.
+\end{enumerate}
+This is shifted since moving elements to earlier labels can only increase prefix counts. If one of two members has $Z_i\ge H$, the other has $Z_i>-H$, giving (1). Otherwise the two strict majorities intersect. Thus the list witnesses the family, including in the even case.
+
+\subhead{Base density.}
+A uniform $m$-set gives a walk from zero to zero, with up steps in that set. Complementation negates every height. Exactly one of two complementary words is accepted unless a high mark $Z_i\ge H$ and a low mark $Z_j\le-H$ both occur, in which case neither is accepted. In particular $1-M$ is the probability of this exceptional event.
+
+We will show in Section 3 that the two one-mark tails at the base are at most $r^{-6}$ each. Moreover a high event and a low event at distinct marks are negatively correlated. Indeed the conditional law of a later height is increasing in an earlier height. For two possible earlier heights differing by $2d$, the lower path has $d$ more up steps still to take. Use the same uniform random ordering of the remaining step positions and take the required number of initial positions in that ordering as the up steps of each path. The extra up steps never reverse the order of the heights. This proves the assertion about the conditional law. An increasing function and a decreasing function of the earlier height have nonpositive covariance, as follows by subtracting their values at an independent copy. The same argument applies whichever event comes first.
+
+Consequently, for all sufficiently large $r$,
+\[
+               1-M\le r(r-1)r^{-12}\le r^{-10}.                   \tag{4}
+\]
+The estimate uses no independence approximation across the list.
+
+\subhead{Why the heights matter.}
+Each negative threshold is rare on the base layer. A lift can leave one mark with appreciable probability of crossing its negative threshold while nearly every other candidate has a positive mark. This will force a separate weight near the chosen mark.
+
+\page{3}{A uniform local estimate}
+For a lift $(k,l)$ a uniform $(m-k+l)$-set $B$ gives the walk
+\[
+   Q_t=2k+2|B\cap[t]|-t,\qquad
+   p=\frac{m-k+l}{n},\qquad D_t=\E Q_t=2k+(2p-1)t .
+\]
+Take $t$ with $d=\min(t,n-t)\ge(\log r)^6$ and assume $|p-1/2|\le H/\sigma_t$. For any integer $x\equiv t\pmod2$ with $|x-D_t|\le2H\sigma_t$, we have uniformly
+\[
+   \Prb(Q_t=x)\asymp
+   \frac1{\sigma_t}\exp\left(-\frac{(x-D_t)^2}{2\sigma_t^2}\right).    \tag{5}
+\]
+The implicit constants are absolute.
+
+\subhead{Proof.}
+Put $u=x-D_t$ and $b=n-t$. The exact probability is
+\[
+       \binom t{pt+u/2}\binom b{pb-u/2}\bigg/\binom n{pn}.
+\]
+The three lower indices are integers. Their ratios to their upper indices all lie in $[1/4,3/4]$ for large $r$, since $d/2\le\sigma_t^2\le d$ and $H/\sqrt d\to0$. Thus these atoms exist. For $z$ in this range and $jz$ integral,
+\[
+ \log\binom j{jz}=j\mathcal E(z)-\tfrac12\log j+O(1),
+       \qquad\mathcal E(z)=-z\log z-(1-z)\log(1-z).
+\]
+This follows from $\log(j!)=(j+1/2)\log j-j+O(1)$, obtained by integrating $\log x$ on consecutive unit intervals with the trapezoid rule. The errors are summable since $|(\log x)''|=x^{-2}$.
+
+Expanding the entropy terms at $p$ cancels their constant and linear parts. The log probability is
+\[
+       -\log\sigma_t-\frac{u^2}{8p(1-p)\sigma_t^2}
+                         +O(1+H^3/\sqrt d).
+\]
+Indeed the third derivatives are bounded and $|u|^3(t^{-2}+b^{-2})=O(H^3/\sqrt d)$. Replacing $8p(1-p)$ by $2$ costs $O(H^4/d)$ in the exponent. This proves (5).
+
+\subhead{Base tails.}
+At $k=l=0$, successive positive atoms, at $x$ and $x+2$, have ratio
+\[
+ \frac{(t-x)(b-x)}{(t+x+2)(b+x+2)}\le\exp(-2x/\sigma_t^2).
+\]
+Start at the first allowed $x\ge H\sigma_t$. Summing a geometric bound with (5) for this first atom gives an upper tail of order at most $\exp(-H^2/2)/H$. This is at most $r^{-6}$ for large $r$. Symmetry handles the lower tail, proving the input to (4).
+
+\page{4}{One test for each mark}
+Fix $i$, put $s=s_i$ and $w=\omega_s$, and choose
+\[
+         k=\left\lfloor H\sqrt{nw}/64\right\rfloor,\qquad
+         l=\left\lfloor H\sqrt{n/w}/64\right\rfloor .
+\]
+The quantities inside the floors are $Hs/(64\sigma_s)$ and $H(n-s)/(64\sigma_s)$. Both tend to infinity uniformly and their sum is $Hn/(64\sigma_s)=o(n)$. Thus the depths are allowed, and each is at least half its unrounded value. Also $|p-1/2|\le H/(64\sigma_s)$.
+
+\subhead{At the chosen mark.}
+For every $0<t<n$ the mean satisfies
+\[
+       \frac{D_t}{\sigma_t}=
+            \frac{2}{\sqrt n}\left(\frac{k}{\sqrt{\omega_t}}
+                                           +l\sqrt{\omega_t}\right).
+\]
+In particular $0\le D_s/\sigma_s\le H/16$. Take heights of the correct parity in
+$[-1.03H\sigma_s,-H\sigma_s]$. Their distance from $D_s$ is at most $1.1H\sigma_s$. There are at least $0.01H\sigma_s$ such heights for large $r$. By (5),
+\[
+       \Prb(Q_s\le-H\sigma_s)
+       \ \ge\ cH\exp\bigl(-1.1^2 H^2/2\bigr)
+          =cH r^{-7.26}\ge r^{-8}                               \tag{6}
+\]
+for an absolute $c>0$. If $|A\setminus B|\le k$, then $P_s(A)\le Q_s$. Thus the event in (6) rules out every witness $A\in\G$. The density of $\Gamma_{kl}\G$ on the tested layer is at most $1-r^{-8}$.
+
+\subhead{Outside the window.}
+Whenever $\omega_t/w$ is outside $[2^{-18},2^{18}]$, one term of the mean formula gives $D_t/\sigma_t\ge 2^9H/64=8H$. For any odd $t$, including times close to either endpoint,
+\[
+   \Prb(Q_t\le0)\le\exp\left(-\frac{D_t^2}{2\min(t,n-t)}\right).
+\]
+Indeed expose the shorter sample, either the first $t$ steps or the reversed last $n-t$ steps. The martingale of conditional means of $Q_t$ has increments of conditional range at most two. Choosing opposite signs for one step differs by two immediately and is partially offset by the remaining sample mean. A centered variable of range length two has log moment generating function at most $z^2/2$ at $z$, since the second derivative is a tilted variance at most one. Iterating the conditional bound and optimizing gives the inequality.
+
+Since $\min(t,n-t)\le 2\sigma_t^2$, the failure probability outside the window is at most $\exp(-16H^2)=r^{-192}$.
+
+\page{5}{Support and sharp growth}
+For a candidate $\HH_t$ the density of $\Gamma_{kl}\HH_t$ is exactly $\Prb(Q_t>0)$. In fact the largest possible $|A\cap[t]|$ among $m$-sets $A$ with $|A\setminus B|\le k$ is $\min(t,m,k+|B\cap[t]|)$. Add the first $k$ missing labels to $B$ and keep the first $m$ elements to attain that value. Both fixed caps exceed $t/2$ at every odd time under consideration.
+
+Let $a_i$ be the sum of the weights of a solution of (2) in the $i$th window of (3). Apply (2) at the depths in Section 4, keeping just the candidates outside this window. We obtain
+\[
+         (M-a_i)(1-r^{-192})\le 1-r^{-8}.
+\]
+By (4) this gives
+\[
+          a_i\ge 1-r^{-10}-\frac{1-r^{-8}}{1-r^{-192}}
+                          \ge\tfrac12 r^{-8}
+\]
+for large $r$. Since $2^{36}<2^{40}$, the windows are disjoint. This proves (3). The upper bound of $r$ uses the common-mixture theorem cited in Section 1. The lower bound itself only uses the tests and the mass requirement.
+
+\subhead{Corollary at fixed rank.}
+Let $S_m$ be the largest minimum number of nonempty candidates in (2) among families with some separated witness list on $[2m]$. All odd times are allowed as candidates. Then
+\[
+                        S_m\sim \frac{\lgx m}{20}.                 \tag{7}
+\]
+Indeed any separated list has
+\[
+          r\le1+\frac{2\lgx(n-1)}{40},
+\]
+since its odds run from at least $1/(n-1)$ to at most $n-1$. Use the cited theorem for the upper bound.
+
+For the lower bound take $L=\lceil(\log n)^2\rceil$ and start at the smallest odd time at least $L$. Repeatedly choose the first odd time at which the odds have grown by a factor at least $2^{40}$, stopping before exceeding $n-L$. On $[L,n-L]$ the derivative of $\lgx(t/(n-t))$ is $O(1/L)$. Hence every completed log-odds step has size between $40$ and $40+O(1/L)$ and the unused final log-odds gap is at most $40+O(1/L)$. The available log-odds range is $2\lgx((n-L)/L)\sim 2\lgx n$. Thus $r\sim(\lgx n)/20$, and $L\ge(\log r)^6$ for large $n$. Applying (3) proves (7).
+
+The rules here use the magnitudes of the prefix heights. The companion draft \emph{Sharp support sizes for separated sign rules} gives order $\log m/\log\log m$ when membership is determined by an increasing intersecting Boolean rule on the signs alone.
+
+\smallskip\noindent{\small\color{teal}Status.} {\small AI-assisted research draft. No external peer review is claimed.}
+\end{document}

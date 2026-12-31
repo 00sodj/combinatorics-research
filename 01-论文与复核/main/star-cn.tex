@@ -1,0 +1,233 @@
+\beginpart{starpart}{增补三　完整星族的临界值}
+\fontsize{11.95}{20.2}\selectfont
+\sect{starcase}{完整星族}{什么时候只需固定一个公共点}{35 \quad 增补三。回到两两相交、单一深度、单位价格。以下分界证明没有纳入 Lean 文件。}
+设 $n=2R+T$，$T\ge1$，$2\le k\le R$，$b=R-k$。记 $V_j=|\HH_j|-|\partial^k\HH_j|$。第一个候选 $\HH_1$ 含全部经过固定点的 $R$ 元集，称为完整星族。它的阴影是整个第 $b$ 层，因此
+\[
+                      V_1=\binom{n-1}{R-1}-\binom nb .
+\]
+下文说“严格最优”，指只允许改变固定点，在所有候选下标中仅有下标 1 最优。
+
+\key{\emphb{定理六}\quad 假如完整星族最优，允许与别的形状并列，则下列任一改变都会让它严格最优。每次只作表中指定的改变，并限于上述合法参数。
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+固定参数 & 所作改变\\ \midrule
+$R,k$ & 增大 $T$，即增大底集\\
+$R,T$ & 增大删除深度 $k$\\
+$b,T$ & 同时等量增大 $R$ 和 $k$\\
+$k,T$ & 减小 $R$，同时按 $n=2R+T$ 改变底集\\
+\bottomrule
+\end{tabular}
+\end{center}
+所以给定 $T$，令 $K_T(R)$ 是完整星族首次最优的最小深度，则
+\[
+                   K_T(R+1)-K_T(R)\in\{0,1\}.
+\]}
+
+\sub{对所有更大底集都有效的精确门槛}
+固定 $b$，要保证对每个 $T\ge1$ 都是星族最优，只须测试 $T=1$。下面列出首次达到该要求的 $r=R-1$。其后一律严格最优。
+\begin{center}
+\begin{tabular}{c|rrrrrrrrr}
+\toprule
+$b$&2&3&4&5&8&10&50&100&1000\\
+\midrule
+最小 $r$&3&4&6&7&11&13&58&112&1048\\
+\bottomrule
+\end{tabular}
+\end{center}
+若固定 $k$，则方向相反。例如 $k=2$ 时，对所有 $T\ge1$ 仍由星族最优的最大 $R$ 是 5。取 $R=6,T=1$，完整星族得 77 分，$\HH_6$ 达到 132 分。固定 $R=4,k=2$ 时，$n=10,11$ 的答案分别为 39 和 65，两者都只有完整星族。
+\evidence{前文第 21 页文献 [2] 已给出部分充分条件与候选的三段变化规律。本增补利用全参数公式进一步确定四个方向的临界行为。运行 \query{python phase.py bottom 100 1} 可算第八栏。}
+
+\sect{staredge}{完整星族}{相邻差可以给出全部候选的顺序}{36 \quad 先证定理六的前两行，再给出只用少量得分比较的算法}
+设 $w_i=R-i$，$c_i=4^{-i}\binom{2i}i$，$d_T(w)=4^{-w}\frac{T}{2w+T}\binom{2w+T}w$。对 $1\le i\le R$ 令
+\[
+ p_i=\tfrac12\,4^R c_i d_T(w_i),\qquad
+ r_i=\frac{\binom{2i}{i-k}}{\binom{2i}i},\qquad
+ \ell_i=\left(1+\frac ki+\frac{2kw_i}{Ti}\right)r_i .
+\]
+由\pg{prices}{第 18 页}相邻差公式，约定 $V_{R+1}=0$，则
+\[
+ |\HH_i|-|\HH_{i+1}|=p_i>0,\qquad V_{i+1}-V_i=p_i(\ell_i-1),\tag{10}
+\]
+其中本增补暂记 $\HH_{R+1}=\varnothing$。记 $A_j=|\HH_1|-|\HH_j|$，$S_j=\binom nb-|\partial^k\HH_j|$。于是 $V_j-V_1=S_j-A_j$，$A_j=\sum_{i<j}p_i$，$S_j=\sum_{i<j}p_i\ell_i$，各和均从 $i=1$ 开始。
+\sub{增大底集}
+若星族最优，式 (10) 的得分增量每个前缀和都非正。$T$ 增加 1 时，$p_i$ 乘以
+\[
+                  \frac{T+1}{T}\frac{2w_i+T}{w_i+T+1},
+\]
+这是随 $i$ 递减的正数。分部求和表明各前缀和仍非正。又当 $i<R$ 且 $r_i>0$ 时，$\ell_i$ 严格减小。若整个前缀没有这种项，原来就严格为负。故所有非空真前缀和均严格为负。
+\sub{增大删除深度}
+$S_j$ 统计第 $b$ 层中块外点数至少为 $w_j+1$ 的集合。这是向上封闭的条件。在第 $b-1$ 层与第 $b$ 层之间双计数，新计数至多为原来的 $b/(n-b+1)$ 倍，因而当 $S_j>0$ 时严格减少。$A_j$ 不变且对 $j>1$ 严格为正。前两行证毕。
+\sub{只比较星族与另一处峰值}
+当 $i<k$ 时 $\ell_i=0$。对 $i\ge k$，令 $B=kn$。由 $r_{i+1}/r_i=(i+1)^2/((i+1)^2-k^2)$，$\ell_{i+1}-\ell_i$ 的符号与下式相同，
+\[
+             B(k^2-1)-i\,[B-k^2(T-2k)] .
+\]
+所以 $\ell_i$ 先升后降，且 $\ell_R<1$，末项不等式由 $V_R>0$ 得。若没有 $\ell_i>1$，因首步严格下降，星族独胜。否则找到最后一个 $\ell_i>1$，仅需比较 $V_{i+1}$ 与 $V_1$。若 $\ell_{i+1}=1$，还保留并列的 $i+2$。线性式先定位峰值，二分只需 $O(\log R)$ 次符号测试。
+
+\sect{starb}{完整星族}{固定阴影所在的层}{37 \quad 证明定理六第三行。给顶层多添一个点，同时把删除深度增大一}
+考察 $R'=R+1$，$k'=k+1$，$n'=n+2$。带撇表示新参数。新下标 2 的节省为零。对其他新下标 $j+1$，$2\le j\le R$，与原下标 $j$ 比较。块外的点数不变，都是 $2w_j+T+1$。
+\sub{阴影节省的增长率}
+若 $S_j=0$ 则 $S'_{j+1}=0$。否则按块外选法分组，每一组在块内选 $l\le j-k-1$ 个点。块长增加 2 后，组内计数的倍率至多为
+\[
+ \frac{\binom{2j+1}l}{\binom{2j-1}l}
+ \le\frac{(2j+1)2j}{(j+k+2)(j+k+1)}<4\left(1-\frac1{2j}\right).
+\]
+\sub{顶层损失的增长率}
+由 $c_{i+1}/c_i=1-1/(2i+2)$ 和式 (10)，得到
+\[
+ \frac{2}{4^R}\left(\frac{A'_{j+1}}4-A_j\right)
+       =\frac12\left(d_T(R)-\sum_{i=1}^{j-1}\frac{c_i}{i+1}d_T(R-i)\right).\tag{11}
+\]
+证明 $A'_{j+1}>4(1-\tfrac1{2j})A_j$，只需证明
+\[
+   \sum_{i=1}^{j-1} c_i\left(\frac1{i+1}-\frac1j\right)
+                  \frac{d_T(R-i)}{d_T(R)}<1.
+\]
+各系数非负，且 $j$ 增大只会使左侧增大。写 $d_v=d_1(v)=c_v/(v+1)$。由阶乘消去，
+\[
+ \frac{d_T(R-i)d_R}{d_T(R)d_{R-i}}=
+ \prod_{s=1}^{T-1}\left(1-\frac{(s+2)i}{(R-i+s+1)(2R+s)}\right)\le1 .\tag{12}
+\]
+故只须考虑 $T=1,j=R$。此时利用
+\[
+ \sum_{i=1}^{R-1}d_i d_{R-i}=\left(2-\frac6{R+2}\right)d_R,\qquad
+ \sum_{i=1}^{R-1}c_i d_{R-i}=(R-1)d_R
+\]
+得左侧等于 $1+1/R-6/(R+2)<1$。损失的倍率严格超过节省的倍率，第三行证毕。
+\evidence{两条卷积式可直接从 $\sum c_i z^i=(1-z)^{-1/2}$、$\sum d_i z^i=2(1-\sqrt{1-z})/z$ 相乘取系数，并去掉端点得到。}
+
+\sect{starr}{完整星族}{固定深度，先保留原来的块}{38 \quad 定理六最后一行的逆否命题。设某个非星候选追平或超过星族，证明下一阶星族必败}
+以下固定 $k,T$，取 $R'=R+1$。设 $j>1$ 是第一个满足 $V_j\ge V_1$ 的下标。定义
+\[
+ g_i=\frac{2(V_{i+1}-V_i)}{4^R}=c_i d_T(w_i)(\ell_i-1),\quad
+ G_s=\sum_{i=1}^s g_i .
+\]
+于是 $G_{j-1}\ge0$，之前非空前缀均为负。由于 $g_1<0$，至少有一个正增量。
+\sub{把每项的增长率同一个单调序列比较}
+对 $i\ge k$，令 $\beta=T(k-1)/2$，有
+\[
+ \ell_i-1=\frac{2kr_i}{Ti}(w_i-\beta_i),\qquad
+ \beta_i=\frac T2\left[\frac ik\left(\frac1{r_i}-1\right)-1\right]\ge\beta .
+\]
+这是因为 $1/r_i=\prod_{s=1}^k(1+(2s-1)/(i-s+1))\ge1+k^2/i$。现在设
+\[
+ a_T(w)=\frac{d_T(w+1)}{d_T(w)}
+  =\frac{(2w+T)(2w+T+1)}{4(w+1)(w+T+1)},\quad
+ \gamma_i=\max_{1\le s\le i} a_T(w_s).
+\]
+$R$ 增一只让 $w_i$ 增一。若 $g_i\le0$，则 $g_i'\ge a_T(w_i)g_i\ge\gamma_i g_i$，含 $i<k$ 的情形。若 $g_i>0$，则 $g_i'/g_i=a_T(w_i)(1+1/(w_i-\beta_i))$。
+\sub{何时正增量增长得更快}
+因 $a_{T+1}(w)/a_T(w)=1+(T+2)/((2w+T)(w+T+2))$ 随 $w$ 递减，故对 $w<v<R$，
+\[
+ \frac{a_T(v)}{a_T(w)}-1\le \frac{a_1(v)}{a_1(w)}-1
+ =\frac{3(v-w)}{(v+2)(2w+1)} .
+\]
+取 $w=w_i$，$z=w/v$。下式右侧的最大值可直接求导得到，
+\[
+ w-\frac{(v+2)(2w+1)}{3(v-w)}
+ < v\frac{z(1-3z)}{3(1-z)}
+ \le v(1-\sqrt{2/3})^2<R/29 .
+\]
+若 $\beta\ge R/29$，或 $j\le2R/3$（此时 $i<j$ 给出 $z>1/3$），左端严格小于 $\beta_i$。故每个正项均有 $g'_i>\gamma_i g_i$，其中 $v=w$ 的比较直接成立。于是
+\[
+ \sum_{i<j}g'_i>\sum_{i<j}\gamma_i g_i=
+ \gamma_{j-1}G_{j-1}+\sum_{s=1}^{j-2}(\gamma_s-\gamma_{s+1})G_s\ge0.
+\]
+这两种情形下，下一阶仍用下标 $j$ 就能严格胜过星族。
+
+\sect{starshift}{完整星族}{其余情形，把块扩大两个点}{39 \quad 现在 $j>2R/3$ 且 $T(k-1)<2R/29$。继续固定 $k,T$，把 $R$ 增大一}
+\sub{先排除星族得分为负的范围}
+若 $R\ge2k^2$，利用 $\log(1+x)\le x$、$Tk<4R/29$ 和 $k-1<2R/29$，可得
+\[
+\begin{aligned}
+ \log\frac{\binom nR}{\binom n{R-k}}
+ &=\sum_{s=1}^k\log\left(1+\frac{T+2s-1}{R-s+1}\right)
+ \le\frac{Tk+k^2}{R-k+1}\\
+ &<\frac{4/29+1/2}{1-2/29}=\frac{37}{54}<\frac{56}{81}<\log 2.
+\end{aligned}
+\]
+最后一步取 $2\operatorname{arctanh}(1/3)$ 的前两项。故 $\binom nb>\frac12\binom nR$，而完整星族只占第 $R$ 层的 $R/n<1/2$，所以 $V_1<0<V_R$。以上数值条件在 $R+1$ 仍成立，结论随之成立。
+\sub{剩下的参数自动满足三个界}
+现有 $R<2k^2$。由 $29(k-1)<4k^2$ 和 $k\ge2$ 得 $k\ge7$，于是 $R>87$，且
+\[
+ \frac{T(T+1)}R<
+ \frac{8k^2}{29^2(k-1)^2}+\frac{2}{29(k-1)}
+ \le\frac{8\cdot49}{29^2\cdot36}+\frac{2}{29\cdot6}<\frac1{36}.
+\]
+\sub{在新块里多取一个点}
+将 $j$ 改为 $j+1$。块外点数仍为 $2w_j+T+1$，阴影层由 $b$ 变为 $b+1$。因为 $S_j\ge A_j>0$，一定有 $j\ge k+1$。保持选中的块外点不变，块内所选点数从 $l\le j-k-1$ 增至 $l+1$。对每一种块外选法，
+\[
+ \frac{\binom{2j+1}{l+1}}{\binom{2j-1}l}
+ =\frac{(2j+1)2j}{(l+1)(2j-l)}
+ \ge\frac{(2j+1)2j}{(j-k)(j+k+1)}>4,
+\]
+这里分母在相关范围内递增，且 $j\le R<2k(k+1)$。求和可知 $S'_{j+1}>4S_j$。
+
+\key{只剩证明 $A'_{j+1}<4 A_j$。损失 $A_j$ 与 $k$ 无关，所以仍可用式 (11)。我们只需证明
+\[
+                    \sum_{i=1}^{j-1}d_i d_T(R-i)>d_T(R).
+\]
+下一页用对称卷积的中间一段补足这个差额。}
+
+\sect{starconv}{完整星族}{用对称区间的重叠补足差额}{40 \quad 完成固定深度的证明，再说明这些临界值都存在}
+取 $J=\lceil2R/3\rceil\le j$。当 $1\le i<J$ 时，$w_i>R/3$。式 (12) 的积不小于一减去各因子的亏损之和，所以
+\[
+ \frac{d_T(R-i)d_R}{d_{R-i}d_T(R)}
+ \ge 1-\frac{(T-1)(T+4)i}{4R(R-i)}
+ \ge 1-\frac i{40R}.
+\]
+这里用了 $T(T+1)/R<1/36$ 和 $(T-1)(T+4)\le6T(T+1)/5$，后者等价于 $(T-4)(T-5)\ge0$，对整数 $T$ 成立。
+\sub{估计丢掉的部分}
+记 $P=\sum_{i=1}^{J-1}d_i d_{R-i}$。由 $i d_i\le c_i$、$d_{R-i}<3c_{R-i}/R$ 以及 $\sum_{i=0}^R c_i c_{R-i}=1$，
+\[
+ \frac{d_R}{d_T(R)}\sum_{i=1}^{j-1}d_i d_T(R-i)
+ \ge P-\frac1{40R}\sum_{i=1}^{J-1}i d_i d_{R-i}
+ \ge P-\frac3{40R^2}.
+\]
+把 $P$ 关于中点反射后与原和式相加。按第 38 页的卷积，恰有
+\[
+ P=d_R\left(1-\frac3{R+2}\right)+
+                \frac12\sum_{i=R-J+1}^{J-1}d_i d_{R-i}.
+\]
+由 $c_{i+1}/c_i=(2i+1)/(2i+2)$ 归纳得 $1/(2\sqrt i)\le c_i\le1/\sqrt{3i+1}$。对 $i+1,R-i+1$ 用算术几何平均不等式，中间每项至少为 $2/(R+2)^3$。因 $R\ge88$，
+\[
+ \frac12\sum_{i=R-J+1}^{J-1}d_i d_{R-i}
+ \ge\left(\frac R6-\frac12\right)\frac2{(R+2)^3}>\frac{0.29}{R^2},
+ \qquad \frac{3d_R}{R+2}<\frac{0.19}{R^2}.
+\]
+所以净余量至少为 $(0.29-0.19-0.075)/R^2>0$。这就证明了所需的严格不等式。由 $S'_{j+1}>4 S_j\ge4 A_j>A'_{j+1}$ 得星族严格落败。定理六的最后一行证毕。
+\sub{从单调性到临界值}
+$k=R$ 时星族必胜。定理六第三、四行分别给出 $K_T(R+1)\le K_T(R)+1$ 和 $K_T(R+1)\ge K_T(R)$。固定 $k,T$，星族最终因得分为负而败。固定 $b,T$ 则相反，对 $i\ge k=R-b$ 有 $r_i\le(2R)^b(2i+1)/4^i$，所以最终所有 $\ell_i<1$。固定 $R,k$ 时，令 $T$ 增大，由 $1/r_i\ge1+k^2/i$ 也可得相同结论。
+
+\sect{starscale}{完整星族}{精确计算与大参数估计}{41 \quad 判定某一组整数参数用精确比较，理解临界值的增长速度可用渐近式}
+\sub{同一个数 100，对应两种问题}
+在复核包的 \query{shadows} 目录下，运行下表命令。其中 $T$ 省略时取 1。
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+命令 & 所问的量\\
+\midrule
+\query{python phase.py bottom 100 1} & 阴影层 $b=100$，星族从哪一阶胜出\\
+\query{python phase.py last 100} & 深度 $k=100$，星族到哪一阶仍最优\\
+\query{python phase.py point 12 2 3 --score} & $R=12,k=2,T=3$ 的全部赢家和得分\\
+\bottomrule
+\end{tabular}
+\end{center}
+第一问的答案是 $R=113$，即原文的 $r=112$。第二问的答案是 $R=3620$。到 $R=3621$ 且 $T=1$，下标 $3296$ 胜出。第三问恰有下标 10 和 11 并列。由定理六，前两问中 $T=1$ 的边界也就是要求所有 $T\ge1$ 同时满足时的边界。
+\sub{临界深度的量级}
+设 $T$ 固定，令 $f(x)=\sqrt{\pi x}\operatorname{erfc}(\sqrt x)$，其中 $\operatorname{erfc}(y)=\frac2{\sqrt\pi}\int_y^\infty e^{-u^2}\dd u$。设 $x_0$ 是 $f$ 在正半轴的唯一最大点，$C=f(x_0)$，$\eta=(1-2x_0)/(2x_0)$。数值约为
+\[
+ x_0=0.28259525,\quad C=0.42605463,\quad \eta=0.76931496 .
+\]
+取 $H>0$ 使得 $H e^{2H}=C^2R/T^2$。复核包中 \query{star-transition.md} 的式 (13) 推出
+\[
+ K_T(R)=\left\lceil\sqrt{RH}+\frac{T\eta}{2}+O_T(1/H)\right\rceil
+ \ \sim\sqrt{\frac{R\log R}{2}}.
+\]
+误差写在取整符号内。近似值接近整数时，仍应回到第 37 页的比较。固定阴影层 $b$，记对所有 $T\ge1$ 星族最优的最小 $r$ 为 $r_{\min}(b)$。于是
+\[
+            r_{\min}(b)=b-1+(1+o(1))\sqrt{\frac{b\log b}{2}}.
+\]
+事实上，在首次满足 $R-b\ge K_1(R)$ 时必有等号，因为每一步 $K_1$ 只增零或一。故 $b\sim R$，代入上式即可。
+\evidence{有限参数证明见第 36–41 页。渐近式的书面推导另附英文稿。程序 \query{check\_phase.py} 逐项核对了 80\,640 组参数下的 3\,494\,400 个得分。计算只用于查错。}

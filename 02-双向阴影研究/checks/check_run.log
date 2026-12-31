@@ -1,0 +1,11 @@
+m=2: 4 deletion edges, 2 tests, 2 disjoint-union terms
+m=3: 11 deletion edges, 5 tests, 30 disjoint-union terms
+m=4: 28 deletion edges, 9 tests, 189 disjoint-union terms
+m=5: 68 deletion edges, 14 tests, 882 disjoint-union terms
+m=6: 160 deletion edges, 20 tests, 3536 disjoint-union terms
+m=7: 368 deletion edges, 27 tests, 12960 disjoint-union terms
+m=8: 832 deletion edges, 35 tests, 44837 disjoint-union terms
+m=9: 1856 deletion edges, 44 tests, 149160 disjoint-union terms
+m=10, (k,l)=(1,0), i=8, T=[1, 2, 3, 10], high count 101530, count discrepancy -6129377743639/10609201152, density discrepancy -6129377743639/1781921425489920
+m=10, (k,l)=(1,1), i=6, T=[1, 2, 9, 10], high count 150590, count discrepancy -14806365704173/25076293632, density discrepancy -14806365704173/4632995706273792
+Every listed identity and both failures were verified exactly.

@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp support sizes for separated sign rules},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Separated sign rules}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\suppsize}{\mathsf{s}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\lgx}{\log_2}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Sharp support sizes\\[3pt]for separated sign rules}
+\par\medskip\noindent
+For an increasing intersecting rule on $r$ well-separated observations, the worst minimum number of nonempty block majorities in a common mixture is asymptotic to $r/(2\lgx r)$. This leading term still holds when the comparison may use every block majority on the layer. At fixed middle rank $m$ the worst minimum is of order $\log m/\log\log m$.
+
+\head{1}{The result}
+For $n=2m$ and odd $t\in[1,n-1]$, set
+\[
+ \HH_t=\{A\in\tbinom{[n]}m:2|A\cap[t]|>t\},\qquad
+ \Gamma_{kl}\G=\{B\in\tbinom{[n]}{m-k+l}:
+                      |A\setminus B|\le k\text{ for some }A\in\G\}.
+\]
+Fix odd times $s_1<\cdots<s_r$ in this range satisfying
+\[
+    \eta:=\max_{i<r}\sqrt{\frac{s_i(n-s_{i+1})}{s_{i+1}(n-s_i)}}
+                     \le2^{-20},                                \tag{1}
+\]
+with $\eta=0$ for one mark. Take any increasing Boolean rule $f$ on subsets of $[r]$ with pairwise intersecting accepted sets. Define
+$\G=\{A\in\binom{[n]}m:f(\{i:A\in\HH_{s_i}\})=1\}$.
+For each instance let $\suppsize$ be the minimum number of positive $\lambda_t$ in
+\[
+  \lambda_t\ge0,\qquad
+  \sum_t\lambda_t=2|\G|/\tbinom{n}m,\qquad
+  |\Gamma_{kl}\G|\ge\sum_t\lambda_t|\Gamma_{kl}\HH_t|
+                     \quad(0\le k,l\le m).                       \tag{2}
+\]
+The unused probability goes to the empty family. Write $\suppsize_{\rm obs}$ for the minimum when only the $r$ specified times are allowed, and $\suppsize_{\rm all}$ when all odd times are allowed.
+
+\subhead{Theorem.}
+Taking the suprema over all $m$, lists of length $r$ satisfying (1), and rules as above,
+\[
+       \sup\suppsize_{\rm all}\ \sim\ \sup\suppsize_{\rm obs}
+                          \ \sim\ \frac{r}{2\lgx r}
+                                      \qquad (r\longrightarrow\infty).
+\]
+If $m$ is fixed and the list length is free, both suprema have order $\log m/\log\log m$ as $m$ tends to infinity. In the examples each specified variable affects the outcome.
+
+\subhead{Scope.}
+The upper bound is for a single Boolean rule. An arbitrary average of rules may have different support requirements. We use the interval allocation and bridge estimates of the companion draft \emph{A fixed spacing condition for simultaneous mixed shadows}.
+
+\page{2}{The interval requirements}
+The uniform base law $\mu$ on signs is obtained by taking a uniform simple walk of $n$ steps from zero to zero and recording $S=\{i:P_{s_i}>0\}$. Assume $f$ is nonzero and put
+\[
+    p=\E_\mu f,\quad M=2p,\quad e=1-M.
+\]
+Complement symmetry gives $0<M\le1$. For each interval $I\subseteq[r]$ let
+\[
+  B_I=\{f(S\cup I^c)=0\},\quad y_I=\Prb(B_I),\quad
+  g_I=2(1-y_I-p),\quad v_I=\min(g_I,e+y_I).
+\]
+Thus $B_I$ is the event that the marks in $I$ admit no accepting completion. For $0\le a<1$ define
+\[
+              b_a(I)=2(y_I-e)+a v_I=M-g_I+a v_I .
+\]
+
+\subhead{Inputs from the fixed spacing result.}
+Write $\alpha=1/1024$, $\delta=1/2048$, and $\beta=4\eta$. We use the following three facts from the companion draft \texttt{fixed-spacing.tex}.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item For events $U,V$ on opposite sides of any split between two marks, Section 5 gives
+\[
+  (1-\beta)\Prb(U)\Prb(V)\le\Prb(U\cap V)
+                     \le(1+\beta)\Prb(U)\Prb(V),\qquad \beta\le10^{-4}. \tag{3}
+\]
+\item Lemma 2 provides weights $\lambda^0$ on $[r]$ of mass $M$ with
+$\lambda^0(I)\ge b_\alpha(I)$ for every interval.
+\item It suffices for (2) to have nonnegative weights $\lambda$ on $[r]$ of mass $M$ satisfying
+\[
+                  \lambda(I)\ge b_\delta(I)\quad\text{for all }I.  \tag{4}
+\]
+Indeed Section 10 bounds the doubled gain of a deterministic cut below by the expectation of $g_I-400\eta v_I$ for its random unforced interval $I$. A coordinate's doubled gain is its forcing probability. Since $400\eta<\delta$, (4) gives the comparison for every cut and hence every lift. A weight on position $i$ is placed at time $s_i$.
+\end{enumerate}
+
+\subhead{Two elementary consequences.}
+Call an interval relevant if $b_\delta(I)>0$. Every relevant interval satisfies $e<2y_I$, since $v_I\le e+y_I$. Also $b_\alpha(I)\le3y_I$ for every interval. For intervals on opposite sides of a split,
+\[
+                       e\ge(1-\beta)y_I y_J.                     \tag{5}
+\]
+Indeed $B_I$ and the reflection of $B_J$ under sign reversal together imply that both $S$ and $S^c$ are rejected. This event has probability $e$. The same argument applies to unions of failure events on each side.
+
+\page{3}{Hitting all relevant intervals}
+For disjoint ordered intervals $I_1,\ldots,I_d$, (3) implies
+\[
+  \Prb\left(\bigcup_{j=1}^d B_{I_j}\right)
+     \ \ge\ 1-\prod_{j=1}^d(1-(1-\beta)y_{I_j})
+     \ \ge\ 1-\exp\left(-(1-\beta)\sum_{j=1}^d y_{I_j}\right).       \tag{6}
+\]
+Indeed, conditional on all earlier completions being possible, the next failure has probability at least $(1-\beta)y_{I_j}$, whenever the conditioning has positive probability.
+
+\subhead{Short intervals.}
+If $I$ is relevant and $|I|\le L$, then $y_I\ge2^{-L}$. Monotonicity implies failure when every mark in $I$ is negative. Conditional on the excursion intervals between successive zeros of the walk, the signs of the excursions are independent fair bits, so this event has probability at least $2^{-|I|}$.
+
+Suppose $0<e<2^{-14}$ and $d\ge2$ disjoint relevant intervals have length at most $L$. Put $z=\max(2^{-L},e/2)$, so each failure probability is at least $z$. Divide the ordered list into two parts of sizes differing by at most one. Each contains at least $d/3$ intervals. The union version of (5) and (6) give
+\[
+       e\ge(1-\beta)\big(1-\exp(-(1-\beta)dz/3)\big)^2.
+\]
+Thus $dz\le 7\sqrt e$, using $-\log(1-u)\le2u$ for $0\le u\le1/2$. Hence
+\[
+            d\le 7\sqrt e/z\le 10\,2^{L/2},                      \tag{7}
+\]
+where $z\ge\sqrt{e\,2^{-L}/2}$. The bound also covers $d\le1$ for $L\ge1$.
+
+\subhead{A set of positions.}
+Use the following endpoint algorithm to hit a list of intervals. Select the smallest right endpoint, remove all intervals containing that position, and repeat. The intervals supplying the selected endpoints are pairwise disjoint. Applying this algorithm to short relevant intervals and adding the multiples of $L$ in $[r]$ gives a set $\K_0$ meeting every relevant interval. Its size is at most
+\[
+            10\,2^{L/2}+\lfloor r/L\rfloor.
+\]
+For large $r$, take $L=\lfloor 2\lgx r-4\lgx\lgx r\rfloor$. The first term is $O(r/(\lgx r)^2)$ and the second is asymptotic to $r/(2\lgx r)$.
+
+\subhead{The remaining issue.}
+An interval can meet $\K_0$ without receiving its required weight. In the next section we add only a bounded number of positions to ensure that all the numerical requirements hold simultaneously.
+
+\page{4}{Protecting the large requirements}
+Continue with $0<e<2^{-14}$. Set $\tau=1/32$, so $e<\tau^2/16$. Call $I$ large if $y_I\ge\tau$, and small otherwise. By (5), two large intervals must intersect. The whole list is large since $y_{[r]}=1-p\ge1/2$. Thus the intersection of all large intervals is a nonempty interval $[u,v]$.
+
+\subhead{Small intervals.}
+Any disjoint list of small intervals has $\sum y_I<3\tau$. Otherwise split after the shortest initial segment, in spatial order, with sum at least $\tau$. Its sum is below $2\tau$, so the remaining sum is at least $\tau$. By (6), each side has failure union of probability at least $1-\exp(-(1-\beta)\tau)>\tau/2$. The union version of (5) contradicts $e<\tau^2/16$.
+
+\subhead{The two outer parts.}
+On the left part $[1,u-1]$, any disjoint list has
+\[
+                       \sum y_I\le 3e/\tau .
+\]
+Indeed, a large interval starts at $u$. By (5) the union of the listed failures has probability at most $e/((1-\beta)\tau)$. The displayed estimate follows from (6) and $-\log(1-z)\le2z$ for $0\le z\le1/2$. The same argument applies to $[v+1,r]$.
+
+For $0\le j<u$, let $H_j$ be the maximum sum of positive $b_\alpha(I)$ over disjoint intervals in $[1,j]$. Then $H_0=0$, $H_j\le9e/\tau$, and $H_j\le\lambda^0([1,j])$. For $I=[a,b]$ in the left part,
+\[
+                        H_b-H_{a-1}\ge b_\alpha(I).
+\]
+Round $H_j$ down to a multiple of $h=(\alpha-\delta)e$, and use successive differences of the rounded values for new weights. The loss on any interval is less than $h$. Here $y_I<\tau$ by the definition of $u$, so $g_I=1+e-2y_I>e$ and $v_I\ge e$. Thus every requirement (4) in this part is preserved. At most $9/((\alpha-\delta)\tau)$ positions receive weight.
+
+Do the same from the right, using suffixes. Assign all remaining mass to $u$. This is possible because the mass on every outer prefix or suffix is at most its value under $\lambda^0$. The resulting vector $\xi$ satisfies (4) for every interval in either outer part and for every large interval, since the complement of a large interval consists of just such a prefix and suffix. Its support has bounded size.
+
+\page{5}{Allocating weights on the selected positions}
+Take $\K=\K_0\cup\{u,v\}\cup\supp\xi$. Project each relevant interval $I$ to the nonempty interval $I\cap\K$ in the ordered set $\K$. To prove (4) with support in $\K$ it suffices to show
+\[
+                    \sum_{j=1}^d b_\delta(I_j)\le M              \tag{8}
+\]
+whenever the projections of the relevant intervals on the list are pairwise disjoint.
+
+Indeed, at each prefix of $\K$ take the maximum sum of requirements over a disjoint list of projections contained in that prefix. This maximum starts at zero, is nondecreasing, and ends at a value at most $M$ by (8). Its successive differences satisfy every requirement on a projected interval, since one can append that interval to a maximizing list strictly to its left. Add any leftover mass at a selected position.
+
+\subhead{A list containing a large interval.}
+At most one member can be large, since its projection contains $u$ and $v$. Any other member lies wholly to the left of $u$ or wholly to the right of $v$. In fact it avoids $u,v$ and cannot have a selected point between them. The vector $\xi$ of Section 4 meets all the requirements in this list. Since it is supported on $\K$, disjointness of the projections proves (8).
+
+\subhead{A list of small intervals.}
+Order the list by its projections. Then the odd members are disjoint as original intervals, and so are the even members. Indeed, a selected point in an intervening projection separates the two original intervals, since neither can contain it. Each sublist has $\sum y_I<3\tau$ by Section 4. Hence
+\[
+           \sum_j b_\delta(I_j)\le3\sum_j y_{I_j}<18\tau<M .
+\]
+This proves (8). We have used $|\K_0|+O(1)$ positions.
+
+\subhead{The other values of $e$.}
+If $e=0$, all relevant intervals meet pairwise by (5). They have a common position, which may receive all the mass. If $e\ge2^{-14}$, take a median position $t$ for $\lambda^0$, with each strict side of mass at most $M/2$. Round the prefix masses on the left and suffix masses on the right down to multiples of
+\[
+                       (\alpha-\delta)\min(e,M/2).
+\]
+Use successive differences and put the balance at $t$. Intervals containing $t$ cannot lose mass. Every other interval has $g_I\ge M/2$ since $M-g_I\le\lambda^0(I)\le M/2$. Thus $v_I\ge\min(e,M/2)$ covers the rounding loss as in Section 4. The number of positions is bounded absolutely.
+
+Together with Section 3, this proves the stated upper bound in terms of $r$.
+
+\page{6}{A family requiring one position per block}
+Choose an odd integer $s$ tending to infinity. Group $r$ observations into $s$ consecutive blocks of $q$ or $q+1$ marks each. For now assume
+\[
+  q=O(\log s),\qquad d=2^{-q}\ge s^{-6},\qquad
+  s^2d(1+4/C)^{2q+1}\le 1/16,                                  \tag{9}
+\]
+where $C$ is an odd integer with $2^{20}\le C\le U^5$ and $U=2s^{12}+1$.
+Start the times at $U^{10}$, multiplying by $C^2$ within a block and by $U^{10}$ between blocks. Let $T=U^{10s}C^{2(r-s)}$ be the final time. Take any $m\ge T^3$. The spacing parameter satisfies $\eta\le1/C$.
+
+\subhead{The rule.}
+A block is empty if every mark is negative and full if every mark is positive. Take the first mark of each block as its vote. Accept if no block is empty and either some block is full or a strict majority of the votes are positive. Two accepted words share a positive mark. Indeed a full block in either word must meet the other, and two strict majorities intersect. Each variable is essential, as seen by making every other block full and the remaining marks of its own block negative.
+
+A complementary pair of words gives one acceptance except when both an empty and a full block occur, in which case neither is accepted. By (3) applied one mark at a time, a specified empty block and another specified full block occur with probability at most $d^2(1+4/C)^{2q+1}$. The union bound and (9) give
+\[
+                            M\ge1-d/16.                          \tag{10}
+\]
+
+\subhead{Localized tests.}
+For a block with first time $A$ and last time $Z$ choose
+\[
+  k=\sqrt A/U,\qquad l=\left\lfloor\frac{m}{U\sqrt Z}\right\rfloor,
+             \qquad \mathcal I=[A/U^4,ZU^4].
+\]
+The first depth is integral. The $s$ intervals $\mathcal I$ are pairwise disjoint, even when all odd times are considered.
+
+A uniform set $B$ at the tested layer gives a walk $P_t=2k+2|B\cap[t]|-t$ from $2k$ to $2l$. Membership in the tested neighbourhood equals acceptance of its marks. Indeed the maximal base prefix count possible is $\min(t,m,k+|B\cap[t]|)$, attained simultaneously by adding the first $k$ missing labels to $B$ and keeping the first $m$ labels. At odd $t$ both caps exceed $t/2$. This argument also gives the mark probability for each block majority candidate in (2).
+
+\page{7}{The test gap and the two asymptotic regimes}
+The lifted walk has mean $D_t=2k(1-t/(2m))+lt/m$ and variance at most $t$ by sampling without replacement. For $t<A/U^4$, we have $D_t\ge k>U\sqrt t$. For $t>ZU^4$, we have $D_t\ge lt/m\ge U\sqrt t/2$ for large $s$. Thus every candidate outside $\mathcal I$ has positive-mark probability at least $1-4/U^2$.
+
+\subhead{Inside the block.}
+The first $Z$ steps sample from $2m$ labels with $m-k+l$ up-steps. Replacing sampling without replacement by sampling with replacement costs total variation at most $Z(Z-1)/(4m)$, the collision bound. The resulting independent up probability $p'=(m-k+l)/(2m)$ satisfies $|p'-1/2|\le1/(U\sqrt Z)$. By Cauchy--Schwarz applied to the likelihood ratio under fair steps, the total variation cost of replacing these steps by fair ones is at most
+\[
+     \tfrac12\sqrt{(1+4(p'-1/2)^2)^Z-1}\le 2/U .
+\]
+For a fair walk starting at zero, the chance of negative signs throughout the block is at least $2^{-(q+1)}$, by reflecting excursions, including any unfinished last excursion. Raising the start by $2k$ changes a sign at $t\ge A$ with probability at most $(2k+1)2/\sqrt t\le6/U$, using the elementary bound on the largest binomial atom. Therefore the block is empty under the tested law with probability at least
+\[
+        d/2-Z(Z-1)/(4m)-2/U-6(q+1)/U\ \ge\ 3d/8
+\]
+for all large $s$, by (9). Writing $w_t=\lambda_t/M$ and $w(\mathcal I)=\sum_{t\in\mathcal I}w_t$, (2) and (10) now force
+\[
+       (1-d/8)(1-w(\mathcal I))\le 1-3d/8,\qquad
+                          w(\mathcal I)\ge d/4 .
+\]
+Every feasible law needs at least $s$ nonempty candidates.
+
+\subhead{Prescribed $r$.}
+Choose the largest odd $s\le r/(2\lgx r+8)$, put $q=\lfloor r/s\rfloor$ and use as many blocks of size $q+1$ as necessary. Let $C$ be the least odd integer at least $\max(2^{20},8q)$. Then $q=2\lgx r+O(1)$, $d\le1/(128r^2)$ and $(1+4/C)^{2q+1}<5$. Thus (9) holds for large $r$ and $s\sim r/(2\lgx r)$.
+
+\subhead{Prescribed $m$.}
+Take $q=\lceil4\lgx s\rceil$, $r=sq$, $C=2^{20}+1$. The factor $(1+4/C)^{2q+1}$ is at most $s^{0.01}$ for large $s$, so (9) holds. Since $\log(T^3)=O(s\log s)$, one may take an odd $s$ of order $\log m/\log\log m$ with a sufficiently small constant. Conversely (1) gives $r=O(\log m)$ by multiplying consecutive odds ratios, proving the matching order.
+
+\smallskip\noindent{\small\color{teal}Status.} {\small AI-assisted research draft. No external peer review is claimed.}
+\end{document}

@@ -1,0 +1,9 @@
+nonconstant tail rules 7768
+explicit numerical criteria 11789
+eta <= 0 119920
+eta > 0 192891
+eta > tau 12062
+full extension cuts 15311575
+coupling inequalities 1260
+recursive cuts 216
+PASS

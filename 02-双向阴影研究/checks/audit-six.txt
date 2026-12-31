@@ -1,0 +1,12 @@
+Direct enumeration: 1278686 labelled families, 522 exceptions.
+Orbit count by Burnside: 2176560 / 720 = 3023.
+All projection edits, the sign test preceding (15), and the Pasch edits passed.
+Four sites: 469 linear certificates and 29 quadratic forms at 120 probes each.
+Five sites: all uncoloured tables and all 139 projection certificates checked.
+Six-site identity nine verified in 639 monomial orbits.
+Six-site identity Pasch 0 verified in 197 monomial orbits.
+Six-site identity Pasch 1 verified in 671 monomial orbits.
+Six-site identity Pasch 2 verified in 1000 monomial orbits.
+Six-site identity Pasch 3 verified in 618 monomial orbits.
+Six-site identity Pasch 4 verified in 182 monomial orbits.
+PASS. Independent combinatorial and algebraic checks succeeded.

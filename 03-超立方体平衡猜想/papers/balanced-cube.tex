@@ -1,0 +1,815 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Balanced independent sets in the discrete cube},pdfauthor={OpenAI Codex, research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Probabilistic combinatorics}}
+\fancyhead[R]{\small\color{ink}Balance on the cube}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\linespread{1.10}
+\setlength{\parskip}{5pt}
+\newcommand{\mU}{U}
+\newcommand{\sg}{\sigma}
+\newcommand{\asin}{\arcsin}
+\newcommand{\Del}{\Delta}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\Ga}{\Gamma_{kl}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\subt}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+
+\newcommand{\Bal}{\mathsf{Bal}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cut}{\partial}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\par\smallskip}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Probabilistic combinatorics}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Balanced independent sets\\[3pt]in the discrete cube}
+\par\medskip\noindent
+We study the hard-core model on the $d$-cube. For both parity
+classes to contain a fixed positive fraction of the occupation scale,
+the negative logarithm of the probability has two different orders.
+We give a proof of the estimate proposed in Conjecture 14.5 of Hadas
+and Peled [1]. The low-activity argument uses a coarse record of the
+availability field and an entropy comparison with a coordinate translate.
+All bounds are uniform above a sufficiently large constant times $1/d$.
+
+\head{1}{Statement}
+Set $V=\{0,1\}^d$, $n=2^d$. Adjacency means differing in one
+coordinate. Write $E,O$ for the vertices of even and odd weight.
+For $\lambda>0$, give an independent set $I$ probability
+$\mu(I)=\lambda^{|I|}/Z$, where $Z$ sums the weights of all independent
+sets. Use natural logarithms and put
+\[
+ p=\frac{\lambda}{1+\lambda},\qquad L=\log(1+\lambda),\qquad
+ s=\min\{p,d^{-1/2}\}.
+\]
+For $0<\theta<1/4$, let
+$\Bal_\theta=\{\min(|I\cap E|,|I\cap O|)>\theta pn\}$.
+
+\subhead{Theorem.}
+For each fixed $\theta$ in this interval there are constants
+$C,d_0,c_1,c_2>0$ such that, whenever $d\ge d_0$ and
+$\lambda\ge C/d$,
+\begin{equation}
+        c_1 Lsn\ \le\ -\log\mu(\Bal_\theta)\ \le\ c_2 Lsn.       \tag{1}
+\end{equation}
+For $\theta=1/10$ this is the event in [1, (77)]. In particular
+the order of $-\log\mu(\Bal_{1/10})$ is
+\[
+ \begin{cases}
+        \lambda^2 2^d,& C/d\le\lambda\le 1/\sqrt d,\\
+        \log(1+\lambda)2^d/\sqrt d,&\lambda\ge 1/\sqrt d .
+ \end{cases}
+\]
+Indeed $p$ and $L$ are comparable to $\lambda$ below the transition,
+and $s$ is comparable to $1/\sqrt d$ above it.
+
+\smalltitle{Status}
+This is a proposed proof, prepared with AI assistance. It has not
+undergone external peer review. The result concerns a finite cube.
+
+\page{2}{How the proof is organized}
+The lower probability bound comes from two constructions. At small
+activity we take two independent samples on parallel faces, then
+remove conflicts along the matching. At high activity a vacant band
+near the middle Hamming layer separates two parity classes, as
+in [1, Section 14.3].
+
+\subhead{A common obstruction for the upper probability bound.}
+Assume balance has too large a probability. After conditioning on
+balance and on a small record, the law still loses very little free
+energy. From it we will extract a deterministic vertex set $U$ such
+that for some fixed $\kappa>0$,
+\begin{align}
+ |U\cap E|,\ |U\cap O|&\ge\kappa n,\notag\\
+ |U|&\ge n/2-o(n/\sqrt d),\qquad e(U)=o(n),                       \tag{2}
+\end{align}
+where $e(U)$ counts edges with both ends in $U$. Section 4 rules
+this out by projecting along the perfect matchings of the cube.
+
+\subhead{From availability to the obstruction.}
+A site is available if it has no occupied neighbour.
+Sections 5--7 give the probability and entropy estimates. In
+particular the binary entropy cost on page 7 is scaled by $L$,
+so the same comparison works for unbounded activities.
+
+We locate the neighbourhood averages of availability in
+Sections 8--9. When $p\ge d^{-1/2}$ this needs just a projection
+onto few characters. For smaller $p$ we compare the law on
+one parity to a conditional product and use a Lipschitz bound
+for a nonlinear function of the field. Section 10 uses this information to identify
+two types of sites.
+
+The comparison in Section 11 sorts the law with its translate
+under a single coordinate flip. Sorting one parity gives a cost
+for edges between highly available sites. Sorting the whole
+configuration after erasing a few sites controls the remaining
+defects. Sections 12--15 turn these estimates into (2).
+
+\subhead{Context.}
+The event and the two scales come from Hadas and Peled [1].
+Availability, conditioning by parity and the Gibbs variational
+principle are also useful in work on the lattice problem [2].
+We use no infinite-volume theorem. Our boundary argument includes
+a proof of the one-sided square-root estimate it needs.
+
+\page{3}{Lower bounds on the probability}
+It suffices to bound the ratio $-\log\mu(\Bal_\theta)/(Lsn)$ from
+above along sequences $d\to\infty$, $d\lambda\to\infty$. Otherwise
+one can make this ratio tend to infinity while also requiring
+$d,d\lambda$ to tend to infinity. Pass to one of the two ranges.
+
+\subhead{Joining two faces when $\lambda\le d^{-1/2}$.}
+Write $Z_r(t)$ for the partition function of an $r$-cube of size
+$M=2^r$ at activity $t$. For $r\ge1$,
+\[
+ \frac M2\log(1+t)\le\log Z_r(t)
+             \le\frac M2\log(1+t)+\frac{M\log2}{2r}.
+\]
+The lower bound uses just one parity. Choose the even sites
+independently with parameter $t/(1+t)$. Sum over the odd sites by
+multiplying by $1+t$ at each available odd site. Each even bit enters
+$r$ factors. H\"older's inequality in the form stated in Section 5
+bounds the expectation of their product by $2^{M/(2r)}$, since
+each factor has $r$-th moment $2-(1+t)^{-r}$.
+
+Take $r=d-1$, $M=n/2$ and two independent face samples $J,K$.
+Then $|J|/(pM)\to1/2$ in probability. Indeed for any fixed $a$,
+\[
+       \frac{\log \E \exp(a|J|)}{pM}
+ =\frac{\log Z_r(\lambda\ee^a)-\log Z_r(\lambda)}{pM}
+             \longrightarrow(\ee^a-1)/2 .
+\]
+Use exponential Markov at small positive and negative $a$.
+Choose $\epsilon>0$ with $1/2-3\epsilon>2\theta$.
+With probability bounded below by a positive constant, both sizes
+are within $\epsilon pM$ of $pM/2$ and their two local parity counts
+agree to within $\epsilon pM$ each. Partition the two counts into
+bins of width $\epsilon pM$ on this size event and sum the squares
+of the cell probabilities. Also $\E|J\cap K|\le p^2 M$, by the
+one-site conditional law, so one may impose $|J\cap K|\le\epsilon pM$.
+
+Use $J$ and $K\setminus J$ on the two faces. Their local parities are
+reversed globally, giving balance. The total preimage weight of each
+output is at most its weight times $(1+\lambda)^{|J|}$, by restoring
+a subset of $J$ on the second face. Since $Z\le Z_r(\lambda)^2$,
+the negative log probability is at most
+$(1/2+\epsilon)pML+O_\epsilon(1)$. Here $p^2n\to\infty$.
+
+\page{4}{A separating band and a geometric obstruction}
+For $\lambda\ge d^{-1/2}$, allow even vertices of weight at most
+$\lfloor d/2\rfloor-2$ and odd vertices of weight at least
+$\lfloor d/2\rfloor+2$. The union is independent. Each part has
+size $n/4+O(n/\sqrt d)$, since
+$\sum_{i=0}^r(-1)^i\binom di=(-1)^r\binom{d-1}r$ and the largest
+binomial coefficient is $O(n/\sqrt d)$. The latter follows, for
+even $d$, from $\binom{2k}k4^{-k}=\prod_{i=1}^k(1-1/(2i))$
+and $1-x\le\ee^{-x}$, and for odd $d$ by Pascal's identity.
+With independent parameter $p$ on the allowed sites, balance holds
+with probability at least $1/2$ for large $d$, by Chebyshev's
+inequality. The partition bound on page 3 now gives
+$-\log\mu(\Bal_\theta)=O(1+Ln/\sqrt d+n/d)=O(Lsn)$.
+
+\subhead{A boundary estimate.}
+Let $f$ indicate a set of density $u$ in a uniform sign cube.
+If $k(x)$ counts neighbours in the set, then
+\[
+   u(1-u)\le\frac{\pi}{4}\E[(1-f(x))\sqrt{k(x)}].                \tag{3}
+\]
+To see this, put $D_i f(x)=(f(x)-f(x^{(i)}))/2$, flipping bit $i$,
+and $T_t f(x)=\E f(x\xi)$ for independent signs $\xi_i$ of mean
+$t$. On characters indexed by $J$ the multipliers are
+$\ind_{\{i\in J\}}$ and $t^{|J|}$. Orthogonality gives
+\[
+ u(1-u)=\int_0^1\E\sum_i D_i f\,D_i T_t f\,\frac{dt}{t}.
+\]
+Moreover $D_i T_t f(x)=t\E[f(x\xi)(\xi_i-t)]/(1-t^2)$ by
+conditioning. Bessel's inequality on the normalized centered
+signs gives $\sum_i(D_i T_t f)^2\le t^2/(4(1-t^2))$, since
+$\Var(f(x\xi))\le1/4$. Each crossing edge contributes equally at
+both ends. Counting twice at the outside ends, where
+$\sum_i(D_i f)^2=k(x)/4$, and applying Cauchy--Schwarz proves (3).
+
+\subhead{Ruling out (2).}
+Put $A=U\cap E$, $W=U\cap O$, $t_y=|N(y)\cap A|$ for odd $y$.
+Then $\sum_W t_y=o(n)$ and $\sum_O t_y=d|A|$, so $u=2|A|/n$
+stays away from $0,1$. Drop coordinate $i$ to identify $E$ with a
+$(d-1)$-cube. The even site matched to $y$ along $i$, if outside
+$A$, has $t_y$ neighbours in $A$ in this smaller cube. Averaging
+(3) over $i$ gives
+\[
+ \tfrac{2n}{\pi}u(1-u)\le\sum_O (1-t_y/d)\sqrt{t_y}
+ \le\sum_W t_y+\sqrt d\left(n/2-|U|+d^{-1}\sum_W t_y\right)=o(n),
+\]
+a contradiction.
+
+\page{5}{Three tools for the upper bound}
+If the lower inequality in (1) fails, take $d\to\infty$,
+$d\lambda\to\infty$ and $-\log\mu(\Bal_\theta)=o(Lsn)$.
+In particular $pd\to\infty$. By passing to a subsequence, either
+$p\ge d^{-1/2}$ throughout or $p<d^{-1/2}$ throughout. All little-oh estimates
+in a given argument refer to its sequence, with all auxiliary
+positive constants fixed. In both cases we condition $\mu$ on
+balance and a record of at most $\exp(o(Lsn))$ possibilities.
+Taking a record of largest joint probability gives a law $\nu$
+of $X$ with
+\[
+ D=\KL(\nu\Vert\mu)=o(Lsn),\qquad
+ \F(X):=\Ent(X)+\E|X|\log\lambda=\log Z-D.                      \tag{4}
+\]
+The first equality uses the negative log probability of the
+conditioning event. The second follows by expanding relative
+entropy. $\Ent$ is Shannon entropy. For any law of independent
+sets its free energy $\F$ is bounded above by the log partition
+function, by nonnegativity of relative entropy.
+
+\subhead{Conditional estimates.}
+Write $A_v=\ind_{\{N(v)\cap X=\varnothing\}}$, $a_v=\E_\nu A_v$,
+$r_v=\nu(v\in X)$. Given the occupations on one parity, the
+reference law $\mu$ on the other is product with probabilities
+$pA_v$. The mean conditional divergence
+of the trial law from this product is at most $D$ by the chain
+rule. Write $d_v$ for the mean conditional divergence of the one
+bit given the opposite parity. Then
+\[
+       \sum_v d_v\le 2D,\qquad
+       r_v\le(\ee-1)pa_v+d_v,\qquad r_v\le a_v.                 \tag{5}
+\]
+Indeed divergence from a product dominates the sum of the marginal
+divergences by subadditivity of entropy. Use
+$\E_\nu Y\le\KL(\nu\Vert\mu)+\log\E_\mu\ee^Y$
+conditionally for the occupation bit and $\log(1+t)\le t$.
+The displayed entropy inequality follows by comparing with the
+reference law tilted by $\ee^Y$.
+
+\subhead{A product estimate.}
+If nonnegative functions $f_i$ depend on independent inputs
+with each input occurring in at most $b$ functions, then
+\[
+                   \E\prod_i f_i\le\prod_i(\E f_i^b)^{1/b}.
+\]
+Integrate the inputs one by one, applying H\"older to the
+functions involving each input and padding with ones if necessary.
+
+\page{6}{Recording a field and excluding unlikely holes}
+Let $P$ be adjacency divided by $d$ and let $h=PA$ be the fraction
+of available neighbours. Its value at $v$ is determined by the
+occupation of the parity containing $v$. Put
+$\rho=\sqrt{40\log d/d}$ and let $Q$ denote orthogonal projection
+onto the eigenspaces of $P$ with absolute eigenvalue greater than
+$\rho$. The characters indexed by $J\subseteq[d]$ have eigenvalues
+$1-2|J|/d$. Thus $\operatorname{rank}Q\le2nd^{-20}$ by the binomial
+tail bound, obtained by exponential Markov and
+$\cosh t\le\exp(t^2/2)$ for the sum of $d$ fair signs.
+All Euclidean norms are unnormalized.
+
+The projection of any vector in $[0,1]^V$ can be recorded by
+rounding its coordinates in an orthonormal basis of this range
+down to multiples of $d^{-6}$. Each coordinate has absolute value
+at most $\sqrt n$. The log number of records for a fixed number of
+such vectors is $O(d\operatorname{rank}Q)=o(Lsn)$ since $p d\to\infty$.
+Within one record projected vectors differ by at most $d^{-6}\sqrt n$.
+Also $\|(1-Q)P\|_{\rm op}\le\rho$.
+
+\subhead{A conditional tail bound.}
+For fixed $T\subseteq V$ and $\alpha>0$, put
+\[
+ B_v(\alpha)=\{h_v\ge\alpha,\ A_v=1\}.
+\]
+For each parity separately condition on the occupations there.
+For such $v$ all $A_w$ with $w\sim v$ are now fixed. Under the reference conditional
+product the event at $v$ has probability at most $\exp(-\alpha dL)$.
+Any one input affects at most $d$ events. Hence, on the corresponding part $T_0$ of $T$,
+\[
+ \log\E_\mu\left[\exp\left(\tfrac{\alpha L}{2}
+                 \sum_{v\in T_0}\ind_{B_v(\alpha)}\right)
+                    \,\middle|\,\text{occupations there}\right]
+           \le (|T_0|/d)\exp(-\alpha dL/2)
+\]
+by the product estimate and $\log(1+x)\le x$. The conditional
+entropy inequality then gives, adding the two parities,
+\[
+  \sum_{v\in T}\nu(B_v(\alpha))\le
+       \frac{4D}{\alpha L}+\frac{2|T|}{\alpha dL}\exp(-\alpha dL/2).
+                                                                   \tag{6}
+\]
+All deterministic sets chosen after fixing the law $\nu$ are
+permitted. They do not depend on its individual sample.
+
+\page{7}{A binary entropy bound uniform in the activity}
+Let $J(u,p)=\KL(\Ber(u)\Vert\Ber(p))$ for $0\le u\le1$, $0<p<1$.
+We will use
+\[
+           J(u,p)\ge\frac L2\,
+                     \frac{(u/p-1)^2}{\max(1,u/p)}.             \tag{7}
+\]
+For $u>p$, the second derivative of $J(t,p)$ in $t$ equals
+$1/(t(1-t))\ge1/(u(1-p))$ on $[p,u]$. Taylor's formula and
+$p/(1-p)\ge L$ give (7). Take limits at endpoints.
+If $u=(1-b)p$ with $0<b<1$, the integral remainder gives
+\[
+ J(u,p)=b^2p\int_0^1\frac{1-t}{(1-bt)(1-p+bpt)}\,dt
+       \ge b^2p\int_0^1\frac{1-t}{1-p+pt}\,dt\ge b^2L/2.
+\]
+Both factors $1-t$ and $1/(1-p+pt)$ decrease, so the integral
+of their product is at least the product of the integrals, by
+averaging products of differences. This proves (7).
+
+\subhead{Two consequences.}
+Use the notation from Section 5. When unavailable, a site of an
+independent set is necessarily vacant. At an available site the
+mean conditional probability of occupation, averaged over such
+histories, is $r_v/a_v$. By convexity,
+\[
+ d_v\ge a_v J(r_v/a_v,p)
+ \ge\frac L2\,\frac{(r_v/p-a_v)^2}{\max(a_v,r_v/p)}.             \tag{8}
+\]
+A zero denominator gives zero. In particular,
+\[
+      r_v\le 2pa_v+8p d_v/L,\qquad
+      \big|\{v:|r_v/p-a_v|>\eta\}\big|=o(sn)                     \tag{9}
+\]
+for any fixed $\eta>0$. For the first inequality consider
+$r_v/p>2a_v$. For the second, each deviation costs at least
+$L\eta^2/(2(1+\eta))$ and $\sum_v d_v\le2D$.
+
+When a conditional occupation probability $u$ is compared to any
+reference probability $t\le p$, one also has
+\[
+       (u-p)_+\le p\big(\sqrt{2J(u,t)/L}+2J(u,t)/L\big).         \tag{10}
+\]
+For $u>p$, $J(u,t)\ge J(u,p)$ by monotonicity in the second
+argument, and (7) gives a quadratic inequality. We use the
+usual limiting conventions at probability zero.
+
+\page{8}{Locating the field}
+Take the record of $QA$ alone as in Section 6, fixing $\nu$.
+Let $f(t)=\exp(-dLt)$ act pointwise. Set $\bar h=Pa=\E_\nu h$ and
+write $Y^\circ=Y-\E Y$ for centering a vector.
+We will show that for each fixed $\epsilon>0$,
+\[
+ \sum_v\nu(|h_v-\bar h_v|>\epsilon,\ v\notin X)=o(sn).           \tag{11}
+\]
+If $p\ge d^{-1/2}$ the restriction $v\notin X$ can be omitted.
+Indeed in either regime
+\[
+       \|h^\circ\|_2\le(\rho+d^{-6})\sqrt n,
+\]
+using the record for $QA$ and $\|A^\circ\|_2\le\sqrt n$.
+For $s=d^{-1/2}$ the square of this bound is $o(sn)$.
+
+\subhead{The smaller regime.}
+Assume $p<d^{-1/2}$, so $s=p$ and $L\sim p$. Fix a parity $U$
+of centres and let $W$ denote the other parity. Keep $X_W$, and
+couple $X_U$ to a fresh set on $U$ with law $\mu$ conditional
+on this same $X_W$. At each site in sequence use a fresh common
+uniform number to realize the two conditional bits given the
+respective histories. Call the reference sample $X'$.
+Given $X_W$, the reference bit has parameter $pA_v$ regardless
+of the two histories on $U$. By the chain rule,
+\[
+ \E |X\mathbin{\triangle} X'|\le \sqrt{2pnD}+2D=o(p^{3/2}n).     \tag{12}
+\]
+Indeed, for conditional probabilities $u,t$ with $t\le p$ the
+disagreement is $|u-t|$. Taylor's formula gives
+$J(u,t)\ge (u-t)^2/(2\max(u,t))$, hence
+$|u-t|\le\sqrt{2pJ(u,t)}+2J(u,t)$. Sum and use Cauchy--Schwarz.
+
+Let $A'$ denote availability for $X'$. For $w\in W$, $h_w$ is
+fixed given $X_W$, and $\E[A'_w\mid X_W]=f(h_w)$. Put
+$R'_w=A'_w-f(h_w)$ on $W$ and $R'=0$ on $U$.
+The conditional covariance matrix of $R'$ has operator norm
+at most $1+d^2$, since disjoint neighbourhoods use independent
+bits and each row has at most $1+d^2$ possible nonzero entries,
+bounded in absolute value by one. Therefore
+\[
+               \E\|QP R'\|_2^2\le (1+d^2)\operatorname{rank}Q
+                        =o(pn).                                 \tag{13}
+\]
+
+\page{9}{Controlling the unrecorded part}
+Fix $v\in U$. Under the conditional product used to form $X'$,
+force $v$ vacant. For $w\sim v$ this changes the mean of $A'_w$
+by at most $p$. Each remaining independent input enters at most
+two of these $d$ variables because distinct vertices in the cube
+have at most two common neighbours. For every fixed $\epsilon>0$
+and large enough $d$,
+\[
+        \Prb(|(PR')_v|>\epsilon,\ v\notin X')
+                              \le2\exp(-\epsilon^2d/4).          \tag{14}
+\]
+To see this, a centered binary variable has log moment generating
+function at most $t^2/8$, by integrating its tilted variance,
+bounded by $1/4$. Use Section 5 with $b=2$ to bound the log moment
+of the sum, centered under the forced law, by $dt^2/4$. The
+required deviation of this sum is at least $\epsilon d/2$ since
+$p\to0$. Take $t=\pm\epsilon$ in exponential Markov. The estimates
+are uniform in $X_W$.
+
+\subhead{The comparison.}
+Let $M_U,M_W$ mean coordinate restriction with zeros elsewhere,
+and write $P_0=(1-Q)P$. The projection $Q$ is spectral for $P^2$,
+so preserves both parity subspaces. Thus $P_0$ exchanges them.
+Using $\E R'=0$ gives
+\[
+ \begin{split}
+ M_U h^\circ={}&M_U\big(QP A^\circ+P_0 f(h)^\circ\big)\\
+ &+M_U P_0 M_W(A-A')^\circ+M_U P_0 R'.
+ \end{split}
+\]
+The first term inside parentheses has norm at most
+$d^{-6}\sqrt n$. The second has mean squared norm at most
+\[
+      \rho^2(dL)^2(\rho+d^{-6})^2 n=o(pn),
+\]
+since $f$ is $dL$-Lipschitz, centering minimizes squared error
+and $p\log^2 d=o(1)$. For the next term use that each change
+in occupancy affects at most $d$ availability bits. Its mean
+squared norm is at most
+$\rho^2 d\,\E|X\mathbin{\triangle}X'|=o(pn)$ by (12), as
+$\sqrt p\log d=o(1)$.
+
+By (13) only $M_U PR'$ remains. For a deviation above
+$\epsilon$, one of the five terms exceeds $\epsilon/5$ in magnitude.
+Markov bounds the count for the four squared errors by their sum
+times $25/\epsilon^2$ in expectation. For $PR'$ use (14) at
+$\epsilon/5$, plus $\E|X\mathbin{\triangle}X'|$ for changed centres.
+This gives $o(pn)$ exceptions. Repeat for the other parity.
+
+\page{10}{Sites with many available neighbours}
+Take $\tau=\min(10^{-8},\theta/100)$, and define
+\[
+ \begin{gathered}
+   H=\{v:a_v\ge\tau\},\quad B=V\setminus H,\quad
+   k_v=|N(v)\cap H|,\\
+   T=\{v:k_v\ge\tau d\},\quad S=B\setminus T,\quad
+   J_*=\{v\in B\cap T:r_v>\tau/d\}.
+ \end{gathered}
+\]
+We will use
+\[
+       |H\cap T|=o(sn),\qquad \sum_{v\in J_*}a_v=o(sn).          \tag{15}
+\]
+For $v\in T$ we have $\bar h_v\ge\tau^2$. Put
+$\alpha=\tau^2/2$ and $z=\alpha dL/2$. For every deterministic
+subset $Y$ of $T$, (6) and (11) give
+\[
+ \sum_Y a_v\le \frac{4D}{\alpha L}+\frac{\ee^{-z}}{z}|Y|
+       +o(sn)+\ind_{\{p<d^{-1/2}\}}\sum_Y r_v .
+\]
+Indeed, outside the event in (6), availability requires
+$h_v<\alpha$. Use (11) at threshold $\alpha/2$.
+The error is uniform in $Y$ since it counts exceptions on
+the whole cube. In the smaller regime (9) bounds the last sum by
+$2p\sum_Y a_v+16pD/L$. Absorbing it gives, in both regimes,
+\[
+             \sum_Y a_v\le\beta|Y|+o(sn),\qquad
+             \beta=2\ee^{-z}/z,\qquad \beta pd\to0.              \tag{16}
+\]
+
+Use $Y=H\cap T$ to get the first claim in (15).
+With $Y=J_*$ we have
+\[
+ \tau |Y|/d\le\sum_Y r_v\le 2p\beta|Y|+o(psn)
+\]
+by (9) and (16). Hence $|J_*|=o(pdsn)$, and (16) proves the
+second claim. For later use put
+$J_0=\{v:|r_v/p-a_v|>\tau\}$, of size $o(sn)$ by (9).
+
+\subhead{Balance on $H$.}
+For either parity $U$, (9) and the size bound on $J_0$ give
+$\theta pn\le \E|X_U|\le p(|H\cap U|+2\tau n)+|J_0|$,
+where $X_U=X\cap U$. Since $s\le p$, each parity of $H$
+has size at least $\theta n/2$ for large $d$.
+
+\page{11}{Two entropy comparisons}
+Suppose two binary vectors are given by their laws. Expose both
+in one fixed order, using a fresh common uniform number at each
+step and the two conditional inclusion probabilities given their
+respective histories. This couples the vectors with correct
+marginals. At each site give one output the smaller bit and the
+other output the larger bit, deciding in advance which gets which.
+
+\subhead{Entropy under sorting.}
+The sum of the output entropies is at least the sum of the input
+entropies. Indeed, conditional on both histories, the new output
+probabilities are the smaller and larger of the two input
+probabilities. The binary entropies therefore have unchanged sum.
+Conditioning instead on the past of each output alone can only
+increase its conditional entropy. Summing over sites proves the
+claim by the chain rule. The sum of expected sizes is unchanged.
+
+\subhead{One parity.}
+Let $\sigma$ flip a fixed cube coordinate. Couple the even
+marginals of $\nu,\sigma\nu$ as above, writing $X_E,Y_E$ for the
+two inputs. For an odd $y$, let $G_y$ be the probability that
+both sets meet $N(y)$ while their intersection misses it. Then
+\[
+                       L\sum_{y\in O}G_y\le2D.                  \tag{17}
+\]
+In fact, at fixed even marginal the maximum free energy on
+independent sets equals the free energy of the marginal plus
+$L$ times the expected number of available odd sites. The
+maximizing conditional law is product with parameter $p$ on the
+available sites. The indicator of the event defining $G_y$ equals
+the change in the sum of the two availability indicators at $y$
+upon taking intersection and union. Completing both outputs
+optimally thus gives total free energy at least
+$2(\log Z-D)+L\sum_y G_y$ and at most $2\log Z$, as claimed.
+We used that $\sigma$ preserves the graph and its Gibbs law.
+
+\subhead{Both parities.}
+For two laws of full independent sets, sort by taking intersection
+on one parity and union on the other, with the reverse choices for
+the second output. Both outputs are independent sets since any
+occupied vertex on the intersection side excludes its neighbours
+in both inputs. Thus their total divergence from $\mu$ cannot
+increase, by the free energy identity (4).
+
+\page{12}{Edges between highly available sites}
+Set
+\[
+ R=\{v\in H:a_v\ge0.95\}\setminus(T\cup J_0),\qquad
+ b=\lceil1/p\rceil.
+\]
+We claim that any collection $F$ of edges within $R$ of maximum
+degree at most $b$ has
+\[
+                              |F|=o(sn/p).                     \tag{18}
+\]
+Use the one-parity comparison of Section 11, averaging its
+inequality over a uniformly random order of the even sites.
+Each input separately has the same law for every order, so is
+independent of the order. The coupling can depend on the order.
+
+\subhead{Conditional excesses.}
+Let $s_x$ be the next-bit probability for $X_E$ at $x$, given its
+history and the order. It is also the next-bit probability given
+both histories, by freshness of the uniform number. Let $t_x$ be
+the corresponding probability under the even marginal of $\mu$,
+evaluated at the history of $X_E$. It satisfies $t_x\le p$ by
+averaging the single-site conditional probabilities. Write
+\[
+          g_x=\E J(s_x,t_x),\qquad \Delta_x=\E(s_x-p)_+ .
+\]
+The chain rule and marginalization give $\sum_{x\in E}g_x\le D$.
+From (10) and concavity of the square root we obtain
+\[
+                  \Delta_x\le p\big(\sqrt{2g_x/L}+2g_x/L\big).
+                                                                  \tag{19}
+\]
+These quantities do not depend on the flip, since $X_E$ with its
+order has a fixed marginal law.
+
+\subhead{Charging an edge.}
+For now hold $\sigma$ fixed. Write $xy\in F$, $x\in E,y\in O$.
+Call the edge eligible if
+$\sigma x,\sigma y\in B$ and $\sigma x\notin J_0$. Then
+\[
+       r_x\ge(0.95-\tau)p,\quad a_y\ge0.95,\qquad
+       r_{\sigma x}\le2\tau p,\quad a_{\sigma y}<\tau .
+\]
+We lower bound the probability that $x$ is the only member of
+$X_E$ in $N(y)$, that $x\notin Y_E$, and that a member of
+$Y_E$ in $N(y)$ was exposed before $x$. This event contributes
+to $G_y$, and events for different $x$ at the same $y$ are disjoint.
+
+\page{13}{The gain witnessed by an earlier neighbour}
+Let $C$ be the event that a member of $Y_E$ in $N(y)$ precedes $x$.
+With probability at least $1-a_{\sigma y}-r_{\sigma x}\ge1-3\tau$,
+$Y_E$ contains a neighbour other than $x$. Given $Y_E$ with such
+a neighbour, its order puts at least one before $x$ with probability
+at least $1/2$. Since $C$ is known before the step at $x$,
+\[
+ \Prb(x\in X_E,C)=\E[\ind_C s_x]
+       \ge p(1-3\tau)/2-(p-r_x+\Delta_x).
+\]
+Here $\E (p-s_x)_+=p-r_x+\Delta_x$.
+Subtract at most $r_{\sigma x}$ for $x\in Y_E$.
+
+If $x$ and another neighbour of $y$ both belong to $X_E$, the
+probability of seeing such another neighbour before $x$, given
+$X_E$, is at least $1/2$. The chance that $x$ is present and
+such a neighbour preceded it is at most
+$p(1-a_y)+\Delta_x$ by conditioning on the histories. Therefore
+we need subtract at most twice this last bound. The resulting
+probability is at least $p/4-3\Delta_x$, since
+\[
+       (1-3\tau)/2-(0.05+\tau)-2\tau-2(0.05)>1/4 .
+\]
+
+\subhead{Averaging the coordinate flip.}
+Let $m=|F|$ and write $m_x$ for the degrees in $F$. At most a
+$2\tau$ fraction of flips send either endpoint of any fixed edge
+into $H$, by exclusion of $T$. The restriction $\sigma x\notin J_0$
+costs at most $b|J_0|=o(sn/p)$ edges per flip. Thus (17)--(19)
+and $\sum_{x\in E}m_x^2\le bm$ give
+\[
+   \frac p4\big((1-2\tau)m-o(sn/p)\big)
+     \le 2D/L+3p\sqrt{2bmD/L}+6pbD/L .
+\]
+If $m$ were bounded below by a positive multiple of $sn/p$ along
+a subsequence, the right side would be $o(pm)$, since $D/L=o(sn)$
+and $pb\le2$. This proves (18).
+
+Choose an inclusion-maximal such $F$. Delete from $R$ its sites
+of degree $b$ in $F$, at most $2m/b=o(sn)$ sites. The resulting
+$R'$ has $e(R')\le m=o(n)$ because every unchosen edge of $R$
+touches a deleted site and $s\le p$.
+
+\page{14}{Clearing sites before sorting}
+Write
+\[
+                  M=\{v\in H:a_v<0.95\}\setminus T .
+\]
+By (9), (15) and Section 13, $|H\setminus(R'\cup M)|=o(sn)$.
+Internal edges of $H$ either lie in $R'$, meet $M$, or meet
+the exceptional sites. Since $k_v<\tau d$ for $v\in M$ and
+$1/d=o(s)$,
+\[
+                        e(H)/d\le\tau|M|+o(sn).                 \tag{20}
+\]
+
+\subhead{The cost of clearing.}
+Force the bits on a deterministic subset $C$ of one parity to
+zero in a sample from $\nu$, leaving all other bits as they were.
+The new divergence from $\mu$ is at most
+\[
+                         D+L\sum_{x\in C}a_x .                  \tag{21}
+\]
+Indeed the free energy lost is the conditional entropy of the
+cleared bits given the remaining bits plus their original mean
+count times $\log\lambda$. As the opposite parity is retained,
+availability in $C$ is known. The conditional free energy is at
+most $L$ per available site. This proves (21) regardless of the
+sign of $\log\lambda$.
+
+\subhead{A comparison for each flip.}
+Fix $\sigma$ and one parity $U$, with $W$ the other parity.
+In a sample from $\nu$ clear
+$U\cap(S\cup J_*\cup(H\cap\sigma H))$.
+In a sample from $\sigma\nu$ clear $U\cap\sigma(S\cup J_*)$.
+These prescriptions specify two laws. Couple the resulting full
+laws by sequential sorting, taking intersection on $U$ and union
+on $W$ in the first output. Denote its divergence by $D_{U,\sigma}$.
+
+At every $x\in U$ its occupation probability is at most $\tau/d$.
+Indeed if $x,\sigma x\in H$ one input was cleared there. Otherwise
+one site belongs to $B$ and is either cleared or has occupation
+probability at most $\tau/d$ by the definition of $J_*$. Thus by
+a union bound the first output has availability at least $1-\tau$
+at every $y\in W$.
+
+By Section 11 and (21), summing over both $U$ and averaging flips,
+\[
+\begin{split}
+ \E_\sigma\sum_U D_{U,\sigma}
+ &\le 4D+L\left(2\tau|S|+2\sum_{J_*}a_x+\sum_H a_x k_x/d\right)\\
+ &\le L\left(2\tau|S|+2\tau|M|+o(sn)\right).\end{split}\tag{22}
+\]
+The last sum is at most $2e(H)/d$. Use (15) and (20).
+
+\page{15}{The divergence of the sorted law}
+For each $y\in W$ satisfying
+\[
+     y\in B\cup M,\qquad \sigma y\in B,\qquad
+                                 y,\sigma y\notin J_0,
+\]
+let $r'_y,a'_y$ denote its first-output occupation and availability
+probabilities. The union on $W$ gives
+\[
+    r'_y\le r_y+r_{\sigma y}\le(0.95+3\tau)p,\qquad
+    a'_y\ge1-\tau .
+\]
+Use (8) for this output law, conditioning on $U$. Its mean
+single-site divergence at $y$ is at least
+\[
+               \frac L2\,\frac{(a'_y-r'_y/p)^2}{a'_y}
+                       \ge 0.0008\, L.
+\]
+This step uses the availability of the new law, even at sites
+where an original blocking neighbour was erased. The sum of
+these conditional divergences over $W$ is at most $D_{U,\sigma}$.
+
+\subhead{Counting the charged sites.}
+For a fixed flip, over the two choices of $U$, excluding $J_0$
+and its translate costs $o(sn)$ sites. Before exclusions the
+expected count is
+\[
+ K=\sum_{y\in B\cup M}(1-k_y/d)\ge
+           2 e(B)/d+(1-\tau)|M| .
+\]
+It is also at least $(1-\tau)(|S|+|M|)$ since $S,M$ are disjoint
+subsets of $V\setminus T$. By (22),
+\[
+                 0.0008 K\le 2\tau(|S|+|M|)+o(sn).
+\]
+As $\tau\le10^{-8}$ this forces $K=o(sn)$, so $|M|=o(sn)$ and
+$e(B)/d=o(sn)$.
+
+\subhead{Conclusion.}
+By regularity,
+\[
+       |H|-n/2=(e(H)-e(B))/d\ge-o(sn).
+\]
+Since $|H\setminus R'|=o(sn)$, the set $R'$ has size at least
+$n/2-o(sn)$ and at least $\theta n/3$ sites in each parity,
+by Section 10. Its internal edge count is $o(n)$ by Section 13.
+As $s\le d^{-1/2}$ these are precisely the impossible properties
+(2). This contradiction proves the upper probability bound and
+completes the proof of (1).\Proof
+
+\page{16}{Scope, dependencies and references}
+\subhead{Quantifiers.}
+The argument proves the existence of constants for each fixed
+$\theta\in(0,1/4)$. To make the two sides of (1) simultaneous,
+take the larger lower cutoffs for $d$ and $d\lambda$.
+The contradiction used on each side is valid because failure of
+the corresponding uniform bound allows choosing $d,d\lambda\ge j$
+with a ratio above $j$ in Section 3 or below $1/j$ in Section 5.
+The constants are not optimized.
+
+\subhead{Two consequences.}
+Along every sequence $d\lambda\to\infty$, $\lambda\to0$, the
+face construction in Section 3 gives
+\[
+    \limsup\frac{-\log\mu(\Bal_\theta)}{\lambda^2 2^d}\le 1/4 .
+\]
+Indeed the construction needs just these limits. Take
+$\epsilon\downarrow0$ in its last estimate and use
+$pL/\lambda^2\to1$. No matching leading constant is asserted.
+
+For each fixed $\epsilon>0$ and all sufficiently large $d$, (1)
+also holds for any threshold $\theta$ in
+$[\epsilon,1/4-\epsilon]$ when this interval is nonempty, with one
+set of constants depending only on $\epsilon$. Apply the theorem
+to the two endpoints and use nesting of the events.
+
+\subhead{Reading the proof.}
+The argument for (1) uses no numerical enumeration. The
+nonlinear field on pages 8--9 is used only when $p<d^{-1/2}$
+and needs no separate record.
+Sorting one parity on pages 11--13 and sorting both parities on
+pages 14--15 are separate comparisons. A fresh coupling is
+permitted at every order and every coordinate flip.
+The complementary proofs and finite checks in the research
+archive are not dependencies of this paper.
+
+\subhead{References.}
+[1] Daniel Hadas and Ron Peled,
+\emph{On the critical fugacity of the hard-core model on regular
+bipartite graphs}, \href{https://arxiv.org/abs/2603.27144}{arXiv:2603.27144}.
+See \href{https://arxiv.org/pdf/2603.27144\#page=33}{equation (77)}
+and \href{https://arxiv.org/pdf/2603.27144\#page=36}{Conjecture 14.5,
+equation (81)}.
+
+\noindent [2] Peter Keevash, \emph{The critical activity of the
+lattice hard-core model},
+\href{https://arxiv.org/abs/2612.37337}{arXiv:2612.37337}.
+See the use of availability and conditional free energy.
+
+\noindent [3] Michel Talagrand, \emph{Isoperimetry, logarithmic
+Sobolev inequalities on the discrete cube, and Margulis' graph
+connectivity theorem}, Geom.\ Funct.\ Anal.\ \textbf{3}
+(1993), 295--314. See Section 4 above for a self-contained
+square-root boundary estimate.
+\end{document}

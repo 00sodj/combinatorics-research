@@ -1,0 +1,6 @@
+Gamma comparison lower 2 2
+Gamma comparison upper 1 1
+Increment lower 20 208 381 2161 total degree 25
+Increment upper 20 208 307 4859 total degree 34
+Continuous comparison 34 167 259 229 119 24
+PASS

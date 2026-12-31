@@ -1,0 +1,7 @@
+14 127 {'ordinary': 19, 'reversed': 4, 'three': 7, 'vectors': 16, 'cuts': 603, 'splits': 253}
+15 159 {'ordinary': 24, 'reversed': 2, 'three': 8, 'vectors': 15, 'cuts': 783, 'splits': 280}
+16 191 {'ordinary': 27, 'reversed': 1, 'three': 7, 'vectors': 8, 'cuts': 775, 'splits': 293}
+17 223 {'ordinary': 30, 'reversed': 2, 'three': 7, 'vectors': 7, 'cuts': 874, 'splits': 261}
+18 255 {'ordinary': 33, 'reversed': 1, 'three': 4, 'vectors': 4, 'cuts': 558, 'splits': 172}
+19 255 {'ordinary': 36, 'reversed': 0, 'three': 2, 'vectors': 2, 'cuts': 312, 'splits': 6}
+PASS

@@ -1,0 +1,7 @@
+products 274000 ordered deterministic cuts 25719480
+non-self-dual right side 140220 ordered deterministic cuts 10788587
+qualifying additional right rules 0 1 5 42 1428
+seven-bit right example 95 ordered deterministic cuts 11087
+prefix-test coefficients 756 182 40 6 -2 12 20 6 2 1
+rational scalar checks 70304
+PASS

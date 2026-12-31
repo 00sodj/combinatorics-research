@@ -1,0 +1,10 @@
+m 1 labelled tests 1 lifts 4
+m 2 labelled tests 4 lifts 36
+m 3 labelled tests 16 lifts 256
+m 4 labelled tests 88 lifts 2200
+m 5 labelled tests 1052 lifts 37872
+m 6 labelled tests 62254 lifts 3050446
+m 7 labelled tests 129180 lifts 8267520
+m 8 labelled tests 846400 lifts 68558400
+ordered lifts per bound 79916734
+PASS

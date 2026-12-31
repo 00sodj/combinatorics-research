@@ -1,0 +1,514 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Mixed lifts at a common mark}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Mixed lifts at a common mark}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\newcommand{\om}{\omega}
+\newcommand{\Ga}{\overline\Phi}
+\newcommand{\Win}{\mathcal I}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\err}{\varepsilon}
+\newcommand{\Mass}{\mathcal M}
+\newcommand{\size}{\mathcal D}
+\newcommand{\asym}{\mathrel{\sim}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Mixed lifts at a common mark}
+\par\medskip\noindent
+Suppose two increasing tests on opposite sides of a bridge
+each preclude opposite pairs. For sign tests their conjunction
+admits one block at the common mark, with no self-duality or
+spacing assumption. A lower-tail inequality for bridges offsets
+the dependence between the two cuts. The result includes
+height tests under a boundary condition and gives quantitative
+slack for all strictly mixed lifts.
+
+\head{1}{Statement on the middle layer}
+Fix \(m\ge1,\ 1\le s\le m\) and put \(t=2s-1\).
+For an \(m\)-subset \(A\) of \([2m]\) write
+\(Z_j=2|A\cap[j]|-j\). These are all walks from zero to zero
+with \(2m\) unit steps. Complementation negates the walk. Set
+\[
+  x_j=\ind_{\{Z_{2j-1}>0\}},\qquad
+  \Hh_s=\{A:x_s=1\},
+\]
+\[
+  \Gamma_{kl}\G=\left\{B\in\binom{[2m]}{m-k+l}:
+        |A\setminus B|\le k\text{ for some }A\in\G\right\}.
+\]
+Let \(L,R\) be increasing Boolean tests of the attainable half
+paths \(Z_{0:t},Z_{t:2m}\), respectively, ordered pointwise.
+Each must accept every half path with all its odd heights positive
+and must satisfy \(L(z)+L(-z)\le1\) or its analogue for \(R\).
+Write \(g=L\land R\). Take any increasing Boolean \(f\le g\)
+with \(f=g\) whenever either side has all odd heights positive.
+Let \(\G=\{A:f(Z)=1\}\).
+Define \(D_j(k)=\binom{2j}{j-k}\), with invalid entries zero,
+\(N=D_m(0)\), and \(\theta=2|\G|/N\).
+
+\begin{thm}\label{main}
+For every \(0\le k,l\le m\),
+\[
+ |\Gamma_{kl}\G|-\theta\,|\Gamma_{kl}\Hh_s|
+ \ \ge\ \frac{1-\theta}{2}
+             \left(D_m(k-l)-\frac{D_m(k)D_m(l)}{N}\right)\ge0 .
+\]
+\end{thm}
+The family is intersecting since disjoint \(m\)-sets are opposite
+and \(f(Z)+f(-Z)\le1\). Thus the remaining weight \(1-\theta\)
+can be assigned to the empty family.
+\newpage
+\head{2}{How to select the mark for a sign rule}
+Identify a sign word with the subset \(S\subseteq[m]\)
+of its positive positions. Let \(f\) be any nonempty increasing
+intersecting Boolean rule. The following two numbers use all
+ordered pairs of accepted words, including repetitions.
+\begin{align*}
+ p_* &=\max_{f(S)=f(T)=1}\min(S\cap T),\\
+ q_* &=\min_{f(S)=f(T)=1}\max(S\cap T).
+\end{align*}
+\begin{prop}\label{select}
+If \(p_*\le q_*\), every \(s\in[p_*,q_*]\) gives the conclusion
+of Theorem~\ref{main}.
+\end{prop}
+Indeed every two accepted words meet in \([1,s]\) and also
+in \([s,m]\). Let \(L\) be the projection of \(f\) to the left
+side, obtained by setting all positions strictly to its right
+positive. Define \(R\) symmetrically. Each projection is increasing
+and intersecting by the respective meeting property. We have
+\(f\le L\land R\), and equality holds whenever either side
+is entirely positive. This proves the proposition. \hfill\(\square\)
+
+\subhead{Operations with unrestricted numbers of inputs.}
+Take any two nonempty increasing intersecting rules on
+\([1,a]\) and \([b,m]\), where \(a\le b\). Their conjunction
+works with any \(a\le s\le b\). One may keep intersecting
+this conjunction with clauses \(W\lor T\), where \(W,T\) are
+arbitrary nonempty increasing sign rules on \([1,s]\) and
+\([s,m]\), respectively. The clauses preserve the required
+boundary.
+
+For example, take \(m=6r\) and require at least \(2r\)
+positives in each of the two halves of length \(3r\). Every
+position matters and none is common to all accepted words.
+For \(r\ge2\) neither side is self-dual. The latest first
+positive of an accepted word is \(r+1\), and its earliest last
+positive is \(5r\). Both \(s=3r\) and \(s=3r+1\) work.
+The argument puts no upper bound on the gap between these
+first and last positions.
+\newpage
+\head{3}{Log-submodularity of a bridge lower tail}
+Take a uniform walk of \(n\) unit steps from \(x\) to \(y\)
+and denote by \(r(x,y)\) the probability that at a fixed time
+\(t\) its height is at most a fixed threshold \(z\).
+Choose \(z\) with the parity of \(x+t\) by rounding down.
+
+\begin{lem}\label{tail}
+If \(x'\ge x,\ y'\ge y\) differ from \(x,y\) by even numbers,
+and all four endpoint pairs are feasible, then
+\[
+            r(x',y')r(x,y)\le r(x',y)r(x,y').
+\]
+\end{lem}
+\begin{proof}
+First take \(x'=x+2,y'=y+2\). Put \(u=n-t\) and
+\[
+ a=(t+z-x)/2,\quad b=(u+z-y)/2,\quad P=t-a,\quad Q=u-b,
+ \quad p=a+Q,\quad q=b+P .
+\]
+Here \(p,q\ge1\) are the total up- and down-step counts.
+Counting by the height \(z-2j\) at time \(t\) gives
+\[
+ F=F_{ab}=\sum_{j\ge0}\binom t{a-j}\binom u{b-j},
+ \qquad r(x,y)=F/\binom np,\qquad A=\binom ta\binom ub .
+\]
+Raising an endpoint subtracts one from its corresponding index.
+We have
+\begin{align*}
+ F_{a-1,b-1}&=F-A,\\
+ (q+1)F_{a-1,b}&=pF-QA,\qquad
+ (p+1)F_{a,b-1}=qF-PA.
+\end{align*}
+For the first single shift, write \(p=(a-j)+(Q+j)\) in the
+sum and move each factor through its binomial coefficient.
+In the second term the initial contribution is \(QA\).
+Shifting the remaining terms gives factors \(t-a+j+1\) and
+\(b-j\) at the same index, with sum \(q+1\).
+The other shift follows by symmetry.
+
+Clearing denominators leaves
+\[
+     pqF(F-A)\le(pF-QA)(qF-PA),
+     \quad\text{equivalently}\quad
+     A\big(PQA-(PQ-ab)F\big)\ge0 .
+\]
+If \(A=0\) or \(PQ\le ab\) this holds directly. Otherwise
+the series for \(F\) starts at \(A\) and its successive ratios
+are at most \(ab/((P+1)(Q+1))\le ab/(PQ)<1\), proving the
+claim by a geometric sum. For larger shifts, the assertion is
+immediate if the highest pair has probability zero. Otherwise
+all the intervening probabilities are positive by monotonicity
+under ordered endpoints, and the adjacent inequalities telescope.
+\end{proof}
+\newpage
+\head{4}{Specialization and random cuts}
+From now on let \(r_{kl}\) be the probability of a negative
+height at the join \(t=2s-1\) under the uniform walk from
+\(2k\) to \(2l\) in \(2m\) steps. Since \(r_{00}=1/2\),
+Lemma~\ref{tail} gives
+\begin{equation}
+                r_{kl}\le 2 r_{k0} r_{0l}.                 \label{negative}
+\end{equation}
+The endpoint order used in the lemma follows by taking up-steps
+at the first required positions of a common random ordering.
+If the higher walk loses some up-steps, the initial advantage
+covers twice the number lost.
+
+\subhead{The experiment.}
+Start with a uniform base bridge \(Z\) from zero to zero. Its
+successive zeros split the odd positions into excursions.
+For nonnegative \(i,h\le m\), force positive every excursion
+meeting the first \(i\) or last \(h\) positions, by taking
+its absolute value. Write \(Z'\) for the resulting path.
+Define
+\[
+ W_j(k)=D_j(k)/D_j(0),\quad W_{-1}(k)=0,\qquad
+ w_i(k)=W_i(k)-W_{i-1}(k).
+\]
+The differences are nonnegative by the product formula
+\(W_j(k)=\prod_{a=0}^{k-1}(j-a)/(j+a+1)\) when \(j\ge k\).
+Take \(i,h\) independently of one another and of \(Z\), with
+probabilities \(w_i(k)/W_m(k)\), \(w_h(l)/W_m(l)\).
+Set
+\[
+    S=\frac{D_m(k)D_m(l)}N,\qquad
+    B=D_m(k-l)-S,\qquad \delta=B/S.
+\]
+Here \(S>0,\ B\ge0\), since
+\(D_m(k-l)\ge\min(D_m(k),D_m(l))\).
+
+For an increasing path rule \(d\) accepting all paths with every
+odd height positive, write \(\G_d\) for its middle-layer family.
+We will use
+\begin{equation}
+      |\Gamma_{kl}\G_d|\ge S\EE d(Z')+B ,                 \label{cuts}
+\end{equation}
+with equality for sign rules. Sections~5--6 give the proof,
+including the effect of the cut on actual heights.
+\newpage
+\head{5}{Counting by the first and last zeros}
+A target set of size \(m-k+l\) determines a lifted walk
+\(P_j=2k+2|B_0\cap[j]|-j\), where \(B_0\) denotes the set.
+Each such walk occurs once. Among \(m\)-sets differing from
+\(B_0\) by at most \(k\) extra labels, one attains all simultaneous
+prefix bounds \(\min(j,m,|B_0\cap[j]|+k)\). Indeed add the
+\(k\) smallest missing labels to \(B_0\), then retain the first
+\(m\) labels. The resulting path is
+\[
+                         \widehat P_j=\min(P_j,j,2m-j).
+\]
+Thus \(|\Gamma_{kl}\G_d|=\sum_P d(\widehat P)\), with
+\(\widehat P\) retaining the odd-time signs of \(P\).
+
+Let \(c_{i,u}\) count \(2u\)-step bridges from zero to zero
+whose first zero at or after \(2i\) occurs at \(2u\).
+Let \(d_u(k)\) count walks from \(2k\) first hitting zero
+at \(2u\), allowing the initial time. For \(n\ge i\),
+\[
+ D_n(0)=\sum_{u=i}^n c_{i,u}D_{n-u}(0),\qquad
+ D_n(k)=\sum_{u=0}^n d_u(k)D_{n-u}(0).
+\]
+Multiply the first equation by \(w_i(k)\) and sum it over
+\(0\le i\le n\). The two expressions for \(D_n(k)\) have the
+same convolution kernel with diagonal one. Consequently
+\[
+                   d_u(k)=\sum_{i=0}^u w_i(k)c_{i,u}.
+\]
+If a lifted walk has its first and last zeros at \(2u,2m-2v\)
+with \(u+v\le m\), its group has size
+\(d_u(k)D_{m-u-v}(0)d_v(l)\).
+On a base bridge with cuts \(i,h\) use instead the first zero
+at or after \(2i\) and last zero at or before \(2m-2h\).
+The corresponding group has size
+\(c_{i,u}D_{m-u-v}(0)c_{h,v}\).
+Its contribution to the experiment multiplied by \(S\) is this
+number times \(w_i(k)w_h(l)\). Thus the total mass in every
+such group matches exactly after summing over \(i,h\).
+
+All remaining lifted walks have no zero. All remaining cuts
+have the selected zeros in the opposite order and force every
+position. Both yield only positive odd heights, and their total
+mass difference is \(B\).
+\newpage
+\head{6}{The height coupling and three sign probabilities}
+In each matched group the three path pieces are independent
+conditional on the indicated zero times and, for the cut side,
+the cut lengths. Use the same middle bridge. We show that
+a uniform walk counted by \(d_u(k)\) can be coupled above the
+absolute value of a uniform one counted by \(c_{i,u}\).
+It suffices to consider \(w_i(k)c_{i,u}>0\). For \(k=0\)
+this gives \(i=u=0\). Otherwise the upper walk is strictly
+positive until its last step, and the lower signed walk avoids
+zero at times \(2i,\ldots,2u-1\).
+
+The lower absolute-height transitions depend only on time and
+current absolute height by reflection. At unequal heights parity
+preserves order. At equal height \(z>0\) before the last step,
+write \(F_\pm\) for the upper completion counts after stepping
+to \(z\pm1\), and \(G_\pm\) for the corresponding signed lower
+counts, reflecting first to make its current height positive.
+Then
+\[
+                           F_-G_+\le F_+G_-.
+\]
+Indeed exchange the two signed tails at their first meeting
+after these indicated steps. The path from \(z+1\) stays above
+the strictly positive path from \(z-1\) until the meeting,
+which occurs at latest at their final zero. Thus the new
+upper path satisfies the strict restriction, and the lower
+one satisfies the weaker restriction. The first meeting is
+recoverable, so this is an injection.
+
+Using common uniform quantiles orders the next heights. Apply
+the same coupling backwards on the right. Now \(P\ge Z'\)
+and hence \(\widehat P\ge Z'\) as \(Z'\) is a base bridge.
+Their odd signs agree. This proves \eqref{cuts}.
+
+\subhead{Nonactivation.}
+Let \(U_L,U_R\) mean that the excursion at the join meets the
+left or right cut, respectively, and \(U=U_L\cup U_R\).
+Write
+\[
+       \alpha=\Prb(U_L^c),\qquad
+       \beta=\Prb(U_R^c),\qquad M=\Prb(U^c).
+\]
+An unforced sign is fair by reflection. By \eqref{cuts} applied
+to \(x_s\), or by subtracting the positive counts from the
+totals,
+\[
+      \alpha=2r_{k0},\qquad \beta=2r_{0l},\qquad
+      M=2(1+\delta)r_{kl}.
+\]
+In the first two identities use only the indicated cut. For a
+single lift \(B=0\). Thus \eqref{negative} yields
+\begin{equation}
+                      M\le(1+\delta)\alpha\beta .         \label{key}
+\end{equation}
+\newpage
+\head{7}{The estimate at a fixed height}
+Condition on \(H=|Z_t|=z>0\). The two orientations are equally
+likely. Given also the orientation \(Z_t=z\) or \(Z_t=-z\),
+the path sides are independent, and so are the two cuts.
+The respective events \(U_L,U_R\) are separate and invariant
+under reflection, so their probabilities do not depend on
+the orientation. With \(\Prb_z\) denoting conditioning on
+\(Z_t=z\), write
+\[
+ x=\Prb_z(U_L^c),\quad y=\Prb_z(U_R^c),\quad
+ d=\Prb_z(U_L^c,L=0),\quad e=\Prb_z(U_R^c,R=0).
+\]
+All four quantities decrease weakly in \(z\). Indeed the half
+paths are ordered by the endpoint coupling of Section~4.
+Given positive orientation, \(U_L\) is increasing in the left
+path. For \(0<i<s\) it requires strictly positive heights at
+times \(2i,\ldots,t\), and otherwise it is constant. The
+right event is similar. Averaging over independently drawn
+cut lengths preserves the order.
+
+\subhead{Success in an activation pattern.}
+Condition further on either occurrence or nonoccurrence of each
+of \(U_L,U_R\), ignoring patterns of probability zero. Let
+\(a,b\) be the conditional success probabilities on the two
+sides given the positive orientation. Let \(a',b'\) use the
+negative orientation. Reflection and the hypotheses give
+\(a+a'\le1,\ b+b'\le1\). Flipping the shared excursion alone
+couples the orientations in order and preserves the pattern,
+so \(a'\le a,\ b'\le b\).
+Independence within each orientation is preserved. Therefore
+twice the conditional probability of \(g(Z)=1\) is
+\[
+                       ab+a'b'\le\min(a,b).
+\]
+On left-only activation the new success probability is at
+least \(b\). The entire left side passes, and turning just the
+shared excursion positive gives the positive orientation on
+the right, where any further changes help. The right-only case
+gives at least \(a\). On double activation the success probability
+is one.
+
+Consequently
+\[
+            T_z=(1-x)(y-e)+(1-y)(x-d)+(1-x)(1-y)
+\]
+is both a lower bound on twice the gain on \(U\) and an upper
+bound on twice the original success on \(U\), in each case
+conditional on \(H=z\) and counting zero off \(U\).
+\newpage
+\head{8}{Averaging the two sides}
+On \(U\) the rule \(f\) gains at least as much as \(g\),
+since one entire side becomes positive and \(f(Z)\le g(Z)\).
+Off \(U\) it cannot decrease. Twice the original success for
+\(g\) off \(U\) is at most \(\min((x-d)y,(y-e)x)\) at given
+\(H=z\). Averaging over \(H\) and using \(M=\EE[xy]\) yields
+\begin{align*}
+ 2\EE[f(Z')-f(Z)]&\ge 1-M-\EE[d+e]+\EE[yd]+\EE[xe],\\
+      \theta_g:=2\EE g&\le 1-\EE[d+e]+\min(\EE[yd],\EE[xe]).
+\end{align*}
+
+Put \(J=\EE[yd],\ K=\EE[xe],\ V=\EE[d+e]\) and
+\(c=1-\alpha\beta\). Since \(y,d\) decrease together in the
+single variable \(H\), \(J\ge\beta\EE d\). This follows by
+multiplying the two same-signed differences at independent
+copies of \(H\). Similarly \(K\ge\alpha\EE e\).
+Thus
+\begin{align*}
+ (1-c)V &\le \alpha J+\beta K\\
+        &\le J+K-(2-\alpha-\beta)\min(J,K)\\
+        &\le J+K-c\min(J,K),
+\end{align*}
+as \(2-\alpha-\beta-c=(1-\alpha)(1-\beta)\ge0\).
+Rearranging gives
+\begin{equation}
+     V-J-K\le c(V-\min(J,K))\le c(1-\theta_g).
+                                                       \label{scalar}
+\end{equation}
+In particular this argument does not divide by either
+nonactivation probability.
+
+\subhead{The cost of dependence.}
+Without an additive term in the cut transfer we would need
+a bound for the difference between \(M\) and \(\alpha\beta\).
+For the mixed lifts the additive term is available. By
+\eqref{key}, \(M-\alpha\beta\le\delta\alpha\beta\).
+This is the only place where we need the lower-tail lemma.
+\newpage
+\head{9}{The mixed-lift bound and a refinement}
+Combining the first estimate of Section~8 with \eqref{scalar}
+gives
+\[
+            2\EE f(Z')\ge\theta+1-M-c(1-\theta_g).
+\]
+The comparator satisfies \(2\EE x_s(Z')=2-M\).
+As \(\theta_g\ge\theta\),
+\begin{align*}
+ 2\big(\EE f(Z')-\theta\EE x_s(Z')\big)
+    &\ge (\alpha\beta-M)(1-\theta)+c(\theta_g-\theta)\\
+    &\ge -\delta\alpha\beta(1-\theta)+c(\theta_g-\theta).
+\end{align*}
+Multiply by \(S/2\), apply \eqref{cuts} to both families and
+include the additive term \(B(1-\theta)\). Since \(S\delta=B\),
+this proves the stronger statement
+\begin{equation}
+\begin{split}
+ |\Gamma_{kl}\G|-\theta|\Gamma_{kl}\Hh_s|
+   \ \ge\ &B(1-\theta)(1-\alpha\beta/2)\\
+          &+\tfrac12 S(1-\alpha\beta)(\theta_g-\theta).
+\end{split}                                                \label{strong}
+\end{equation}
+This implies Theorem~\ref{main}. \hfill\(\square\)
+
+\subhead{Strictness.}
+If \(k,l>0\) then \(B>0\), since \(D_m(k)\) and \(D_m(l)\)
+are both below \(N\) and \(D_m(k-l)\) is at least their
+minimum. Hence every strictly mixed comparison is strict
+when \(\theta<1\).
+
+If \(f\) is a proper subrule on the set of attainable paths,
+then \(\theta_g>\theta\). For \(k>0\) the cut length \(i=m\)
+has positive probability since \(w_m(k)>0\), and similarly on
+the right for \(l>0\). Thus \(\alpha\beta<1\) whenever
+\(k+l>0\). In this case \eqref{strong} is a strictly positive
+lower bound even for a pure lift. At the base layer the
+comparison is an equality by definition.
+
+\subhead{Scope.}
+The proof uses probabilities of actual lifts and the additional
+mass of all-positive words in \eqref{cuts}. It asserts no
+necessity of the condition \(p_*\le q_*\) and does not settle
+the common-mixture question for all increasing intersecting rules.
+\newpage
+\head{10}{Reproducibility and relation to the other arguments}
+The standard-library program \texttt{check\_join\_lifts.py}
+runs with Python assertions enabled. The reference output
+is in \texttt{join-lifts-check.txt}.
+
+\subhead{Bridge tails.}
+The checker verifies the two single-shift identities and
+the cross-product inequality in Lemma~\ref{tail} for \(n\)
+through 40, interior times and indices from \(-1\) to one
+above the respective segment lengths. There are \(173\,550\)
+adjacent comparisons, including \(111\,930\) strict ones.
+Independently summing the negative heights gives \(789\,824\)
+tests of \eqref{negative} at all marks and lifts through \(m=41\).
+
+\subhead{Products and deletions.}
+For \(1\le m\le8\), consider all joins with side lengths at most
+five and shorter length at most four. The checker enumerates
+all nonempty increasing intersecting rules on each side. For
+every pair it tests the product and also the smallest allowed
+subrule, retaining exactly the accepted words that have at
+least one entirely positive side.
+
+For each rule the program counts all lifted walks by their
+actual signs, independently of the cut formula. Write
+\(G,H\) for the two lifted counts and \(F\) for the base count
+of the tested family. It checks the following integer form of
+Theorem~\ref{main} at every ordered depth.
+\[
+  2N^2G-4NFH-(N-2F)\big(ND_m(k-l)-D_m(k)D_m(l)\big)\ge0 .
+\]
+All rows are evaluated at once by packing their coefficients
+in base \(2^{56}\). Each signed result has absolute value
+at most \(8N^3<2^{55}\), so adding \(2^{55}\) to each digit
+reveals its sign without carries or borrows. The computation
+tests \(511\,575\) labelled products, giving \(78\,990\,220\)
+rows across the two versions. These checks supplement the proof.
+
+\subhead{Related manuscripts.}
+The sign decomposition is from \texttt{excursion-cuts.tex}.
+The height coupling is from \texttt{single-join.tex}, and
+Section~7 uses the two-sided conditioning in
+\texttt{half-join.tex} and \texttt{join-probabilities.tex}.
+The present proof combines this conditioning with the
+bridge lower-tail inequality and retains the all-positive
+term in the transfer. All arguments needed for the theorem
+were included above.
+\end{document}

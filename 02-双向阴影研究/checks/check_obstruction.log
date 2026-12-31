@@ -1,0 +1,3 @@
+m=79..87: minimum at m=79, normalized gap 8.74802043588e-05, exactly greater than 1/12000
+m=88..624: minimum at m=88, normalized gap 0.000788739037484, exactly greater than 1/12000
+All 546 ranks verified using integer arithmetic.

@@ -1,0 +1,19 @@
+Exact witnesses
+  (a,b)=(6,1), x=(6, 5, 5): 6482480 - 6482116 = 364
+  (a,b)=(4,1), x=(10, 9, 7, 7): 5832552 - 5832225 = 327
+  (a,b)=(2,9), x=(5, 6, 7): 32406756786 - 32374804900 = 31951886
+  Two-variable identity, all Taylor coefficients and unbounded region: OK
+Power comparison, antiderivative and dimension four: OK
+All large-dimensional bounds (n >= 14): OK
+Dimension six: all 18 cones passed
+  n=7: matrix upper bounds 0.8500 0.7529 3.6599
+  n=8: matrix upper bounds 0.7771 0.7103 3.9920
+  n=9: matrix upper bounds 0.6452 0.6002 3.8874
+  n=10: matrix upper bounds 0.5938 0.5639 4.0630
+  n=11: matrix upper bounds 0.5431 0.5204 4.1109
+  n=12: matrix upper bounds 0.5313 0.5126 4.3346
+  n=13: matrix upper bounds 0.4875 0.4729 4.3260
+Dimensions 7 to 13: all matrix bounds passed
+Symmetric appendix moment bounds and polynomial expansions: OK
+Critical curves and four-variable interval: OK
+All exact arithmetic checks passed.

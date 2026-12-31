@@ -1,0 +1,4 @@
+Projected laws 750 nonconstant masks 12292
+Direct comparisons 3750
+Downsets 197
+PASS

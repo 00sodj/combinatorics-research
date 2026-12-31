@@ -1,0 +1,9 @@
+lower multidegree (6, 8, 6)
+  theta in [0/2,1/2], 420 positive coefficients
+  theta in [1/2,2/2], 420 positive coefficients
+upper multidegree (6, 10, 8)
+  theta in [0/2,1/2], 666 positive coefficients
+  theta in [1/2,2/2], 666 positive coefficients
+All arm-window and mean-ratio comparisons passed.
+Orders 300 through 900: 31799 spiders, 634 refined.
+All exact checks passed.

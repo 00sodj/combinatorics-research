@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Summing short intervals of cut boundaries},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Short intervals of cut boundaries}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Hplus}{H_+}
+\newcommand{\R}{\mathcal R}
+\newcommand{\wt}{\widetilde}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Bp}{B^+}
+\newcommand{\Bm}{B^-}
+\newcommand{\Bh}{\widehat B}
+\newcommand{\cw}{\mathcal W}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\Proj}{\mathcal B}
+\newcommand{\ag}{\asymp}
+\newcommand{\cc}{\lesssim}
+
+\newcommand{\early}{s_*}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\EP}{E^*}
+\newcommand{\QP}{Q^*}
+\newcommand{\Pstar}{P^*}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Bstar}{\widetilde{\mathcal B}}
+\newcommand{\CD}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\PP}{P^*}
+\newcommand{\bd}{\mathcal I}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Summing short intervals\\[3pt]of cut boundaries}
+\par\medskip\noindent
+We give a uniform bound for the contribution of short intervals in a comparison between two cuts of a random walk bridge. We retain the dependence on the right cut in the normalization. This allows a geometric sum over all powers of two, with an absolute constant independent of the number of scales.
+
+\head{1}{Notation}
+Let $1\le p<q\le 3\ell$ and $m\ge40\ell$. Consider a uniform bridge of $2m$ unit steps from zero to zero. Use indices $u$ for times $2u$ and put
+\[
+  R_i=\min\{u\ge i:Z_{2u}=0\},\qquad
+  V=\max\{v\le m-h: Z_{2v}=0\}.
+\]
+The cuts of lengths $i,h$ activate $[R_i]$ and $[V+1,m]$. We assume
+\[
+         0\le i<p,\qquad 1\le h\le m-p,\qquad
+         j=m-h+1,\quad J=j-p,\quad D=p-i .
+\]
+The cases outside this range have $\Prb(R_i<p\le V<q)=0$.
+
+Let $\DD$ consist of the powers of two $d\le q-p$ and $\CD$ of the powers of two $c\le\min(p,q-p)$. For $d\in\DD$ write
+\[
+ \begin{aligned}
+ n_d&=\min(q-1,p+2d-2),& e_d&=\min(d,J),& W_d&=\sqrt{(p+e_d)/e_d},\\
+ P_d&=\Prb(p\le V\le n_d),&
+ P_d^*&=\Prb(R_i<p\le V\le n_d).
+ \end{aligned}
+\]
+For $c\in\CD$ put
+\[
+ S_c=\Prb(p\le R_i<p+c\le V),\qquad
+ P'_c=\Prb(R_i<p\le V<p+c).
+\]
+These are the probabilities that just the first, or just the second, of the two positions $p,p+c$ is active. Write $c_i(w)$ for the probability of $R_i=w$ in a free fair walk. In particular $c_0(w)=\ind_{\{w=0\}}$. All comparison constants in this note are absolute.
+
+\subhead{Finite checks.}
+The script \texttt{check\_mixed\_summation.py} imports utilities from the companion file \texttt{check\_local\_defect.py}. It compares the boundary formulas against direct enumeration in small ranks and checks $871$ coefficients on a finite grid by rational arithmetic with integer upper bounds for square roots. These tests do not specify the uniform constants in the proof.
+\page{2}{Main estimate}
+Take nonincreasing $M_c\ge0$ on $\CD$ and set
+\[
+        \Delta_c=M_c-M_{2c},
+\]
+using zero beyond the last scale. For $0\le x<q-p$ write $b(x)$ for the largest power of two at most $\min(x+1,D)$. Define the expression
+\[
+       F_d=W_d\sum_{x=0}^{e_d-1} c_i(p+x)M_{b(x)}.
+\]
+The upper limit may be decreased in any application.
+
+\subhead{Theorem.}
+For any sublist $\DD_0\subseteq\DD$ with at most one $d\ge J$,
+\begin{equation}
+             \sum_{d\in\DD_0} P_d^* F_d
+        \ \lesssim\
+        \sum_{\substack{c\in\CD\\2c\le J}}\Delta_c S_c+
+        \sum_{\substack{c\in\CD\\2c>J}}\Delta_c P'_c.             \tag{1}
+\end{equation}
+In particular the full sum with $S_c+P'_c$ on the right is also sufficient. A useful normalization, proved in Section 3, is
+\begin{equation}
+    P_d\asymp K\frac{e_d}{\sqrt{p+e_d}},\quad
+    P_d^*\asymp K\sqrt{\frac Dp}\frac{e_d}{\sqrt{D+e_d}},
+    \qquad K=\frac{h a_h}{m a_m\sqrt J},\quad
+    a_n=4^{-n}\binom{2n}n .                                      \tag{2}
+\end{equation}
+
+\subhead{How differences enter.}
+If $C_d\ge0$ and $T_d=\max_{d'\in\DD,\ d'\ge d} C_{d'}$, set $T_{2d}=0$ at the index following the last scale. On $d<J$ any positive difference $T_d-T_{2d}$ requires $T_d=C_d$. On $d\ge J$ all $P_d^*$ coincide, so the difference sum there telescopes to a single $C_{d'}P_{d'}^*$, choosing an index attaining the maximum. Thus if $F_d$ is one term in an upper bound for $C_d$, its total contribution in bounding
+\[
+                    \sum_{d\in\DD}(T_d-T_{2d})P_d^*
+\]
+is covered by (1). The remaining terms of that upper bound can be handled separately, or one can split the scales by a term attaining at least a fixed fraction of $C_d$.
+\page{3}{Normalization}
+Use the elementary first-zero identities from Section 3 of \emph{Localizing the defect of an intersecting sign rule},
+\[
+    a_s\asymp(s+1)^{-1/2},\qquad
+    c_i(u)=\frac i u a_i a_{u-i}\quad(1\le i\le u).
+\]
+For $p\le v<\min(j,q)$, writing $x=v-p$, time reversal gives
+\[
+ \pi_v:=\Prb(V=v)=\frac{a_v a_{j-1-v}h a_h}{a_m(m-v)}
+              \asymp \frac{K}{\sqrt{p+x}}\sqrt{\frac J{J-x}} .
+\]
+Given $V=v$, the prefix is an ordinary bridge of size $v$. We claim
+\[
+ H_v:=\Prb(R_i<p\mid V=v)=\sum_{u=i}^{p-1}c_i(u)\frac{a_{v-u}}{a_v}
+      \asymp\sqrt{\frac{D(p+x)}{p(D+x)}}.                         \tag{3}
+\]
+For $i\le p/2$ the right side is bounded above and below by positive constants. The case $i=0$ is immediate. Otherwise summing $c_i(u)$ over $i\le u\le 2i-1$ gives a positive constant lower bound and $a_{v-u}\ge a_v$. For $i>p/2$, the sum is comparable to
+\[
+        \sqrt{\frac{p+x}p}
+            \sum_{y=0}^{D-1}\frac1{\sqrt{(y+1)(D-y+x+1)}}.
+\]
+The first half gives a lower bound of order $\sqrt{D/(D+x)}$ for the sum. It also has this upper bound. For the second half sum the other inverse square root, using $\sum_{k=1}^D (x+k)^{-1/2}\lesssim D/\sqrt{D+x}$. This proves (3).
+
+\subhead{Summing the densities.}
+The length $b=\min(n_d-p+1,J)$ satisfies $e_d\le b\le 2e_d$. For $A\ge1$ we have
+\[
+           \sum_{x=0}^{b-1}\frac1{\sqrt{A+x}}\sqrt{\frac J{J-x}}
+                   \asymp\frac{e_d}{\sqrt{A+e_d}}.
+\]
+The lower bound uses the first $e_d$ terms. For the upper bound sum $(A+x)^{-1/2}$ on $x<J/2$. For $x\ge J/2$ one has $J\le4e_d$ and $A+x\gtrsim A+e_d$, so sum the other factor. Applying this formula with $A=p$ to $\pi_v$, then with $A=D$ to $\pi_vH_v$, proves (2).
+\page{4}{Summation for the earlier scales}
+Write $e=e_d$ and $A=\min(p,e)$. Two consequences of (2) are
+\begin{equation}
+   P_d W_d\lesssim\sqrt{e/J},\qquad
+   P_d^*/P_d\lesssim\min(1,\sqrt{D/A}).                           \tag{4}
+\end{equation}
+Indeed $K\lesssim1/\sqrt J$ since $h\le m$. In particular $\sum_{d\in\DD_0}P_dW_d\lesssim1$, by a geometric sum and the one permitted scale at or beyond $J$.
+
+We may assume $i\ge1$ since otherwise every $F_d$ vanishes. For $n\ge1$ put $L_n=\sum_{x=0}^{n-1}c_i(p+x)$. We use
+\begin{equation}
+       L_n\lesssim\frac{\sqrt{i\min(n,p)}}p,\qquad
+       L_D\gtrsim\frac{\sqrt{iD}}p.                               \tag{5}
+\end{equation}
+For the upper bound sum $\sqrt i/((p+x)\sqrt{D+x+1})$ through $x<p$, then sum $O(\sqrt i\,x^{-3/2})$ thereafter. For the lower bound, $x<D$ implies $p+x\le2p$ and $D+x+1\le2D$. Also $L_{2c}\le2L_c$ since its summands decrease.
+
+Expand $M_{b(x)}=\sum_{c\ge b(x)}\Delta_c$. Fix a scale $c$ with $2c\le J$. If $2c\le D$, then $b(x)\le c$ implies $x+1<2c$. The sum of the relevant $c_i(p+x)$ is at most $2L_c$. If $2c>D$, then $L_D\le2L_c$, and (4)--(5) give
+\[
+          P_d^* L_e\lesssim P_d L_D\lesssim P_d L_c.
+\]
+In either case the coefficient of $\Delta_c$ on the left of (1) is $O(L_c)$ after summing (4) over $d\in\DD_0$.
+
+\subhead{A usable interval.}
+We have $S_c\ge L_c/2$ for $2c\le J$. Given $R_i=p+x$, $0\le x<c$, the conditional weights of $V=p+x+y$ are proportional to
+\[
+        \frac{a_y a_{J-x-1-y}}{m-p-x-y},\qquad 0\le y\le J-x-1.
+\]
+This follows by reversing the remaining bridge. The numerator is symmetric in the two indices and the reciprocal denominator increases. Thus $y\ge c-x$ has probability at least $1/2$ since $2(c-x)\le J-x$. Finally $\Prb(R_i=p+x)\ge c_i(p+x)$. This establishes the first sum in (1).
+\page{5}{Scales beyond half the right interval}
+When $2c>J$, the event in $S_c$ can be empty. The second sum of (1) uses $P'_c$ for these coefficients. For any $d$, (5) gives
+\[
+             W_d L_e\lesssim
+          \sqrt{\frac{p+e}e}\frac{\sqrt{i\min(p,e)}}p\lesssim1 .
+\]
+Thus the coefficient of $\Delta_c$ on the left of (1) is bounded by a constant times $\sum_{d\in\DD_0}P_d^*$. Put $G(x)=x/\sqrt{D+x}$. Since $G(x/2)\le G(x)/\sqrt2$, (2) yields
+\[
+          \sum_{d\in\DD_0}P_d^*
+            \lesssim K\sqrt{\frac Dp}
+                 \sum_{d\in\DD_0}G(\min(d,J))
+            \lesssim K\sqrt{\frac Dp}\,G(J).
+\]
+Here $c\le q-p$ and $2c>J$. In $P'_c$, the available values of $V-p$ therefore include $0,\ldots,\lceil J/2\rceil-1$. Summing $\pi_vH_v$ just on these indices proves
+\[
+                      P'_c\gtrsim K\sqrt{\frac Dp}\,G(J).
+\]
+This gives the second sum in (1) and finishes the proof.\Proof
+
+\subhead{Application to projected words.}
+For the particular sequence
+\[
+ M_c=\max_{0\le u\le p-c}
+            \Prb_u\big(f(W_u\cup[p+c,m])=1\big)
+\]
+in \emph{An earlier position under simultaneous cuts}, under the hypotheses of that paper, its Theorem (2) bounds $\sum_c\Delta_c P'_c$ by an absolute constant times $Q^*+E^*$. Here $\Prb_u$ denotes the size-$u$ low bridge and $W_u$ its positive positions. Thus (1) implies
+\[
+         \sum_{d\in\DD_0}P_d^* F_d
+               \lesssim Q^*+E^*+\sum_{c\in\CD}\Delta_c S_c.
+\]
+The last sum is precisely the saving on activation of $p$ from moving $\Delta_c$ mass to $p+c$ at each scale. The corresponding cost outside activation of $p$ is the preceding sum with $P'_c$. If the masses are all multiplied by a common factor the bound scales accordingly.
+
+The boundary estimates refine the short-interval comparison in \emph{Two boundary estimates for a short initial interval}. The proof here uses only the elementary first-zero laws from that argument. This AI-assisted research draft has not been externally peer reviewed.
+\end{document}

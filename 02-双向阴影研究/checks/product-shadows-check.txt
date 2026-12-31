@@ -1,0 +1,10 @@
+correlation squares through r=36 312132
+one-layer family and depth pairs through r=3 16777808
+all nonempty admissible (1, 1) families and rows 8 128
+all nonempty admissible (1, 2) families and rows 728 26208
+all nonempty admissible (1, 1, 1) families and rows 80 5120
+all nonempty admissible (1, 1, 1, 1) families and rows 6560 1679360
+sample (2, 2) families and rows 200 16200
+sample (2, 3) families and rows 200 28800
+sample (2, 2, 1) families and rows 200 64800
+PASS

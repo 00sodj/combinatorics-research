@@ -1,0 +1,71 @@
+PASS m=1 pivot pairs=0, two choices=0, direct=0, flow attempts=0, time=0.00s
+PASS m=2 pivot pairs=0, two choices=0, direct=0, flow attempts=0, time=0.00s
+PASS m=3 pivot pairs=0, two choices=0, direct=0, flow attempts=0, time=0.00s
+  m=4 p=2 q=3..3: 2    0.0s
+PASS m=4 pivot pairs=1, two choices=0, direct=7, flow attempts=0, time=0.00s
+  m=5 p=2 q=3..4: 2 2    0.0s
+PASS m=5 pivot pairs=2, two choices=0, direct=22, flow attempts=0, time=0.00s
+  m=6 p=2 q=3..5: 2 2 3    0.0s
+  m=6 p=3 q=4..4: 3    0.0s
+PASS m=6 pivot pairs=4, two choices=0, direct=61, flow attempts=0, time=0.01s
+  m=7 p=2 q=3..6: 2 2 3 3    0.0s
+  m=7 p=3 q=4..5: 3 3    0.0s
+PASS m=7 pivot pairs=6, two choices=0, direct=121, flow attempts=2, time=0.01s
+  m=8 p=2 q=3..7: 2 2 3 3 4    0.0s
+  m=8 p=3 q=4..6: 3 3 4    0.0s
+  m=8 p=4 q=5..5: 4    0.0s
+PASS m=8 pivot pairs=9, two choices=0, direct=231, flow attempts=4, time=0.01s
+  m=9 p=2 q=3..8: 2 2 3 3 4 4    0.0s
+  m=9 p=3 q=4..7: 3 3 4 4    0.0s
+  m=9 p=4 q=5..6: 4 5    0.0s
+PASS m=9 pivot pairs=12, two choices=0, direct=413, flow attempts=11, time=0.04s
+  m=10 p=2 q=3..9: 2 2 2 3 3 4 5    0.0s
+  m=10 p=3 q=4..8: 3 3 4 4 5    0.1s
+  m=10 p=4 q=5..7: 4 5 5    0.1s
+  m=10 p=5 q=6..6: 5    0.1s
+PASS m=10 pivot pairs=16, two choices=0, direct=654, flow attempts=18, time=0.14s
+  m=11 p=2 q=3..10: 2 2 2 3 3 4 4 5    0.1s
+  m=11 p=3 q=4..9: 3 3 4 4 5 5    0.2s
+  m=11 p=4 q=5..8: 4 4 5 5    0.3s
+  m=11 p=5 q=6..7: 5 6    0.5s
+PASS m=11 pivot pairs=20, two choices=0, direct=957, flow attempts=38, time=0.47s
+  m=12 p=2 q=3..11: 2 2 2 3 3 3 4 5 6    0.3s
+  m=12 p=3 q=4..10: 3 3 4 4 4 5 6    0.6s
+  m=12 p=4 q=5..9: 4 4 5 5 6    1.1s
+  m=12 p=5 q=6..8: 5 6 6    1.6s
+  m=12, p=6, q=7 joint checks [(6, 7, (2, 0), (0, 2))]
+  m=12 p=6 q=7..7: 6/7    2.0s
+PASS m=12 pivot pairs=25, two choices=1, direct=1424, flow attempts=71, time=2.04s
+  m=13 p=2 q=3..12: 2 2 2 3 3 3 4 4 5 6    1.0s
+  m=13 p=3 q=4..11: 3 3 4 4 4 5 6 6    2.1s
+  m=13 p=4 q=5..10: 4 4 5 5 6 6    3.4s
+  m=13 p=5 q=6..9: 5 6 6 7    5.3s
+  m=13, p=6, q=7 joint checks [(6, 7, (2, 0), (0, 2)), (6, 7, (2, 0), (0, 3))]
+  m=13 p=6 q=7..8: 6/7 7    7.6s
+PASS m=13 pivot pairs=30, two choices=1, direct=2074, flow attempts=121, time=7.60s
+  m=14 p=2 q=3..13: 2 2 2 3 3 3 3 4 5 6 7    2.6s
+  m=14 p=3 q=4..12: 3 3 3 4 4 5 5 6 7    6.7s
+  m=14 p=4 q=5..11: 4 4 5 5 6 6 7    11.3s
+  m=14 p=5 q=6..10: 5 6 6 6 7    16.9s
+  m=14 p=6 q=7..9: 6 7 7    21.2s
+  m=14, p=7, q=8 joint checks [(7, 8, (2, 0), (0, 2)), (7, 8, (2, 0), (0, 3)), (7, 8, (3, 0), (0, 2)), (7, 8, (3, 0), (0, 3))]
+  m=14 p=7 q=8..8: 7/8    27.8s
+PASS m=14 pivot pairs=36, two choices=1, direct=2716, flow attempts=171, time=27.77s
+  m=15 p=2 q=3..14: 2 2 2 2 3 3 3 4 4 5 6 7    7.3s
+  m=15 p=3 q=4..13: 3 3 3 4 4 4 5 6 6 7    17.0s
+  m=15 p=4 q=5..12: 4 4 5 5 5 6 7 7    30.1s
+  m=15 p=5 q=6..11: 5 6 6 6 7 8    46.0s
+  m=15 p=6 q=7..10: 6 7 7 8    59.3s
+  m=15, p=7, q=8 joint checks [(7, 8, (2, 0), (0, 2)), (7, 8, (2, 0), (0, 3))]
+  m=15 p=7 q=8..9: 7/8 8    74.6s
+PASS m=15 pivot pairs=42, two choices=1, direct=3806, flow attempts=257, time=74.60s
+  m=16 p=2 q=3..15: 2 2 2 2 3 3 3 4 4 5 5 6 8    18.6s
+  m=16 p=3 q=4..14: 3 3 3 4 4 4 5 5 6 7 8    45.8s
+  m=16 p=4 q=5..13: 4 4 5 5 5 6 6 7 8    80.2s
+  m=16 p=5 q=6..12: 5 6 6 6 7 7 8    116.5s
+  m=16 p=6 q=7..11: 6 7 7 8 8    152.5s
+  m=16, p=7, q=8 joint checks [(7, 8, (2, 0), (0, 2)), (7, 8, (2, 0), (0, 3)), (7, 8, (2, 0), (0, 4))]
+  m=16 p=7 q=8..10: 7/8 8 8    203.7s
+  m=16, p=8, q=9 joint checks [(8, 9, (2, 0), (0, 2)), (8, 9, (2, 0), (0, 3)), (8, 9, (3, 0), (0, 2)), (8, 9, (3, 0), (0, 3))]
+  m=16 p=8 q=9..9: 8/9    243.6s
+PASS m=16 pivot pairs=49, two choices=2, direct=4853, flow attempts=371, time=243.61s

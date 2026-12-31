@@ -1,0 +1,3 @@
+'CyclicArrangement.true_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicArrangement.predicted_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicArrangement.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]

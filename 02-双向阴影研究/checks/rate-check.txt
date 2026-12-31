@@ -1,0 +1,6 @@
+exact harmonic variances 1242
+dyadic exponential recursions 2484
+observed max normalized L2 terms and log-mgf error 1.356385 0.490755 0.027035
+pure limsup bound 0.635553145368214
+mixed limsup bound 1.1596741941375197
+PASS

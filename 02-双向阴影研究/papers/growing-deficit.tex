@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Simultaneous comparison with a growing deficit},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A growing deficit}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sign}{\mathcal S}
+\newcommand{\markproof}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Neg}{\mathcal N}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\cat}{\operatorname{Cat}}
+\newcommand{\Rhs}{\mathcal R}
+\newcommand{\Lhs}{\mathcal L}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Simultaneous comparison\\[3pt]with a growing deficit}
+\par\medskip\noindent
+For an intersecting family in the middle layer of rank $m$, a single probability distribution on block majorities and the empty family can control all mixed neighbourhoods provided fewer than $2^{\lfloor(m/110)^{2/3}\rfloor}$ complementary pairs are missing. We combine two estimates on projected sign rules to obtain this bound. A second estimate is stronger in smaller ranks.
+
+\head{1}{The main comparison}
+Let $m\ge1$, $N=\tfrac12\binom{2m}m$, and let $\G$ be an intersecting family of $m$-subsets of $[2m]=\{1,\ldots,2m\}$. Put $D=N-|\G|$. Thus $D$ is the number of complementary pairs from which no set is chosen. For $1\le j\le m$ and $0\le k,l\le m$ put
+\[
+ \HH_j=\{A\in\tbinom{[2m]}m: |A\cap[2j-1]|\ge j\},\qquad
+ \HH_0=\varnothing,
+\]
+\[
+ \Gamma_{kl}\G=\{B\in\tbinom{[2m]}{m-k+l}: |A\setminus B|\le k
+                                     \text{ for some }A\in\G\}.
+\]
+
+\subhead{Theorem 1.}
+Each of the following conditions suffices:
+\begin{enumerate}
+ \setlength{\itemsep}{0pt}
+ \item $D\le3$.
+ \item For some integer $\ell\ge1$, $D<2^\ell$ and
+             $m\ge\min(4\ell^2,110\ell^{3/2})$.
+\end{enumerate}
+There is a random $J\in\{0,\ldots,m\}$ satisfying
+\[
+  \E|\HH_J|=|\G|,\qquad
+  \E|\Gamma_{kl}\HH_J|\le|\Gamma_{kl}\G|\quad (0\le k,l\le m).     \tag{1}
+\]
+In particular the same choice works for all lower and upper shadows and all closed Johnson balls. The empty family necessarily has probability $D/N$ since each nonempty block has size $N$.
+
+The rank estimates are sufficient, with no claim of sharpness. The $110\ell^{3/2}$ estimate improves on $4\ell^2$ for $\ell\ge757$. The number of allowed missing pairs then grows at least as $\exp(c\,m^{2/3})$ for some $c>0$ and all sufficiently large $m$.
+
+\page{2}{Reduction and ingredients}
+We use four accompanying papers. The argument below specifies the common notation and the exact results required from each.
+\begin{description}
+ \setlength{\itemsep}{1pt}
+ \item[{[M]}] \texttt{near-maximum.pdf}, Sections 2--5. The sign reduction preserves an upper bound on the number of omitted complementary pairs.
+ \item[{[S]}] \texttt{square-deficit.pdf}, theorem on page 1. It handles $m\ge4\ell^2$ and the case $D\le3$.
+ \item[{[L]}] \texttt{local-defect.pdf}, Section 7, especially (13). The deficit can be charged at the actual boundary of a cut.
+ \item[{[P]}] \texttt{prefix-ratios.pdf}, the comparison of prefix laws. This pays the charge by the gain when the opposite pivot is activated.
+\end{description}
+
+\subhead{The low sign law.}
+A low bridge is a uniform walk of $2m$ unit steps from zero to zero. Write $S=\{s\in[m]:Z_{2s-1}>0\}$. A sign rule $f$ is an increasing Boolean function of $S$ whose accepted words intersect pairwise. From [M], after shifting $\G$ we can sample such a rule with
+\[
+    |\G|=\binom{2m}m\,\E_f\gamma_f,\qquad
+    |\Gamma_{kl}\G|\ge \E_f A_{kl}(f),\qquad
+    \gamma_f=\Prb_{\rm low}(f=1).
+\]
+Here $A_{kl}$ sums the indicated rule over all length-$2m$ walks from $2k$ to $2l$, at the same odd observations. For the coordinate $x_j=\ind_{\{j\in S\}}$ this sum is exactly $|\Gamma_{kl}\HH_j|$.
+
+The sampled representatives of complementary sign words are reflected paths. Distinct complementary word pairs on which the rule rejects both words therefore supply distinct missing set pairs. In particular every sample has fewer than $2^\ell$ missing word pairs whenever $D<2^\ell$.
+
+\subhead{Cuts.}
+Break a low bridge into excursions at its successive zeros. In a cut of lengths $i,h$, force all excursions meeting the first $i$ or last $h$ sign positions positive. Let $A_j$ be activation of $j$ and $\Delta$ the gain in $f$. By [L, Section 9] it is sufficient for each rule to give fixed $u_j\ge0$ of sum $\gamma=\gamma_f$ satisfying
+\[
+                        \E\Delta\ge\sum_j u_j\Prb(A_j)             \tag{2}
+\]
+at all cuts. Indeed the corresponding coefficients are $2u_j$ before averaging over $f$. The zero rule uses zero coefficients.
+
+\page{3}{The two estimates}
+For the rest of the proof fix a nonzero sampled rule. Put
+\[
+         p=\max_{f(W)=1}\min W,\quad q=\min_{f(W)=1}\max W .
+\]
+The suffix $[p,m]$ and prefix $[q]$ are accepted. Hence $p\le q$, and $p=q$ gives (2) with all mass at $p$: activation forces one of these accepted words and the conditional initial probability is at most $1/2$. For $p<q$, the $2^{q-p-1}$ words containing $[p]$ and contained in $[q-1]$ are rejected together with their complements. Thus $q-p\le\ell$.
+
+Let $2R_t$ be the first zero at or after $2t$ and $2V$ the last zero at or before $2(m-h)$. The activated positions are $[R_i]\cup[V+1,m]$. For $p\le r<q$ let
+\[
+   Y_r(W)=f(W\cup[r+1,m])\quad(W\subseteq[r]).
+\]
+Write $\mathcal B_r$ for the event that $Y_r$ accepts both $S\cap[r]$ and $[r]\setminus S$, and define
+\[
+ b_v=\max_{\substack{v\le r<q\\1\le t\le r}}
+               \Prb(\mathcal B_r\mid R_t=r)\quad (p\le v<q).
+\]
+This is a nonincreasing sequence. Put $\alpha=\ell/(m-p+1)$. Let $Z$ denote the event $R_i<p\le V<q$, equivalently $A_q\setminus A_p$.
+
+\subhead{Estimate from [L].}
+Suppose $m-q+1\ge\ell$. It suffices that all cuts satisfy
+\[
+              \E[\Delta\ind_Z]\ge\alpha\,\E[b_V\ind_Z].           \tag{3}
+\]
+Only values on $Z$ are used on the right. Indeed, the corollary of [L, Section 7] then supplies (2) with the explicit choice
+\[
+ \tau_{p-1}=\gamma,\quad \tau_q=0,\qquad
+ \tau_v=\min(\gamma,\alpha b_v)\ \ (p\le v<q),\qquad
+ u_s=\tau_{s-1}-\tau_s\ \ (p\le s\le q).
+\]
+Weights outside this interval are zero.
+
+\subhead{Estimate from [P].}
+For this same suffix, cut and sequence,
+\[
+       \E[\Delta\ind_Z]\ \ge\
+          \frac{m-q+1}{72(m-p)\sqrt q}\,\E[b_V\ind_Z].            \tag{4}
+\]
+In particular the estimate accounts for the conditioning $R_i<p$ when the right cut is used. Ignoring this condition would change the prefix law. The case $i\ge p$ or $h=0$ gives zero on both sides.
+
+\page{4}{Combining the bounds}
+We obtain the following rule-specific criterion, with no restriction on the number of relevant signs:
+\[
+ \boxed{\displaystyle
+ m-q+1\ge\ell,\qquad
+      72\ell(m-p)\sqrt q\le(m-p+1)(m-q+1).}                       \tag{5}
+\]
+Indeed (4) then implies (3). The argument works in the reversed orientation too, replacing $(p,q)$ by $(m+1-q,m+1-p)$.
+
+For Theorem 1 it suffices by [S] to take $\ell\ge3$ and $m\ge110\ell^{3/2}$. Reverse each rule if necessary so that $p+q\le m+1$.
+
+\subhead{Large second pivot.}
+When $q\ge9\ell/4$,
+\[
+       \frac{\ell}{m-p+1}+\frac{\ell}{q}
+                    \le \frac{2\ell}{m+1}+\frac49\le\frac12 .
+\]
+Use both occupation bounds from [M, Section 5]. If only $p$ is active the conditional gain is at least $1/2-\ell/(m-p+1)$. If only $q$ is active it is at least $1/2-\ell/q$. When both are active the forced word is accepted, since $m-q+1\ge(m+1)/2-\ell\ge\ell$. Thus the gains can supply nonnegative masses at the two pivots summing to $\gamma\le1/2$.
+
+\subhead{Small second pivot.}
+For $q<9\ell/4$ we have
+\[
+ m-q+1\ \ge\ 110\ell^{3/2}-9\ell/4+1\
+       \ge\ 108\ell^{3/2}\ \ge\ 72\ell\sqrt q.
+\]
+This implies (5), so (2) follows with the weights on the preceding page.
+
+\subhead{Conclusion.}
+Return every reversed rule to its original orientation, then set $\Prb(J=j)=2\E_f u_j$ for $1\le j\le m$. The sum is $|\G|/N$. Placing the remaining probability at zero yields (1).\markproof
+
+\subhead{Verification and scope.}
+The file \texttt{check\_growing.py} checks the combined rule-specific construction on finite sign laws and the changes of numerical regime. The proof is independent of these checks. The result concerns a growing range near the maximum. It neither asserts a universal comparison at every deficit nor places a constant bound on the number of indices used after averaging. This AI-assisted research draft has not been externally peer reviewed.
+\end{document}

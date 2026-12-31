@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Both shadow directions near the middle-layer maximum},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Both shadow directions}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Hplus}{H_+}
+\newcommand{\R}{\mathcal R}
+\newcommand{\wt}{\widetilde}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Bp}{B^+}
+\newcommand{\Bm}{B^-}
+\newcommand{\Bh}{\widehat B}
+\newcommand{\cw}{\mathcal W}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\Proj}{\mathcal B}
+\newcommand{\ag}{\asymp}
+\newcommand{\cc}{\lesssim}
+
+\newcommand{\early}{s_*}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Proof}{\hfill$\square$}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Both shadow directions near\\[3pt]the middle-layer maximum}
+\par\medskip\noindent
+A single distribution controls shadows in both directions when at most $\exp(c m/\log(2m))$ complementary pairs are missing in the middle layer. We group the possible endpoints of a forced prefix by distance from a pivot. Each group can be paid for using either a gain from forcing a suffix or an extra position before the pivot. We prove the result for deterministic cuts from either end separately.
+
+\head{1}{Statement}
+For $m\ge1$ put $N=\binom{2m}m/2$ and
+\[
+ \HH_j=\{A\in\tbinom{[2m]}m: |A\cap[2j-1]|\ge j\}
+       \quad(1\le j\le m),\qquad \HH_0=\varnothing .
+\]
+For a family $\G\subseteq\binom{[2m]}m$ write $\partial_k^-\G$ and $\partial_k^+\G$ for the collections of all $(m-k)$-subsets and $(m+k)$-supersets, respectively, of its members.
+
+\subhead{Theorem.}
+There is an absolute constant $C$ with the following property. Suppose $\G$ is intersecting and $\ell$ is a positive integer such that
+\[
+                 D=N-|\G|<2^\ell,\qquad m\ge C\ell\log(2\ell).
+\]
+There is a random $J\in\{0,1,\ldots,m\}$ satisfying
+\[
+ \E|\HH_J|=|\G|,\qquad
+ \E|\partial_k^\pm\HH_J|\le|\partial_k^\pm\G|
+                 \quad(0\le k\le m,\ \text{both signs}).          \tag{1}
+\]
+In particular this holds for $D\le\exp(c m/\log(2m))$ at all sufficiently large ranks for some absolute $c>0$.
+
+\subhead{Scope.}
+The two directions in (1) share the same distribution. This theorem concerns the two axes of the mixed-neighbourhood problem. Cuts acting at both ends simultaneously require another comparison. Our estimates use absolute constants, with $X\lesssim Y$ meaning $X\le C_0Y$ for some absolute $C_0$ that may change from line to line. We write $X\asymp Y$ for bounds in both directions. We make no claim of optimality. This AI-assisted research draft has not been externally peer reviewed.
+
+\subhead{Verification.}
+The accompanying \texttt{check\_both\_axes.py} uses \texttt{check\_local\_defect.py} and exact rational arithmetic. It checks the next-return identity, tests the averaging bound on a finite grid and checks the grouped estimates on $7\,594$ one-sided cuts in small ranks under the local hypotheses. These checks do not supply the uniform constants in the theorem.
+\page{2}{Reduction to two one-sided cuts}
+We use the sign reduction and occupation bounds from Sections 2--5 of \emph{Mixed shadows near the middle-layer maximum} [M], and Sections 2--6 and 9 of \emph{Localizing the defect of an intersecting sign rule} [L]. Here is the reduction with its hypotheses.
+
+A low bridge of size $m$ is a uniform walk of $2m$ unit steps from zero to zero. Its word $W$ contains $s\in[m]$ when the height at $2s-1$ is positive. Let $f$ be a nonzero increasing Boolean rule on such words with pairwise intersecting accepted words. Use
+\[
+ \gamma=\Prb(f(W)=1),\qquad
+ p=\max_{f(W)=1}\min W,\quad q=\min_{f(W)=1}\max W .
+\]
+The accepted suffix $[p,m]$ and prefix $[q]$ imply $p\le q$. We assume fewer than $2^\ell$ unordered complementary word pairs are rejected on both sides. Thus $q-p\le\ell$, since all words between $[p]$ and $[q-1]$ give distinct such pairs if $p<q$.
+
+Set $R_i=\min\{r\ge i:Z_{2r}=0\}$ for a left cut of length $i$. A right cut of length $h$ uses $V=\max\{v\le m-h:Z_{2v}=0\}$. Write $\Delta$ for the gain in $f$ after forcing either $[R_i]$ or $[V+1,m]$ positive. Call the positions forced by this cut active. It suffices to find fixed $u_j\ge0$ of sum $\gamma$ such that
+\begin{equation}
+     \E\Delta\ge\sum_j u_j\Prb(j\ \text{active})
+                        \qquad\text{for both types of cut}.       \tag{2}
+\end{equation}
+Indeed [M] samples such rules after shifting, with the number of missing word pairs at most $D$ per sample, and the zero rule may also occur. The identity of [L, Section 9] for a single raised endpoint uses cuts from just that end. Thus $\Prb(J=j)=2\E_f u_j$ for $j\ge1$ gives (1), with the remaining mass at zero. A zero rule contributes zero weights.
+
+\subhead{The relevant range.}
+If $p=q$, activation of that position forces acceptance and an original conditional density at most $1/2$ suffices. Reverse time if necessary so $p+q\le m+1$. For $q\ge3\ell$ use [M, Section 5]. The conditional gains at a lone active pivot are at least $1/2-\ell/(m-p+1)$ on the left and $1/2-\ell/q$ on the right. They sum to at least $1/2$ for $m\ge 40\ell$. Activation of both forces acceptance. Thus one can distribute $\gamma\le1/2$ on the two pivots. It remains to treat
+\[
+                      p<q\le 3\ell,\qquad m\ge40\ell .            \tag{3}
+\]
+\page{3}{The charge at a forced left boundary}
+Write $\Prb_n$ for a low bridge of size $n$, with $\Prb=\Prb_m$. For $p\le r<q$ let
+\[
+ Y_r(X)=f(X\cup[r+1,m])\quad(X\subseteq[r]),\qquad
+ \Proj_r=\{Y_r(W_r)=Y_r([r]\setminus W_r)=1\},\qquad W_r=W\cap[r].
+\]
+The events $\Proj_r$ decrease on a fixed word as $r$ grows. The projection $Y_r$ accepts at least one word in each complementary pair. Otherwise all $2^{m-r}$ completions give distinct missing pairs, contrary to $m-r\ge\ell$. Define
+\[
+ b_r=\Prb_r(\Proj_r),\qquad B_{r,t}=\Prb(\Proj_r\mid R_t=r)
+                  \quad(1\le t\le r),\qquad \nu_t(r)=\Prb(R_t=r).
+\]
+In particular $b_r=B_{r,r}$. The notation $b_r$ here always uses an ordinary bridge of size $r$.
+
+\subhead{The localization identity.}
+For each $i\ge1$, there are nonnegative weights $w_t$ for $p\le t\le m$ such that, for $r\ge p$,
+\[
+                    \nu_i(r)=\sum_{t=p}^r w_t\nu_t(r).
+\]
+This is (6) of [L]. By (9) of [L] and the occupation bound in its Section 6, for a left cut alone, with $\alpha=\ell/(m-p+1)$,
+\begin{align}
+ \E[\Delta\ind_{\{R_i\ge p\}}]
+ &\ge \gamma\Prb(R_i\ge p)\notag\\
+ &\quad-\frac{\alpha}{2}
+     \sum_{r=p}^{q-1}\left[
+         \nu_i(r)B_{r,i}+\sum_{t=p}^r w_t\nu_t(r)B_{r,t}\right].   \tag{4}
+\end{align}
+Here $B_{r,i}$ can be set to zero for $i>r$. All the hypotheses of [L] follow from (3) and the bound on the number of missing pairs.
+
+\subhead{Complementary gain.}
+On $V=v$ for a right cut alone, the prefix is an unconditioned low bridge of size $v$. For $p\le v<q$ the new acceptance probability is $(1+b_v)/2$. For $v<p$ it is one. The initial conditional acceptance is at most $1/2$ by reflection. Thus, putting $\pi_v=\Prb(V=v)$,
+\begin{equation}
+      \E\Delta\ge\gamma\Prb(V<p)+\tfrac12\sum_{v=p}^{q-1}\pi_v b_v.
+                                                                    \tag{5}
+\end{equation}
+\page{4}{Grouping the left charges}
+For powers of two $d\le q-p$ set
+\[
+     n_d=\min(q-1,p+2d-2),\quad I_d=[p+d-1,n_d],\quad
+     C_d=\max_{1\le t\le n_d}
+     \frac{\sum_{r\in I_d}\nu_t(r)B_{r,t}}
+          {\sum_{r=p}^{n_d}\nu_t(r)} .
+\]
+Then $0\le C_d\le1$. The intervals partition $[p,q-1]$. By (4) and the localization identity, the total loss there is at most
+\begin{equation}
+               \alpha\sum_d C_d\Prb(p\le R_i\le n_d).             \tag{6}
+\end{equation}
+Indeed the ratio defining $C_d$ works for the actual $i$ and for each $t$ separately.
+
+\subhead{An earlier position.}
+Let $H_r$ be the acceptance probability after forcing $[r]$, with an independent low bridge of size $m-r$ after it. Take $\early$ to be the least $s\in[1,p]$ such that
+\[
+                   H_r\ge19/25\qquad(s\le r<p).
+\]
+The choice $s=p$ is allowed. Conditional on $R_i=r\in[\early,p-1]$, this gives a gain at least $1/4$ by reflection of the original word. For the right cut define
+\[
+    P_d=\sum_{v=p}^{n_d}\pi_v,\qquad
+    Q=\sum_{v=p}^{q-1}\pi_v b_v,\qquad
+    E_*=\sum_{v=\early}^{p-1}\pi_v .
+\]
+
+\subhead{Main estimate.}
+We prove in Sections 5--10 that, uniformly over all right cuts and all groups,
+\begin{equation}
+                         C_d P_d\lesssim Q+E_* .                 \tag{7}
+\end{equation}
+To see why this suffices, start with mass $\gamma$ at $p$. Move $\alpha C_d$ to $n_d+1$ for each group. This saves exactly (6) in the expected active mass for a left cut and costs $\alpha\sum_d C_dP_d$ for a right cut. If $\early<p$, move a further mass $w$ from $p$ to $\early$. This costs $w\Prb(\early\le R_i<p)$ on the left, covered whenever $w\le1/4$, and saves $wE_*$ on the right. The remaining right cost can use (5). Section 11 verifies the mass constraints.
+\page{5}{Normalizing a right cut}
+Use $a_n=4^{-n}\binom{2n}n\asymp(n+1)^{-1/2}$. For a free fair walk, let $e_n$ be the first return probability at $2n$ and $c_t(r)$ the probability of $R_t=r$. By [L, Section 3],
+\[
+ e_n=\frac{a_{n-1}}{2n}\asymp n^{-3/2},\quad
+ c_t(r)=\frac{t a_t a_{r-t}}r\asymp
+             \frac{\sqrt t}{r\sqrt{r-t+1}},\quad
+ \nu_t(r)=c_t(r)\frac{a_{m-r}}{a_m}.
+\]
+Here $1\le t\le r$. Throughout the range $r<q$, we have $\nu_t(r)\asymp c_t(r)$ by (3).
+
+Suppose $P_d>0$, so $h>0$ and $j=m-h+1>p$. Put
+\[
+                 e=\min(d,j-p),\qquad L=\frac{\sqrt{p+e}}e .
+\]
+By time reversal, for $0\le v<\min(j,q)$,
+\[
+ \pi_v=\frac{a_v a_{j-1-v} h a_h}{a_m(m-v)}
+                      \asymp K a_v\sqrt{\frac{j-p}{j-v}},
+ \qquad K=\frac{h a_h}{m a_m\sqrt{j-p}} .
+\]
+In particular $P_d\lesssim K/L$. To check this, write $v=p+x$. The range has at most $2e$ terms. When $x<(j-p)/2$ the square root is bounded and summing $a_{p+x}$ gives $O(e/\sqrt{p+e})$. Otherwise $j-p\le4e$, $p+x+1\gtrsim p+e$, and summing the inverse square roots gives the same bound. Consequently
+\begin{equation}
+   \frac Q{P_d}\gtrsim L\sum_{v=p}^{p+e-1}a_v b_v=:M_0,\qquad
+   \frac{E_*}{P_d}\gtrsim L\frac{\min(p-\early,e)}{\sqrt p}=:M_1. \tag{8}
+\end{equation}
+The second bound restricts to at most $e$ terms directly preceding $p$.
+
+\subhead{Small $e$.}
+Always $B_{r,t}\le b_p$. By reflection take the sign at $p$ negative. Then $\Proj_p$ requires only $Y_p(W_p)=1$. Given the height at $2p-1$, the prefix ending there is stochastically at most a bridge to $-1$, by using nested sets of up steps. If $t<p$ the additional negative segment through $p$ can only decrease an increasing probability, by association of the fixed-endpoint bridge. For $t\ge p$ the constraint concerns the future. Thus $\Proj_r\subseteq\Proj_p$ gives the bound. Since $M_0\gtrsim b_p/e$, this proves (7) whenever $e$ is bounded by a fixed constant.
+\page{6}{Sampling a zero before the left boundary}
+Take $e$ sufficiently large, and set $z=p+\lfloor e/4\rfloor$. Choose $y$ uniformly from the integers in $[z,p+\lfloor e/2\rfloor]$, independently of the walk. On a prefix with $R_t=r\in I_d$ we have $y<r$. Write
+\[
+                 U_y=\max\{u\le y:Z_{2u}=0\}.
+\]
+Conditional on $U_y=u$ and $R_t=r$, the initial bridge of size $u$ is unconditioned. Indeed $u<t$ since $u<r$, and the constraints concern only the continuation after $u$.
+
+For $1\le t\le n_d$, set $T=\max(t,p)$. We claim the averaged law satisfies
+\begin{equation}
+ \frac{\sum_{r\in I_d}\nu_t(r)\Prb(U_y=u\mid R_T=r)}
+      {\sum_{r=p}^{n_d}\nu_t(r)}
+                           \lesssim L a_u .                       \tag{9}
+\end{equation}
+Terms with $r<T$ have zero weight. The replacement $T=p$ when $t<p$ is justified for our application by $B_{r,t}\le B_{r,p}$. To see the latter inequality, take a negative sign at $p$ given $R_p=r$. The sign stays negative through $r$, so $\Proj_r$ reduces to the increasing event $Y_r(W_r)=1$. The extra condition $R_t=r$ requires strict negativity from the observation at $t$ through the one at $p$, a decreasing event. Association gives the claim.
+
+For clarity, association used here and in Section 5 follows by generating successive heights from independent uniform quantiles given the current height and the future restrictions. Different possible heights of the same parity differ by at least two, so all quantiles of the next height are ordered. The walk is therefore increasing in the uniform variables. This applies to any feasible restrictions imposed separately at individual times.
+
+\subhead{The exact split.}
+For fixed $y$, $u\le y$ and $u<T$, split at the next zero after $u$ to get
+\begin{equation}
+ \Prb(U_y=u\mid R_T=r)
+ =\frac{a_u}{c_T(r)}
+       \left[e_{r-u}+
+             \sum_{w=y+1}^{T-1} e_{w-u} c_{T-w}(r-w)\right].     \tag{10}
+\end{equation}
+The sum is empty when $T\le y+1$. For other values of $u$ the probability is zero. The next section proves (9) with the replacement just specified. The conditional distribution in (10) is for a fixed $y$, whereas (9) averages over its independent choice.
+\page{7}{Proof of the averaged bound}
+Process the sum in (10) first. Set $n=T-u$, $D=r-u$, $a=y-u+1$. Its summand with $k=w-u$ is bounded by
+\[
+       \frac{C}{\sqrt{r-T+1}}\,
+                k^{-3/2}\frac{\sqrt{n-k}}{D-k},
+                    \qquad a\le k<n .
+\]
+For $k\le n/2$, sum $k^{-3/2}$ and use $D-k\ge D/2$. For $k>n/2$, the bound
+\[
+             \sum_{b=1}^n\frac{\sqrt b}{D-n+b}
+                              \lesssim\frac{n^{3/2}}D
+\]
+follows by comparison with $\sum b^{-1/2}$ if $D<2n$, and with $\sum \sqrt b/D$ otherwise. The two parts together are bounded by
+\[
+      \frac{C\sqrt n}{D\sqrt{a}\sqrt{r-T+1}} .
+\]
+After division by $c_T(r)$, the bound is at most a constant times
+\[
+ \frac{r\sqrt{T-u}}{\sqrt T(r-u)\sqrt{y-u+1}}
+ \le \sqrt{\frac{r}{r-u}}\,\frac1{\sqrt{y-u+1}}
+ \lesssim \sqrt{\frac{p+e}e}\,\frac1{\sqrt{y-u+1}}.
+\]
+Here $r-u\gtrsim d$ because $r\ge p+d-1$ and $y\le p+e/2$. Averaging over $y$ with $u\le y$ supplies a further factor $O(e^{-1/2})$, giving $O(L)$.
+
+\subhead{The direct return.}
+If $r\le 2T$ then
+\[
+      \frac{e_{r-u}}{c_T(r)}
+      \lesssim \frac{r\sqrt{r-T+1}}{\sqrt T (r-u)^{3/2}}
+      \lesssim \frac{\sqrt r}{r-u}\lesssim L .
+\]
+For $r>2T$ we have $u<T$, so the ratio is $O(1/\sqrt T)$. In this case, if there is any such $r$ in the group, the denominator in (9) contains every term from $T$ through $2T$ and is at least a constant times $\sqrt{t/T}$, by Section 5. The sum of the weights $\nu_t(r)$ on $r>2T$ in the group is $O(\sqrt{t/(p+d)})$, by summing $\sqrt t/r^{3/2}$. Hence their normalized contribution is $O(1/\sqrt{p+d})=O(L)$. Restoring the factor $a_u$ proves (9).\Proof
+\page{8}{Two possibilities before the pivot}
+Fix a maximizing $t$ in $C_d$ and apply (9) after the permitted replacement by $T$. Denote its left side by $\lambda_u$. These nonnegative numbers satisfy
+\[
+                 \sum_u\lambda_u\le1,\qquad
+                 \lambda_u\lesssim L a_u.
+\]
+If $u\ge p$, the event $\Proj_r$ forces $\Proj_u$, of probability $b_u$ in the unconditioned initial bridge. If $u<p$, the single excursion after $u$ covers $[p,z]$ because $y\ge z$. In the orientation negative there, acceptance by $Y_r$ implies acceptance even on projecting to $z$. Thus with $W_u$ from a bridge of size $u$, define
+\[
+    X_u=\Prb_u(Y_z(W_u)=1)\qquad(0\le u<p).
+\]
+Here positions $u+1,\ldots,z$ are all negative, and the initial prefix is independent of the excursion sign. It follows that
+\begin{equation}
+          C_d\le \sum_{u<p}\lambda_u X_u
+                   +\sum_{p\le u\le p+e-1}\lambda_u b_u
+                 \ \lesssim\ \sum_{u<p}\lambda_u X_u+M_0 .      \tag{11}
+\end{equation}
+
+\subhead{A test for moving mass to the left.}
+For $1\le s<p$ use a fresh low bridge of size $m-s$ after $s$, and denote its positive positions in $[s+1,z]$ by $U$. Put $Z(s)=\Prb(Y_z(U)=1)$, with the first $s$ signs negative. If $Z(s)\le1/16$, we claim $\early\le s$.
+
+Indeed for $s\le r<p$ we have $Z(r)\le2Z(s)$. In the bridge starting at $s$, the height at time $2r$ is nonnegative with probability at least $1/2$. Given such a height the remaining bridge stochastically dominates that starting at zero, and signs before $r$ can be replaced by negatives for a lower bound. This domination follows by specifying down-step locations as nested subsets of a common random permutation.
+
+In the experiment defining $H_r$, the complementary prefix fails $Y_z$ except with probability $Z(r)$. Whenever it fails, rejection of the original word requires fewer than $\ell$ positives beyond $z$, by varying these positives to create missing pairs. Thus rejection requires fewer than $\ell+z-r$ positive signs in the fresh bridge, apart from the exception. Uniform occupation in [L, Section 6] gives
+\[
+               1-H_r\le 2Z(s)+\frac{\ell+z-r}{m-r+1}
+                          \le \frac18+\frac{4\ell}{m-3\ell}
+                          \le\frac6{25}.
+\]
+This proves the claim.
+\page{9}{Recovering overlap on an earlier interval}
+Fix $u<p$, write $g=p-u$, and take
+\[
+       a=\lfloor\delta\min(g,e)\rfloor,\qquad s=p-a
+\]
+for an absolute $0<\delta<1/8$ to be chosen small. Assume $a\ge1$ and $Z(s)>1/16$. We show
+\begin{equation}
+             M_0\gtrsim X_u\sqrt{\frac{a}{p}}\sqrt{\frac{p+e}{e}} .
+                                                                    \tag{12}
+\end{equation}
+
+Work in an ordinary bridge of size $m$. Let $U_s$ be the last zero index at or before $s$ as in Section 6. For $s-a\le w\le s$,
+\[
+     \Prb(U_s=w)=a_w c_{m-s}(m-w)/a_m
+                      \asymp \frac1{\sqrt{p(s-w+1)}}.
+\]
+The total probability on this interval is therefore at least a constant times $\sqrt{a/p}$. Given $U_s=w$, the prefix is an independent bridge of size $w\ge u$. With probability at least $X_u/2$ it satisfies $Y_z(W_w)=1$, using negatives on $(w,z]$. Indeed the height at $2u$ is nonnegative with probability at least $1/2$, and then the prefix up to that time stochastically dominates a bridge to zero.
+
+For the opposite orientation, use only the signs after $w$ through $z$. With conditional probability at least $Z(s)/2>1/32$ these suffice for $Y_z$. The sign-reversed height at $2s$ is nonnegative with probability at least $1/2$, and its subsequent bridge then dominates the one starting at $s$ from zero. This argument uses only the continuation after $w$, independently of the initial success.
+
+\subhead{Finding a zero after $p$.}
+Choose $\xi$ uniformly from $[p+\lfloor e/8\rfloor,z]$, independently. Given $U_s=w$ as above, the chance of no zero from $p$ through $\xi$ is $O(\sqrt{a/e})$. To see this, the first return after $w$ has unconditioned bridge probabilities $e_k a_{m-w-k}/a_{m-w}$ in the remaining bridge, conditioned to occur after $s$. The denominator for that conditioning is $\asymp1/\sqrt{s-w+1}$ by time reversal as above. The probability before conditioning of return after $\xi$ is $O(1/\sqrt e)$ by the same formula. If the return occurs before $p$, say at $l>s$, then a fresh bridge from $l$ has probability $O(\sqrt{a/e})$ of no zero on $[p,\xi]$, by summing its last-zero probabilities through $p-1$. Explicitly these are $\lesssim a_{v-l}/\sqrt{\xi-v+1}$ at $v=l,\ldots,p-1$.
+
+Choose $\delta$ small enough to make this conditional loss at most $1/64$. The bound is uniform for all the indicated $w$ and $\xi$.
+\page{10}{Summing the charges}
+The preceding events ensure $\Proj_z$ and $U_\xi\ge p$ simultaneously with probability $\gtrsim X_u\sqrt{a/p}$. They therefore ensure $\Proj_{U_\xi}$, since $U_\xi\le z$. On the other hand, conditional on $U_\xi=v$ the prefix is a fresh bridge of size $v$. The last-zero formula and averaging over $\xi$ give
+\[
+ \Prb(\Proj_{U_\xi},\,U_\xi\ge p)
+      \lesssim \frac{1}{\sqrt e}\sum_{v=p}^z a_v b_v
+      \lesssim M_0\sqrt{\frac e{p+e}} .
+\]
+Indeed for fixed $\xi\ge v$ the last-zero probability is $O(a_v/\sqrt{\xi-v+1})$. This proves (12).
+
+\subhead{The remaining sum in (11).}
+For $a=0$ there are $O_\delta(1)$ possible $u$ since $e$ is sufficiently large. We have $X_u\lesssim b_p$ by imposing a zero at $p-1$ in a bridge of size $p$ and taking the last sign negative. These have probability bounded below, and the initial bridge of size $p-1$ satisfies $Y_z(W_{p-1})=1$ with probability at least $X_u/2$ as in Section 9. Thus these terms contribute $O_\delta(M_0)$ by (8) and (9).
+
+For $a>0$ with $Z(s)\le1/16$, we have $A:=p-\early\ge a\ge(\delta/2)\min(g,e)$. If $A\ge(\delta/2)\min(p,e)$, then $M_1\gtrsim_\delta\min(1,\sqrt{p/e})$, sufficient since $\sum_{u<p}\lambda_u\lesssim\min(1,L\sqrt p)$. Otherwise these $u$ satisfy $p-u\le 2A/\delta$. The sum of $a_u$ on this terminal interval is $O_\delta(A/\sqrt p)$, by summing inverse square roots. This costs $O_\delta(M_1)$.
+
+For $Z(s)>1/16$ use (12). When $e\le p$ it gives $X_u\lesssim_\delta M_0$ for $g\ge e/2$. For $g<e/2$ we have $u>p/2$ and hence $\lambda_u\lesssim1/e$, while $X_u\lesssim_\delta M_0\sqrt{e/g}$. Their sum costs $O_\delta(M_0)$. When $e>p$ the sum is at most a constant times
+\[
+            M_0\sqrt{p/e}\sum_{u=0}^{p-1}
+                \frac1{\sqrt{(u+1)(p-u)}}\lesssim M_0 .
+\]
+The constant $\delta$ is absolute. This completes (7) by (8) and (11).\Proof
+\page{11}{Finishing the construction}
+\subhead{A uniform lower bound on $\gamma$.}
+We include the mass check because the construction moves mass in both directions. Conditional on an excursion partition having a block with more than $\ell$ positions, fix all signs except the sign of that block. The two resulting words cannot both be in the defect event. If they were, all intermediate words in the inclusion order would be rejected on both sides, since $f$ is increasing. There would be at least $2^\ell$ missing pairs. Thus the conditional defect probability on such partitions is at most $1/2$.
+
+The event of such a partition has probability bounded below by a positive absolute constant. For example sum over consecutive zeros with indices $0\le u\le m/4$ and $3m/4\le v\le m$. The events are disjoint and have probabilities
+\[
+                    \frac{a_u e_{v-u}a_{m-v}}{a_m}.
+\]
+There are $\gtrsim m^2$ terms, each $\gtrsim m^{-2}$. All such blocks have size greater than $\ell$ by (3). The total defect probability is $1-2\gamma$, giving $\gamma\ge c_0>0$.
+
+\subhead{The weights.}
+Let $D_0$ be the number of groups and $C_1\ge1$ a common absolute constant in (7). Place mass $\alpha C_d$ at each $n_d+1$. If $\early<p$, place mass $w=C_1\alpha D_0$ at $\early$. Put the remaining mass, out of $\gamma$, at $p$. Since
+\[
+        D_0\lesssim\log(2\ell),\qquad
+        \alpha=\frac{\ell}{m-p+1}\le\frac{2\ell}m ,
+\]
+a sufficiently large absolute $C$ in the theorem guarantees
+$(1+C_1)\alpha D_0\le\min(c_0,1/4)$. All weights are therefore nonnegative and $w\le1/4$.
+
+For a left cut, (4)--(6) and the extra gain on $\early\le R_i<p$ prove (2). For a right cut, (7) gives
+\[
+ \alpha\sum_d C_dP_d\le C_1\alpha D_0(Q+E_*)
+                         \le \tfrac12Q+C_1\alpha D_0 E_*.
+\]
+The first term is paid by (5) and the second by moving mass to $\early$, with $E_*=0$ if $\early=p$. This proves (2) also on the right. Applying the reduction in Section 2 proves the theorem.\Proof
+
+\subhead{Use of the earlier position.}
+The extra location $\early$ is selected from the rule and is independent of the cut. Its availability is used when the projected acceptance probability in Section 8 is small. This is why the proof permits support before $p$. No corresponding conclusion about all mixed cuts is needed for (1).
+\end{document}

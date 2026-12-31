@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173654}
+\definecolor{linkink}{HTML}{005D70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdftitle={Concave cut costs on trees with prescribed degrees and masses},
+ pdfauthor={AI-generated research note}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Concave cut costs on trees}}
+\fancyhead[R]{\small\color{ink}Research note \enspace\textbar\enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{linkink}\textsc{Extremal graph theory}\hfill
+AI-generated research draft \enspace\textbar\enspace 28 December 2026}
+\par\medskip
+{\noindent\fontsize{22}{27}\selectfont\bfseries\color{ink}
+Concave cut costs on trees\\with prescribed degrees and masses\par}
+\smallskip
+{\noindent\large When does one tree minimize every increasing concave cost?\par}
+\medskip
+\noindent\rule{\linewidth}{0.45pt}
+
+\begin{abstract}
+Removing an edge of a vertex-weighted tree produces two components.
+We apply a nondecreasing concave function to the lighter mass and sum
+over the edges. The weighted Wiener index is one example. We characterize
+the sets of allowed degree and mass pairs for which every instance admits
+a simultaneous minimizer. The criterion also determines when a fixed
+priority rule for Huffman merging can minimize the Wiener index on all
+instances, and determines the rule uniquely. With arbitrary data a
+simultaneous minimizer can fail to exist, already on six vertices. We give
+an exact recursion for the Pareto frontier of cut profiles, and a greedy
+algorithm for the lexicographically least profile.
+\end{abstract}
+
+\section{Two questions about Huffman merging}
+Consider a multiset of pairs $(d_v,w_v)$ for $n\ge3$ vertices. The degrees
+are positive integers summing to $2n-2$. Each mass is finite and
+nonnegative, with $w_v>0$ whenever $d_v=1$. Realizations are trees with
+the prescribed pairs, considered up to mass-preserving isomorphism.
+Write $M=\sum_v w_v$. For an edge $e$, let $b_e$ be the smaller of the
+two component masses after deletion of $e$. We minimize
+\begin{equation}\label{eq:F}
+ F_\chi(T)=\sum_{e\in E(T)}\chi(b_e),
+ \qquad
+ \chi:[0,M/2]\to\mathbb R\ \text{finite, nondecreasing and concave}.
+\end{equation}
+A tree minimizing \eqref{eq:F} for every such $\chi$ is called
+\emph{universal} for its instance. Taking $\chi(s)=s(M-s)$ gives
+\begin{equation}\label{eq:W}
+ W(T)=\sum_{\{u,v\}\subseteq V(T)} w_uw_v\,\dd_T(u,v),
+\end{equation}
+where the sum is over unordered pairs of distinct vertices. Indeed,
+each edge counts exactly the pairs separated by its cut.
+
+\heading{Huffman merging.}
+Start with the leaves as active objects, each of its given mass. Choose
+an unused internal vertex $v$, attach to it the $d_v-1$ lightest active
+objects, and replace them by the resulting rooted tree of combined mass.
+When one internal vertex remains, attach all active objects to it. Ties
+among equally light objects are arbitrary. This is always feasible, as
+the active count is $2+\sum_v(d_v-2)$ over unused internal vertices.
+
+Goubko \cite[Theorems 1--3]{G} proved weighted Wiener optimality and
+cut-sum comparisons when internal masses are nondecreasing with degree.
+In the algorithm of \cite[Listing 1]{GK} the priority is increasing
+$(w_v,d_v)$ in lexicographic order. On this class the priority agrees
+with increasing $(d_v,w_v)$. Outside the class the two rules can differ,
+and \cite[Notes 3--4]{GK} discusses the limitation of the mass hypothesis.
+
+\heading{Uniformity over instances.}
+Let $\mathcal A$ be any set of allowed pairs, containing at least one leaf
+type and one internal type. Its elements obey the mass restrictions above.
+Allow arbitrary finite repetitions, subject only to the tree degree sum.
+Put $\lambda=\inf\{w:(1,w)\in\mathcal A\}$, possibly zero. The set need
+not be finite. Our first question asks when each instance has a
+universal tree, with no restriction on how it is obtained.
+
+\begin{theorem}[Simultaneous optimality]\label{thm:universal}
+Every instance over $\mathcal A$ has a universal tree if and only if
+\begin{equation}\label{eq:uniform}
+ \alpha-\beta\le(j-i)\lambda
+ \qquad\bigl((i,\alpha),(j,\beta)\in\mathcal A,\quad 2\le i<j\bigr).
+\end{equation}
+When \eqref{eq:uniform} holds, increasing $(d_v,w_v)$ is a universal
+Huffman rule. If it fails, two internal types and one leaf type already
+suffice for an instance with no universal tree.
+\end{theorem}
+
+Our second question asks which fixed priorities suffice even for the
+single objective \eqref{eq:W}. A fixed priority is a strict total order on
+distinct internal types. Each merge takes the first available type.
+
+\begin{theorem}[Fixed priorities]\label{thm:fixed}
+A fixed priority minimizes $W$ on every instance over $\mathcal A$
+if and only if \eqref{eq:uniform} holds and the priority is increasing
+$(d_v,w_v)$. Thus every such priority also gives universal trees.
+\end{theorem}
+
+\begin{corollary}\label{cor:old}
+The priority increasing in $(w_v,d_v)$ minimizes $W$ on every instance
+if and only if $\alpha\le\beta$ for all internal types of degrees $i<j$
+as in \eqref{eq:uniform}.
+\end{corollary}
+\begin{proof}
+The two priorities coincide exactly in this case, which also implies
+\eqref{eq:uniform}.
+\end{proof}
+
+For intervals $w\in[L_i,U_i]$ at each allowed degree, with $L_1>0$,
+condition \eqref{eq:uniform} reads $U_i-L_j\le(j-i)L_1$ for all internal
+degrees $i<j$. For a single instance we obtain the finer sufficient
+condition \eqref{eq:instance} below. The next two sections treat arbitrary
+individual instances, including those that have no universal tree.
+
+\section{Cut profiles and simultaneous improvement}
+Let $k$ be the number of internal vertices and $q=k-1$. The internal
+edges, with both ends internal, form a tree on these $k$ vertices.
+The pendant cuts are prescribed, even when a leaf has mass above $M/2$.
+Define the \emph{profile} $\tau(T)$ as the increasing list of the $q$
+internal cut values $b_e$, including repetitions. For such a list $a$ set
+\[
+ P_j(a)=\sum_{\ell=1}^j a_\ell,\quad P_0(a)=0,
+ \qquad C_a(t)=\sum_{\ell=1}^q\min(a_\ell,t),\quad 0\le t\le M/2.
+\]
+Write $a\preceq b$ if $P_j(a)\le P_j(b)$ for every $j$.
+A profile is Pareto minimal if no different realizable profile precedes
+it under $\preceq$.
+
+\begin{lemma}[Threshold test]\label{lem:threshold}
+The relation $a\preceq b$ is equivalent to $C_a(t)\le C_b(t)$ for all
+$t$, and also to $\sum_\ell\chi(a_\ell)\le\sum_\ell\chi(b_\ell)$
+for every $\chi$ in \eqref{eq:F}. It suffices to check the thresholds
+$t=a_j$. For $a\preceq b$ and $a\ne b$ the cost inequality is strict
+whenever $\chi$ is strictly concave.
+\end{lemma}
+\begin{proof}
+We have
+\[
+ C_a(t)=\min_{0\le j\le q}\{P_j(a)+(q-j)t\},
+ \qquad P_j(a)=C_a(a_j)-(q-j)a_j\quad(1\le j\le q).
+\]
+The first identity proves the forward threshold inequality. For the
+converse, $C_b(a_j)-(q-j)a_j\le P_j(b)$ gives the claimed test.
+The functions $s\mapsto\min(s,t)$ belong to the class in \eqref{eq:F}.
+
+On the finite grid of entries of $a,b$ together with $0,M/2$, interpolate
+$\chi$ by line segments. The interpolant is a constant plus a nonnegative
+combination of $\min(s,t)$ at the positive grid points. The coefficients
+are successive drops of slope at the interior points and the last slope
+at $M/2$. For strict concavity all these coefficients are positive.
+If $a\ne b$ and $a\preceq b$, at least one positive grid point gives a strict
+threshold inequality, since equality on the entire grid would imply
+$a\preceq b$ and $b\preceq a$.
+\end{proof}
+
+A universal tree thus realizes a least profile. Every minimizer of a
+strictly concave cost has a Pareto minimal profile. We next prove a
+necessary structure common to all such profiles.
+
+\heading{Rooting.}
+Choose a vertex $r$ minimizing $\sum_z w_z\dd_T(r,z)$. Moving across an
+edge toward a component of mass $s$ changes this sum by $M-2s$.
+Hence every branch at $r$ has mass at most $M/2$. Such a root is a
+weighted centroid. The mass $s_v$ below any nonroot vertex $v$, including
+$v$ itself, is positive and at most $M/2$. Positivity follows since
+each side of every edge contains a leaf. Sort the children of each
+vertex by nonincreasing $s_v$ and traverse the tree breadth first.
+
+\heading{A potential for each cost.}
+Set $\phi(s)=\chi(\min(s,M-s))$ on $[0,M]$. It is concave by monotonicity
+and concavity of $\chi$. For $0<s<M$ let
+\[
+ g(s)=\tfrac12\bigl(\phi'_-(s)+\phi'_+(s)\bigr),\qquad
+ Y_r=0,\qquad Y_v-Y_{\operatorname{parent}(v)}=g(s_v).
+\]
+These one-sided derivatives are finite in the interior. The supporting
+slope $g$ is nonincreasing and satisfies $g(M-s)=-g(s)$, so $g(s)\ge0$
+for $s\le M/2$. On every initial segment where the nonroot masses $s_v$
+are nonincreasing, $Y_v$ is nondecreasing. Indeed the parent indices
+are nondecreasing, so induction adds nondecreasing increments to
+nondecreasing parent potentials. The first comparison uses $Y_r=0$.
+
+\heading{Exchanges.}
+For distinct vertices $u,v$, a branch at either end is called available
+if it avoids the path between the ends. Use one of the following moves.
+\begin{enumerate}
+\item Exchange an available branch $A$ at $u$ with an available branch
+$B$ at $v$. Put $h=w(B)-w(A)$, using $w(S)=\sum_{z\in S} w_z$.
+\item For $2\le d_u=i\le j=d_v$, transfer $j-i$ available branches
+from $v$ to $u$ and swap $w_u,w_v$. Put $h=w_v-w_u$ plus the total mass
+transferred. When $i=j$ this simply swaps the two masses.
+\end{enumerate}
+Both moves preserve the prescribed pairs. In the second move the
+positions exchange types. When $i<j$ and $h=0$ we call this a
+\emph{balanced exchange}. It can be reversed by transferring the same
+branches back and swapping the endpoint masses again.
+
+Each cut outside the path keeps its two masses, matching each reattached
+branch to itself. On every path edge the side containing $u$ gains $h$.
+The sum of the supporting slopes for these sides is $Y_u-Y_v$, by
+antisymmetry of $g$ and telescoping along the path. Thus the new tree
+$T'$ satisfies
+\begin{align}
+ F_\chi(T')-F_\chi(T)&\le h(Y_u-Y_v),\label{eq:slope}\\
+ W(T')-W(T)&=h(Y_u^{W}-Y_v^{W})-h^2\dd_T(u,v),\label{eq:exact}
+\end{align}
+where $Y^W$ uses $g(s)=M-2s$. If $h>0$ and $Y_u\le Y_v$ for every cost,
+the new profile precedes the old one and differs from it, by
+Lemma~\ref{lem:threshold} and \eqref{eq:exact}. A balanced exchange
+preserves the entire profile, since each matched cut keeps its masses.
+
+\begin{lemma}[Breadth-first order]\label{lem:bfs}
+For a Pareto minimal profile, the entire nonroot mass list $s_v$ in the
+specified traversal is nonincreasing.
+\end{lemma}
+\begin{proof}
+Suppose $a,b$ give the first adjacent rise $s_a<s_b$, and let their
+parents be $u,v$. The sibling order forces $u$ to precede $v$. The
+vertex $v$ cannot be $a$, since a child has at most its parent's
+subtree mass. Both parents therefore precede $a$. The two subtrees
+are disjoint and avoid the path from $u$ to $v$. On the prefix through
+$v$ we have $Y_u\le Y_v$ for every cost. Interchanging the subtrees
+gives $h=s_b-s_a>0$, contradicting Pareto minimality.
+\end{proof}
+
+\section{A recursion for arbitrary instances}
+At the current stage let $\mu_1\le\cdots\le\mu_m$ denote the active
+masses, initially the leaf masses. For an unused internal vertex put
+\begin{equation}\label{eq:p}
+ H(d)=\sum_{a=1}^{d-1}\mu_a,\qquad p_v=w_v+H(d_v).
+\end{equation}
+These quantities are recomputed after each merge. The number $p_v$ is
+the mass that the merge at $v$ would create. Call $v$ admissible if no
+other unused internal $u$ satisfies
+\begin{equation}\label{eq:adm}
+ d_u\le d_v,\qquad p_u\le p_v,
+ \qquad (d_u,p_u)\ne(d_v,p_v).
+\end{equation}
+
+\begin{theorem}[Pareto frontier]\label{thm:pareto}
+Branch over the admissible types at every Huffman merge. The resulting
+profiles include all Pareto minimal profiles. Deleting the profiles
+strictly dominated under $\preceq$ gives the exact frontier. To obtain
+all trees realizing a retained profile, take every merge order giving
+that profile, allow all mass ties in those constructions, and then allow
+zero or more balanced exchanges.
+\end{theorem}
+\begin{proof}
+For $k=1$ the tree is a star. Suppose $k\ge2$, and take any tree whose
+profile is Pareto minimal. In the traversal of Lemma~\ref{lem:bfs} let
+$v$ be the last internal vertex. Its $j-1$ children, where $j=d_v$,
+are leaves and occupy the last $j-1$ positions. Their masses are the
+$j-1$ lightest leaf masses, with arbitrary ties. Even if the root is a
+leaf, it has mass at least $M/2$ and can be left out of this selection.
+The parent of $v$ is internal, since there is more than one internal
+vertex. Thus $s_v=p_v$ is the smallest internal cut value.
+
+Suppose an earlier internal $u$ has degree $i\le j$. In the second
+exchange transfer the $j-i$ heaviest children of $v$ to $u$. They all
+avoid the path from $v$ to $u$. The net gain at $u$ is
+\[
+ h=w_v-w_u+H(j)-H(i)=p_v-p_u.
+\]
+If $p_u<p_v$, \eqref{eq:slope} and \eqref{eq:exact} contradict Pareto
+minimality, since all the potentials are nondecreasing. If a smaller
+degree has equal $p$, take the least such degree and make this balanced
+exchange. The position $v$ now has that smaller degree, its required
+lightest children, and the same total subtree mass. The new type there
+is admissible, since a strictly smaller $p$ at any degree at most $j$
+was already excluded. If no such equality occurs, the original type
+at $v$ is admissible.
+
+Collapse $v$ and its children to a single marked leaf of mass $p_v$.
+The total mass stays fixed and the internal profile loses just the entry
+$p_v$, as the parent edge becomes pendant. Every realization of the
+reduced data lifts by expanding the marked leaf, choosing the mark among
+equal masses if necessary. This adds back the same profile entry. Adding
+a common entry preserves $\preceq$ and any strict distinction by the
+threshold test, since the threshold sums gain the same function.
+Consequently the reduced profile is Pareto minimal.
+
+Apply induction to this reduced tree. Balanced exchanges between its
+internal vertices lift to the expanded tree. If a transferred branch
+contains the marked leaf, the entire expanded branch moves with it
+and has the same mass. Equally heavy active objects can be distinguished
+throughout, so the mark can be followed even when some objects have
+the same mass. Reverse the initial balanced exchange if one was used.
+This proves the assertion for every tree with a minimal profile.
+Conversely all branches of the recursion give feasible trees, and
+balanced exchanges preserve profiles. In a finite set every nonminimal
+element lies above some minimal element, which justifies the filtering.
+\end{proof}
+
+Only the active masses and internal types need to be stored to compute
+profiles. A merge records $\min(p_v,M-p_v)$, its eventual internal cut.
+The minimum is needed for arbitrary branches of the recursion. Equal
+active masses do not affect the numerical profile. The number of merge
+orders can grow factorially. For $r_d$ internal vertices of degree $d$,
+the order within each degree is fixed up to identical types, so at most
+$k!/\prod_d r_d!$ orders need be considered, counting the final vertex.
+
+This count can be attained. Use the $k$ degrees $k+1,\ldots,2k$, set
+$w_v=2(2k-d_v)$ and give every leaf mass one. When at least two internal
+vertices remain, there are at least
+$2-k+\sum_{\rm unused}(d_v-1)$ original leaves still active, enough for
+any one merge. Hence $p_v=4k-d_v-1$ is strictly decreasing with degree,
+so every unused type is admissible. This concerns the search tree only,
+since several orders can yield the same profile.
+
+\begin{theorem}[Lexicographic minimum]\label{thm:lex}
+For arbitrary pairs, at each stage choose an internal vertex minimizing
+$(p_v,d_v)$ in lexicographic order. This yields the lexicographically
+least increasing profile. All trees with this profile arise from choices
+among ties and balanced exchanges. A universal tree exists precisely when
+this profile minimizes the threshold sum at each of its own entries.
+\end{theorem}
+\begin{proof}
+For $k\ge2$ put $p_*=\min_v p_v$. Each side of any internal edge contains
+one endpoint $u$ and at least one distinct leaf in each of its $d_u-1$
+branches away from that edge. Its mass is at least $p_u\ge p_*$.
+Thus $p_*\le M/2$. Making the first merge at a vertex of mass sum $p_*$
+and completing arbitrarily realizes the smallest possible entry $p_*$.
+
+A lexicographically least profile is Pareto minimal. Its last internal
+vertex in Lemma~\ref{lem:bfs} has $p_v=p_*$. As in the preceding proof,
+a balanced exchange permits the least degree among the tied vertices.
+The collapsed profile is again lexicographically least, since insertion
+of a common entry into sorted lists preserves strict lexicographic order.
+Indeed the multiplicities at the first value where they differ still
+differ in the same direction. This proves the rule and the description
+of equality by induction, starting with $k=1$. A least profile under
+$\preceq$ must be lexicographically least. Lemma~\ref{lem:threshold}
+now gives the test.
+\end{proof}
+
+The threshold sums in this test can be minimized over the frontier from
+Theorem~\ref{thm:pareto}. The lexicographic construction alone needs
+only a polynomial number of comparisons and additions. For example,
+one can sort the active masses, form prefix sums and scan the internal
+vertices at each step.
+
+\section{A sufficient condition and its sharp uniform form}
+\begin{proposition}[Single instance]\label{prop:single}
+Suppose that, with $H$ calculated from the original leaf masses,
+\begin{equation}\label{eq:instance}
+ w_u-w_v\le H(d_v)-H(d_u)
+ \qquad(2\le d_u<d_v).
+\end{equation}
+All Huffman trees built in increasing order of $(d_v,w_v)$ are
+universal. For every strictly concave $\chi$ in \eqref{eq:F} the
+minimizers are exactly these trees and those obtained from them by
+balanced exchanges. If all comparisons in \eqref{eq:instance} are
+strict, the construction with ties alone gives every such minimizer.
+\end{proposition}
+\begin{proof}
+A merge deletes the lightest $d-1$ active masses and inserts their sum
+plus a nonnegative mass. The new entry is at least the largest deleted
+entry, so every surviving rank in the increasing list has mass no smaller
+than before. For $i<j$ the difference $H(j)-H(i)$ is the sum of the
+masses at ranks $i,\ldots,j-1$, hence cannot decrease as long as these
+degrees remain. Thus \eqref{eq:instance} persists, with strictness when
+present.
+
+At each stage $p_v$ is nondecreasing across degrees. The only admissible
+type under \eqref{eq:adm} is the smallest degree with the smallest mass
+at that degree. Every tie choice gives the same numerical profile.
+By Theorem~\ref{thm:pareto} this is the unique Pareto minimal profile and
+therefore a least one. Lemma~\ref{lem:threshold} proves the assertion
+about strict concavity. When the comparisons are strict, no initial
+balanced exchange is required at any stage of the inductive proof of
+Theorem~\ref{thm:pareto}.
+\end{proof}
+
+\heading{An equality case.}
+Take two internal vertices of type $(2,1)$, one of type $(3,0)$ and
+three leaves of mass one. All three initial values $p_v$ equal two.
+The middle of the internal path can have degree three or degree two,
+giving two nonisomorphic trees with profile $(2,2)$. Only the first
+arises directly from the increasing degree order. The second comes
+from a balanced exchange.
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+Condition \eqref{eq:uniform} implies \eqref{eq:instance}, proving
+sufficiency. If \eqref{eq:uniform} fails, choose the two offending
+types $(i,\alpha),(j,\beta)$, and choose an allowed leaf mass $L$
+sufficiently near the infimum that
+\[
+ P=\alpha+(i-1)L>Q=\beta+(j-1)L.
+\]
+Take $s=ij$ copies of $(i,\alpha)$, one copy of $(j,\beta)$, and
+$s(i-2)+j$ leaves of mass $L$. Let $z$ be the vertex of degree $j$.
+The least possible first profile entry is $Q$, by the argument of
+Theorem~\ref{thm:lex}. Therefore a universal tree must have an internal
+edge with a side of mass $Q$. That side contains $z$ at the edge and
+only leaves besides $z$. An endpoint of degree $i$ would force mass at
+least $P$, and any further internal branch at $z$ would contribute at
+least $P>L$ in place of a leaf. The opposite side has mass at least
+$P>Q$. The weighted centroid lies on that opposite side and must have
+degree $i$, since each leaf has mass $L<M/2$.
+
+To derive a contradiction, take the linear cost $\chi(x)=x$. For any
+root let $h_v$ denote depth. The weighted sum of depths is the sum of
+descendant masses over the edges, and so is at least $F_\chi(T)$,
+with equality at a weighted centroid. For an internal root one has
+\begin{equation}\label{eq:depth}
+ \sum_v w_vh_v
+ =(n-1)L+(P-L)\sum_{v:d_v=i}h_v+(Q-L)h_z.
+\end{equation}
+Indeed, summing one plus parent depth over all nonroot vertices gives
+$\sum_{\rm leaves}h_v=n-1+\sum_{\rm internal}(d_v-2)h_v$.
+
+Root the putative universal tree at its weighted centroid. The degree
+$i$ vertices at depths zero, one and two number at most $1,i,i(i-1)$,
+respectively, since $z$ has no internal children. Consequently
+\[
+ \sum_{v:d_v=i}h_v\ \ge\ 3s-3-2i-i(i-1).
+\]
+Instead root at $z$ in a new tree, put $j$ degree $i$ vertices at depth
+one and $j(i-1)$ at depth two, and fill all remaining positions with
+leaves. This uses exactly $s$ vertices of degree $i$ and gives them
+total depth $2s-j$. The difference between the lower bound and this
+total is
+\[
+ (j-i)(i+1)-3\ \ge\ 0.
+\]
+The depth of $z$ drops strictly and $P>Q>L$. By \eqref{eq:depth} the
+new tree has strictly smaller linear cost, contradicting universality.
+\end{proof}
+
+\section{Why no other fixed priority works}
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Sufficiency follows from Theorem~\ref{thm:universal}. For necessity we give three
+obstructions. Each inadmissible rule has
+an instance on which another construction reduces one internal cut
+while all other cut values stay the same as a multiset. Since
+$x(M-x)$ is strictly increasing on $[0,M/2]$, this improves $W$.
+
+\heading{A heavier type first at equal degree.}
+Suppose $(i,\alpha)$ precedes $(i,\beta)$, with $\alpha>\beta$.
+Use two copies of the former, one of the latter and $3i-4$ leaves of
+any allowed mass $L$. Put $P=\alpha+(i-1)L$, $Q=\beta+(i-1)L$.
+Here $P>Q\ge L$ and $M=2P+Q-L\ge2P$. The two merges make internal
+cuts $P,P$, whereas choosing the lighter type first gives $Q,P$.
+In both orders there are enough original leaves for the first two merges,
+with equal-mass ties immaterial.
+
+\heading{A higher degree first.}
+Suppose $(j,\beta)$ precedes $(i,\alpha)$ with $j>i$. Fix an allowed
+leaf mass $L$. First assume $i\ge3$ or $\alpha>0$. Define $L_0=L$ and
+$L_{a+1}=\beta+(j-1)L_a$. As $j\ge3$, these masses grow without bound.
+Choose $r\ge0$ so that with $B=L_r$ one has
+\[
+ B<P=\alpha+(i-1)B<Q=\beta+(j-1)B.
+\]
+We will reach a stage with $m=2i+j-4$ active objects of mass $B$, two
+unused vertices of type $(i,\alpha)$ and one of type $(j,\beta)$.
+Start with $m(j-1)^r$ leaves of mass $L$. In addition to those three
+internal vertices use the following number of extra copies of $(j,\beta)$,
+\[
+ m\frac{(j-1)^r-1}{j-2}.
+\]
+This count gives the required degree sum.
+The assumed priority merges the extra copies level by level. At each
+level all lighter objects are consumed in groups of $j-1$ before any
+larger one is needed, giving exactly the claimed state.
+
+Now $M=2P+Q-B>2P$. The prescribed order first takes degree $j$, so
+the last two internal cuts are
+\[
+ \min(Q,2P-B)>P\quad\text{and}\quad P.
+\]
+Taking degree $i$ twice gives $P,P$. In the first order $2i-3\ge i-1$
+objects of mass $B$ remain after the degree $j$ merge. The second
+order needs $2(i-1)\le m$ such objects. All cuts already formed stay
+the same.
+
+The exception is $i=2$ and $\alpha=0$. Take one such vertex and
+$j-1$ vertices of type $(j,\beta)$, with $2+(j-1)(j-2)$ leaves of mass
+$L$. The rule merges every degree $j$ vertex before the zero-mass vertex.
+All original leaves are consumed because each new object is heavier than
+$L$ and $(j-1)^2\ge 2+(j-1)(j-2)$. Both final objects are heavier than
+$L$. Suppress the zero-mass degree-two vertex joining them, and reinsert
+it on any original pendant edge. This replaces one cut strictly above
+$L$ by a cut of value $L$, leaving all other cut masses unchanged.
+
+\heading{Failure of the mass bound.}
+The two obstructions force increasing $(d_v,w_v)$. Suppose now that
+\eqref{eq:uniform} fails. Choose $i,j,\alpha,\beta,L,P,Q$ as in the
+necessity proof of Theorem~\ref{thm:universal}, so $P>Q>L$.
+Use two copies of $(i,\alpha)$, one of $(j,\beta)$ and $2i+j-4$ leaves
+of mass $L$. Now $M=2P+Q-L>2P$. Merging both degree $i$ types first
+gives $P,P$. Merging degree $j$ first gives $Q,P$, which completes
+the proof.
+\end{proof}
+
+All three obstructions work for every strictly increasing cost. In
+particular, within the nondecreasing concave class the fixed-priority
+criterion is the same for any choice of strictly increasing functions
+at the various total masses.
+
+\section{A smallest failure of simultaneous optimality}
+Take three internal types with multiplicity
+\[
+ (2,4),\quad (2,4),\quad (3,2)
+\]
+and leaves of masses $1,1,4$. Thus $M=16$. The internal vertices form a
+path. Listing its middle degree and the possible attachments of the
+heaviest leaf gives the following complete table. The cost columns omit
+the common pendant contribution.
+\begin{center}
+\begin{tabular}{c c r r r}
+\hline
+Middle degree & Profile & $\sum b_e$ & $\sum b_e(16-b_e)$
+& $\sum\min(b_e,5)$\\
+\hline
+3 & $(5,5)$ & 10 & 110 & 10\\
+3 & $(5,8)$ & 13 & 119 & 10\\
+2 & $(4,8)$ & 12 & 112 & 9\\
+2 & $(5,7)$ & 12 & 118 & 10\\
+\hline
+\end{tabular}
+\end{center}
+The two Pareto minimal profiles are $(4,8)$ and $(5,5)$.
+The former is lexicographically least and the latter minimizes $W$.
+Even if we restrict attention to strictly concave functions, the
+minimizers can disagree. Taking
+$\chi(s)=\min(s,5)+s(16-s)/10$ selects $(4,8)$ uniquely among profiles.
+
+No smaller example exists. With at most two internal vertices the
+profile has at most one entry. With at least three internal vertices
+on at most five vertices, the only possibility is a path. Then the
+comparisons in \eqref{eq:instance} are vacuous.
+
+\newpage
+\section{Reproducible checks}
+Run \texttt{python check\_cuts.py} with the accompanying script. It uses
+only the Python standard library and integer arithmetic. The default run
+enumerates all unlabelled trees of orders $3$ through $10$. For each tree
+it separately tries the following three models, taking both possible
+values at each vertex independently.
+\begin{center}
+\begin{tabular}{c c c}
+\hline
+Model & Leaf masses & Internal masses\\
+\hline
+1 & $1,4$ & $0,3$\\
+2 & $1,4$ & $2,4$\\
+3 & $1,2$ & $0,1$\\
+\hline
+\end{tabular}
+\end{center}
+The script groups the generated trees by their prescribed multisets
+of pairs. Within each group it computes the Pareto frontier directly
+from the cuts of all trees and compares it with the independent merge
+recursion. It also checks the lexicographic rule and the threshold test.
+To check the equality statements it generates all balanced exchanges
+from the construction outputs, closing under further exchanges up to
+weighted isomorphism. The tests of the priority obstructions use a
+separate computation tracking only the masses.
+
+Counting the models separately gives $421\,272$ assignments, $193\,824$
+weighted isomorphism classes and $7\,521$ instances. Of the latter,
+$88$ have no universal tree and $62$ have a lexicographically least
+profile that misses the Wiener minimum. Among Pareto minimal
+realizations, $390$ weighted isomorphism classes require one or more
+balanced exchanges after admissible merges. The proofs above do not rely
+on these computations.
+
+\begin{thebibliography}{9}
+\bibitem{G}
+M.~Goubko, Minimizing Wiener index for vertex-weighted trees with given
+weight and degree sequences, \emph{MATCH Commun.\ Math.\ Comput.\ Chem.}
+\textbf{75} (2016), 3--27. \href{https://arxiv.org/abs/1502.01216v2}{arXiv:1502.01216v2}.
+
+\bibitem{GK}
+M.~Goubko and A.~Kuznetsov, Lower bound for the cost of connecting tree
+with given vertex degree sequence, preprint (2018).
+\href{https://arxiv.org/abs/1808.06199v2}{arXiv:1808.06199v2}.
+\end{thebibliography}
+\end{document}
+

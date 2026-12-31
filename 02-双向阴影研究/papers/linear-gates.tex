@@ -1,0 +1,459 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp limiting errors for linear block weights},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Linear block weights}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Bstar}{\widetilde{\mathcal B}}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\Xcal}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\free}{\mathbb P_{\rm free}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\early}{s_*}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\cmp}[1]{\mathrel{\asymp_{#1}}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\gate}{\mathsf g}
+\newcommand{\rev}{\mathsf r}
+\newcommand{\error}{\varepsilon}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\Eall}{E_m}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\test}{\mathcal T}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Or}{\mathsf U}
+\newcommand{\cc}{\mathsf C}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Sharp limiting errors for linear block weights}
+\par\medskip\noindent
+Consider comparing every mixed neighbourhood of an intersecting family with the expected neighbourhood of a block majority. How accurate can such a comparison be if the weights must depend linearly on the family indicator? On the subclass given by sign rules, we obtain two different limiting errors. The least possible worst excess in density tends to $1/4$ for the two pure shadow directions and to $1/2$ when all mixed depths are tested. Finite certificates already exclude exact linear selection at ranks $31$ and $24$, respectively, and at every larger rank.
+
+\head{1}{The minimax problem}
+For $m\ge1$ and $0\le k,l\le m$ take a uniform walk $P$ of $2m$ steps $\pm1$ from $2k$ to $2l$. Write $\nu_{kl}(f)$ for the expectation of $f$ on
+\[
+     S=\{j\in[m]:P_{2j-1}>0\},\qquad
+     x_j(S)=\ind_{\{j\in S\}},\qquad \mu=\nu_{00}.
+\]
+Call $f$ admissible if it is Boolean, increasing under inclusion and its accepted sets are nonempty and pairwise intersecting. The zero rule is included. A linear map $\lambda$ from real functions on $2^{[m]}$ to $\mathbb R^m$ must satisfy
+\begin{equation}\label{mass}
+       \lambda_i(f)\ge0,\qquad \sum_{i=1}^m\lambda_i(f)=2\mu(f)
+                              \qquad(f\text{ admissible}).
+\end{equation}
+For a list of depths $\dd$ take the infimum over these maps of
+\begin{equation}\label{test}
+ \max_{\substack{(k,l)\in\dd\\ f\text{ admissible}}}
+                \left(\sum_i\nu_{kl}(x_i)\lambda_i(f)-\nu_{kl}(f)\right).
+\end{equation}
+Let $e_m$ denote this infimum for $kl=0$ and $E_m$ for all depths.
+
+\subhead{Theorem.}
+Both limits are exact, and the following finite statements hold.
+\[
+\begin{array}{c@{\qquad}c}
+ \displaystyle\lim_{m\to\infty} e_m=\tfrac14 &
+        e_m>1/5000\quad(m\ge31),\\[4pt]
+ \displaystyle\lim_{m\to\infty} E_m=\tfrac12 &
+        E_m>1/5000\quad(m\ge24).
+\end{array}
+\]
+Sections 6--9 also bound the rates of approach. Sections 10--13 prove the finite inequalities, including the integer verifier's specification. These cutoffs are sufficient. We do not claim they are least possible. This AI-assisted research draft has not undergone external peer review.
+\page{2}{Relation to families and scope of linearity}
+For an $m$-subset $A$ of $[2m]$ set $P_t=2|A\cap[t]|-t$. This is the uniform-walk encoding at the base depth. For a sign rule $f$ let $\G_f$ consist of the $A$ whose sign sets are accepted. If $f$ is admissible, $\G_f$ is intersecting. Indeed two disjoint $m$-sets would have to be complementary, hence their sign sets would also be complementary. In this representation
+\[
+    \HH_j=\G_{x_j}=\{A: |A|=m,\ |A\cap[2j-1]|\ge j\}
+\]
+is a majority on an initial block. Each $\HH_j$ has density $1/2$.
+
+\subhead{A neighbourhood identity.}
+Consider
+\[
+ \Gamma_{kl}\G=\left\{B\in\tbinom{[2m]}{m-k+l}:
+                        \exists A\in\G,\ |A\setminus B|\le k\right\}.
+\]
+For every increasing Boolean rule,
+\[
+    \frac{|\G_f|}{\binom{2m}m}=\mu(f),\qquad
+    \frac{|\Gamma_{kl}\G_f|}{\binom{2m}{m-k+l}}=\nu_{kl}(f).
+\]
+For fixed $B$, the largest prefix counts of a witness before testing membership in $\G_f$ are $\min(t,m,k+|B\cap[t]|)$. Add the earliest $k$ missing labels to $B$, then keep the earliest $m$ labels to attain all the maxima at once. At $t=2j-1$ the first two caps are at least $j$, so the largest sign word is exactly that of the walk with initial height $2k$ and positive steps at $B$. Its final height is $2l$. Monotonicity proves the identity.
+
+\subhead{Which choices are ruled out?}
+By reflection of the base walk in height, $2\mu(f)\le1$ for admissible $f$. Thus the weights in \eqref{mass}, supplemented by mass $1-2\mu(f)$ on the empty family, preserve the size in expectation. The quantity in \eqref{test} is the largest excess of a predicted neighbourhood density.
+
+Evaluating a function $f$ at the sign word of each set is linear in $f$. Consequently the lower bounds also apply to linear selection from family indicators even if one only asks for the comparison on this shifted subclass. The upper bounds here are for the sign problem. A choice made separately for each rule, possibly by nonlinear optimization, is outside the restriction under study.
+
+\subhead{Plan.}
+We first give upper bounds. Then a decomposition of a product into differences of admissible rules allows several depth tests to constrain a single vector. Two groups of marks suffice for the pure directions. For mixed depths the number of groups can grow.
+\page{3}{Upper bounds by coupling}
+For each $(k,l)$ a uniform lifted walk can be coupled above the base walk. Take a uniform permutation of the $2m$ locations. Use its first $m$ locations for the positive steps of the base walk and its first $m-k+l$ locations for the lifted one. If fewer steps are positive, at most $k-l$ positive steps have been removed, and the higher start compensates for them. Thus $\nu_{kl}(f)\ge\mu(f)$. By \eqref{mass} every excess is at most $\mu(f)\le1/2$, proving $E_m\le1/2$.
+
+\subhead{A sharper inequality in a pure direction.}
+For every nonzero admissible $f$,
+\begin{equation}\label{pureupper}
+           \nu_{k0}(f)\ge\mu(f)+\frac{k}{2m}.
+\end{equation}
+Here are the details of the coupling. Write $B_n(k)=\binom{2n}{n-k}$ with zero for invalid indices, $C_n=B_n(0)$ and $\omega_n(k)=B_n(k)/C_n$. Set $\omega_{-1}=0$. The increments $z_i=\omega_i(k)-\omega_{i-1}(k)$ are nonnegative by the product formula $\prod_{r=0}^{k-1}(i-r)/(i+r+1)$ for $i\ge k$.
+
+For a base walk of size $m$, let $R_i$ be its first zero index at or after $i$, where index $u$ means time $2u$. Choose $i$ independently with probabilities $z_i/\omega_m(k)$ and force $[R_i]$ positive. The resulting sign word has law $\nu_{k0}$. To verify this, let $d_i(u)$ count prefixes from zero first returning at or after index $i$ at $u$, including $d_0(0)=1$ and $d_0(u)=0$ for $u>0$. Splitting at this zero gives
+\[
+    C_n=\sum_{u=i}^n d_i(u)C_{n-u}\qquad (n\ge i).
+\]
+Multiplying by $z_i$ and summing over $i\le n$ gives $B_n(k)$ on the left. Splitting walks from $2k$ to zero at their first zero gives the same convolution on the right, with the counts of first hits as coefficients. Since $C_0=1$ the coefficients are unique. Thus $\sum_{i=0}^u z_i d_i(u)$ counts first hits at $u$. All signs through that hit are positive and the rest is a fresh bridge, proving the claim.
+
+On $R_i=m$ the forced word passes and the original conditional acceptance is at most half by height reflection. Elsewhere forcing cannot hurt. The probability of $R_i=m$ is $k/m$ because the last sign is then positive and is otherwise fair, while $\nu_{k0}(x_m)=(m+k)/(2m)$ by counting the final step. This proves \eqref{pureupper}.
+
+Put mass $\mu(f)$ at each end, adding the two masses when $m=1$. At $k>0$, $\nu_{k0}(x_1)=1$, so the excess is at most $\mu(f)(m+k)/(2m)-k/(2m)\le(1-k/m)/4$. Reversal covers the other direction and the base excess vanishes. Thus $e_m\le(1-1/m)/4$.
+\page{4}{Products of truncated sums}
+For a nonempty ordered list $J$ of distinct positions, choose weights $w_i\ge0$ and use the notation
+\[
+    W=\sum_{i\in J}w_i,\quad X=\sum_{i\in J}w_i x_i,\quad Y=\min(1,X).
+\]
+Let $Z$ be any increasing function taking values in $[0,1]$. The product $H=YZ$ need not be admissible or even Boolean. We have
+\[
+ H=F-G,\qquad F=X-(1-Z)Y,\quad G=X-Y.
+\]
+Both $F$ and $G$ are nonnegative combinations of admissible rules with total coefficients at most $W$. Indeed write $X_{<i}$ for the partial sum strictly before $i$ and put $\delta_i=\min(w_i,(1-X_{<i})_+)$. Then $Y=\sum_{i\in J}x_i\delta_i$ and
+\[
+ F=\sum_{i\in J}x_i\big(w_i-(1-Z)\delta_i\big),\qquad
+ G=\sum_{i\in J}x_i(w_i-\delta_i).
+\]
+Each summand is increasing since $\delta_i$ is decreasing. Its values are in $[0,w_i]$ and vanish when $x_i=0$. Integrating the indicators of its positive superlevel sets over $[0,w_i]$ gives a finite nonnegative combination of Boolean rules all requiring $i$.
+
+\subhead{Transferring a price bound.}
+Let $\nu$ be any mixture of the tested depths, $b_j=\nu(x_j)$ and $a\ge0$. Suppose $0\le d_j\le b_j-a$ for each $j$. If a fixed map has largest excess $\error$, then
+\begin{align}
+ \sum_j d_j\lambda_j(H)
+   &\le\sum_j (b_j-a)\lambda_j(F)\notag\\
+   &\le \nu(F)-2a\mu(F)+W\error.                    \label{transfer}
+\end{align}
+The first inequality uses nonnegativity for $F,G$ only. Also $\sum_j\lambda_j(H)=2\mu(H)$ by linearity. Individual coordinates of this vector may be negative.
+
+\subhead{Two opposite tests.}
+Let $\rev$ reverse the order of the positions. Take $Z=Y\circ\rev$ and choose
+\[
+    a=\min_j b_j,\qquad c=\min_j(b_j+b_{m+1-j})-2a .
+\]
+The reflected test is available whenever the list of depths is closed under reversal. The product $H$ is invariant. Apply \eqref{transfer} to both tests, using the reflected decomposition for the second. At each $j$ choose the two coefficients $d_j$ to sum to exactly $c$, possible by the definition of $c$. Since $F\le X$ and $\mu(F)=W/2-\mu(Y)+\mu(H)$,
+\begin{equation}\label{paired}
+ W\error\ge c\mu(H)-2a(\mu(Y)-\mu(H))-\sum_{i\in J}w_i(b_i-a).
+\end{equation}
+\page{5}{Pure prices and the cost of early marks}
+Use $\nu=\nu_{0k}$ with $1\le k\le m$ and $b_j=\nu(x_j)$. Write $a_r=C_r/4^r$, $U=B_m(k)$. Then
+\begin{equation}\label{prices}
+ b_1=\frac{m+k}{2m},\qquad b_{j+1}-b_j=
+       \frac{k C_j B_{m-j}(k)}{2(m-j)U}\quad(1\le j<m).
+\end{equation}
+The first value counts positive initial steps. The difference counts crossings from $-1$ to $1$ minus crossings in reverse between successive observations. With $h=m-j$ its numerator is
+\[
+ \binom{2j-1}{j-1}
+ \left(\binom{2h-1}{h-k}-\binom{2h-1}{h-k-1}\right)
+                 =\frac{k C_j B_h(k)}{2h}.
+\]
+Thus $a=b_1$ in \eqref{paired} and $b_m=1$.
+
+\subhead{The square-root depth.}
+From now on in the limiting argument take $k=\lceil\sqrt m\rceil$. We have $c=1-a$. Indeed $g_h=B_h(k)/(h C_h)$ vanishes for $h<k$ and thereafter satisfies
+\[
+     g_{h+1}/g_h=\frac{h(h+1)}{(h+1)^2-k^2}\ge1\qquad(k\le h<m).
+\]
+So \eqref{prices} gives $b_{j+1}-b_j\ge b_{m+1-j}-b_{m-j}$ for $j\le m/2$. The reflected sum has minimum $1+a$ at the ends.
+
+The recurrence $a_r/a_{r-1}=(2r-1)/(2r)$ implies by induction
+\[
+ a_r\le(3r+1)^{-1/2},\qquad a_{m-s}/a_m\le\sqrt{m/(m-s)}\quad(s<m).
+\]
+For the second bound multiply $2r/(2r-1)\le\sqrt{r/(r-1)}$. As $B_h(k)/C_h$ increases with $h$, \eqref{prices} gives
+\begin{equation}\label{earlyprice}
+ b_j-a\le \frac{k}{2m}\sum_{r=1}^{j-1}a_r
+                         \left(\frac{m}{m-r}\right)^{3/2}.
+\end{equation}
+In particular, for $n=\lfloor m/4\rfloor$ and $m\ge64$,
+\begin{equation}\label{harmprice}
+   \sum_{j=1}^n\frac{b_j-a}{j}
+    \le\frac{k}{2m}\left(\frac43\right)^{3/2}
+        \frac{4\sqrt n}{\sqrt3}
+    \le\frac{8k}{9\sqrt m}\le1.
+\end{equation}
+Here $\sum_{r=1}^{j-1}a_r\le2\sqrt{j/3}$ and $\sum_{j\le n}j^{-1/2}\le2\sqrt n$ by integration.
+\page{6}{The dependence between signs}
+Write $\sigma_j=2x_j-1$ on a base walk. Its zero indices separate successive excursions from zero to zero. Conditioned on all these indices, the excursion signs are independent fair signs by reflection of each piece. Thus for $i\le j$,
+\begin{equation}\label{same}
+ \E_\mu[\sigma_i\sigma_j]=\pp_\mu(i,j\text{ in the same excursion})
+    =\sum_{u=0}^{i-1}\frac{a_u c_{m-j+1}(m-u)}{a_m},
+\end{equation}
+where $c_s(r)=s a_s a_{r-s}/r$ for $1\le s\le r$. In fact $c_s(r)$ is the probability on a free fair walk of the first zero at or after $s$ occurring at $r$. For fixed $r$ it starts with $c_0(r)=0$ and
+\[
+      c_{s+1}(r)-c_s(r)=a_s\frac{a_{r-s-1}}{2(r-s)}
+                  \qquad(0\le s<r).
+\]
+The increment requires a zero at $s$ and then a first return after $r-s$ indices. The first return law $a_{h-1}/(2h)$ follows by counting the two orientations of an excursion. After removing its outer steps the positive one is a nonnegative bridge, counted by $\binom{2h-2}{h-1}/h$ by reflection at the first negative height. Substitution of the ratios of $a_s$ verifies the formula for $c_s$. Reversing the portion after the last zero $u$ strictly before $j$ gives \eqref{same}.
+
+For $1\le i\le j\le m/4$ the right side is at most
+\begin{equation}\label{sameupper}
+ \left(1+\frac jm\right)
+       \sum_{u=0}^{i-1}a_u a_{j-1-u}\ \le\ 2\sqrt{i/j}.
+\end{equation}
+Indeed $a_{m-j+1}/a_m\le(1-j/m)^{-1/2}\le1+j/m$. For $j\ge2i$, use $\sum_{u<i}a_u=2i a_i$ by induction and $a_{j-1-u}\le a_{j-i}$. For $j<2i$ the convolution is at most one, by $\sum_{r\ge0}a_r z^r=(1-z)^{-1/2}$.
+
+\subhead{A harmonic average.}
+Put $h_n=\sum_{r=1}^n1/r$, $h_0=0$. We will use
+\begin{equation}\label{harm}
+  \sum_{u=0}^{j-1}a_u a_{j-1-u}(h_{j-1}-h_u)\le2\log2 .
+\end{equation}
+Differentiate $(1-z)^{-t}(1-z)^{-1/2}=(1-z)^{-t-1/2}$ in $t$ at $1/2$. Comparing coefficients at $z^{j-1}$ gives $\sum_{u<j}a_u a_{j-1-u}(2h_{2u}-h_u)=h_{j-1}$. Now $h_{2u}-h_u\le\log2$ proves \eqref{harm}. All logarithms without subscripts are natural.
+\page{7}{The limiting error in the two pure directions}
+With $n=\lfloor m/4\rfloor$, $h=h_n$ and $m\ge64$, define
+\[
+    Z=\sum_{j=1}^n \frac{\sigma_j}{j},\qquad
+    V=2+4(\log2)(h+1/4).
+\]
+Then $\E_\mu Z^2\le V$. Indeed the diagonal terms total at most two. For each $j$, by \eqref{sameupper} and \eqref{harm},
+\[
+ \sum_{i<j}\frac{\E_\mu[\sigma_i\sigma_j]}i
+    \le\left(1+\frac jm\right)
+        \sum_{u<j}a_u a_{j-1-u}(h_{j-1}-h_u)
+    \le2(\log2)\left(1+\frac jm\right).
+\]
+Multiply by $2/j$ and sum over $j$.
+
+\subhead{Truncating just below the mean.}
+Take $r=\sqrt{V/2}$ and $t=(1-r/h)/2$. Here $0<t<1/2$ since $h\ge h_{16}>3$ implies $V<2h^2$. On $J=[n]$ use weights $w_i=1/(t h i)$ in Section 4. Thus $W=1/t$ and
+\[
+       Y=\min\left(1,\frac{1+Z/h}{2t}\right).
+\]
+Let $\tau=1-\mu(Y)$. For $H=Y(Y\circ\rev)$ we have $\mu(H)\ge1-2\tau$ by $YY'\ge Y+Y'-1$ in the unit square. By height reflection $Z$ is symmetric. Therefore
+\[
+     2t\tau=\frac{\E_\mu[(Z-r)_+]}h\le\frac{V}{8rh}.
+\]
+For the inequality use $(z-r)_+\le(z_+)^2/(4r)$ and $\E_\mu(Z_+)^2\le V/2$.
+
+Take the square-root depth from Section 5. As $c+a=1$, \eqref{paired} and \eqref{harmprice} imply
+\[
+ \error\ge c t-2t\tau-1/h
+       \ge \frac14-\frac{k}{4m}
+                   -\frac{r/4+V/(8r)+1}{h}.
+\]
+With the chosen $r$ we conclude
+\begin{equation}\label{purerate}
+ \frac14-\frac{\lceil\sqrt m\rceil}{4m}
+       -\frac{\sqrt{V/8}+1}{h}
+      \le e_m\le\frac14-\frac1{4m}.
+\end{equation}
+In particular, since $h/\log m\to1$,
+\[
+   \limsup_{m\to\infty}\sqrt{\log_2 m}\left(\frac14-e_m\right)
+                      \le\frac1{\sqrt2}.
+\]
+This argument needs only second moments and no approximation by independent mark signs.
+\page{8}{Concentration within a range of marks}
+To treat mixed depths we will use many disjoint groups. The product in Section 4 will involve a truncated sum on each of them. A useful feature of weights $1/j$ is that even when an excursion is long, its weight has a uniformly bounded exponential moment at a fixed mark.
+
+Take a nonempty $J\subseteq[1,\lfloor m/4\rfloor]$ and set
+\[
+      h=\sum_{j\in J}1/j,\qquad Z=\sum_{j\in J}\sigma_j/j .
+\]
+For each excursion $I$ put $w(I)=\sum_{i\in I\cap J}1/i$ and write $I(j)$ for the excursion containing $j$. We claim
+\begin{equation}\label{exptail}
+          \pp_\mu(Z<-h/d)\le6\exp(-\sqrt h/(2d))
+                              \qquad(d>0).
+\end{equation}
+
+\subhead{The excursion containing a given mark.}
+Fix $j\in J$. If $u,v$ are the least and greatest marks of $I(j)\cap J$, then
+\[
+                         w(I(j))\le1+\log(v/u).
+\]
+Thus $w(I(j))>1+2s$ for $s\ge0$ requires $u<je^{-s}$ or $v>je^s$. In the first case, when possible, the excursion must also contain $\lfloor je^{-s}\rfloor$. In the second case it contains $\lceil je^s\rceil$. Both additional indices are between $1$ and $m/4$ whenever their cases are possible. By \eqref{sameupper} the probability is at most $4e^{-s/2}$. Integrating this tail gives
+\[
+ \E_\mu e^{w(I(j))/8}
+     \le e^{1/8}\left(1+\frac18\int_0^\infty
+                       4e^{x/8-x/4}\,dx\right)=5e^{1/8}<6.
+\]
+
+\subhead{Averaging the signs.}
+Given the zero indices, the signs on distinct excursions are independent. Using $\cosh t\le e^{t^2/2}$ and Jensen's inequality with weights $w(I)/h$ gives
+\begin{align*}
+ \E_\mu\big[e^{-Z/(2\sqrt h)}\mid\text{zero indices}\big]
+    &\le\exp\left(\sum_I\frac{w(I)^2}{8h}\right)\\
+    &\le\sum_I\frac{w(I)}h e^{w(I)/8}
+     =\sum_{j\in J}\frac{e^{w(I(j))/8}}{hj}.
+\end{align*}
+Taking expectations gives an upper bound of six. Markov's inequality proves \eqref{exptail}.\done
+\page{9}{Many mixed depths}
+Fix an integer $d\ge2$ and take
+\[
+    R=\left\lceil\exp(128d^2\log^2(2d))\right\rceil,\qquad m\ge4R^d.
+\]
+Split the marks into $d$ ranges $(a,b]=(R^{s-1},R^s]$, $1\le s\le d$, and assign marks outside all the ranges to the first group. For the test associated with a range take
+\[
+     k=\lceil d\sqrt a\rceil,\qquad l=\lceil dm/\sqrt b\rceil,
+     \qquad J_s=[ad^6,\lfloor b/d^6\rfloor].
+\]
+We have $1\le k\le l\le m$ since $R\ge d^2$ and $b\le m/4$. Each inner interval $J_s$ has harmonic weight
+\[
+  h_s=\sum_{j\in J_s}1/j\ge\log(b/a)-12\log d\ge100d^2\log^2(2d).
+\]
+
+\subhead{Prices.}
+Write $\nu_s=\nu_{kl}$ for this test. At $t=2j-1$ the mean height is $2k+(l-k)t/m$ and the variance is at most $t$, by counting the positive steps in a sample without replacement. If $j\le a$ use the mean bound $2k$, and if $j>b$ use $lt/m$. Chebyshev's inequality then gives
+\[
+             \nu_s(x_j)\ge1-2/d^2\quad\text{outside group }s.
+\]
+Every price is at least $1/2$ by Section 3. For $j\in J_s$ the coupling there adds twice a nonnegative variable of mean $k+(l-k)t/(2m)\le4\sqrt j/d^2$. With probability at least $1-4/d$ this variable is at most $\sqrt j/d$. Each atom of the base height has probability at most $a_j a_{m-j+1}/a_m\le2/\sqrt j$, by taking the largest binomial coefficient on each side of time $t$. Thus $\nu_s(x_j)\le1/2+8/d$ since at most $1+\sqrt j/d$ nonpositive heights can cross zero.
+
+\subhead{Summing the tests.}
+Give $j\in J_s$ weight $W/(h_s j)$ with $W=2/(1-1/d)$, and form $Y_s$ as in Section 4. By \eqref{exptail}, $\mu(Y_s<1)\le6(2d)^{-5}\le d^{-2}$. Hence $H=\prod_s Y_s$ satisfies $\mu(H)\ge1-1/d$. In \eqref{transfer} take $Y=Y_s$, $Z=\prod_{r\ne s}Y_r$, $a=1/2$, and $d_j=1/2-2/d^2$ outside group $s$, zero inside. The right side is at most $W(\error+8/d)+1/d$ since $F\le X$ and $\mu(F)\ge W/2-1/d$.
+
+The sum of coefficients on each mark is exactly $(d-1)(1/2-2/d^2)$, so no sign condition on $\lambda(H)$ is needed. Summing gives $(d-1)(1-4/d^2)\mu(H)\le dW(\error+8/d)+1$. Hence
+\[
+ E_m\ge\frac12(1-4/d^2)(1-1/d)^3-\frac8d-\frac1{dW}
+                        \ge\frac12-\frac{11}d .
+\]
+Take $d=\lfloor(\log m/(\log\log m)^2)^{1/3}/10\rfloor$ for large $m$. Then $4R^d\le m$ since $\log R\le129d^2\log^2(2d)$. With Section 3 this gives $0\le1/2-E_m\le11/d$.
+\page{10}{A finite obstruction using only Boolean rules}
+A finite proof can retain the entire price vector of each test. Let $\rev T=\{m+1-j:j\in T\}$ and extend reversal to functions and vectors by reversing the positions. We can assume $\lambda(\rev f)=\rev\lambda(f)$ by averaging the map with $f\mapsto\rev\lambda(\rev f)$. Both lists of tests are invariant under interchanging $k,l$, so this preserves \eqref{mass} and cannot increase the worst excess.
+
+For $T\subseteq[m]$ define $\Or_T=\ind_{\{S\cap T\ne\varnothing\}}$ and
+\[
+     v(T)=\lambda\left(\sum_{i\in T}x_i-\Or_T\right).
+\]
+The argument of $\lambda$ is generally not Boolean. But for $i\notin U$ the directed edge $e=(U,i)$ ending at $T=U\cup\{i\}$ gives
+\begin{equation}\label{edge}
+  v(T)-v(U)=\lambda(\gate_e),\qquad
+       \gate_e=x_i\Or_U=x_i+\Or_U-\Or_T .
+\end{equation}
+The product here is admissible since it requires $i$. As $v(\varnothing)=0$, summing along a chain from the empty set gives
+\[
+     v(T)\ge0,\qquad \sum_j v_j(T)=s_T:=|T|-2\mu(\Or_T).
+\]
+Reversal gives $v(\rev T)=\rev v(T)$. Thus a walk through the subset lattice yields many compatible vector inequalities, even if only a small set of its edges is tested.
+
+\subhead{Combining the inequalities.}
+Give edge $e$ nonnegative integer multipliers $z_{e,k,l}$ for depth tests and $y_{e,j}$ for nonnegativity at $j$. Write
+\[
+  C_e(j)=\sum_{k,l}z_{e,k,l}\nu_{kl}(x_j)-y_{e,j},\quad
+  B=\sum_{e,k,l}z_{e,k,l}\nu_{kl}(\gate_e),\quad
+  Z_0=\sum_{e,k,l}z_{e,k,l}>0 .
+\]
+The excess inequality and nonnegativity in \eqref{edge} give
+\begin{equation}\label{sumtest}
+      \sum_{e=(U,i)} C_e\cdot\big(v(U\cup\{i\})-v(U)\big)
+                                  \le B+Z_0\error.
+\end{equation}
+
+The left side is a sum over vertices. Accumulate $+C_e$ at the head and $-C_e$ at the tail. Use the lexicographically smaller of $T,\rev T$ as representative, reversing a coefficient vector when passing from the other vertex to that representative. Call the resulting vector at the representative $D_T$.
+\page{11}{Verification by integer coefficients}
+At a representative $T$ set
+\[
+ d_T=\begin{cases}
+      \min_j D_T(j),&T\ne\rev T,\\
+      \min_j\big(D_T(j)+D_T(m+1-j)\big)/2,&T=\rev T .
+     \end{cases}
+\]
+The second line uses symmetry of $v(T)$. Since $v(T)$ is nonnegative with sum $s_T$, its contribution to \eqref{sumtest} is at least $s_Td_T$. Consequently
+\begin{equation}\label{dual}
+           \error\ge\frac{\sum_T s_Td_T-B}{Z_0}.
+\end{equation}
+Here the sum is over representatives. The inequality holds for \emph{any} nonnegative multipliers with $Z_0>0$. No optimization or assumption of exact cancellation is needed to check it.
+
+\subhead{Exact sign probabilities.}
+Let $N_{kl}=\binom{2m}{m-k+l}$ and let $Q_{kl}(T)$ count walks with every mark of $T$ negative. Starting with one walk at zero elapsed steps and zero positive steps, advance the count array by adding each entry to the same and next indices. At time $2j-1$ for $j\in T$, discard entries with index at least $j-k$. These are exactly the positive heights. At the last tested mark with time $t$, each surviving entry of index $u$ has $\binom{2m-t}{m-k+l-u}$ completions. In particular
+\[
+ \nu_{kl}(x_i)=1-\frac{Q_{kl}(\{i\})}{N_{kl}},\qquad
+ \nu_{kl}(\gate_e)=\nu_{kl}(x_i)-\frac{Q_{kl}(U)-Q_{kl}(T)}{N_{kl}} .
+\]
+Also $N_{00}s_T=(|T|-2)N_{00}+2Q_{00}(T)$. Multiplication by twice $N_{00}$ times the least common multiple of the active $N_{kl}$ clears all denominators in the numerator of \eqref{dual}.
+
+\subhead{Finite results.}
+The check of \eqref{dual} using the file \nolinkurl{gate-duals.json.gz} gives these minima, rounded down to ten decimals. Each exceeds $1/5000$ by integer comparison.
+\begin{center}
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Ranks & Depths & Minimum & At $m$ & Edges & Positive $z$\\\midrule
+24--30 & All & 0.0002110109 & 24 & 419 & 364\\
+31--88 & Pure & 0.0002035125 & 31 & 728 & 1084\\\bottomrule
+\end{tabular}
+\end{center}
+The certificate uses short initial and final intervals of ordered marks. In the smallest ranks several chains share intermediate vertices. At higher ranks a single chain together with its reflection already suffices. The verification uses only the supplied edges and the identities above.
+\page{12}{A four-mark bound in every larger rank}
+For completeness, we give the elementary large-rank argument based on the four marks used in the companion draft \emph{Limits of linear block weights for intersecting families}. For $m\ge89$ use $J=\{1,2,3,10\}$ and unit weights in \eqref{paired}. Put $p=\mu(1-\Or_J)$ and $q=\mu((1-\Or_J)(1-\Or_{\rev J}))$. In this case that inequality becomes
+\begin{equation}\label{four}
+ 4\error\ge c(1-2p+q)-2a(p-q)-\sum_{j\in J}(b_j-a).
+\end{equation}
+Take $\nu=\nu_{0k}$. Let $T=19$ and let $d_u$ count initial paths of $T$ steps with $u$ positive steps and all four marks negative. The recursion in Section 11 gives the nonzero entries in order from $u=0$ as
+\[
+        1,\ 18,\ 152,\ 798,\ 2912,\ 7826,\ 16016,\ 25454,\ 31746,\ 31174 .
+\]
+Their sum is $116097$. Reversing the final $T$ steps of the base walk gives
+\[
+  C_m p=\sum_u d_u\binom{2m-T}{m-u},\qquad
+  C_m q=\sum_{u,v} d_u d_v\binom{2m-2T}{m-T-u+v}.
+\]
+For $89\le m\le624$ take $k=\lfloor(\lfloor\sqrt m\rfloor+1)/2\rfloor$. Using \eqref{prices} and the definitions of $a,c$, the smallest right side of \eqref{four} divided by four is at $m=89$. It exceeds $1/5000$ and rounds down to $0.0005711289$.
+
+\subhead{For $m\ge625$.}
+Now use $k=\lceil\sqrt m\rceil$, so $a<0.521$ and $c=1-a$. Conditional on the middle height, the two halves viewed from their outside ends are independent with the same law. Thus $q\ge p^2$. Splitting the binomial coefficient for $p$ into blocks of lengths $T$ and $2m-2T$ bounds it by $2^T C_{m-T}$. The ratio bound of Section 5 gives
+\[
+       p\le\frac{116097}{2^{19}}\sqrt{\frac{m}{m-19}}<0.226 .
+\]
+Moreover $\sum_{j\in J}\sum_{r<j,\ r\ge1}a_r=255521/65536$. From \eqref{earlyprice},
+\[
+  \sum_{j\in J}(b_j-a)
+  \le\frac{26}{1250}\left(\frac{625}{616}\right)^{3/2}
+                            \frac{255521}{65536}<0.084 .
+\]
+Hence $4\error\ge1-a-2p+(1+a)q-0.084>0.479-2(0.226)+1.5(0.226)^2-0.084>0.019$. This proves both remaining finite claims since the mixed list includes every pure test.\done
+\page{13}{Reproducing the certificate}
+The finite proof consists of \eqref{dual} for $24\le m\le88$, \eqref{four} for $89\le m\le624$ and the analytic estimates for $m\ge625$. The limiting arguments do not use the finite calculations.
+
+\subhead{Checking a supplied certificate.}
+Keep \nolinkurl{check_gate.py} and \nolinkurl{gate-duals.json.gz} in the same directory. Use a standard installation of Python 3.10 or newer and run
+\begin{verbatim}
+python check_gate.py
+\end{verbatim}
+The verifier needs no third-party package. It checks the rank list, vertices, signs of all multipliers and allowed depths. It computes every entry of \eqref{dual} from the walk counts, with an exact integer comparison to $1/5000$. It then checks \eqref{four} at all 536 intermediate ranks, using exact binomial ratios.
+
+The compressed JSON document contains a list of records $[m,\mathrm{edges}]$. Each edge record has the form
+\[
+       [\,U,\ i,\ [[k,l,z],\ldots],\ [[j,y],\ldots]\,].
+\]
+Here $U$ lists the members of the tail in increasing order and $i$ is the newly added position. The two lists give the positive entries $z_{e,k,l}$ and $y_{e,j}$. Missing entries are zero. All positions start at one. In particular an edge may carry only nonnegativity constraints.
+
+\subhead{Finding the multipliers.}
+The optional script \nolinkurl{build_gate.py} uses NumPy and SciPy to search. It represents each $v(T)$ by a nonnegative vector with its prescribed total and imposes symmetry at the fixed vertices of reversal. It minimizes the maximum excess over the tested edges. The nonnegative multipliers returned for the price and sign inequalities are scaled by $10^{12}$ and rounded. The output of this search can depend on the numerical solver. Run it in a separate directory to keep the supplied certificate intact. The checking script verifies any new candidates in exactly the same manner, including the loss from rounding.
+
+\subhead{Interpretation.}
+A failure of linear selection gives no individual rule for which all size-preserving distributions fail. It precludes a single linear assignment that succeeds on the entire class. The difference between the two limits comes from the location of the marks left almost unbiased by a lifted walk. One-sided lifts can preserve a group near one endpoint. With both heights adjustable the nearly unbiased region can be placed in any of many disjoint ranges, as in Section 9.
+\end{document}

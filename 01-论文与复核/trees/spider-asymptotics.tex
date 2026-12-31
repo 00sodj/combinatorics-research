@@ -1,0 +1,855 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173654}
+\definecolor{linkink}{HTML}{005D70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdftitle={Balanced spiders maximize the spectral error for all sufficiently large orders},
+ pdfauthor={AI-generated research note}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Greedy-tree distance spectra}}
+\fancyhead[R]{\small\color{ink}Research note \enspace\textbar\enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{linkink}\textsc{Spectral graph theory}\hfill
+AI-generated research draft \enspace\textbar\enspace 28 December 2026}
+\par\medskip
+{\noindent\fontsize{22}{27}\selectfont\bfseries\color{ink}
+Balanced spiders maximize the spectral error\\for all sufficiently large orders\par}
+\smallskip
+{\noindent\large The extremal shape, its arm count and the rate of approach to the supremum\par}
+\medskip
+\noindent\rule{\linewidth}{0.45pt}
+
+\begin{abstract}
+For all sufficiently large $n$, every greedy tree of order $n$ with
+the largest relative error in the mean row sum estimate of its ordinary
+distance spectral radius is a balanced spider. The optimal number of arms
+is asymptotic to $0.652804\sqrt n$. The two possible arm lengths occur in
+asymptotically equal proportions. We give a two-term expansion of the
+deficit from the supremum and prove sharp orders for the remainder
+and both arm parameters. The comparison with a spider of the same order
+and leaf count detects even a single branching point one step away from
+the centre. These asymptotic results use no finite search.
+\end{abstract}
+
+\section{Results}
+The greedy tree for $d_1\ge\cdots\ge d_n$ in breadth-first order gives
+the root $d_1$ children and each later vertex $i$ exactly $d_i-1$.
+We consider all tree degree sequences at each order $n\ge3$. Write $D$
+for the distance matrix on all vertices, $r=D\mathbf 1$, $R=n^{-1}\sum r_i$,
+and $\rho=\lambda_{\max}(D)$. The quantities to maximize are
+\[
+ F(T)=\rho/R,\qquad E(T)=1-1/F(T).
+\]
+Write $F_n$ and $E_n$ for their respective maxima. The balanced spider
+$S(n,m)$ has $m$ arms from a common centre whose lengths differ by at
+most one, with $2\le m\le n-1$. It is greedy. Set
+\[
+ N=n-1,\quad c=\frac1{\sqrt3},\quad \Lambda=\frac12+c,\quad
+ a=\frac c4,\quad b=\frac1{10}-\frac c{15},\qquad
+ \beta=\sqrt{b/a}=\sqrt{\frac{6\sqrt3-4}{15}} .
+\]
+\begin{theorem}[Extremal shape]\label{thm:shape}
+For all sufficiently large $n$, every maximizing greedy tree is
+$S(n,m)$ for some $m$. Uniformly over these maximizers,
+\[
+ m=\beta\sqrt N+O(N^{1/8}),\qquad
+ \left|\left\{\frac Nm\right\}-\frac12\right|=O(N^{-1/8}),
+\]
+where braces denote fractional part. Both error orders are attained
+simultaneously, up to positive constant factors, for infinitely many $n$.
+\end{theorem}
+
+In particular both lengths occur for all sufficiently large orders.
+The fractional part is the proportion of arms with the greater length.
+The theorem does not assert uniqueness of the maximizing arm count.
+
+\newpage
+For the second-order coefficient, put
+\[
+ P=\frac1{10}+\frac{37c}{60},\qquad
+ Q=-\frac{73}{1050}+\frac{19c}{225},\qquad
+ \Gamma=\frac{11c}{32}\beta^2+P+\frac{Q}{\beta^2}
+       =0.49187110\ldots .
+\]
+\begin{theorem}[Approach to the supremum]\label{thm:rate}
+One has
+\begin{align}
+ F_n&=\Lambda-\frac{2\sqrt{ab}}{\sqrt N}
+             +\frac{\Gamma}{N}+O(N^{-5/4}),\label{eq:Fmax}\\
+ E_n&=7-4\sqrt3-\frac{2\sqrt{ab}}{\Lambda^2\sqrt N}
+   +\left(\frac{\Gamma}{\Lambda^2}-\frac{4ab}{\Lambda^3}\right)
+       \frac1N+O(N^{-5/4}).\label{eq:Emax}
+\end{align}
+In both cases the remainder has absolute value at least a positive
+constant times $N^{-5/4}$ for infinitely many $n$.
+\end{theorem}
+The leading deficit in \eqref{eq:Emax} is approximately
+$0.162360/\sqrt N$. The exponent $1/8$ in Theorem~\ref{thm:shape}
+arises from balancing a smooth penalty for the arm count with a periodic
+penalty for the division of $N$ by $m$.
+
+\heading{Context.}
+For the ordinary distance error, Goubko \cite[p.~14]{G} observed
+starlike maximizers through order $23$ and suggested a six-percent cap.
+We use his general degree-sequence interpretation, as suggested by
+the surrounding prose. The displayed formula there also admits a narrower
+reading. An abstract of He \cite{He} already gives a spider above six
+percent. The companion finite study \cite{finite} verifies the
+starlike pattern for every order through $125$. The present theorem
+settles the pattern for all sufficiently large orders. The argument
+does not give a numerical threshold connecting those two ranges.
+
+The starting point is the transmission majorization in the companion
+note \cite{bound}. We include a proof in Appendix A. It implies that
+near equality forces almost uniform normalized depths. We then assign
+each vertex other than the root to one of $m$ chains ending in leaves.
+Deviations from a spider have two competing effects. Some vertices are
+pushed out in depth, while some pairs from different chains have a longer
+common initial path. The first effect is asymptotically at least twice
+as large as the second. Finally we expand the spider eigenvalue and
+optimize over the integer $m$. This is an AI-assisted research draft
+without external peer review or a claim of priority.
+
+\section{Near equality forces a depth profile}\label{sec:depth}
+Number the vertices in breadth-first order from 1. Let $d(v)$ denote
+depth from the greedy root, $a_v$ the size of the rooted subtree at $v$,
+and $m_v$ its number of leaves. Put
+\[
+ \mu=\frac1n\sum_v d(v)=\sum_{v\ne1}\frac{a_v}{n},\qquad
+ A=\sum_{v\ne1}\left(\frac{a_v}{n}\right)^2.
+\]
+The depth sum counts each edge once for each descendant. For the root
+one has $r_1=n\mu$. The average transmission is $R=2n(\mu-A)$, by
+counting ordered pairs across the cuts.
+
+\newpage
+\begin{lemma}\label{lem:near}
+One has $F(T)\le\Lambda$ for every greedy tree. Along any sequence
+with $n\to\infty$ and $F(T)\to\Lambda$,
+\[
+ \mu\longrightarrow\infty,\qquad \mu=o(n),\qquad
+ \frac{d(v)}{2\mu}\ \Longrightarrow\ {\rm Uniform}[0,1]
+\]
+for a uniformly chosen vertex $v$.
+\end{lemma}
+\begin{proof}
+By the appendix the numbers $u_i=r_i/R$ are nondecreasing and are
+majorized by $v_i=1/2+(2i-1)/(2n)$. In particular
+\[
+ \frac1n\sum_i(u_i-1)^2\le\frac{1-n^{-2}}{12}.
+\]
+For any $x$ of sum zero, $x^{\mathsf T}Dx=-2\sum_{v\ne1}
+(\sum_{i\text{ below }v}x_i)^2\le0$, by the edge cuts. Decomposing
+a unit top eigenvector along $\mathbf 1/\sqrt n$ and its orthogonal
+complement gives
+\[
+ F(T)\le\frac12+
+ \sqrt{\frac14+\frac1n\sum_i(u_i-1)^2}.
+\]
+Indeed the corresponding two-by-two quadratic bound has diagonal
+$1,0$ and off-diagonal equal to the standard deviation of $u_i$.
+
+If $F(T)\to\Lambda$, the variance tends to $1/12$. Summation by parts
+gives $\sum_i u_i(v_i-u_i)\ge0$, hence
+\[
+ \frac1n\sum_i(u_i-v_i)^2\le\frac1n\sum_i(v_i^2-u_i^2)\longrightarrow0.
+\]
+As $u_1\ge1/2$ and the $u_i$ are ordered, $u_1\to1/2$.
+Consequently $A/\mu\to0$. Across the edge into $v$ the row sum
+increases by $n-2a_v$, so
+\[
+ \frac{r_i}{n}=\mu+d(i)-2\sum_{v\ne1:\ i\text{ below }v}\frac{a_v}{n}.
+\]
+The last sum has average $A$ over $i$. Dividing by $2\mu$ proves the
+asserted uniform limit, since $R/(2n\mu)\to1$. Bounded $\mu$ along a
+subsequence would leave a fixed positive gap between possible normalized
+depths, impossible for this limit. Finally $A\ge\mu^2/(n-1)$ by
+Cauchy--Schwarz, giving $\mu=o(n)$.
+\end{proof}
+
+\heading{Chains ending in leaves.}
+Let $m$ be the number of leaves and $H=N/m$. From each root child
+start a chain. At every later internal vertex choose one child to
+continue the chain and start new chains at the other children. This
+partitions the $N$ nonroot vertices into $m$ chains. Chain $i$ has
+one vertex at each depth $g_i+1,\ldots,L_i$, with $L_i$ its leaf depth.
+Thus $g_i$ is zero for chains starting at the root children and equals
+the depth of the branching vertex for each new chain.
+
+Put
+\[
+ B=\sum_i g_i=\sum_{v\ne1}(m_v-1),\qquad
+ G=B/m,\qquad
+ \Delta=\frac1{m^2}\sum_{v\ne1}m_v(m_v-1),\qquad g=\max_i g_i.
+\]
+Both expressions for $B$ equal $\sum_i L_i-N$, by counting leaf paths.
+The next estimate explains why common initial paths cannot offset the
+full effect of the missing low-depth vertices.
+
+\newpage
+\begin{lemma}\label{lem:chains}
+Every greedy tree has
+\[
+ L_i=H+G+O(1),\qquad 0\le\Delta\le G/2,\qquad 0\le G\le g\le G+2.
+\]
+The error in the first formula has magnitude at most one.
+If $F(T)\to\Lambda$ as $n\to\infty$, then
+\begin{equation}\label{eq:regime}
+ H\longrightarrow\infty,\qquad m\longrightarrow\infty,\qquad
+ g=o(H).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All leaves form the last block in breadth-first order, so their depths
+differ by at most one. Their mean depth is $H+G$.
+The $m_v$ are nonincreasing in breadth-first order. For adjacent
+internal vertices this follows by matching children and backward
+induction, and the leaves have value one. If the root has degree $D_0$,
+its first child has at most $D_0-1$ children, each having no more
+descendant leaves than the last root child. Thus $m_2$ is at most the
+sum of the other root branch leaf counts. This proves $m_v\le m/2$
+for $v\ne1$ and yields $\Delta\le G/2$.
+
+For $g>0$ there is a branching point of depth $g$. Hence every earlier
+level has at least two children per vertex. Write $N_s$ for the size
+of level $s$. Then $N_s\le m\,2^{s-g}$ for $1\le s\le g$.
+No leaf occurs before level $g$, so $N_s$ there is the number of chains
+with $g_i<s$. Consequently
+\[
+ B=\sum_{s=1}^g(m-N_s)\ge m(g-2).
+\]
+The case $g=0$ is immediate.
+
+Under the near equality hypothesis, $g=o(\mu)$. Otherwise on a
+subsequence with $g\ge\varepsilon\mu$, the fraction of vertices at
+depth at most $\varepsilon\mu/2$ is at most
+$n^{-1}+2m\,2^{-\varepsilon\mu/2}/n\to0$, contradicting
+Lemma~\ref{lem:near} for any fixed $0<\varepsilon\le1$.
+The maximum depth is at most $H+g+1$, so $H\to\infty$ and $g=o(H)$.
+On each chain the depths are at least $1$ through its length.
+Cauchy--Schwarz on the lengths gives $\mu\ge N(H+1)/(2n)$.
+Since $\mu=o(n)$, we also have $m\to\infty$.
+\end{proof}
+
+\section{A perturbation estimate for normalized distances}
+All subsequent asymptotics for trees use \eqref{eq:regime}. For vectors
+and symmetric matrices use the conventions
+\[
+ \langle f,h\rangle=\frac1n\sum_i f_i h_i,\qquad
+ (Kf)_i=\frac1n\sum_j K_{ij}f_j,\quad
+ M(K)=\langle \mathbf 1,K\mathbf 1\rangle,\quad
+ \Phi(K)=\frac{\lambda(K)}{M(K)},
+\]
+where $\lambda(K)$ denotes the top eigenvalue of this normalized
+operator. In particular $\Phi(D/H)=F(T)$. Define
+$\|K\|_{\rm av}=n^{-2}\sum_{ij}|K_{ij}|$ and
+$\|K\|_{\rm row}=\max_i n^{-1}\sum_j |K_{ij}|$. The latter bounds
+the operator norm for symmetric matrices.
+
+\newpage
+\heading{The rank two part.}
+For a nonnegative vector $u$ put $K(u)_{ij}=u_i+u_j$, and write
+$\mu_1=\langle\mathbf 1,u\rangle$, $\mu_2=\langle u,u\rangle$.
+A direct multiplication gives
+\begin{equation}\label{eq:ideal}
+ \lambda(K(u))=\mu_1+\sqrt{\mu_2},\qquad
+ \Phi(K(u))=\frac12+\frac{\sqrt{\mu_2}}{2\mu_1}.
+\end{equation}
+The top eigenvector is proportional to $u+\sqrt{\mu_2}\mathbf 1$ for
+$\mu_1>0$. For $u_i=d(i)/H$, each chain in Lemma~\ref{lem:chains}
+has consecutive depths from $o(H)+1$ to $H+o(H)$. Thus the empirical
+distribution of $u$ tends to the uniform law on $[0,1]$, even on each
+chain separately, uniformly over the chains.
+
+\begin{lemma}\label{lem:vector}
+Suppose $u$ is uniformly bounded, nonnegative, and
+$(\mu_1,\mu_2)\to(1/2,1/3)$. If a symmetric matrix $K=K(u)+J$ is
+nonnegative with positive off-diagonal and $\|J\|_{\rm row}=o(1)$,
+then $M(K)\to1$, $\lambda(K)\to\Lambda$, and its positive eigenvector
+$f$ normalized by $\langle f,f\rangle=1$ satisfies
+\begin{equation}\label{eq:f}
+ f_i=f_*(u_i)+o(1)\quad\text{uniformly},\qquad
+ f_*(x)=\frac{x+c}{\sqrt{2/3+c}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The two scalar limits follow from \eqref{eq:ideal} and the norm bound.
+The eigenvector equation gives
+$\lambda(K)\|f\|_\infty\le2\|u\|_\infty+\|J\|_{\rm row}\|f\|_\infty$,
+so $f$ is uniformly bounded. With $p=\langle\mathbf 1,f\rangle$ and
+$q=\langle u,f\rangle$, we obtain $\lambda(K)f_i=p u_i+q+o(1)$.
+Averaging gives $q=cp+o(1)$. The normalization and positivity now
+give \eqref{eq:f}. All estimates are uniform for families satisfying
+the hypotheses uniformly.
+\end{proof}
+
+\heading{The ratio derivative.}
+Along any differentiable path of matrices as in
+Lemma~\ref{lem:vector}, the simple top eigenvalue has derivative
+$\langle f,\dot K f\rangle$. This follows by differentiating the unit
+eigenvector equation, or by testing the two Rayleigh quotients at each
+other's top vectors and using continuity. Consequently
+\begin{equation}\label{eq:deriv}
+ \frac{d}{dt}\Phi(K)=
+ \frac{\langle f,\dot K f\rangle-\Phi(K)M(\dot K)}{M(K)} .
+\end{equation}
+If two matrices in Lemma~\ref{lem:vector} have the same $u$, the
+derivatives of $\Phi$ in a common direction $J_0$ differ by
+$o(1)\|J_0\|_{\rm av}$. In fact the coefficient of every entry of
+$J_0/n^2$ is $(f_i f_j-\Phi(K))/M(K)$, uniformly close for the two
+matrices. This estimate will preserve a strict comparison even when
+only one vertex changes depth.
+
+\newpage
+\section{Comparing with a spider at fixed leaf count}
+\begin{theorem}\label{thm:compare}
+For any sequence of greedy trees satisfying \eqref{eq:regime} with
+$B>0$, one has
+\begin{equation}\label{eq:loss}
+ F(T)-F(S(n,m))=-\frac{c}{2H}(G-\Delta)+o(G/H).
+\end{equation}
+In particular the difference is eventually strictly negative.
+\end{theorem}
+\begin{proof}
+Let $S=S(n,m)$. In the decomposition of $T$, order chains by increasing
+$L_i$ and match them to the arms of $S$ in increasing length order.
+Since both lists of leaf depths are balanced integer lists and their
+totals differ by $B\ge0$, the $T$ depth is at least the $S$ depth in
+each matched pair. For large $n$ all $g_i$ are below the shortest
+$S$ arm length. Match the roots and all common depths on each pair
+of chains. Exactly $B$ vertices on each side are left. Pair these
+arbitrarily. They have depths at most $g$ in $S$ and $H+O(g+1)$ in $T$.
+
+Use this common indexing, and write $u,v$ for the respective depths
+of $S,T$ divided by $H$. For both $j=1,2$ we have
+\[
+ \frac1n\sum_i(v_i^j-u_i^j)=\frac Bn(1+o(1))=\frac GH(1+o(1)).
+\]
+Since the derivatives in the two moment variables of \eqref{eq:ideal}
+at $(1/2,1/3)$ sum to $-c/2$, it follows that
+\begin{equation}\label{eq:rankloss}
+ \Phi(K(v))-\Phi(K(u))=-cG/(2H)+o(G/H).
+\end{equation}
+
+\heading{Pairs on a common chain.}
+Let $C_S,C_T$ have entries twice the lesser normalized depth if the
+two vertices are on the same chain, and zero otherwise. Entries
+involving the root are zero. Then
+\[
+ D_S/H=K(u)-C_S,\qquad
+ D_T/H=K(v)-C_T-X ,
+\]
+where $X$ has entries twice the depth of the last common ancestor
+divided by $H$ for pairs on distinct chains, and zero otherwise.
+Both $C$ matrices have row norm $O(1/m)$ because chain lengths are
+$H+o(H)$. Also
+\[
+ \|K(v)-K(u)\|_{\rm av}=O(B/n),\qquad
+ \|C_T-C_S\|_{\rm av}=O(B/(nm)).
+\]
+For the second estimate, a differing pair must involve an unmatched
+depth, and its other endpoint has only $O(H)$ possible positions in
+the two corresponding chains.
+
+Interpolate $u_t=(1-t)u+tv$ and $C_t=(1-t)C_S+tC_T$ for $0\le t\le1$.
+The vectors $u_t$ have the required moments uniformly, since $B/n=o(1)$.
+Both $K(u_t)$ and $K(u_t)-C_t$ have positive off-diagonal entries by
+convexity from the two endpoints. Their common derivative direction
+$K(v)-K(u)$ contributes a difference $o(B/n)$ in \eqref{eq:deriv}.
+The additional direction $C_S-C_T$ contributes $O(B/(nm))$.
+Integration proves that \eqref{eq:rankloss} remains valid after
+subtracting $C_T$ and $C_S$ from the respective matrix arguments.
+
+\newpage
+\heading{Pairs on different chains.}
+For distinct leaves $i,j$ let $h_{ij}$ denote the depth of their last
+common ancestor. Counting ordered pairs below each edge gives
+\[
+ \sum_{i\ne j} h_{ij}=m^2\Delta .
+\]
+For two vertices on their distinct chains, the common depth is at most
+$h_{ij}$ and equals $h_{ij}$ if both depths exceed $g$. Each chain
+has $H+o(H)$ vertices, of which all but $o(H)$ are deeper than $g$.
+Thus $\|X\|_{\rm row}\le2g/H=o(1)$ and
+\begin{equation}\label{eq:xmean}
+ M(X)=\frac{2\Delta}{H}(1+o(1)).
+\end{equation}
+
+Along $K_t=K(v)-C_T-tX$, $0\le t\le1$, Lemma~\ref{lem:vector} applies
+uniformly. On every chain, the sum of the normalized eigenvector entries
+is $H(\bar f+o(1))$, where $\bar f=\int_0^1 f_*(x)\,dx$, by
+\eqref{eq:f} and the uniform depth approximation. Restricting to depths
+above $g$ preserves that estimate. Bounding each chain pair first by
+all its vertices and then by only the deep ones gives
+\[
+ \langle f,X f\rangle=\frac{2\Delta}{H}(\bar f^{\,2}+o(1)).
+\]
+The errors are uniform even if very few pairs of chains have a nonzero
+$h_{ij}$, since each estimate is multiplied by $h_{ij}$ before summing.
+Now $\bar f^{\,2}=\Lambda^2/(2/3+c)$ and
+$2(\Lambda-\bar f^{\,2})=c/2$. Equations \eqref{eq:deriv}
+and \eqref{eq:xmean} show that subtracting $X$ increases the ratio by
+$c\Delta/(2H)+o(G/H)$. This proves \eqref{eq:loss}. Its sign follows
+from $\Delta\le G/2$.
+\end{proof}
+
+\heading{Consequence for maximizing trees.}
+Balanced spiders with $m,H\to\infty$ have $F\to\Lambda$ by
+Lemma~\ref{lem:vector}, since $C_S$ has row norm $O(1/m)$ and there
+are no different-chain corrections. Taking $m$ near $\sqrt N$ gives
+$F_n\to\Lambda$ by Lemma~\ref{lem:near}. If infinitely many orders
+admitted a maximizing tree with a nonroot branching point, choose one at
+each such order. Lemma~\ref{lem:chains} gives \eqref{eq:regime}, and
+$B>0$. Theorem~\ref{thm:compare} would improve each of these trees for
+all sufficiently large orders in this sequence. Hence all sufficiently
+large maximizers have no nonroot branching point. The greedy construction
+then gives a balanced spider. This proves the shape assertion of
+Theorem~\ref{thm:shape}.
+
+\heading{Why the asymptotic condition matters.}
+At fixed leaf count the conclusion can fail for small trees. Let $T_{u,v}$
+be the double star with $u$ leaves on one centre and $v$ on the other.
+Give the first and second centres and their respective leaf groups
+the four entries of a vector in this order. For $T_{8,2}$, the vector
+$(3,4,5,6)$ has image $(68,95,117,142)$ under $D$, and $R=274/12$.
+For $T_{9,1}=S(12,10)$, the positive vector $(63,100,112,146)$
+has image $(1400,2225,2493,3250)$, and $R=260/12$.
+The Rayleigh lower bound on the first, using the leaf multiplicities,
+and the maximum component ratio bound on the second give
+\[
+ F(T_{8,2})\ge\frac{13936}{13563}>
+ \frac{75}{73}\ge F(S(12,10)).
+\]
+Both trees are greedy. Theorem~\ref{thm:shape} optimizes over leaf
+counts as well as degree sequences.
+
+\newpage
+\section{The spider expansion through second order}\label{sec:spider}
+For the spider put $t=1/H=m/N$, $s=1/m$, $\varepsilon=t+s$,
+$\theta=\{H\}$ and $w=\theta(1-\theta)$. We now assume only
+$s,t\to0$. The two variables can approach zero at different rates.
+\begin{proposition}\label{prop:exp}
+Uniformly as $\varepsilon\to0$,
+\begin{equation}\label{eq:exp}
+ F(S(n,m))=\Lambda-at-bs+
+ c\left(\frac7{32}+\frac w2\right)t^2+Pst+Qs^2+O(\varepsilon^3).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $u$ for the normalized depths, $K=K(u)$, and $C=C_S$ as in
+the comparison above. We use the normalized matrices throughout.
+
+\heading{Moments and the rank two eigenvalue.}
+Write the arm lengths as $H+\xi_i$. The $\xi_i$ have mean zero, mean
+square $w$ and magnitude at most one. The root contributes zero to
+both moments, and $n=mH(1+st)$. The sums of the first powers and
+squares of the integer depths give
+\begin{align*}
+ \mu_1&=\frac{1+t+wt^2}{2(1+st)},\\
+ \mu_2&=\frac{1/3+t/2+(w+1/6)t^2+O(t^3)}{1+st}.
+\end{align*}
+Thus $d=\sqrt{\mu_2}=c+3ct/4+O(\varepsilon^2)$.
+Expanding \eqref{eq:ideal} yields
+\begin{equation}\label{eq:rankexp}
+ \Phi(K)=\Lambda-at+
+ c\left(\frac7{32}+\frac w2\right)t^2+\frac c2 st+O(\varepsilon^3).
+\end{equation}
+The mean of $C$ has a simple expression. On an arm of length $L$,
+the double sum of $\min(i,j)$ for $1\le i,j\le L$ equals
+$\sum_{j=1}^L j^2$. Hence
+\begin{equation}\label{eq:meanexp}
+ M(C)=\frac{2s\mu_2}{1+st}=\frac23s+st+O(\varepsilon^3).
+\end{equation}
+
+\heading{Perturbation of a simple eigenvalue.}
+The nonzero eigenvalues of $K$ are $\lambda_\pm=\mu_1\pm d$.
+Choose unit eigenvectors
+\[
+ f_\pm=\frac{u\pm d\mathbf1}{\sqrt{2\mu_2\pm2d\mu_1}}.
+\]
+The top eigenvalue is separated from the rest by a fixed positive gap
+for small $\varepsilon$, while $\|C\|_{\rm row}=O(s)$. Put
+$f=f_+$, let $\Pi$ be orthogonal projection onto $f^\perp$, and let
+$B_+$ denote the inverse of $\lambda_+ I-K$ on $f^\perp$, extended
+by zero on $f$. Then
+\begin{equation}\label{eq:pt}
+ \lambda(K-C)=\lambda_+-\langle f,Cf\rangle+
+              \langle Cf,B_+Cf\rangle+O(s^3).
+\end{equation}
+Indeed normalize a positive top vector of $K-C$ as $f+y$ with $y\perp f$.
+Its eigenvalue differs from $\lambda_+$ by $O(s)$. Projecting the
+eigenvalue equation gives $y=-B_+Cf+O(s\|y\|_2)$ in normalized norm.
+This first gives $\|y\|_2=O(s)$ and then $y=-B_+Cf+O(s^2)$.
+The component along $f$ gives \eqref{eq:pt}.
+
+\newpage
+\heading{The first correction.}
+For $z$ near $c$, put
+\[
+ I(z)=\int_0^1\int_0^1 \min(x,y)(x+z)(y+z)\,dx\,dy
+     =\frac2{15}+\frac{5z}{12}+\frac{z^2}{3}.
+\]
+For an arm of length $L=H+\xi$, the right endpoint grid gives
+\begin{align*}
+ &t^2\sum_{i,j=1}^L\min(it,jt)(it+z)(jt+z)\\
+ &\hspace{16mm}=I(z)+t(1+2\xi)(1+z)(1/3+z/2)+O(t^2).
+\end{align*}
+To see this, integrate first over the square of side $Lt=1+t\xi$.
+The change of side from one adds twice $t\xi$ times the integral
+along the right edge of the unit square, up to $O(t^2)$. The two
+right endpoint sums add $t/2$ times each outer edge integral, as the
+two edges at zero contribute nothing. The trapezoidal errors are
+$O(t^2)$, since in either variable the integrand is piecewise polynomial
+with the only possible break at a grid point when the other variable
+is sampled, and integration in one variable gives a polynomial in the
+other. The bounds are uniform for $|\xi|\le1$.
+
+Take $z=d$ and average over the arms. The terms linear in $\xi$ cancel.
+The prefactor for this averaged sum in $\langle f,Cf\rangle$ is
+$2s/[(1+st)^2(2\mu_2+2d\mu_1)]$. Since
+\[
+ 2\mu_2+2d\mu_1=\tfrac23+c+t(1+7c/4)+O(\varepsilon^2),
+\]
+substitution gives
+\begin{equation}\label{eq:linear}
+ \langle f,Cf\rangle=sB_0+stB_1+O(\varepsilon^3),\qquad
+ B_0=\frac{13}{30}+\frac{3c}{5},\quad
+ B_1=\frac12+\frac{13c}{20}.
+\end{equation}
+
+\heading{The second correction.}
+Let $f_*^\pm(x)=(x\pm c)/\sqrt{2/3\pm c}$ and
+\[
+ g_*(x)=2\int_0^1\min(x,y)f_*^+(y)\,dy
+       =\frac{2\Lambda x-cx^2-x^3/3}{\sqrt{2/3+c}}\quad(0\le x\le1).
+\]
+Use the polynomial continuation just beyond one. We have
+$f_\pm(i)=f_*^\pm(u_i)+O(\varepsilon)$ and
+$(Cf)_i/s=g_*(u_i)+O(\varepsilon)$ uniformly, by the one-dimensional
+grid estimate on the arm of $i$. At the root both sides of the latter
+estimate are zero. For a fixed polynomial, the empirical mean at
+$u_i$ differs from its integral over $[0,1]$ by $O(\varepsilon)$.
+Direct integration gives
+\[
+ \int_0^1 g_*^2=\frac{23}{70}+\frac{11c}{21},\qquad
+ \int_0^1 g_* f_*^+=B_0,\qquad
+ \left(\int_0^1 g_* f_*^-\right)^2=\frac4{225}.
+\]
+
+\newpage
+The operator $B_+$ has eigenvalue $1/(2d)$ on $f_-$, and $1/\lambda_+$
+on the space orthogonal to both $f_+$ and $f_-$. Thus
+\begin{align*}
+ \langle Cf,B_+Cf\rangle&=s^2 B_2+O(\varepsilon^3),\\
+ B_2&=\frac{23/70+11c/21-B_0^2}{\Lambda}
+    +\left(\frac1{2c}-\frac1\Lambda\right)\frac4{225}
+    =-\frac1{350}+\frac c{25}.
+\end{align*}
+Finally
+\[
+ \Phi(K-C)=\Phi(K)+
+ \frac{\Phi(K)M(C)-sB_0-stB_1+s^2B_2}{2\mu_1-M(C)}+O(\varepsilon^3).
+\]
+By \eqref{eq:rankexp}--\eqref{eq:linear} the coefficients needed in
+\eqref{eq:exp} are
+\[
+ b=B_0-\frac{2\Lambda}{3},\qquad
+ P=\frac c2+\Lambda-\frac{2a}{3}-B_1+b,\qquad
+ Q=B_2-\frac{2b}{3}.
+\]
+These give the values stated at the start of the paper.
+\end{proof}
+
+\section{Optimizing over the integer arm count}\label{sec:integer}
+We now work at sufficiently large orders, where a maximizing tree must
+be a balanced spider. For any choice of maximizing $m$ one has $s,t\to0$
+by Lemma~\ref{lem:chains}. Comparing the expansion with the choice of
+$m$ nearest to $\beta\sqrt N$ gives
+\[
+ at+bs=O(N^{-1/2}).
+\]
+Indeed the error $O((s+t)^2)$ can be absorbed into half of $at+bs$
+once $s+t$ is small. Thus $x=m/\sqrt N$ stays in a compact subinterval
+of $(0,\infty)$. On such intervals the leading deficit multiplied by
+$\sqrt N$ is $ax+b/x+o(1)$, uniquely minimized in the limit at
+$x=\beta$. In particular $x\to\beta$.
+
+Set $D_m=m-\beta\sqrt N$, $e_m=\operatorname{dist}(N/m,\mathbb Z+1/2)$,
+and
+\[
+ L_N=\Lambda-\frac{2\sqrt{ab}}{\sqrt N}+\frac{\Gamma}{N}.
+\]
+Since $w=1/4-e_m^2$ and $ax+b/x-2\sqrt{ab}=a(x-\beta)^2/x$,
+Proposition~\ref{prop:exp} gives, uniformly for $x$ near $\beta$,
+\begin{equation}\label{eq:penalty}
+ L_N-F(S(n,m))
+ =\frac{aD_m^2}{xN^{3/2}}+\frac{cx^2 e_m^2}{2N}+
+             O\left(\frac{1+|D_m|}{N^{3/2}}\right).
+\end{equation}
+Here the last term includes the variation of
+$(11c/32)x^2+P+Q/x^2$ about $\beta$. In particular, for positive
+constants $C_1,C_2$ the right side is bounded below by
+\begin{equation}\label{eq:coercive}
+ C_1\left(\frac{D_m^2}{N^{3/2}}+\frac{e_m^2}{N}\right)
+         -C_2 N^{-3/2}.
+\end{equation}
+
+\newpage
+\begin{lemma}[Approximating a half-integer]\label{lem:integer}
+For every sufficiently large $N$ there is an integer $m$ with
+$D_m=O(N^{1/8})$ and $e_m=O(N^{-1/8})$.
+\end{lemma}
+\begin{proof}
+Write $\alpha=\beta^{-2}=(30+45\sqrt3)/46$. It is an irrational
+root of $92z^2-120z-225$. Consequently
+$|\alpha-p/q|\ge c_0/q^2$ for all integers $p$ and $q\ge1$, with
+$c_0>0$. Indeed the polynomial value at $p/q$ has absolute value at
+least $1/q^2$, and the derivative is bounded near $\alpha$.
+
+For every integer $K\ge2$, the points $t\alpha$ modulo one, $0\le t<K$,
+come within $O(1/K)$ of every point on the circle. To prove this,
+the pigeonhole principle applied to $0,\alpha,\ldots,K\alpha$ gives
+$1\le q\le K$ and $|q\alpha-p|\le1/K$. After reduction to lowest terms
+the same bounds still hold. Hence $q\ge c_0K$, and for $0\le t<q$ the
+points $t\alpha$ are within $1/K$ of $tp/q$, which give the grid of
+spacing $1/q$.
+
+Take $K=\lfloor N^{1/8}\rfloor$ and $m_0=\lfloor\beta\sqrt N\rfloor$.
+For $0\le t<K$,
+\[
+ \frac{N}{m_0+t}=\frac{N}{m_0}-\alpha t+
+                     O((t+t^2)/\sqrt N).
+\]
+Choose $t$ so the first two terms together come within $O(1/K)$ of
+a half-integer. The remaining error is $O(N^{-1/4})$. This gives
+the required $m=m_0+t$.
+\end{proof}
+
+For this choice \eqref{eq:penalty} is $O(N^{-5/4})$. Applying the
+lower bound \eqref{eq:coercive} to every optimizer proves both estimates
+of Theorem~\ref{thm:shape}, and proves \eqref{eq:Fmax}. Expansion of
+$1-1/F_n$ gives \eqref{eq:Emax}.
+
+\heading{Sharpness of the exponents.}
+Take a large real $X$ and consider integers $N\in[X,2X]$. For fixed
+positive $A_0,B_0$ the number of such $N$ for which \emph{some} integer
+$m$ satisfies both
+\begin{equation}\label{eq:both}
+ |m-\beta\sqrt N|\le A_0 X^{1/8},\qquad
+ \operatorname{dist}(N/m,\mathbb Z+1/2)\le B_0 X^{-1/8}
+\end{equation}
+is at most $C A_0 B_0 X+o(X)$, with $C$ independent of $A_0,B_0$.
+Indeed there are $O(\sqrt X)$ possible $m$, each comparable to
+$\sqrt X$ with absolute comparison constants for large $X$. For each
+$m$ the first constraint restricts $N$ to an interval of length
+$O(A_0 X^{5/8})$. This meets $O(A_0 X^{1/8}+1)$ blocks of $m$
+consecutive integers. In each such block at most
+$2B_0 m X^{-1/8}+2$ residues satisfy the second condition. Multiplying
+these bounds proves the count.
+
+\newpage
+Choose $K$ large enough that every maximizing $m$ satisfies
+\eqref{eq:both} with $A_0=B_0=K$. Apply the count with
+$(A_0,B_0)=(\varepsilon,K)$ and $(K,\varepsilon)$, where
+$\varepsilon>0$ is sufficiently small. For at least half the integers
+in every sufficiently large interval $[X,2X]$, neither event occurs.
+At all these orders, every optimizer satisfies
+\[
+ |D_m|>\varepsilon X^{1/8},\qquad e_m>\varepsilon X^{-1/8}.
+\]
+This proves simultaneous sharpness in Theorem~\ref{thm:shape}.
+For the same orders \eqref{eq:coercive} gives
+$L_N-F_n\ge c_1 N^{-5/4}$ for some $c_1>0$. The transformation
+$F\mapsto1-1/F$ has strictly positive derivative at $\Lambda$ and
+the omitted Taylor terms for $1-1/L_N$ are $O(N^{-3/2})$.
+Thus both remainder orders in Theorem~\ref{thm:rate} are sharp.
+
+\heading{A more precise discrete expression.}
+The fluctuations can be retained explicitly. Put
+\[
+ \mathcal P_N=\min_{2\le m\le N,\ m\in\mathbb Z}
+ \left[\frac{a D_m^2}{\beta N^{3/2}}+
+       \frac{c\beta^2 e_m^2}{2N}\right].
+\]
+Then
+\[
+ F_n=L_N-\mathcal P_N+O(N^{-11/8}).
+\]
+In fact Lemma~\ref{lem:integer} shows $\mathcal P_N=O(N^{-5/4})$,
+so any minimizing $m$ in this formula satisfies the same two bounds as
+the true optimizer. For either choice of $m$, replacing $x$ by $\beta$
+in the two displayed coefficients of \eqref{eq:penalty} costs at most
+$O(N^{-3/8}N^{-5/4})$. The remaining error in that equation is
+$O(N^{-11/8})$. Testing each of the two optima against the other
+proves the assertion.
+
+\section*{Appendix A. The transmission majorization}
+We give details of the ingredient used in Lemma~\ref{lem:near},
+following the random subdivision argument of \cite{bound} with a direct
+comparison of subtree tail sums. Throughout this appendix the tree has
+$n$ vertices in breadth-first order unless specified otherwise. The child
+counts are nonincreasing. Child matching and backward induction show
+that the $a_v$ are nonincreasing. The first root child has at most
+$D_0-1$ children, where $D_0$ is the root degree. Each of their subtrees
+is no larger than the last root branch. Hence the first root branch is
+no larger than one plus all the others together. In particular
+$a_v\le n/2$ off the root. Since $r_v-r_{\rm parent}=n-2a_v$, the row
+sums are nondecreasing by induction using the parent order.
+
+\heading{Comparing Wiener indices.}
+Write $W$ for the sum of distances over unordered vertex pairs.
+If a greedy tree $T^*$ has degree sequence majorizing that of an arbitrary
+tree $T$ of the same order, then $W(T^*)\le W(T)$. Here majorization
+means that the nonincreasing degree list has no smaller prefix sums.
+To prove it, root $T$ at a vertex minimizing its row sum.
+Every nonroot subtree then has size at most $n/2$, by the edge formula
+for row differences. Number $T$ in order of nonincreasing subtree size,
+and keep breadth-first order in $T^*$.
+
+\newpage
+Write $S_j=\sum_{v>j}a_v$, with stars for the corresponding quantities
+in $T^*$. The first $j\ge1$ vertices in $T$ have in total at most
+$C_j^*-1$ children, where $C_j^*$ is one plus the corresponding child
+count in $T^*$. This uses the degree hypothesis and includes the root.
+Consequently the children of the remaining vertices number at least
+$n-C_j^*$, and their subtree sizes sum to at least the sum of the
+$n-C_j^*$ smallest sizes. In $T^*$ they form precisely that suffix.
+Thus
+\[
+ S_j\ge n-j+S_{C_j^*},\qquad
+ S_j^*=n-j+S_{C_j^*}^* .
+\]
+As $C_j^*>j$ for $j<n$, backward induction gives $S_j\ge S_j^*$.
+Now $W=\sum_{v\ne1}a_v(n-a_v)$. Taking the tangent of $x(n-x)$
+at each $a_v$ and summing by parts yields
+\[
+ W(T^*)-W(T)\le\sum_{v\ne1}(n-2a_v)(a_v^*-a_v)\le0 ,
+\]
+since the coefficients are nonnegative and nondecreasing.
+
+\heading{Random subdivision.}
+Return to the greedy tree. Let $W_j$ be the Wiener index of its first
+$j$ vertices. This prefix is greedy, with at most one partially filled
+child group. Its extension by one vertex has degrees majorizing those
+obtained by inserting a vertex into any one edge of the prefix.
+Indeed attachment at a leaf gives the same degree list, and attachment
+at a vertex of degree $d\ge2$ replaces $(d,2)$ by $(d+1,1)$.
+Over all $j-1$ subdivisions for $j\ge2$, the increase in the sum of
+distances between old vertices totals $W_j$, counting each pair once
+per path edge. The distances to the new vertex total another $2W_j$.
+For each fixed old vertex, the distances to all insertion sites are
+exactly the old distances to the farther endpoints of the edges,
+one per other old vertex. The comparison just proved yields
+\[
+ W_{j+1}\le \frac{j+2}{j-1}W_j,\qquad
+ W_j\ge\frac{j^3-j}{n^3-n} W_n .
+\]
+The second inequality also holds at $j=1$.
+
+\heading{Completing the comparison.}
+For $1\le j<n$ put $x=j/n$ and let $b_v$ count the vertices among
+the first $j$ lying in the subtree at $v$. Counting the separated pairs
+at each edge gives
+\begin{align*}
+ \sum_{i=1}^j r_i&=\sum_{v\ne1}(ja_v+nb_v-2a_v b_v),\\
+ x\left(\sum_{i=1}^j r_i-x(1+x)W_n\right)
+   &= W_j-x^3W_n+\sum_{v\ne1}(b_v-xa_v)^2 .
+\end{align*}
+Indeed $W_j=\sum_{v\ne1}b_v(j-b_v)$. The first two terms on the
+right of the second line sum to at least
+$-x(1-x^2)W_n/(n^2-1)$ by subdivision.
+
+\newpage
+Put $A_j=\sum_{v>j}a_v^2\ge n-j$. As $b_v=0$ for $v>j$, the sum of
+squares is at least $x^2 A_j$. On the other hand
+\[
+ W_n<n\sum_{v\ne1}a_v
+ \le n\left(\frac{(j-1)n}{2}+A_j\right)
+ \le n A_j\left(1+\frac{(j-1)n}{2(n-j)}\right)
+ \le \frac{x(n^2-1)}{1-x^2} A_j .
+\]
+For the last step, clearing positive denominators gives
+\[
+ 2j(n^2-1)-(n+j)((j+1)n-2j)
+       =(j-1)\big(n(n-j)+2j\big)\ge0.
+\]
+Therefore
+\[
+ \sum_{i=1}^j r_i>x(1+x) W_n
+   =\sum_{i=1}^j R\left(\frac12+\frac{2i-1}{2n}\right).
+\]
+Equality of the totals at $j=n$ finishes the required majorization.
+
+\section*{Appendix B. Exactly which orders exceed six percent?}
+For every $n\ge125$ the eight-arm spider $S(n,8)$ has $E>3/50$.
+Together with the finite classification in \cite{finite}, this says that
+the orders admitting a violation of the proposed six-percent bound are
+\emph{exactly} $n\ge125$. Here is a short independent certificate of
+the positive assertion. Set $x=D^2\mathbf1$, $U=\mathbf1^{\mathsf T}D\mathbf1$
+and $n=q+8j$, where $125\le q\le132$ and $j\ge0$ is an integer.
+The Rayleigh quotient at $x$ proves the claim if
+\[
+ p_q(j)=47n x^{\mathsf T}Dx-50U x^{\mathsf T}x>0 .
+\]
+At depth $d$ on each arm, $D^k\mathbf1$ is polynomial in $j,d$ of
+total degree at most $2k$, with the analogous bound at the root.
+Indeed the arm lengths are affine in $j$. For the next product the
+root value is the sum of the previous entries times depth. Down one
+edge the increment is the total previous mass minus twice its mass
+in the remaining arm. Summing powers over an integer interval raises
+total degree by at most one per summation, proving the induction.
+Thus $p_q$ has degree at most 12. Its expansion in $\binom{j}{k}$
+has coefficients $\sum_{i=0}^k(-1)^{k-i}\binom{k}{i}p_q(i)$.
+All $8\cdot13$ coefficients are positive, the smallest being
+$206774948397056$, so $p_q(j)>0$ throughout.
+
+The accompanying standard-library script \texttt{check\_spider.py}
+computes these integers. It also checks the two double stars by direct
+distances, the endpoint formula by polynomial interpolation, and the
+expansion coefficients in $\mathbb Q(1/\sqrt3)$.
+
+\begin{thebibliography}{9}
+\bibitem{G}
+M.~Goubko, On minimum terminal distance spectral radius of trees with
+given degree sequence, \href{https://arxiv.org/abs/1507.01733v2}{arXiv:1507.01733v2}
+(2015), especially equation (2) and page 14.
+
+\bibitem{He}
+Z.~He, Sharp terminal distance spectral error and an all-vertex
+counterexample for greedy trees,
+\href{https://api.datacite.org/dois/10.5281/zenodo.24958900}{DataCite abstract},
+8 December 2026. Only the abstract was available for comparison.
+
+\bibitem{bound}
+\emph{A sharp spectral error bound for greedy trees}, companion research
+note (December 2026), Sections 2--4.
+
+\bibitem{finite}
+\emph{The first six-percent violation for greedy-tree distance spectra},
+companion research note (December 2026), Theorem 1.
+\end{thebibliography}
+\end{document}
+

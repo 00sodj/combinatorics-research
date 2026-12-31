@@ -1,0 +1,179 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp omission counts for prescribed rejections},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Sharp omission counts}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\half}{\tfrac12}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\fl}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\qu}{\operatorname{bit}}
+\newcommand{\Cat}{\operatorname{Cat}}
+\linespread{1.13}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Sharp omission counts for\\[3pt]prescribed rejections}
+\par\medskip\noindent
+This note identifies the least number of missing complementary
+pairs compatible with selected rejections of an increasing intersecting
+Boolean rule. It gives sharp examples for the three-block count and
+an exact lower bound for the gain on a class of cut events.
+
+\head{1}{A completion theorem}
+Let \(V\) be a nonempty finite set, write \(\bar X=V\setminus X\),
+and let \(\HH\subseteq2^V\) be increasing. Accepted words must lie in
+\(\HH\). Put
+\[
+ \mathcal U=\{X\in\HH:\bar X\notin\HH\},\qquad
+ \mathcal B=\{X\in\HH:\bar X\in\HH\}.
+\]
+Prescribe a set \(T\subseteq\mathcal U\) of rejected words. Require it
+to be downward closed within \(\mathcal U\), a necessary condition
+for rejecting exactly \(T\) there. Write
+\[
+ \downarrow T=\{X:X\subseteq Y\text{ for some }Y\in T\},\qquad
+ \mathcal D=(2^V\setminus\HH)\cup\downarrow T .
+\]
+
+\subhead{Theorem.}
+Among increasing intersecting rules with these prescriptions,
+the minimum number of missing unordered pairs is
+\[
+  \delta_* = d_0+|T|+\frac12
+     \big|\{X\in\mathcal B:X,\bar X\in\downarrow T\}\big|,        \tag{1}
+\]
+where \(d_0\) counts unordered pairs with both words outside
+\(\HH\). One rule realizes this bound simultaneously for every
+nonnegative weighting of the unordered pairs.
+
+\subhead{Proof.}
+Every word of \(\mathcal D\) must be rejected. If both words of a
+pair lie there, then either both are outside \(\HH\), exactly one
+belongs to \(T\), or both belong to \(\mathcal B\cap\downarrow T\).
+Indeed \(\mathcal D\cap\mathcal U=T\). These are the three terms of
+(1). A suitable completion need only accept one side of each remaining
+pair while preserving monotonicity.
+
+\page{2}{An explicit completion and sharp examples}
+Fix \(v_0\in V\) and use a self-dual increasing rule \(g\) that
+accepts strict majorities, resolving ties by membership of \(v_0\).
+Define
+\[
+ f_*(X)=\ind_{\{X\notin\mathcal D\}}\,
+          \max\{\ind_{\{\bar X\in\mathcal D\}},\,g(X)\}.
+\]
+All factors are increasing because \(\mathcal D\) is a downset.
+The rule agrees with the prescription on \(\mathcal U\). It accepts
+exactly one side of every pair outside the forced omissions. Thus no
+two accepted sets are disjoint, since otherwise monotonicity would
+give an accepted complementary pair. This proves (1), including the
+weighted assertion.\done
+
+\subhead{The three-block threshold.}
+Partition \(V=[m]\) into consecutive blocks \(A,G,C\) of positive
+sizes \(p,b,c\), with \(q=p+b+1\). Let \(\HH\) consist of words
+meeting all three blocks. Then \(\mathcal U\) consists of those
+words in \(\HH\) containing a whole block. An unordered pair with
+both words outside \(\HH\) has opposite constant signs on two of
+the blocks. Varying the third gives
+\[
+                       d_0=2^p+2^b+2^c-3.
+\]
+The correction removes three repeated pairs with all blocks constant.
+
+Take \(T=\varnothing\). The completion accepts every member of
+\(\mathcal U\), including \([q]\) and \([p,m]\). Every accepted
+word meets \(A\) and \(C\), so the last accepted suffix starts at
+\(p\) and the first accepted prefix ends at \(q\). The word
+\(A\cup C\) is rejected, with exactly \(d_0\) missing pairs. In
+particular, for \(m=3z+e\), \(0\le e\le2\), balancing the three
+lengths realizes the value \((3+e)2^z-3\). At rank fourteen the
+lengths \(5,4,5\) give exactly \(77\) missing pairs.
+
+This is the smallest deficit at which rejection of both ends together
+can occur in this sign problem. The cut comparison can still hold
+at that deficit. The example concerns missing word pairs and makes
+no claim about lifting this number to a deficit in the middle layer.
+
+\subhead{Overlapping forced rejections.}
+The last term of (1) counts the union, within \(\mathcal B\), of
+intervals \([\bar Z,Y]\) for ordered \(Y,Z\in T\), divided by two.
+Each such interval is empty unless \(Y\cup Z=V\).
+Hence overlaps among these intervals need be counted only once.
+
+\page{3}{An exact comparison on the charged event}
+Let \(W\) be a random word and suppose the underlying sample space
+admits a measure-preserving reflection sending \(W\) to \(\bar W\).
+Let a forcing operation give \(W'\supseteq W\). Fix a reflection-
+invariant event \(E\) such that \(\overline{W'}\notin\HH\) on \(E\).
+Write
+\[
+       \mathcal M_*=\{X:X,\bar X\in\mathcal D\}.
+\]
+For any rule \(f\) with the prescribed rejections,
+\[
+ \begin{split}
+  \Prb(f(W)=1)&\le \tfrac12(1-\Prb(W\in\mathcal M_*)),\\
+  \E[(f(W')-f(W))\ind_E]&\ge
+       \Prb(E,\ W'\in\mathcal U\setminus T)\\
+   &\quad-\tfrac12\Prb(E)+\tfrac12\Prb(E,\ W\in\mathcal M_*).
+ \end{split}                                                     \tag{2}
+\]
+Both inequalities are equalities for the same completion \(f_*\)
+from Section 2, simultaneously for all such events and operations.
+
+Indeed \(f(W')\) is fixed on \(E\). If \(W'\notin\HH\) it vanishes.
+Otherwise \(W'\) lies in \(\mathcal U\), where acceptance is
+prescribed. By reflection there is at most one original acceptance
+per pair and none on \(\mathcal M_*\). Equality holds throughout for
+\(f_*\) by its construction.
+
+\subhead{Bridge cuts.}
+Use the three consecutive blocks of Section 2, with \(W\) the signs
+of a symmetric walk bridge and \(W'\) obtained by forcing all excursions
+touching the chosen initial or final segment positive. Take \(E\) to
+be activation of at least one position in \([p,q]\).
+Reflection preserves this event. The forced word there contains
+either \(A\) or \(C\), so its complement misses a block. Thus (2)
+applies directly. The same conclusion holds if \(\HH\) requires
+meeting only \(A,C\), allowing the middle block to be missed.
+
+If one seeks weights on \([p,q]\) using only the gain on \(E\),
+then checking \(f_*\) suffices for a fixed rejection list \(T\).
+Its original acceptance probability is maximal and its gain on
+\(E\) minimal. Scale its weights down to the required mass for the
+other rule, taking zero weights when both masses vanish. The gain outside \(E\) remains nonnegative. This exact
+statement about the restricted event does not assert that a completion
+also minimizes the total gain.
+\end{document}

@@ -1,0 +1,46 @@
+Exact scalar identities and comparison tests passed.
+All interval witnesses passed.
+order  2:      1 trees,    1 degree lists (including all binary assignments)
+order  3:      1 trees,    1 degree lists (including all binary assignments)
+order  4:      2 trees,    2 degree lists (including all binary assignments)
+order  5:      3 trees,    3 degree lists (including all binary assignments)
+order  6:      6 trees,    5 degree lists (including all binary assignments)
+order  7:     11 trees,    7 degree lists (including all binary assignments)
+order  8:     23 trees,   11 degree lists (including all binary assignments)
+order  9:     47 trees,   15 degree lists (including all binary assignments)
+order 10:    106 trees,   22 degree lists (including all binary assignments)
+order 11:    235 trees,   30 degree lists
+order 12:    551 trees,   42 degree lists
+order 13:   1301 trees,   56 degree lists
+order 14:   3159 trees,   77 degree lists
+order 15:   7741 trees,  101 degree lists
+order 16:  19320 trees,  135 degree lists
+order 17:  48629 trees,  176 degree lists
+order 18: 123867 trees,  231 degree lists
+Majorization checked through order 5.
+Majorization checked through order 10.
+Majorization checked through order 15.
+Majorization checked through order 20.
+Majorization checked through order 25.
+Majorization checked through order 28.
+adverse intervals: 15
+arbitrary paired families: 2510
+binary assignments: 140428
+binary free families: 617
+binary paired families: 2510
+candidate classes: 37458
+compatible mixed families: 1260
+degree-based families: 2448
+excluded paired classes: 59808
+families with a second value: 6226
+gap degree lists: 11680
+newly compatible mixed families: 139
+noncandidate comparisons: 711814
+optimal zero-mass classes: 3833
+second classes: 6226
+sharp equalities: 12
+strict comparable pairs: 571695
+tied families: 0
+trees: 205003
+zero-mass families: 483
+PASS. All inequalities were certified by integer or rational arithmetic.

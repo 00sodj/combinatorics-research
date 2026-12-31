@@ -1,0 +1,1028 @@
+Verified the LF-normalized SHA-256 of 34 Lean sources against 7 drivers. No Lean compilation here.
+
+[1/92] check_adjacent_join.py
+m 2 families by adjacent pair 4
+m 3 families by adjacent pair 25 25
+m 4 families by adjacent pair 985 1783 985
+m 5 families by adjacent pair 6196630 47450017 47450017 6196630
+literal rows at both weight endpoints 189322
+labelled families 107297101 states 204672
+conditional and budget rows 12297217044
+PASS
+
+[2/92] check_adjacent_pivots.py
+m 2 j 1 rules 3 states 3
+m 3 j 1 rules 6 states 6
+m 3 j 2 rules 6 states 6
+m 4 j 1 rules 20 states 16
+m 4 j 2 rules 47 states 26
+m 4 j 3 rules 20 states 17
+m 5 j 1 rules 168 states 74
+m 5 j 2 rules 1239 states 251
+m 5 j 3 rules 1239 states 222
+m 5 j 4 rules 168 states 81
+m 6 j 1 rules 7581 states 877
+m 6 j 2 rules 317183 states 7987
+m 6 j 3 rules 848170 states 13541
+m 6 j 4 rules 317183 states 7063
+m 6 j 5 rules 7581 states 952
+PASS through m=6, 1500614 rule/mark pairs, 31122 states, 146981800 comparisons.
+
+[3/92] check_audit.py
+gate ranks 24 30 min at 24 floor x 1e10 2110109
+gate ranks 31 88 min at 31 floor x 1e10 2035125
+gate ranks 89 624 min at 89 floor x 1e10 5711289
+Walsh compression triples 451584 equalities 31780
+8-bit all-upset flows 35
+PASS
+
+[4/92] check_averaged.py
+PASS  80 rational comparisons
+Combined coefficient on Q:  27300
+Combined coefficient on E*: 1644
+Stated sufficient threshold: 500000
+
+[5/92] check_averaged_review.py
+PASS c=500000: 83 rational comparisons
+Q: 273/1000 < 3/10, 2w: 411/12500 < 1/25
+Total mass moved <= 164801/10000000 < 1/50
+PASS c=400000: 87 rational comparisons
+Q: 24437/80000 < 123/400, 2w: 61/1600 < 77/2000
+Total mass moved <= 152861/8000000 < 1/50
+
+[6/92] check_barrier.py
+m=3: 1 rules, 16 exact cut tests
+m=4: 4 rules, 100 exact cut tests
+m=5: 18 rules, 648 exact cut tests
+m=6: 166 rules, 8134 exact cut tests
+m=7: 7579 rules, 485056 exact cut tests
+m=8: 192 rules, 31104 exact cut tests
+m=9: 320 rules, 64000 exact cut tests
+m=10: 580 rules, 140360 exact cut tests
+Total: 8860 rules, 729418 exact cut tests
+Checked 1491 terminal boundary cases through m=500.
+q=5: 2 groups, cost / Q in [1.044, 1.045)
+q=9: 3 groups, cost / Q in [1.096, 1.097)
+q=17: 4 groups, cost / Q in [1.154, 1.155)
+q=33: 5 groups, cost / Q in [1.215, 1.216)
+q=65: 6 groups, cost / Q in [1.281, 1.282)
+q=129: 7 groups, cost / Q in [1.348, 1.349)
+q=257: 8 groups, cost / Q in [1.418, 1.419)
+PASS: two-position weights, exact boundary and logarithmic loss
+
+[7/92] check_biased.py
+Section 2: 168 upper slices, 56448 exact covariance tests.
+Section 3: two failed averaging rules. Best restricted bound -1539/3992000, actual 107811/3992000.
+Section 4: monotone face weights would imply 20/16 <= 19/16.
+Section 5: failed fixed order and 28224 Boolean tests of (2) at n=4.
+Sections 6 and 8: exact upward flows with one bias on seven bits and two on eight.
+
+[8/92] check_both_axes.py
+Exact next-return split tests: 750
+Exact averaged-law tests: 950 finite-grid peak ratio squared below 5
+Rules satisfying the local hypotheses: 754
+Exact one-sided cut tests: 7594
+PASS. Finite checks are independent of the asymptotic constant.
+
+[9/92] check_boundary.py
+m=3: 2 interior depths (including reflection), all terminal depths.
+m=4: 5 interior depths (including reflection), all terminal depths.
+m=5: 9 interior depths (including reflection), all terminal depths.
+m=6: 14 interior depths (including reflection), all terminal depths.
+m=7: 20 interior depths (including reflection), all terminal depths.
+m=8: 27 interior depths (including reflection), all terminal depths.
+m=9: 35 interior depths (including reflection), all terminal depths.
+m=10: 44 interior depths (including reflection), all terminal depths.
+PASS. 156 interior comparisons by enumeration, bounds through m=320.
+
+[10/92] check_bridge_differences.py
+lower 1 positive Newton coefficients 20
+lower 2 positive Newton coefficients 113
+lower 3 positive Newton coefficients 517
+lower 4 positive Newton coefficients 1247
+upper 1 positive Newton coefficients 20
+upper 2 positive Newton coefficients 113
+upper 3 positive Newton coefficients 424
+upper 4 positive Newton coefficients 2555
+PASS. All forward differences at the origin are nonnegative through the degree bound.
+
+[11/92] check_bridge_sine.py
+L positive terms 20 degree 4
+L positive terms 113 degree 9
+L positive terms 517 degree 16
+L positive terms 1247 degree 21
+H positive terms 20 degree 4
+H positive terms 113 degree 9
+H positive terms 424 degree 15
+H positive terms 2555 degree 28
+PASS. Rational bounds and all eight coefficient checks.
+
+[12/92] check_clusters.py
+{'families': 2820, 'short left': 25, 'one-sided inequalities': 132707, 'two-group rows': 459, 'excursion pairs': 1330, 'non-singleton cluster examples': 3}
+All rational checks passed.
+
+[13/92] check_conditioning.py
+fair/8a cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+fair/8b cuts 1 weights 69/290 19/145 19/145 19/145 19/145 69/290
+fair/9 cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+fair/10 cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+fair/P cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+biased/8a cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+biased/8b cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+biased/9 cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+biased/10 cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+biased/P cuts 1 weights 163/696 163/696 163/696 23/232 23/232 23/232
+8-spin/8a cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+8-spin/8b cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+8-spin/9 cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+8-spin/10 cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+8-spin/P cuts 0 weights 1/6 1/6 1/6 1/6 1/6 1/6
+majority of three majorities cuts 0 weights 1/9 1/9 1/9 1/9 1/9 1/9 1/9 1/9 1/9
+PASS: 16 exact upward flows and two three-bit obstructions.
+
+[14/92] check_constant.py
+PASS, 86 exact numerical comparisons.
+C_T, C_L, B, F, S, K_0 exponents 10 18 54 100 44 120
+For m >= 2^256 ell, total mass moved is at most 1/4611686018427387904
+Scope: numerical comparisons only. See the proof for arbitrary rank.
+
+[15/92] check_continuation.py
+Sparse atoms and conditional ratios 81750 2042
+Cut tests, positive losses and improved projections 845 18 3
+Extension and reconstruction tests 2629 49206
+Allowed groups, extended groups and summed right comparisons 351 74 88
+PASS, all continuation checks completed with exact arithmetic.
+
+[16/92] check_cuts.py
+m = 1 {'families': 1, 'common': 1, 'same': 1}
+m = 2 {'families': 3, 'common': 4, 'adjacent': 1, 'same': 2}
+m = 3 {'families': 11, 'common': 15, 'adjacent': 4, 'three': 1, 'same': 5}
+m = 4 {'families': 80, 'common': 76, 'adjacent': 29, 'three': 12, 'same': 30}
+m = 5 {'families': 2645, 'common': 835, 'adjacent': 1034, 'three': 537, 'same': 891}
+All exact checks passed.
+
+[17/92] check_deep_band.py
+section 11: polynomial identities verified by forward differences
+merging: m=a+c+1 <= 40 cases 123410
+boundary ratios: m <= 96 triples 38024
+paths: m <= 8 pairs 284 words 33504 suffixes 450
+truth tables: m <= 5 nonempty intersecting rules 2740 comparisons in two tie orders 157278
+m=1000: covered 988664 uncovered 13337
+PASS: all integer checks for the simultaneous range of depths.
+
+[18/92] check_deficit.py
+m = 1 walks = 2 rules = 1
+m = 2 walks = 6 rules = 3
+m = 3 walks = 20 rules = 11
+m = 4 walks = 70 rules = 80
+m = 5 walks = 252 rules = 2645
+m = 6 walks = 924 rules = 4
+m = 7 walks = 3432 rules = 6
+m = 8 walks = 12870 rules = 8
+m = 9 walks = 48620 rules = 10
+Rules: 2768 conditional gain tests (rules): 1179 weight tests (rules): 9
+Uniform sufficient bound checked at the critical ranks, 3 <= ell <= 250.
+PASS
+
+[19/92] check_early_mixed.py
+Nonzero intersecting increasing rules with p<q: 1888
+Conditional bridge comparisons: 8386
+Pairs of cuts checked: 69799
+PASS. Finite checks do not establish the uniform asymptotic theorem.
+
+[20/92] check_envelope.py
+{'path decompositions': 312, 'decay comparisons': 33258, 'boundary estimates': 21320, 'convolution estimates': 6968}
+All exact checks passed.
+
+[21/92] check_exponential.py
+Separate small-rank checks of the counting formulas only: 202 nontrivial cuts
+m p q mask 80 2 4 1 cuts 6561 support [2, 3, 4] beta K B 0.0210744 0.668103 1.5
+m p q mask 120 2 5 1 cuts 14641 support [2, 3, 5] beta K B 0.0180794 0.540921 1.5
+m p q mask 160 3 6 3 cuts 25921 support [3, 4, 6] beta K B 0.0134474 0.537328 1.66667
+m p q mask 200 3 7 2 cuts 40401 support [3, 4, 7] beta K B 0.0127957 0.465644 1.66667
+m p q mask 240 4 8 1 cuts 58081 support [4, 5, 8] beta K B 0.0106199 0.462414 1.16667
+m p q mask 280 2 9 1 cuts 78961 support [2, 3, 5, 9] beta K B 0.0126803 0.370648 1.5
+m p q mask 320 4 10 7 cuts 103041 support [4, 5, 7, 10] beta K B 0.00995667 0.390054 1.75
+PASS: 327607 pairs of cuts checked on 7 rules using the same weights across all cuts within each rule.
+The large-rank assertion and its constants require the written proof.
+
+[22/92] check_extended.py
+m=10, 4096 edges, 54 ordered depth pairs, 482724 positive coefficients incl. 91886 explicit overrides.
+m=11, 8960 edges, 65 ordered depth pairs, 1531530 positive coefficients incl. 222828 explicit overrides.
+m=12, 19456 edges, 77 ordered depth pairs, 4789037 positive coefficients incl. 536543 explicit overrides.
+m=13, 41984 edges, 90 ordered depth pairs, 14815494 positive coefficients incl. 1215945 explicit overrides.
+m=14, 90112 edges, 104 ordered depth pairs, 45470336 positive coefficients incl. 15706539 explicit overrides.
+PASS. All common weights and all coefficient identities checked over integers.
+
+[23/92] check_first.py
+m = 1 all families 3 by number of valid blocks [0, 3]
+m = 2 all families 27 by number of valid blocks [0, 8, 19]
+m = 3 all families 59049 by number of valid blocks [0, 2452, 2880, 53717]
+Eight-point shifted family: all four blocks excluded, (17/35,17/35) strictly feasible at all 24 nonbase tests.
+Neighbourhood counts: [[34, 44, 27, 8, 1], [44, 67, 56, 28, 8], [27, 56, 70, 56, 28], [8, 28, 56, 70, 56], [1, 8, 28, 56, 70]]
+Sum of block counts: [[70, 86, 53, 16, 2], [86, 130, 111, 56, 16], [53, 111, 140, 112, 56], [16, 56, 112, 140, 112], [2, 16, 56, 112, 140]]
+Parity construction, m = 4 size 34 verified
+Parity construction, m = 5 size 125 verified
+Parity construction, m = 6 size 461 verified
+Parity construction, m = 7 size 1715 verified
+Parity construction, m = 8 size 6434 verified
+Parity construction, m = 9 size 24309 verified
+All counting bounds at ranks 4 through 150 passed.
+PASS
+
+[24/92] check_five.py
+1 bits: 3 monotone tables, 2 intersecting
+   [('empty', 1), ('one common bit', 1)]
+2 bits: 6 monotone tables, 4 intersecting
+   [('empty', 1), ('one common bit', 3)]
+3 bits: 20 monotone tables, 12 intersecting
+   [('accepted pair', 1), ('empty', 1), ('one common bit', 10)]
+4 bits: 168 monotone tables, 81 intersecting
+   [('accepted pair', 26), ('empty', 1), ('one common bit', 53), ('three-bit threshold', 1)]
+5 bits: 7581 monotone tables, 2646 intersecting
+   [('accepted pair', 935), ('empty', 1), ('five-cycle', 12), ('one common bit', 686), ('one exceptional triple', 66), ('one projected singleton', 945), ('three-bit threshold', 1)]
+Grids with denominators 1 through 12
+  Feasible parameter tuples, counted per grid: 130388
+  Tuples requiring a positive h coefficient: 4900
+  Four-bit residual rules checked: 1349539
+PASS: classification and fractional projection decomposition.
+
+[25/92] check_fixed_improved.py
+Fourth moments checked: 2500
+beta = 1/2000 law / family pairs checked: 10958
+beta = 1/400 law / family pairs checked: 10958
+All rational checks passed.
+
+[26/92] check_fixed_spacing.py
+mark lists 757
+split 3288 maximum discrepancy / eta <= 1
+one end 16944 maximum discrepancy / eta <= 16/25
+both ends 4440 maximum discrepancy / eta <= 18/25
+retained density 558952 maximum discrepancy / eta <= 91/50
+exposures 73893
+cut pairs 930
+all discard tests 15270
+discard ratio 14148 maximum discrepancy / eta <= 181/100
+large split 8 maximum discrepancy / eta <= 7/10
+large shift 160 maximum discrepancy / eta <= 57/100
+five groups 32 maximum discrepancy / eta <= 69/20
+All exact checks passed.
+
+[27/92] check_flat.py
+m=9: 198 rays, 99 certificates, 49680 disjoint-union terms
+m=10: 448 rays, 232 certificates, 234294 disjoint-union terms
+Every listed coefficient identity passed exact integer verification.
+
+[28/92] check_flip.py
+n=1: 3 upsets, 18 triples
+n=2: 6 upsets, 144 triples
+n=3: 20 upsets, 3,200 triples
+n=4: 168 upsets, 451,584 triples
+n=5: 500 pairs with integer-valued tests, all 32 flips.
+AND on two bits: flipping the first bit doubles the all-bit lower bound.
+Nested flips: true covariance 4/128, proposed lower bound 5/128.
+PASS. The finite tests supplement the general proof.
+
+[29/92] check_four_observations.py
+PASS  m=4..109, the middle singleton works on every row
+PASS  m=110..1599, two pure rows exclude all singleton positions
+PASS  m=110, b=2, d=2, all 12321 rows
+  base count 32738400669672675485561148582915413748021376078388301365240218040
+  two strict gaps 722358328914699862281084215136678135651683146917906139574241235121296605457348535543468295724999231830236407612754018379978240 and 722358328914699862281084215136678135651683146917906139574241235121296605457348535543468295724999231830236407612754018379978240
+PASS  m=87, b=2, d=3, all 7744 rows
+  base count 558401906863395219519094677439460401070117335828520
+  two strict gaps 315818469266436840786793953151382276229336982513446319533607324080946125029646311029959208991502960 and 24862855589098267567683522680273098352158839736662003556230064476344879388538221520572978482988480
+PASS  m=70, b=3, d=3, all 5041 rows
+  base count 38177573549729562123231746120478952144350
+  two strict gaps 344789323922849847817617408544206208024590454720452365987529585997483519296000 and 344789323922849847817617408544206208024590454720452365987529585997483519296000
+PASS  m=69, b=3, d=4, all 4900 rows
+  base count 9912672951415596896287109125366497042450
+  two strict gaps 78907572880296900324276771954644322360678914006633291370715458665921399652000 and 55443837039107973897554973056586827330544785665307212963158947741262673252800
+PASS  m=64, b=4, d=4, all 4225 rows
+  base count 10324522138809423482046779486228818152
+  two strict gaps 4796554630267349119359918867278784776145509403836952908872357278698328 and 4796554630267349119359918867278784776145509403836952908872357278698328
+
+[30/92] check_four_pivots.py
+Fixed constants and positive-word counts pass.
+Ordered bridge comparisons: 378; individual words: 43008.
+Largest observed density ratio: 21/4 at (7, 9, 9, 7, 6, 0).
+Cell independence and common-excursion activity comparisons: 1944.
+PASS
+
+[31/92] check_four_pivots_142.py
+Common return risks at equal sides 141 and 142: 0.125086529, 0.124651568.
+All rational constant checks pass.
+Ordinary comparisons: 162; extracted comparisons: 216.
+Residual word masses checked: 26112; smallest marked probability: 3/13.
+PASS
+
+[32/92] check_gate.py
+24..30   minimum at m=24, rounded down to 0.0002110109
+Edges 419 positive test multipliers 364
+31..88   minimum at m=31, rounded down to 0.0002035125
+Edges 728 positive test multipliers 1084
+89..624   minimum at m=89, rounded down to 0.0005711289
+PASS. Each checked bound exceeds 1/5000 by exact arithmetic.
+The manuscript covers all m >= 625 and the asymptotic estimates.
+
+[33/92] check_growing.py
+Eligible rules, individual cut implications, rules passing (3) on all cuts: [751, 27469, 751]
+Regime comparisons passed for 1 <= ell <= 500.
+PASS
+
+[34/92] check_half_join.py
+products 274000 ordered deterministic cuts 25719480
+non-self-dual right side 140220 ordered deterministic cuts 10788587
+qualifying additional right rules 0 1 5 42 1428
+seven-bit right example 95 ordered deterministic cuts 11087
+prefix-test coefficients 756 182 40 6 -2 12 20 6 2 1
+rational scalar checks 70304
+PASS
+
+[35/92] check_height.py
+one-mark laws 27132
+left atom ratios 11517
+negative tail comparisons 107844
+conditional moments 6240
+opposite-event correlations 12228
+literal neighbourhood comparisons 107164
+W = 1048576
+ (C,c,b,K) = 512.00048828125 0.0019569452924859225 1.0039177202198497 0.9859367299522848
+ powers in deficit = -2.015732516477311 0.003933129119327777
+ powers in forced mass = -2.0157248270826584 0.5039312067706646
+ optimal x,y,mass constant = 0.5005990080716811 0.0121861151162819 0.24865101015175667
+ log r = 10 scaled Gaussian mass = 0.2631680440566811
+ log r = 1000 scaled Gaussian mass = 0.2488212787162661
+ log r = 100000 scaled Gaussian mass = 0.24865486200150214
+ log r = 10000000 scaled Gaussian mass = 0.24865106721696476
+W = 16777216
+ (C,c,b,K) = 2048.0001220703125 0.0004885197559190233 1.0009772781633899 0.9957956854766652
+ powers in deficit = -2.003912936681133 0.0009782341702831827
+ powers in forced mass = -2.003912458911115 0.5009781147277788
+ optimal x,y,mass constant = 0.5001498109374054 0.003723077345697869 0.2496619336863953
+ log r = 10 scaled Gaussian mass = 0.26362061076320703
+ log r = 1000 scaled Gaussian mass = 0.2498016190053062
+ log r = 100000 scaled Gaussian mass = 0.2496643162536735
+ log r = 10000000 scaled Gaussian mass = 0.2496619937514776
+W = 4294967296
+ (C,c,b,K) = 32768.000007629395 3.051850946889133e-05 1.0000610379503172 0.9996522351585212
+ powers in deficit = -2.000244166704704 6.104167617599753e-05
+ powers in forced mass = -2.0002441648418317 0.5000610412104579
+ optimal x,y,mass constant = 0.5000093643286493 0.0003172980640783596 0.2499788489756334
+ log r = 10 scaled Gaussian mass = 0.26370844651088005
+ log r = 1000 scaled Gaussian mass = 0.2501053786294253
+ log r = 100000 scaled Gaussian mass = 0.24998020689836148
+ log r = 10000000 scaled Gaussian mass = 0.24997887524669318
+PASS
+
+[36/92] check_interval.py
+{'short boundary identities': 252, 'long intervals': 228, 'prefix estimates': 1376, 'group estimates': 908}
+All exact checks passed.
+
+[37/92] check_join.py
+sign products and all cut rows 17371 1017320
+path products, height-sensitive, strict thinnings, rows per test 240 92 96 5600
+first-hit transition checks to size 32 290224
+PASS
+
+[38/92] check_join_averages.py
+Example 1
+Profile (total, positive, negative) [(1, 1, 0), (2, 2, 0), (6, 4, 0), (20, 11, 6)]
+Accepted words 21 old criterion fails at all 7 joins
+Separate tests [4] paired tests [4, 5] direct tests [3, 4, 5]
+product size 1023 mixed rows 64 strict 63 activated cut rows 64 strict 63
+rule size 942 mixed rows 64 strict 63 activated cut rows 64 strict 63
+Example 2
+Profile (total, positive, negative) [(1, 1, 0), (2, 2, 0), (6, 4, 0), (20, 13, 8)]
+Accepted words 33 old criterion fails at all 7 joins
+Separate tests [] paired tests [4] direct tests [4]
+product size 1151 mixed rows 64 strict 63 activated cut rows 64 strict 63
+rule size 1052 mixed rows 64 strict 63 activated cut rows 64 strict 63
+PASS
+
+[39/92] check_join_lifts.py
+adjacent bridge tails 173550 strict 111930
+joint negative-sign comparisons 789824
+products per version 511575 ordered lifts per version 39495110
+checks including maximal deletions 78990220
+PASS
+
+[40/92] check_join_probabilities.py
+Plain condition through 51 rows 138125
+Truncated condition through 86, rows 1125740
+At 87 only the sufficient test fails on 4 rows
+One such (m, s, i, h) (87, 41, 31, 37)
+PASS
+
+[41/92] check_join_sine.py
+Gamma comparison lower 2 2
+Gamma comparison upper 1 1
+Increment lower 20 208 381 2161 total degree 25
+Increment upper 20 208 307 4859 total degree 34
+Continuous comparison 34 167 259 229 119 24
+PASS
+
+[42/92] check_join_slack.py
+m 1 labelled tests 1 lifts 4
+m 2 labelled tests 4 lifts 36
+m 3 labelled tests 16 lifts 256
+m 4 labelled tests 88 lifts 2200
+m 5 labelled tests 1052 lifts 37872
+m 6 labelled tests 62254 lifts 3050446
+m 7 labelled tests 129180 lifts 8267520
+m 8 labelled tests 846400 lifts 68558400
+ordered lifts per bound 79916734
+PASS
+
+[43/92] check_linear.py
+m=2: 4 deletion edges, 2 tests, 2 disjoint-union terms
+m=3: 10 deletion edges, 5 tests, 30 disjoint-union terms
+m=4: 28 deletion edges, 9 tests, 189 disjoint-union terms
+m=5: 64 deletion edges, 14 tests, 882 disjoint-union terms
+m=6: 156 deletion edges, 20 tests, 3536 disjoint-union terms
+m=7: 345 deletion edges, 27 tests, 12960 disjoint-union terms
+m=8: 675 deletion edges, 35 tests, 44837 disjoint-union terms
+Every listed common linear map passed exact integer verification.
+
+[44/92] check_linear_bound.py
+PASS  84 rational comparisons
+Required threshold from mass: 56362804.0
+Required threshold from Q:    178120000/3
+Stated sufficient threshold: 60000000
+
+[45/92] check_linear_review.py
+Ranks 1-12, zero sets 4095
+Conditional first-return rows 4368
+Conditional last-zero rows 7371
+Rounded coefficients Q, E* 4453000 140860
+Two thresholds 56362804 178120000/3
+PASS
+
+[46/92] check_local_defect.py
+m=1: 1 rules, 0 eligible, 0 cuts
+m=2: 3 rules, 1 eligible, 9 cuts
+m=3: 11 rules, 3 eligible, 48 cuts
+m=4: 80 rules, 24 eligible, 600 cuts
+m=5: 2645 rules, 699 eligible, 25164 cuts
+m=6: 16 rules, 6 eligible, 294 cuts
+m=7: 25 rules, 9 eligible, 576 cuts
+m=8: 36 rules, 12 eligible, 972 cuts
+PASS, checked 27663 cuts with exact arithmetic.
+
+[47/92] check_majority.py
+Exact vertex bounds for 5150 pairs (n,t) through 100 sites.
+45 nested layer couplings and 25 strict thresholds through 9 sites.
+Tree probability 1259/10080 and exact leaf weights 126/1793 126/1793 63/1793 280/1793 210/1793 168/1793 420/1793 280/1793 120/1793
+PASS. All probability, coupling and upward-flow checks succeeded.
+
+[48/92] check_mixed_summation.py
+Boundary comparisons by direct walk counts: 462
+Parameter cases: 325 exact scale coefficients checked: 871
+PASS. Finite bounds are only sanity checks of the uniform proof.
+
+[49/92] check_moments.py
+m=10, 55,242 mixed moment identities by ballot counts, plus 1,023 base identities.
+m=11, 133,055 mixed moment identities by ballot counts, plus 2,047 base identities.
+m=12, 315,315 mixed moment identities by ballot counts, plus 4,095 base identities.
+m=13, 737,190 mixed moment identities by ballot counts, plus 8,191 base identities.
+m=14, 1,703,832 mixed moment identities by ballot counts, plus 16,383 base identities.
+PASS. Independent monomial replay.
+
+[50/92] check_native_log.py
+PASS: transcript coverage through rank 22 pivots 715
+The Python and C transcripts agree through rank 16. This log check does not rerun either flow search.
+
+[51/92] check_obstruction.py
+m=79..87: minimum at m=79, normalized gap 8.74802043588e-05, exactly greater than 1/12000
+m=88..624: minimum at m=88, normalized gap 0.000788739037484, exactly greater than 1/12000
+All 546 ranks verified using integer arithmetic.
+
+[52/92] check_one_block.py
+A = 10324522138809423482046779486228818152
+N = 11975573020964041433067793888190275875
+P = 3064859162452660835542481582183574156
+H = 3555209866639931134539830993450603682
+A*H-N*P = 2398277315133674559679959433639392388072754701918476454436178639349164
+Every one of the 64 single nonempty indices is excluded.
+Endpoint mixture verified at 4225 pairs, strict off (0,0).
+Independent full-length transfer agrees at all ten selected cells.
+
+[53/92] check_pair.py
+nonconstant tail rules 7768
+explicit numerical criteria 11789
+eta <= 0 119920
+eta > 0 192891
+eta > tau 12062
+full extension cuts 15311575
+coupling inequalities 1260
+recursive cuts 216
+PASS
+
+[54/92] check_path_join.py
+m 1 families by mark 1
+m 2 families by mark 3 3
+m 3 families by mark 15 21 15
+m 4 families by mark 351 898 898 351
+m 5 families by mark 683463 6048338 19919161 6048338 683463
+literal targets with depth 6122
+labelled families 33385319 states 141554
+neighbourhood rows 1201842792
+rows including conditional refinements 5175328379
+ordered transition checks through 22 steps 196185
+PASS
+
+[55/92] check_pivot.py
+k = 0 family and block counts 3603053185578228303492518970 5620074272966924003012453520
+k = 1 family and block counts 6237753049447854445165659810 9730275800488652488297033200
+Strict failure at the prescribed index. Cross-product gap 2065785182521051696048393125367541483272567962772800
+Nonzero masses at indices 1 and 42 21008503065270575379220041/34062458109036521373628958 493567366710703606921/2756064052653595959198
+Mixture verified by exact arithmetic for all 2580 pairs
+Strict and endpoint coefficient checks 779
+Ground-set check (d,m,e,j) (0, 3, 0, 2) families 3 pairs 16
+Ground-set check (d,m,e,j) (1, 3, 0, 2) families 5 pairs 20
+Ground-set check (d,m,e,j) (0, 3, 1, 2) families 5 pairs 20
+Ground-set check (d,m,e,j) (1, 3, 1, 2) families 17 pairs 25
+Ground-set check (d,m,e,j) (2, 3, 0, 2) families 9 pairs 24
+Ground-set check (d,m,e,j) (0, 3, 2, 2) families 9 pairs 24
+Ground-set check (d,m,e,j) (3, 3, 0, 2) families 17 pairs 28
+Ground-set check (d,m,e,j) (0, 3, 3, 2) families 17 pairs 28
+Total direct family / neighbourhood checks 2057
+PASS
+
+[56/92] check_post_cut.py
+small formula checks 660
+s i z d 440 176 43 102 floors x 1e9 224569715 224816656 cap x 1e9 191233476
+s i z d 512 192 55 110 floors x 1e9 222716472 234268594 cap x 1e9 154577172
+s i z d 640 320 63 100 floors x 1e9 240878830 265909934 cap x 1e9 72329164
+s i z d 440 170 39 125 floors x 1e9 196143049 197504148 cap x 1e9 228884955
+s i z d 500 200 43 125 floors x 1e9 204747525 214033346 cap x 1e9 210617481
+s i z d 600 240 47 160 floors x 1e9 182514667 204277024 cap x 1e9 211285563
+PASS
+
+[57/92] check_prefix_ratios.py
+{'boundary pairs': 119, 'interval fractions': 11626, 'rules': 225, 'restricted projections': 16292, 'mixed comparisons': 7404, 'nonzero costs': 6837}
+All exact checks passed.
+
+[58/92] check_product.py
+denominators (2, 2) relevant rules 1 nonempty forcing sets 3
+denominators (3, 2) relevant rules 1 nonempty forcing sets 3
+denominators (7, 2) relevant rules 1 nonempty forcing sets 3
+denominators (3, 3) relevant rules 1 nonempty forcing sets 3
+denominators (7, 3) relevant rules 1 nonempty forcing sets 3
+denominators (11, 7) relevant rules 1 nonempty forcing sets 3
+denominators (2, 2, 2) relevant rules 5 nonempty forcing sets 7
+denominators (3, 2, 2) relevant rules 5 nonempty forcing sets 7
+denominators (7, 2, 2) relevant rules 5 nonempty forcing sets 7
+denominators (3, 3, 2) relevant rules 5 nonempty forcing sets 7
+denominators (7, 3, 2) relevant rules 5 nonempty forcing sets 7
+denominators (11, 7, 2) relevant rules 5 nonempty forcing sets 7
+denominators (2, 2, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (3, 2, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (7, 2, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (3, 3, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (7, 3, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (11, 7, 2, 2) relevant rules 50 nonempty forcing sets 15
+denominators (2, 2, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (3, 2, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (7, 2, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (3, 3, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (7, 3, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+denominators (11, 7, 2, 2, 2) relevant rules 2330 nonempty forcing sets 31
+Total rule / bias / forcing checks 438108
+PASS
+
+[59/92] check_product_shadows.py
+correlation squares through r=36 312132
+one-layer family and depth pairs through r=3 16777808
+all nonempty admissible (1, 1) families and rows 8 128
+all nonempty admissible (1, 2) families and rows 728 26208
+all nonempty admissible (1, 1, 1) families and rows 80 5120
+all nonempty admissible (1, 1, 1, 1) families and rows 6560 1679360
+sample (2, 2) families and rows 200 16200
+sample (2, 3) families and rows 200 28800
+sample (2, 2, 1) families and rows 200 64800
+PASS
+
+[60/92] check_quarter_band.py
+boundary constants and residual word inequalities: PASS
+22 <= m <= 336: pairs 28114 windows 3453 tests 573198
+m >= 337: 23 ratio polynomials and 3818 upset polynomials
+m=1000: covered 991944 uncovered 10057
+PASS: a quarter of the rank at either axis.
+
+[61/92] check_quarter_review.py
+forward vs reversed path counts: 431 cases
+polynomial specialization: six windows at m=340
+PASS: independent quarter-band count audit.
+
+[62/92] check_rate.py
+exact harmonic variances 1242
+dyadic exponential recursions 2484
+observed max normalized L2 terms and log-mgf error 1.356385 0.490755 0.027035
+pure limsup bound 0.635553145368214
+mixed limsup bound 1.1596741941375197
+PASS
+
+[63/92] check_residue.py
+s=4, r=2, feasible counts=52, missing=14, last missing=26
+s=5, r=2, feasible counts=197, missing=17, last missing=32
+s=6, r=2, feasible counts=751, missing=20, last missing=38
+s=7, r=2, feasible counts=2872, missing=23, last missing=44
+s=7, r=3, feasible counts=10616, missing=680, last missing=1189
+s=8, r=2, feasible counts=11012, missing=26, last missing=50
+s=8, r=3, feasible counts=41042, missing=855, last missing=1519
+polynomial and shadow parameter pairs 21
+representative, increment and decoding checks by digit vector 7065
+full spectrum parameter pairs 7
+zero-deficit and minimum deficit values checked 66542
+PASS
+
+[64/92] check_run.py
+m=2: 4 deletion edges, 2 tests, 2 disjoint-union terms
+m=3: 11 deletion edges, 5 tests, 30 disjoint-union terms
+m=4: 28 deletion edges, 9 tests, 189 disjoint-union terms
+m=5: 68 deletion edges, 14 tests, 882 disjoint-union terms
+m=6: 160 deletion edges, 20 tests, 3536 disjoint-union terms
+m=7: 368 deletion edges, 27 tests, 12960 disjoint-union terms
+m=8: 832 deletion edges, 35 tests, 44837 disjoint-union terms
+m=9: 1856 deletion edges, 44 tests, 149160 disjoint-union terms
+m=10, (k,l)=(1,0), i=8, T=[1, 2, 3, 10], high count 101530, count discrepancy -6129377743639/10609201152, density discrepancy -6129377743639/1781921425489920
+m=10, (k,l)=(1,1), i=6, T=[1, 2, 9, 10], high count 150590, count discrepancy -14806365704173/25076293632, density discrepancy -14806365704173/4632995706273792
+Every listed identity and both failures were verified exactly.
+
+[65/92] check_seven.py
+{'word counts': 254, 'left failure bounds': 2355, 'overlap probabilities': 3003, 'right ideals': 194, 'small table columns': 28, 'right point comparisons': 6354, 'rank-six averages': 112, 'exceptions before averaging': 1, 'parameter checks': 4094}
+All rational checks passed.
+
+[66/92] check_sharp_band.py
+fixed constants and 78 short terminal-run bounds: PASS
+50 dense blocks, including five polynomial sign tests: PASS
+strictness at the central position: 7952 ranks and the infinite tail: PASS
+m 2048 threshold 397
+m 4096 threshold 793
+m 8192 threshold 1584
+m 10000 threshold 1933
+m 100000 threshold 19317
+m 1000000 threshold 193159
+root and constant term enclosures: PASS
+PASS: sharp threshold for one position at either axis.
+
+[67/92] check_sharp_profiles.py
+All exact checks passed for m = 1 through 20.
+Equation (3) checked in 46,740 cells.
+Range, total variation and point-isolating tests passed.
+Equation (9) checked in 2,280 cases.
+Opposite increments in Section 6 checked in 1,140 cases.
+
+[68/92] check_sharp_review.py
+Enumerated nine steps: terminal counts by majority size [(5, 42), (6, 48), (7, 27), (8, 8), (9, 1)]
+Strictness and threshold checked through independent counts at 7952 ranks.
+PASS: direct end-segment audit.
+
+[69/92] check_sign_flows.py
+PASS m=1 pivot pairs=0, two choices=0, direct=0, flow attempts=0, time=0.00s
+PASS m=2 pivot pairs=0, two choices=0, direct=0, flow attempts=0, time=0.00s
+PASS m=3 pivot pairs=0, two choices=0, direct=0, flow attempts=0, time=0.00s
+  m=4 p=2 q=3..3: 2    0.0s
+PASS m=4 pivot pairs=1, two choices=0, direct=7, flow attempts=0, time=0.00s
+  m=5 p=2 q=3..4: 2 2    0.0s
+PASS m=5 pivot pairs=2, two choices=0, direct=22, flow attempts=0, time=0.00s
+  m=6 p=2 q=3..5: 2 2 3    0.0s
+  m=6 p=3 q=4..4: 3    0.0s
+PASS m=6 pivot pairs=4, two choices=0, direct=61, flow attempts=0, time=0.00s
+  m=7 p=2 q=3..6: 2 2 3 3    0.0s
+  m=7 p=3 q=4..5: 3 3    0.0s
+PASS m=7 pivot pairs=6, two choices=0, direct=121, flow attempts=2, time=0.00s
+  m=8 p=2 q=3..7: 2 2 3 3 4    0.0s
+  m=8 p=3 q=4..6: 3 3 4    0.0s
+  m=8 p=4 q=5..5: 4    0.0s
+PASS m=8 pivot pairs=9, two choices=0, direct=231, flow attempts=4, time=0.01s
+  m=9 p=2 q=3..8: 2 2 3 3 4 4    0.0s
+  m=9 p=3 q=4..7: 3 3 4 4    0.0s
+  m=9 p=4 q=5..6: 4 5    0.0s
+PASS m=9 pivot pairs=12, two choices=0, direct=413, flow attempts=11, time=0.04s
+  m=10 p=2 q=3..9: 2 2 2 3 3 4 5    0.0s
+  m=10 p=3 q=4..8: 3 3 4 4 5    0.1s
+  m=10 p=4 q=5..7: 4 5 5    0.1s
+  m=10 p=5 q=6..6: 5    0.1s
+PASS m=10 pivot pairs=16, two choices=0, direct=654, flow attempts=18, time=0.14s
+  m=11 p=2 q=3..10: 2 2 2 3 3 4 4 5    0.1s
+  m=11 p=3 q=4..9: 3 3 4 4 5 5    0.2s
+  m=11 p=4 q=5..8: 4 4 5 5    0.4s
+  m=11 p=5 q=6..7: 5 6    0.5s
+PASS m=11 pivot pairs=20, two choices=0, direct=957, flow attempts=38, time=0.54s
+  m=12 p=2 q=3..11: 2 2 2 3 3 3 4 5 6    0.3s
+  m=12 p=3 q=4..10: 3 3 4 4 4 5 6    0.7s
+  m=12 p=4 q=5..9: 4 4 5 5 6    1.2s
+  m=12 p=5 q=6..8: 5 6 6    1.7s
+  m=12, p=6, q=7 joint checks [(6, 7, (2, 0), (0, 2))]
+  m=12 p=6 q=7..7: 6/7    2.3s
+PASS m=12 pivot pairs=25, two choices=1, direct=1424, flow attempts=71, time=2.26s
+  m=13 p=2 q=3..12: 2 2 2 3 3 3 4 4 5 6    1.1s
+  m=13 p=3 q=4..11: 3 3 4 4 4 5 6 6    2.4s
+  m=13 p=4 q=5..10: 4 4 5 5 6 6    4.1s
+  m=13 p=5 q=6..9: 5 6 6 7    6.4s
+  m=13, p=6, q=7 joint checks [(6, 7, (2, 0), (0, 2)), (6, 7, (2, 0), (0, 3))]
+  m=13 p=6 q=7..8: 6/7 7    9.5s
+PASS m=13 pivot pairs=30, two choices=1, direct=2074, flow attempts=121, time=9.50s
+  m=14 p=2 q=3..13: 2 2 2 3 3 3 3 4 5 6 7    3.3s
+  m=14 p=3 q=4..12: 3 3 3 4 4 5 5 6 7    7.8s
+  m=14 p=4 q=5..11: 4 4 5 5 6 6 7    13.6s
+  m=14 p=5 q=6..10: 5 6 6 6 7    19.9s
+  m=14 p=6 q=7..9: 6 7 7    24.9s
+  m=14, p=7, q=8 joint checks [(7, 8, (2, 0), (0, 2)), (7, 8, (2, 0), (0, 3)), (7, 8, (3, 0), (0, 2)), (7, 8, (3, 0), (0, 3))]
+  m=14 p=7 q=8..8: 7/8    32.8s
+PASS m=14 pivot pairs=36, two choices=1, direct=2716, flow attempts=171, time=32.81s
+  m=15 p=2 q=3..14: 2 2 2 2 3 3 3 4 4 5 6 7    8.1s
+  m=15 p=3 q=4..13: 3 3 3 4 4 4 5 6 6 7    21.5s
+  m=15 p=4 q=5..12: 4 4 5 5 5 6 7 7    36.6s
+  m=15 p=5 q=6..11: 5 6 6 6 7 8    55.4s
+  m=15 p=6 q=7..10: 6 7 7 8    69.4s
+  m=15, p=7, q=8 joint checks [(7, 8, (2, 0), (0, 2)), (7, 8, (2, 0), (0, 3))]
+  m=15 p=7 q=8..9: 7/8 8    89.0s
+PASS m=15 pivot pairs=42, two choices=1, direct=3806, flow attempts=257, time=88.97s
+  m=16 p=2 q=3..15: 2 2 2 2 3 3 3 4 4 5 5 6 8    20.8s
+  m=16 p=3 q=4..14: 3 3 3 4 4 4 5 5 6 7 8    50.5s
+  m=16 p=4 q=5..13: 4 4 5 5 5 6 6 7 8    90.4s
+  m=16 p=5 q=6..12: 5 6 6 6 7 7 8    133.6s
+  m=16 p=6 q=7..11: 6 7 7 8 8    165.8s
+  m=16, p=7, q=8 joint checks [(7, 8, (2, 0), (0, 2)), (7, 8, (2, 0), (0, 3)), (7, 8, (2, 0), (0, 4))]
+  m=16 p=7 q=8..10: 7/8 8 8    218.6s
+  m=16, p=8, q=9 joint checks [(8, 9, (2, 0), (0, 2)), (8, 9, (2, 0), (0, 3)), (8, 9, (3, 0), (0, 2)), (8, 9, (3, 0), (0, 3))]
+  m=16 p=8 q=9..9: 8/9    262.0s
+PASS m=16 pivot pairs=49, two choices=2, direct=4853, flow attempts=371, time=262.00s
+
+[70/92] check_sign_review.py
+PASS rows=816 pivot pairs=252 complete rules=2745 completions=381 network cuts=1302 cut transfer identities=4860
+
+[71/92] check_six.py
+Signed tests verified. 469 linear and 29 quadratic identities.
+Four-mark projections checked for (3, 5, 7, 10, 11, 21, 26) with 57 tables.
+Four-mark projections checked for (3, 5, 7, 10, 11, 21, 26, 28) with 139 tables.
+Orbit size 12 H 123 124 135 245 345 236 146 346 156 256 Q -
+Orbit size 120 H 123 124 135 245 236 146 346 156 256 Q -
+Orbit size 180 H 123 124 135 236 146 346 156 256 Q -
+Eight-triple orbit. Uncoloured tables 2 profile IDs [0, 1]
+Orbit size 180 H 123 124 135 236 146 346 156 256 Q 16
+Eight-triple orbit. Uncoloured tables 1 profile IDs [0]
+Orbit size 30 H 123 145 246 356 Q 34 25 16
+Checked 1,278,686 labelled rules in 3,023 orbits.
+Sent to the design and Pasch checks 162 labelled rules in 3 orbits.
+10 triples. Verified all 96 uncoloured half-tables.
+9 triples. Verified all 126 uncoloured half-tables.
+Symmetry group of order 6 checked 607 quadratic terms with denominator 1608683077467840674
+Pasch edits, six projections and all 24 triple permutations checked.
+Symmetry group of order 24 checked 142 quadratic terms with denominator 817998
+Symmetry group of order 6 checked 617 quadratic terms with denominator 3459080984154933003964335138069
+Symmetry group of order 4 checked 938 quadratic terms with denominator 6894102936209949238443644842299814650903088071636
+Symmetry group of order 6 checked 586 quadratic terms with denominator 13671411483288574284203080554
+Symmetry group of order 24 checked 169 quadratic terms with denominator 49531425348
+PASS. All certificates and all six-mark cases checked.
+
+[72/92] check_six_independent.py
+Direct enumeration: 1278686 labelled families, 522 exceptions.
+Orbit count by Burnside: 2176560 / 720 = 3023.
+All projection edits, the sign test preceding (15), and the Pasch edits passed.
+Four sites: 469 linear certificates and 29 quadratic forms at 120 probes each.
+Five sites: all uncoloured tables and all 139 projection certificates checked.
+Six-site identity nine verified in 639 monomial orbits.
+Six-site identity Pasch 0 verified in 197 monomial orbits.
+Six-site identity Pasch 1 verified in 671 monomial orbits.
+Six-site identity Pasch 2 verified in 1000 monomial orbits.
+Six-site identity Pasch 3 verified in 618 monomial orbits.
+Six-site identity Pasch 4 verified in 182 monomial orbits.
+PASS. Independent combinatorial and algebraic checks succeeded.
+
+[73/92] check_small_deficit.py
+m >= 14 D <=   76 groups   2067 to profiles   2353
+m >= 15 D <=   92 groups   2483 to profiles   2734
+m >= 16 D <=  124 groups   3211 to profiles   3750
+m >= 17 D <=  156 groups   4770 to profiles   4603
+m >= 18 D <=  188 groups   5490 to profiles   4854
+m >= 19 D <=  252 groups   7020 to profiles   6993
+m >= 20 D <=  316 groups  10013 to profiles   8403
+m >= 21 D <=  380 groups  11849 to profiles   8793
+m >= 22 D <=  508 groups  14943 to profiles  12028
+m >= 23 D <=  636 groups  20197 to profiles  14570
+m >= 24 D <=  764 groups  23446 to profiles  15323
+m >= 25 D <= 1020 groups  29279 to profiles  21274
+m >= 26 D <= 1276 groups  39459 to profiles  26310
+m >= 27 D <= 1532 groups  45570 to profiles  30378
+m >= 28 D <= 2044 groups  56658 to profiles  45159
+m >= 29 D <= 2556 groups  74290 to profiles  61788
+m >= 30 D <= 3068 groups  84732 to profiles  79002
+m >= 31 D <= 4092 groups 105087 to profiles 119559
+m >= 32 D <= 4095 groups 105110 to profiles 116422
+Retained coordinate triples 148
+Profiles 1557 last-excursion tests 18351
+Largest retained prefix 20
+Subset transfers 31
+PASS
+
+[74/92] check_small_joins.py
+m     rules   no test    no cut  no mixed  cut needs >1 and no adjacent half
+1         1         0         0         0         0
+2         3         0         0         0         0
+3        11         0         0         0         0
+4        80         8         6         0         0
+5      2645       777       332         0         0
+6   1422563    616138    185872         0         0
+PASS
+
+[75/92] check_spectral.py
+r, p1, p2, tests, SHA-256 of sorted rule IDs and scaled credit vectors
+2 (1, 2) (1, 2) 3 4e30c84550e370792173aa6e7ab2c01f2c30dd36c20e08b607b588d364601cd7
+2 (1, 3) (1, 2) 3 4f54164ab5441ca28abdf943775f22b8619234a7a2ada6afd0822ab326a37f49
+2 (1, 7) (1, 2) 3 848145cdf8be12dbb6a22c6a82195122dc63d4925826e9b037fef7a1bc47862d
+2 (1, 3) (1, 3) 3 27c01c848a50f0d3bae23adba8b15433576d52d91860ec6660d78600d6288df5
+2 (1, 7) (1, 3) 3 07ce5547da57a87cc31aba8515eb0582afb7e8f4849033223a8fcb0083d92cb1
+2 (1, 11) (1, 7) 3 5c0d9d912d824507edf7aea224c5fefe46dbfad96a07a26f1d041381f9c43935
+2 (2, 5) (3, 7) 3 e79a825de2a59308f9e7ff03cac3a71797b5973d72978c6047b8a1049b786411
+2 (3, 7) (2, 5) 3 5ae92be5cd2de9a3ffe2814a1e8d243b538e2ab77c9065ad8e57406c1f215b6a
+2 (49, 100) (11, 25) 3 8007c3a894540c71a603287c0b5b17abef1404a58fbf2f6605380317c2e01b3f
+3 (1, 2) (1, 2) 35 6ca043bb5256e66e8d06ab3183611a066bd37abe7bed3d5366c4c24cdf6651d4
+3 (1, 3) (1, 2) 35 6abc0cf0e9540d562bc4239ac14be3e8ee729a2268a3e7996f297c41dbc2594b
+3 (1, 7) (1, 2) 35 83d77ca21289b6bee68117011a68614a25a456d9c630f72e863cd0e19598ddb8
+3 (1, 3) (1, 3) 35 5ce6764a2b964f3236cb29b5d73cfd1f04104c417bfd83a553076dd9774097f6
+3 (1, 7) (1, 3) 35 f133149bf3b291249d8db1af739b7f0e22301281baefefe53c38d6e627fdf9dd
+3 (1, 11) (1, 7) 35 9f9a7d24cce6ba15a7c9bb0cebd0e51307a417ba4ec8ee38b7901a88591911bf
+3 (2, 5) (3, 7) 35 f9cf1de99783f3c33edd129b36ceb2168aec27d3bf957b700749fe70c2fa82b9
+3 (3, 7) (2, 5) 35 7e1da61fc0f0472538f0b7d926457937ce4124ee13e4bb80cfbd4bc18878a09e
+3 (49, 100) (11, 25) 35 6a9091da2b60dae1d489b1da2b4a7909c82bd5263ef48d14eb79515b7396c786
+4 (1, 2) (1, 2) 750 c30f3e16552867312dbb455de66829b8759bd2fc41e9eeaa9cc3b19c98a50229
+4 (1, 3) (1, 2) 750 35c67246f724fb478aec7097e878227f4d4e8bb738712ccb12b8e471ace66645
+4 (1, 7) (1, 2) 750 f858f8494bce2c3b43468993f0e60ab75d7c34b59f5dc1d3a513dfaf0d2e3eae
+4 (1, 3) (1, 3) 750 cd89e1e415351323c8e60058308380e546a2621e0710b13ad6ab56d14a2e305c
+4 (1, 7) (1, 3) 750 5fb23ad877004c1696b3f26424cd4ac8a7f888b80d8a3c0e6a7a65916acdd027
+4 (1, 11) (1, 7) 750 640171f241de421e8da0b2dd1d8a1c37c4b2272e9ef65e131e294fe91254c4d4
+4 (2, 5) (3, 7) 750 7571da4972c5f7273ed5eff7b00b776101512c945ae1b2f4a18375e0a9573bf2
+4 (3, 7) (2, 5) 750 075ce7f3f2dbad6559956eb9464fcff2545a05883ebb2c6099c85151578ae608
+4 (49, 100) (11, 25) 750 2f445553b9c01ea16abc1284be09d335da1e9fddce8036949ea54bbf8c70ca0c
+5 (1, 2) (1, 2) 72230 ce1d24791415053cc08055198f6a5bc6c8c2527eede5dfcba1874e27f5a558d5
+5 (1, 3) (1, 2) 72230 2b2510c3b86cf5f59b36732c314c90b932ed714e4609e79241ebbd9551bbfd04
+5 (1, 7) (1, 2) 72230 240ab5371a20004a93f7af599bbe0e3ad325ac788d9838feab894db79418ee32
+5 (1, 3) (1, 3) 72230 629ee3a5d08b7f3b6e90d6d5878aa4eb34012238178b7107af88c7877c2812fd
+5 (1, 7) (1, 3) 72230 8bf5b8a6e532e02ccc1bd1f976b79bbb11f5bf97deb60aeea4cbe7da34671338
+5 (1, 11) (1, 7) 72230 58f1aa31eac9b8cd0e6459264299143f854edd1c27828f2655bee667efd786b6
+5 (2, 5) (3, 7) 72230 e42378762e0bf4f295a27836c66738caf035f80602d07642bf9eee997b981703
+5 (3, 7) (2, 5) 72230 aeebe068a6ca32c869e870916f8ddc00ef627f307f0a5dc3f48aa770040325b8
+5 (49, 100) (11, 25) 72230 d3e9a8693bf7d5fb94fa75d6a247dfb5cf0ad06900ff7f48bdacbfbc076a3dab
+Original cases: 438108 Additional cases: 219054
+PASS: 657162 exact inequalities and equality checks.
+
+[76/92] check_square.py
+Rules: 2771 positive gaps: 1842 occupation tests: 751 weighted cuts: 7302
+Critical constants verified for 3 <= ell <= 300.
+PASS
+
+[77/92] check_three_blocks.py
+14 127 {'ordinary': 19, 'reversed': 4, 'three': 7, 'vectors': 16, 'cuts': 603, 'splits': 253}
+15 159 {'ordinary': 24, 'reversed': 2, 'three': 8, 'vectors': 15, 'cuts': 783, 'splits': 280}
+16 191 {'ordinary': 27, 'reversed': 1, 'three': 7, 'vectors': 8, 'cuts': 775, 'splits': 293}
+17 223 {'ordinary': 30, 'reversed': 2, 'three': 7, 'vectors': 7, 'cuts': 874, 'splits': 261}
+18 255 {'ordinary': 33, 'reversed': 1, 'three': 4, 'vectors': 4, 'cuts': 558, 'splits': 172}
+19 255 {'ordinary': 36, 'reversed': 0, 'three': 2, 'vectors': 2, 'cuts': 312, 'splits': 6}
+PASS
+
+[78/92] check_three_budget.py
+m=14 D=127 ordinary, reverse, triples, vectors, cuts, splits: 19 4 7 16 603 253
+m=15 D=159 ordinary, reverse, triples, vectors, cuts, splits: 24 2 8 15 783 280
+m=16 D=191 ordinary, reverse, triples, vectors, cuts, splits: 27 1 7 8 775 293
+m=17 D=223 ordinary, reverse, triples, vectors, cuts, splits: 30 2 7 7 874 261
+m=18 D=255 ordinary, reverse, triples, vectors, cuts, splits: 33 1 4 4 558 172
+m=19 D=255 ordinary, reverse, triples, vectors, cuts, splits: 36 0 2 2 312 6
+Grand totals: 169 10 35 52 3905 1265
+Normalization checks: 52 at equality: 0
+All cuts: 10158 individual split/cut tests: 139299 at equality: 0
+PASS
+
+[79/92] check_three_pivots.py
+PASS ratios and return masses, 2 <= p,r <= 100
+m=5 p=2 rules=2196 states=314 inequalities=147
+m=6 p=2 rules=1092311 states=15645 inequalities=199
+m=6 p=3 rules=1092311 states=14369 inequalities=199
+PASS 2186818 combinations, 30328 distinct subproblems, 435062590 inequalities.
+
+[80/92] check_trace_profile.py
+s=9, r=8, improvement over full first projections 429
+s=r=4, e=176: two-sided 587 one-sided 20
+lexicographic shadow checks 1058
+ordered (s,r) pairs 18
+admissible array pairs 15352
+one- and two-sided entries 3463
+first-layer costs and strict comparisons 866
+PASS
+
+[81/92] check_trace_stability.py
+General case: 3378 exhaustive prescriptions with all sizes, 242 other prescriptions and two deep examples.
+s=2 r=2 d=1 optimum=6 extra=None outside_optima=0
+s=2 r=3 d=1 optimum=24 extra=1 outside_optima=6
+s=2 r=4 d=1 optimum=90 extra=1 outside_optima=30
+s=3 r=2 d=1 optimum=24 extra=1 outside_optima=6
+s=3 r=3 d=1 optimum=108 extra=8 outside_optima=12
+s=3 r=3 d=2 optimum=70 extra=None outside_optima=0
+s=3 r=4 d=1 optimum=419 extra=8 outside_optima=30
+s=3 r=4 d=2 optimum=288 extra=2 outside_optima=20
+s=4 r=2 d=1 optimum=90 extra=1 outside_optima=30
+s=4 r=3 d=1 optimum=419 extra=8 outside_optima=30
+s=4 r=3 d=2 optimum=288 extra=2 outside_optima=20
+s=4 r=4 d=1 optimum=1648 extra=33 outside_optima=60
+s=4 r=4 d=2 optimum=1376 extra=25 outside_optima=40
+s=4 r=4 d=3 optimum=924 extra=None outside_optima=0
+PASS: 396900 scalar cases, 296 modifications, 442 projection products in 5 exhaustive parameter cases.
+
+[82/92] check_transfer.py
+Low probability = 5338000425/13863200078
+Both axis probabilities = 9084532/12079095
+Minimum of the larger axis probabilities among 102 blocks = 586259808631219583728107047239676455736/599860098283018620783638909995342457389
+Mixture weights at blocks 0, 1, 100 = 1593599614/6931600039 10209746710456060/18586038832972611 1516033735/6866934789
+The two-block projection passes all lifts.
+Three signs: both axes pass but the (1, 1) lift fails by 464
+The center comparison passes all 100 lifts.
+All exact checks passed.
+
+[83/92] check_tv.py
+n=1  total=3  no transfer=3  adjusted=0
+n=2  total=6  no transfer=6  adjusted=0
+n=3  total=20  no transfer=20  adjusted=0
+n=4  total=168  no transfer=162  adjusted=6
+n=5  total=7581  no transfer=6716  adjusted=865
+
+[84/92] check_two_traces.py
+m = 1 all [(1, 3)]
+m = 2 all [(7, 56), (7, 56)]
+m = 3 all [(1023, 15345), (1311, 19665), (1023, 15345)]
+m = 4 shifted [(351, 8424), (898, 21552), (898, 21552), (351, 8424)]
+projection ranks 2 2 products, witnesses, equalities (16, 9, 9)
+projection ranks 2 3 products, witnesses, equalities (324, 600, 30)
+projection ranks 3 3 products, witnesses, equalities (6561, 40025, 125)
+attaining examples 35
+PASS: trace gap, uniqueness tests, and direct neighbourhood counts.
+
+[85/92] check_width.py
+Shifted families checked: 4085
+Early-pivot examples: 16
+Regular and narrow interval grids: 4073 2360
+First-return surplus checks: 702
+Neighbourhood comparisons: 4554
+PASS: boundary, interval weights, exact deficits and set counts
+
+[86/92] check_window.py
+Windows tested: 4960 passing both tests: 1012
+Full sign-word enumeration: 165 windows
+(30, 13, 17) ratio 120/169 passes True
+(60, 25, 35) ratio 24/25 passes False
+(100, 41, 59) ratio 1800/1681 passes False
+(100, 45, 55) ratio 40/81 passes True
+(200, 85, 115) ratio 240/289 passes False
+(500, 211, 289) ratio 39000/44521 passes False
+(500, 205, 295) ratio 1800/1681 passes False
+All exact checks passed.
+
+[87/92] check_window_budget.py
+Ranks 14..32: 7907811 integer k instances, 645674 groups.
+Undominated windows: 1557 on 148 triples.
+Deletion budgets: 18351 checked, 116 zero final margins.
+Subset transfers: 31 complete tables.
+PASS
+
+[88/92] check_windows.py
+bias bounds 28412
+opposite atom ratios 27774
+large-drift bounds (floating point) 25367
+interpolation coefficients 6120
+entropy estimates (floating point) 7933
+true failure reductions 107164
+PASS
+
+[89/92] polynomial-check.py
+Fair cube r=1: 4 forcing tests
+Fair cube r=2: 16 forcing tests
+Fair cube r=3: 96 forcing tests
+Fair cube r=4: 1296 forcing tests
+Fair cube r=5: 84672 forcing tests
+Bridge n=2: 8 word identities, 0 joint-link bounds, 0 nonempty extreme events
+Bridge n=4: 36 word identities, 1 joint-link bounds, 2 nonempty extreme events
+Bridge n=6: 128 word identities, 6 joint-link bounds, 27 nonempty extreme events
+Bridge n=8: 400 word identities, 25 joint-link bounds, 180 nonempty extreme events
+Bridge n=10: 1152 word identities, 90 joint-link bounds, 881 nonempty extreme events
+Bridge n=12: 3136 word identities, 301 joint-link bounds, 3626 nonempty extreme events
+Bridge n=14: 8192 word identities, 966 joint-link bounds, 13345 nonempty extreme events
+PASS: selected spectral and bridge checks with exact arithmetic.
+
+[90/92] review_multiscale.py
+two-block identities passed for m=6..69,1599,1600,1601,1617,2000
+end triple checks passed for m=6,9,20,1600,1601
+forcing inequalities and separation constants passed for r=3..500
+
+[91/92] crosscheck_small_deficit.py
+Projected laws 750 nonconstant masks 12292
+Direct comparisons 3750
+Downsets 197
+PASS
+
+[92/92] crosscheck_three_blocks.py
+Direct cut checks 118
+PASS
+
+PASS: 92 verification programs completed.

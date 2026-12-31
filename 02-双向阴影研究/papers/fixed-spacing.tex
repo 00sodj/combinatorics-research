@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A fixed spacing condition for simultaneous mixed shadows},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Fixed spacing for mixed shadows}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sign}{\mathcal S}
+\newcommand{\markproof}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Neg}{\mathcal N}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A fixed spacing condition\\[3pt]for simultaneous mixed shadows}
+\par\medskip\noindent
+We prove a common-mixture theorem for an arbitrary number of observation times on the middle layer. The required ratio of consecutive odds is an absolute constant. The proof assigns mass by an interval packing problem and controls the effects of conditioning on entire excursions. No lower bound on the probability of an individual sign word is required.
+
+\head{1}{The result}
+Let $n=2m$, let $1\le s_1<\cdots<s_r<n$ be odd times, and define
+\[
+ \HH_i=\{A\in\tbinom{[n]}m:2|A\cap[s_i]|>s_i\},\qquad
+ \Gamma_{kl}\mathcal A
+   =\{B\in\tbinom{[n]}{m-k+l}:|A\setminus B|\le k
+                   \text{ for some } A\in\mathcal A\}.
+\]
+Write
+\[
+ \rho(s,t)=\sqrt{\frac{s(n-t)}{t(n-s)}}\quad (0<s\le t<n),\qquad
+ \eta=\max_{i<r}\rho(s_i,s_{i+1})
+\]
+with an empty maximum equal to zero.
+
+\subhead{Theorem 1.}
+Suppose every $A,B\in\G\subseteq\binom{[n]}m$, including $A=B$, satisfy
+\[
+          |A\cap[s_i]|+|B\cap[s_i]|>s_i\quad\text{for some } i.   \tag{1}
+\]
+If $\eta\le 2^{-20}$, there are nonnegative $\lambda_1,\ldots,\lambda_r$ of sum at most one such that
+\[
+ |\G|=\sum_i\lambda_i|\HH_i|,\qquad
+ |\Gamma_{kl}\G|\ge\sum_i\lambda_i|\Gamma_{kl}\HH_i|
+                         \quad(0\le k,l\le m).                     \tag{2}
+\]
+In particular one may use the odd times $(2^{40}+1)^{i-1}<n$. Thus the number of witnesses can grow proportionally to $\log n$. The numerical constant leaves room for improvement.
+
+The result strengthens the spacing requirement in \cite{poly} for large $r$. That argument gave a particular choice using squared Walsh coefficients. Here we change the allocation itself, using the order of the times. Neither argument treats arbitrary lists of times.
+
+\page{2}{A robust interval allocation lemma}
+First work with an arbitrary law $\mu$ of a sign set $S\subseteq[r]$ invariant under complementation. For any two events on opposite sides of a split of $[r]$, assume
+\[
+ \left|\Prb(E\cap H)-\Prb(E)\Prb(H)\right|
+                  \le\beta\Prb(E)\Prb(H),\qquad \beta\le10^{-4}.  \tag{3}
+\]
+Here the events may use any subsets of their respective sides. Take a nonzero increasing Boolean rule $f$ whose accepted sets pairwise intersect. Write
+\[
+ p=\E_\mu f,\qquad M=2p,\qquad e=1-M,\qquad F_T=\E_\mu f(S\cup T).
+\]
+Disjointness of acceptance on $S$ and $S^c$ gives $M\le1$. Let
+\[
+   y_T=1-F_T,\qquad g_T=2(F_T-p),\qquad v_T=\min(g_T,e+y_T).
+\]
+
+\subhead{Lemma 2.}
+There is a nonnegative vector $\lambda$ of sum $M$ such that for every complement $T$ of an interval in $[r]$, including $T=\varnothing,[r]$,
+\[
+                     \lambda(T)\le g_T-\delta v_T,
+               \qquad \delta=1/1024,                              \tag{4}
+\]
+where $\lambda(T)=\sum_{i\in T}\lambda_i$.
+
+\subhead{Interval requirements.}
+Write $I=[r]\setminus T$. The required mass on $I$ is
+\[
+            b(I)=M-g_T+\delta v_T=2(y_T-e)+\delta v_T.
+\]
+This is at most $M$, and is nonpositive for $I=\varnothing$. It suffices to prove $\sum b(I)\le M$ for pairwise disjoint nonempty intervals with positive requirements. In fact define $H_j$ as the largest sum of positive requirements of a disjoint list in $[j]$, with $H_0=0$. For $I=[a,b]$ one has $H_b-H_{a-1}\ge b(I)$. Use $\lambda_j=H_j-H_{j-1}$ and add any remaining mass to a single position. This proves (4) once the disjoint-list inequality is established.
+
+A list of length one poses no restriction. Let $I_1,\ldots,I_q$ be a disjoint list of length $q\ge2$. For index $j$ abbreviate $x_j=F_{[r]\setminus I_j}$, $y_j=1-x_j$, $g_j=2(x_j-p)$, $v_j=\min(g_j,e+y_j)$. Thus $x_j$ is the probability that a configuration in $I_j$ can be completed to an accepted word.
+
+\page{3}{The cost of simultaneous completions}
+Let $A_j$ be the event of completion in $I_j$. If $S$ is accepted then all $A_j$ hold, and the same applies to $S^c$ with the reflected events $\bar A_j=\{S:S^c\in A_j\}$. At most one word of a complementary pair is accepted. Thus
+\[
+             M\le 2\Prb\Big(\bigcap_j A_j\Big)
+                        -\Prb\Big(\bigcap_j (A_j\cap\bar A_j)\Big). \tag{5}
+\]
+The bar denotes reflection, not set difference.
+
+\subhead{Useful bounds.}
+Positivity of the requirements implies
+\[
+             M>0,\qquad x_j<1.001 M,\qquad e\le2y_j .
+\]
+Indeed $(1-\delta)g_j<M$ and $2(e-y_j)<\delta(e+y_j)$. For different $i,j$ we have $M/2\le(1+\beta)x_i x_j$ by (3). Substituting $x_j<1.001M$ yields $x_i\ge0.49$ for every $i$, and then $p>0.24$. In the spatial order of intervals, each successive failure, conditional on all previous successes, has probability at least $(1-\beta)y_j$. Consequently
+\[
+          0.24<p\le\exp\Big(-(1-\beta)\sum_j y_j\Big),
+                          \qquad \sum_j y_j<1.5.                  \tag{6}
+\]
+
+\subhead{A second-order comparison.}
+For events $B_j$ in the separate intervals with failure probabilities $d_j$, one has
+\[
+ \left|\Prb\Big(\bigcap B_j\Big)-\prod_j (1-d_j)\right|
+                              \le\beta\sum_{i<j}d_i d_j .          \tag{7}
+\]
+To prove it, add the events in spatial order. The error in multiplying by the next probability is the covariance of the previous union of failures with the new failure. Apply (3), the union bound and induction. This controls the error even when a single interval accounts for most of the failure probability.
+
+Write $Q=\sum_{i<j} y_i y_j$. Apply (7) to the two terms of (5), using $d_j\le2 y_j$ in the second. We obtain
+\[
+ M\le M_0+6\beta Q,\qquad
+ M_0=2\prod_j x_j-\prod_j (1-2y_j)_+ .                             \tag{8}
+\]
+Here $t_+=\max(0,t)$. We also have $\prod_j x_j\ge p-\beta Q>0.239$ by (6)--(7).
+
+\page{4}{The disjoint-list inequality}
+Set
+\[
+ D=\sum_j x_j-(q-\tfrac12)M,\qquad
+ D_0=\sum_j x_j-(q-\tfrac12)M_0 .
+\]
+First replace each $y_i>1/2$ by $1/2$, writing $y_i'$ for the capped values and $Q'$ for their pair sum. This cannot increase $D_0$. Indeed while $y_i>1/2$ its derivative is
+\[
+                 -1+(2q-1)\prod_{j\ne i} x_j>0
+\]
+since $\prod_j x_j>0.239$, $x_i<1/2$, and $q\ge2$. Reducing earlier $y_j$ only increases the product. Also $Q'\ge0.96 Q$ since $y_j\le0.51$.
+
+Evaluate the capped expression by multilinearity, taking each $y_i'$ to be $1/2$ with probability $2y_i'$ and zero otherwise, independently. Let $Z$ count the nonzero choices. The resulting value of $D_0$ is $1/2$ for $Z=0$, zero for $Z=1$ and
+\[
+           q-Z/2-(q-\tfrac12)2^{1-Z}\ge q/8\quad(Z\ge2).
+\]
+For $Z=2$ this follows from $q\ge2$. For $Z\ge3$ use $Z\le q$.
+
+For $W=\binom Z2$ we have $\E W=4Q'$. Given that a particular pair is present, the conditional expectation of $W$ is at most $1+2\cdot 3+3^2/2<12$, by (6) and independence of the other choices. Hence $\E W^2\le12\E W$ and $\Prb(Z\ge2)\ge Q'/3$ by Cauchy--Schwarz, also true when $Q'=0$. By (8),
+\[
+           D\ge\tfrac12\Prb(Z=0)+qQ/30 .                         \tag{9}
+\]
+
+Relabel so that $y_1$ is largest and put $S_*=\sum_{j>1}y_j$. If $y_1\ge0.1$, then $Q\ge0.1 S_*$ and $S_*\le150D$. Otherwise $\Prb(Z=0)=\prod_j(1-2y_j)\ge\exp(-2.5\sum y_j)>0.02$, giving $S_*\le150D$ again. Finally $x_1-p=D+\sum_{j>1}(y_j-e)\le D+S_*$. Therefore
+\[
+          \sum_j v_j\le 2(x_1-p)+3S_*\le752D.
+\]
+The desired bound $\sum_j b(I_j)\le M$ is equivalent to $\delta\sum_j v_j\le 2D$. This proves Lemma 2.\markproof
+
+\page{5}{Multiplicative estimates for bridge words}
+Consider a uniform walk $P$ of $n$ steps $\pm1$ from $0$ to $0$, with the marks of Theorem 1. Its sign set is $\{i:P_{s_i}>0\}$. From now on $\mu$ is its law. All words have positive probability by using returns after every two steps. The assumption $\eta\le2^{-20}$ remains in force.
+
+\subhead{Contraction.}
+If $s<t$ the conditional expectation of a centered function of $P_t$ given $P_s$ has $L^2$ norm at most $\rho(s,t)$ times its original norm. The reverse bound holds as well. Here is the calculation, also given in \cite{poly}. Write $U_s=(s+P_s)/2$. The transition from $U_t$ to $U_s$ is sampling without replacement. The expectation of the degree $j$ falling factorial $(U_s)_j$ given $U_t$ is $(s)_j(U_t)_j/(t)_j$. In reverse time use $m-U_s,m-U_t$ to obtain the leading factor $(n-t)_j/(n-s)_j$ on degree $j$. Thus the composition of the two conditional expectations on functions of $P_s$ is triangular in the polynomial basis through degree one less than the support size. Its eigenvalues are
+\[
+                    \frac{(s)_j(n-t)_j}{(t)_j(n-s)_j}.
+\]
+These are the squared singular values. The largest for $j>0$ is at most $\rho(s,t)^2$.
+
+\subhead{Filtering a sign word.}
+On conditioning on a word ending at one of its marks, the density of the height there with respect to its marginal law has centered $L^2$ norm at most two. Indeed at the first mark the centered norm is one. On propagation to the next height the density has the form $1+h$, $\E h=0$, $\|h\|_2\le2\eta$. Restricting to either sign $B$ with probability $1/2$ and normalizing gives centered norm at most
+\[
+       \frac{\|\ind_B-1/2\|_2+\|\ind_B h-\E(\ind_B h)\|_2}
+            {1/2+\E(\ind_B h)}
+                 \le\frac{1/2+2\eta}{1/2-\eta}\le 2.
+\]
+The same holds from right to left. By conditioning on the heights at the last mark on one side of a split and the first on the other, the relative error of the joint word probability from the product is bounded by $4\eta$. This is the centered inner product of the two boundary densities across the transition. If one side is a singleton the bound is $2\eta$. Summing over words proves (3) with $\beta=4\eta$.
+
+\page{6}{Changing the two endpoints of a subbridge}
+If the starting zero is moved to any even time $u$ before the first mark, and the remaining walk is a fresh uniform bridge to time $n$, each word probability changes by a factor in $1\pm10\eta$. The same statement holds for shortening at the right. With just one mark or none, the law does not change.
+
+For the proof with at least two marks, put $t=s_2$ and $K_b(z)=2^{-b}\binom b{(b+z)/2}$. At time $t$ the density of the new height law with respect to the old one is
+\[
+                  L(z)=\frac{K_{t-u}(z)K_n(0)}
+                                   {K_t(z)K_{n-u}(0)} .
+\]
+The maximum is at $|z|=1$ by successive binomial ratios. For odd $b$, $K_b(1)=K_{b+1}(0)$. Thus
+\[
+\begin{aligned}
+ \log L(1)
+ &=\sum_{j=0}^{u/2-1}
+       \left[\log\left(1+\frac1{t-2j}\right)
+              -\log\left(1+\frac1{n-2j-1}\right)\right]\\
+ &\le\sum_{j=0}^{u/2-1}\left(\frac1{t-2j}-\frac1{n-2j}\right)\\
+ &\le\frac12\int_0^u\left(\frac1{t-x}-\frac1{n-x}\right)\,dx
+                 =-\tfrac12\log(1-\rho(u,t)^2)
+\end{aligned}
+\]
+with $\rho(0,t)=0$. Since $\rho(u,t)\le\eta$, this gives $\|L-1\|_2^2\le\sup L-1\le\eta^2$. Given the height at $t$, the future is unchanged. The filtering bound applied from the right gives a factor $1\pm2\eta$ for a word beginning at the second mark. Restoring the first mark in each bridge costs at most a further ratio $(1+2\eta)/(1-2\eta)$ in either direction, by Section 5. This proves the asserted factor.
+
+All estimates apply to sublists. They also apply after either endpoint has been moved inward, since for retained marks $s<t$ the ratio $\rho(s,t)$ in the shorter interval can only decrease.
+
+\subhead{A consequence.}
+Split a sublist into at most five consecutive groups. Give each group an independent fresh low bridge between even times in $[0,n]$ enclosing its marks, or give it an independent fair sign in the singleton case. Relative to the original joint law, the density of this new law lies in $1\pm\kappa$, $\kappa=150\eta$. Indeed, use at most ten endpoint changes at cost $1\pm10\eta$ each and remove at most four factors $1\pm4\eta$ joining the groups, by (3).
+
+\page{7}{Two cuts of a low bridge}
+Each pair of consecutive zeros bounds an excursion block consisting of the odd times between them. Given all blocks, their signs are independent and fair. Fix $a,b\ge0$, $a+b<m$, and force positive all blocks meeting the first $a$ or last $b$ odd times. Write $T$ for the random set of forced mark indices and $K_{ab}f$ for the resulting expectation. The unforced marks form an interval.
+
+When $a>0$, expose the endpoints of the block containing $\ell=2a-1$. When $b>0$, do the same for the block containing $z=n-2b+1$. Only these boundary blocks are exposed, with no signs specified. The other parts of the path are independent fresh low bridges because the restrictions just specify two consecutive zeros for each exposed block. The set $T$ is determined by these endpoints. If the boundary blocks coincide we regard the common block as the left boundary block. Inside the exposed left block retain only the last marked index, if any. Inside a distinct right block retain only the first. Write $A$ for the set of discarded indices. No marks are discarded outside the exposed blocks.
+
+\subhead{Excursion estimates.}
+For odd times $s\le t$ write $C(s,t)$ for the event of being in the same excursion. We will use
+\[
+ \Prb(C(s,t))\ge\rho(s,t)/12,\qquad
+ \Prb\Big(\bigcap_j C(u_j,v_j)\Big)\le\prod_j\rho(u_j,v_j)
+                      \quad(u_j\le v_j\le u_{j+1}).                \tag{10}
+\]
+Here and below the last right endpoint needs no upper neighbour.
+
+For completeness, the operator taking $w(|P_t|)$ to $\E[\ind_{C(s,t)}w(|P_t|)\mid |P_s|]$ has norm at most $\rho(s,t)$. Apply Section 5 to the odd extension of $w$. Contributions after hitting zero cancel by reflection of the remaining walk, and the rest give the stated operator times the sign at $s$. Composing with ordinary magnitude transitions gives the upper bound in (10). For the lower bound put $w_s=|P_s|/\sqrt{\E P_s^2}$. Then $\E w_s^4\le12$ by the fourth-moment calculation of \cite[Section 6]{poly}. Independence of excursion colors gives $\E[\ind_C w_s w_t]=\rho(s,t)$ using the ordinary height covariance. Thus
+\[
+       \rho(s,t)^2\le\Prb(C)\,\E[\ind_C w_s^2 w_t^2]
+                                     \le12\Prb(C)\rho(s,t)
+\]
+by the same operator bound.
+
+\page{8}{Discarded marks have small expected cost}
+For every nonnegative increasing set function $v$ with $v(\varnothing)=0$ we claim
+\[
+                          \E v(A)\le100\eta\,\E v(T).              \tag{11}
+\]
+The bound is independent of the number of marks. The fact that we discarded only in the boundary blocks is essential to this argument.
+
+\subhead{Reach.}
+Write $L_i$ for the event that the block of $s_i$ meets the first $a$ odd times, and $R_j$ for the reflected event at the right cut. On a present left side, put $\theta_i=1$ for $s_i\le\ell$ and $\theta_i=\rho(\ell,s_i)$ otherwise. Thus $L_i$ is certain in the first case and is $C(\ell,s_i)$ in the second. Define $\phi_j$ in reverse for $R_j$. In addition to the one-sided bounds from (10) we have
+\[
+                 \Prb(L_i\cap R_j)\ge\theta_i\phi_j/144 .
+\]
+Indeed the events decrease with the set of interior zeros. Its law is log-supermodular, being proportional to the product over gaps $2g$ of $h_g=2\binom{2g-2}{g-1}/g$. The ratio $h_{g+1}/h_g=4-6/(g+1)$ increases, so inserting a zero in a gap of half-length $u+v$ multiplies mass by $h_u h_v/h_{u+v}$, increasing when either distance decreases. Positive association follows by the finite FKG inequality as in \cite[Section 7]{poly}.
+
+\subhead{Left discards only.}
+Suppose the largest discarded index on the left is $i$ and there is no right discard. This requires $L_i$ and $C(s_i,s_{i+1})$, hence has probability at most $\eta\theta_i$ by (10). Define a comparison event $B_i$ as $L_i$ when $s_i\le\ell$, and as $L_i\setminus L_{i+1}$ otherwise. Then
+\[
+        \Prb(B_i)\ge(1/12-\eta)\theta_i\ge\theta_i/13 .
+\]
+On $B_i$, $[i]\subseteq T$. Put $h=|\{j:s_j\le\ell\}|$. When $i\le h$ it belongs to $\{h-1,h\}$ since it is the second-to-last mark in the exposed block containing $\ell$. At most one later index can be the last reached mark. Thus the events $B_i$ on the possible indices have pointwise multiplicity at most three. Since $A\subseteq[i]$ in the case in question, its total contribution to $\E v(A)$ is at most $39\eta\,\E v(T)$. The right-only case has the same bound.
+
+\page{9}{Two boundary blocks and the gain estimate}
+\subhead{Discards on both sides.}
+Let $i$ be the last discarded index on the left, $j$ the first discarded on the right. Then $i+1<j-1$ since the two boundary blocks are distinct. The specified extremes require $L_i,R_j,C(s_i,s_{i+1}),C(s_{j-1},s_j)$. The nontrivial intervals are ordered so (10) bounds the probability by $\eta^2\theta_i\phi_j$.
+
+Let $B'_j$ be the right-side analogue of $B_i$. By (10), removing from $L_i\cap R_j$ the extension of either nondeterministic reach by one further mark costs at most $\eta\theta_i\phi_j$ per side. Hence
+\[
+            \Prb(B_i\cap B'_j)\ge (1/144-2\eta)\theta_i\phi_j
+                                        \ge\theta_i\phi_j/150 .
+\]
+When the specified extremes occur, $A\subseteq [i]\cup[j,r]$. On $B_i\cap B'_j$ this union is contained in $T$. The overlap multiplicity is at most nine, so the total contribution is at most $1350\eta^2\E v(T)$. Adding the one-sided bounds proves (11).
+
+\subhead{The conditional gain.}
+Fix the exposed boundary blocks, denoted together by $\pi$. Copy the retained sign in each such block to its discarded positions, and let $f_\pi$ evaluate $f$ after this copying. On the retained coordinates the actual old law $\nu$ given $\pi$ has density within $1\pm\kappa$ relative to the marginal of $\mu$. Indeed these coordinates are in at most three independent subbridges and at most two independent singleton groups. Apply Section 6.
+
+Write $f_T(S)=f(S\cup T)$. Both $f_T$ and $f_\pi$ ignore discarded coordinates. Pointwise $f_\pi\le f_A\le f_T$. Also $f_\pi$ is intersecting because copying the same positions in disjoint words preserves disjointness. By symmetry under $\mu$,
+\[
+    2\E_\mu f_\pi\le\min(M+g_A,1),\qquad
+    2\E_\mu(f_T-f_\pi)\ge g_T-\min(g_A,e).
+\]
+The conditional increase $D_\pi=2\E_\nu(f_T-f_\pi)$ is therefore at least
+\[
+                      g_T-\min(g_A,e)-\kappa g_T .                \tag{12}
+\]
+This estimate is most useful for small $g_T$.
+
+\page{10}{Completion of the proof}
+For a second bound use the event that $f_\pi$ rejects both complementary words. Under $\mu$ it has probability at least $e-\min(g_A,e)$. Under $\nu$ it has probability $1-2\E_\nu f_\pi$, by symmetry and intersection. Comparing this event and rejection by $f_T$ gives
+\[
+\begin{aligned}
+ D_\pi&\ge 1-2(1+\kappa)y_T+(1-\kappa)(e-\min(g_A,e))\\
+      &\ge g_T-\min(g_A,e)-2\kappa(e+y_T).
+\end{aligned}
+\]
+Combining with (12) yields $D_\pi\ge g_T-\min(g_A,e)-2\kappa v_T$.
+
+Apply (11) to the increasing function $S\mapsto\min(g_S,e)$. Its value at $T$ is at most $v_T$. Lemma 2 gives a weight vector depending only on the low law and the rule. Thus
+\[
+ 2(K_{ab}f-p)=\E D_\pi\ge\E[g_T-400\eta v_T]\ge\E\lambda(T)
+\]
+since $400\eta<\delta$. For a coordinate $X_i(S)=\ind_{\{i\in S\}}$ the doubled gain equals $\Prb(i\in T)$. As $\sum_i\lambda_i=2p$, we have $K_{ab}f\ge\sum_i\lambda_i K_{ab}X_i$ for every cut. If $a+b\ge m$ the same holds by $f([r])=1$.
+
+\subhead{From cuts to all lifts.}
+Let $P_{kl}$ denote the sign law of the walk from $2k$ to $2l$ in $n$ steps. By the deterministic cut identity \cite[Section 2]{poly}, $P_{kl}$ is a convex combination of $K_{ab}$ and the all-positive word. More explicitly, write $D_u(k)=\binom{2u}{u-k}$, $W_u(k)=D_u(k)/D_u(0)$ with $W_{-1}(k)=0$. The mass on cut $(a,b)$ is
+\[
+ \frac{D_m(0)}{D_m(k-l)}
+   (W_a(k)-W_{a-1}(k))(W_b(l)-W_{b-1}(l)).
+\]
+The remaining mass is nonnegative. Thus $P_{kl}f\ge\sum_i\lambda_i P_{kl}X_i$ simultaneously, with equality for $k=l=0$. For arbitrary families satisfying (1), use the finite sign reduction of \cite[Sections 12--13]{sep}. It expresses the low density as an average of $P_{00}f$ and bounds all neighbourhood densities below by the same averages of $P_{kl}f$. The density of $\Gamma_{kl}\HH_i$ is exactly $P_{kl}X_i$. Averaging the chosen weights proves (2).\markproof
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{poly} \emph{A polynomial separation bound for simultaneous neighbourhoods}, companion draft, \texttt{polynomial-spacing.tex}.
+\bibitem{sep} \emph{Common mixtures for separated observations of a lattice bridge}, companion draft, \texttt{separated-marks.tex}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,368 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Adjacent pivots without a deficit bound}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Adjacent pivots}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\scriptname}{\texttt{check\_sign\_flows.py}}
+\linespread{1.11}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\Cut}{\mathcal C}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\words}{\{0,1\}}
+\newcommand{\sg}{\sigma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Adjacent pivots without a deficit bound}
+\par\medskip\noindent
+Two specified words suffice to select a pair of neighbouring majority
+blocks. The weight has a closed formula on a single slice. No
+condition on the number of missing words or their distribution
+is required. We prove an additive estimate, stronger than the
+usual proportional comparison.
+
+\head{1}{The theorem}
+For \(m\ge2\) and \(A\in\binom{[2m]}m\) put
+\(x_i(A)=\ind_{\{|A\cap[2i-1]|\ge i\}}\), \(1\le i\le m\).
+Identify a word with its support. Let
+\(f:\words^m\to\{0,1\}\) be increasing, with \(f(x)+f(\bar x)\le1\)
+for every \(x\), where \(\bar x\) is its complement. Write
+\[
+ \G=\{A:f(x(A))=1\},\qquad
+ \HH_i=\{A:x_i(A)=1\},\qquad M=\tfrac12\binom{2m}m .
+\]
+Thus \(|\HH_i|=M\), and \(D=M-|\G|\ge0\).
+For any family \(\mathcal F\) in this layer put
+\[
+ \Gamma_{kl}\mathcal F
+  =\{B\in\tbinom{[2m]}{m-k+l}:
+               |A\setminus B|\le k\text{ for some }A\in\mathcal F\}.
+\]
+Assume, for an index \(1\le j<m\), that
+\begin{equation}
+               f([j+1])=f([j,m])=1 .                          \tag{1}
+\end{equation}
+In particular (1) holds if
+\(p=\max_{f(x)=1}\min x,\ q=\min_{f(x)=1}\max x\)
+satisfy \(q=p+1\), by taking \(j=p\).
+
+\subhead{Theorem.}
+There exists a single \(w\in[0,1]\) such that, writing
+\(H_{kl}=w|\Gamma_{kl}\HH_j|+(1-w)|\Gamma_{kl}\HH_{j+1}|\) and
+\(W_m(k)=\binom{2m}{m-k}/\binom{2m}m\), we have
+\begin{equation}
+ |\Gamma_{kl}\G|\ \ge\ H_{kl}-D W_m(k)W_m(l)\
+           \ge\ (1-D/M) H_{kl}\qquad(0\le k,l\le m).           \tag{2}
+\end{equation}
+The second inequality is strict if \(D>0\) and \(k+l>0\).
+One may thus give masses \((1-D/M)w\), \((1-D/M)(1-w)\) to
+\(\HH_j,\HH_{j+1}\) and \(D/M\) to the empty family.
+They match the original size and work at every depth.
+
+\page{2}{The weight and the cut inequality}
+A base bridge takes \(2m\) unit steps from 0 to 0, with up-step set
+\(A\). Its odd heights have signs \(x(A)\). Choose it uniformly.
+For \(0\le i,h\le m\), make positive every excursion between
+consecutive zeros that touches one of the first \(i\) or last \(h\)
+signs. A mark is \emph{active} if its excursion is affected, even
+if its sign was already positive. Call its activity event \(A_s\),
+and write \(\Delta\) for the increase in \(f\) after the cut.
+
+\subhead{Weight.}
+Condition the base bridge on a return to 0 at time \(2j\).
+Read the two resulting bridges from their outside endpoints
+towards this return. They are independent with lengths \(2j\)
+and \(2r\), \(r=m-j\). For each bridge condition its last sign
+to be positive, obtaining independent \(L^+,R^+\). Write
+\(L^-=-L^+\), \(R^-=-R^+\) for their full negatives. They have the
+laws conditioned on a negative last sign. In \(f(L,R)\) reverse
+the right signs to restore the original word order. Define
+\begin{equation}
+ B=f(L^+,R^-),\qquad C=f(L^-,R^+),\qquad
+ w=\frac{1+\E B-\E C}{2}.                                      \tag{3}
+\end{equation}
+Here \(0\le w\le1\). In the original bridge these two means are
+the acceptance probabilities given the adjacent sign patterns
+\(+-\) and \(-+\), respectively. Either pattern forces the return.
+
+\subhead{Claim.}
+For every cut the following inequality holds.
+\begin{equation}
+  2\E\Delta\ \ge\ w\Prb(A_j)+(1-w)\Prb(A_{j+1}).                \tag{4}
+\end{equation}
+Off the return event at \(2j\), marks \(j,j+1\) share one
+excursion. If active, the new word contains all of \([j+1]\)
+or \([j,m]\). It is accepted by (1).
+Given any zero set, the old acceptance probability is at most
+\(1/2\) by reflection, and activity is determined by that set.
+On inactivity the gain is nonnegative. This proves (4) on the
+non-return part with both sides conditioned accordingly.
+
+On the return event the same immediate argument works when
+\(i>j\) or \(h>r\). It remains to handle \(i\le j,\ h\le r\),
+so that each cut acts on its own half.
+
+\page{3}{Full activation on one half}
+On the two independent bridges, let \(I,J\) denote activation
+of their respective last signs. Then \(I=A_j,\ J=A_{j+1}\)
+on this slice. The events are independent and invariant under
+changing either bridge to its negative. Activation of a side
+makes that entire side positive. For a lower bound we simply
+leave each inactive side unchanged.
+
+\subhead{Order under activity.}
+Conditional on its last sign being positive, the sign word of a
+side is stochastically larger if activity of positive probability
+is imposed. Indeed, before the final step a side of length \(2d\)
+is a uniform bridge of length \(2d-1\) from 0 to 1. It can be
+generated coordinatewise increasingly from independent uniforms.
+At each time use an up-step when the new uniform exceeds the
+conditional down-step probability given current height and target.
+If two current heights differ they are separated by at least 2,
+so the next step cannot break their order. At equal heights the
+threshold is the same.
+
+For a cut of positive length \(a\) the last excursion is active
+precisely when all even heights at times \(2a,\ldots,2d-2\)
+are positive, given the positive last sign. This event is increasing.
+Increasing functions of independent uniforms are positively associated,
+by conditioning successively and applying the one-variable covariance
+inequality. This gives the stated order. Negating all heights
+reverses it for a negative last sign.
+
+\subhead{Left gain.}
+Let \(\Delta_L\) be the increase when the left side alone is
+made entirely positive. For fixed \(R^+\) average over the two
+right orientations and over the left law conditional on \(I\).
+Write \(v=f({\bf1},R^-)\), using \({\bf1}\) for a positive side.
+Always \(f({\bf1},R^+)=1\) by (1).
+If \(v=1\), the new rule value is always one and the old mean is at
+most \(1/2\), by simultaneous reflection. Thus four times the
+mean gain is at least 2. If \(v=0\), the old rule vanishes in the
+negative right orientation, so \(B=0\). The two old means with
+right orientation positive are at most \(1\) and \(\E_L C\).
+For the latter, activity makes the negative left orientation
+stochastically smaller by the preceding argument.
+
+In both cases, averaging in the unconditioned \(L^+\) on the
+right-hand side, we get
+\[
+ 4\E[\Delta_L\mid I,R^+]\ge \E_L[1+B-C].                       \tag{5}
+\]
+Here \(R^+\) denotes the representative before choosing its fair
+orientation. The right analogue uses \(1+C-B\).
+
+\page{4}{Adding the gains}
+Put \(a=\Prb(I), b=\Prb(J)\) on the return slice and
+\(\ell=1+B-C,\ d=1+C-B\). The function
+\(R^+\mapsto\E_L\ell\) is decreasing because its \(B\) term
+uses the negative orientation, and its \(C\) term is subtracted.
+Since \(J\) biases \(R^+\) upwards, by Section~3,
+\[
+       \E[\ell\,\ind_{J^c}]\ge (1-b)\E\ell=2w(1-b).
+\]
+For \(b=0\) this is equality. Independence and (5) now give
+\[
+        4\E[\Delta\,\ind_{I\cap J^c}]\ge 2aw(1-b).
+\]
+Indeed, the original cut makes the entire left side positive
+on \(I\) and may additionally improve the right side.
+Likewise \(L^+\mapsto\E_R d\) is decreasing, whence
+\[
+       4\E[\Delta\,\ind_{I^c\cap J}]\ge 2(1-a)b(1-w).
+\]
+If both sides are active the modified word is accepted and the
+old mean is at most \(1/2\) by reflection. With neither active
+the gain is nonnegative. Terms on events of probability zero
+contribute nothing. Adding and dividing by 2 gives
+\[
+  2\E\Delta\ge aw(1-b)+(1-a)b(1-w)+ab=aw+b(1-w).
+\]
+This proves (4) on the return slice and hence everywhere.
+
+\subhead{An equivalent comparison.}
+For a Boolean rule \(g\), let \(C_{ih}(g)\) be its expected value
+after the cut. Given the zero set, an inactive mark has fair sign.
+Consequently \(C_{ih}(x_s)=(1+\Prb(A_s))/2\).
+Put \(N=2M\), so \(\E f=1/2-D/N\). The cut claim reads
+\begin{equation}
+ C_{ih}(f)\ge wC_{ih}(x_j)+(1-w)C_{ih}(x_{j+1})-D/N .           \tag{6}
+\end{equation}
+Crucially, the coefficient of the activity probabilities in (4)
+is \(1/2\), even at a return slice of small density. There is no
+need to estimate its density relative to the whole bridge.
+
+\page{5}{From the cuts to every depth}
+A set \(B\) of size \(m-k+l\) specifies up-steps on a walk from
+\(2k\) to \(2l\) of length \(2m\). Write \(A_{kl}(g)\) for the count
+of such walks with accepted odd signs. For any increasing rule
+\(g\) it equals the corresponding neighbourhood size. Indeed
+adjoin the first \(k\) missing labels to \(B\), then keep the first
+\(m\) labels. The resulting base bridge is the greatest among
+those with at most \(k\) up-steps outside \(B\). Its height at
+time \(t\) is the original height capped at \(t\) and \(2m-t\),
+so the signs do not change.
+
+Use \(D_n(u)=\binom{2n}{n-u}\), zero off its natural range.
+Set \(W_n(u)=D_n(u)/D_n(0)\), \(W_{-1}(u)=0\) and
+\(z_i(u)=W_i(u)-W_{i-1}(u)\). For \(u\ge0\) these increments
+are nonnegative by the product formula
+\(W_i(u)=\prod_{t=0}^{u-1}(i-t)/(i+t+1)\) when \(i\ge u\).
+The cut identity of \emph{Integer flows for mixed shadows through
+rank sixteen}, Section~4, is
+\[
+ \begin{split}
+ A_{kl}(g)={}&N\sum_{i,h=0}^m z_i(k)z_h(l)C_{ih}(g)\\
+   &+\big(D_m(k-l)-N W_m(k)W_m(l)\big)g([m]).
+ \end{split}                                                     \tag{7}
+\]
+For completeness, let \(c_{iu}\) count bridges of length \(2u\)
+whose first zero at or after \(2i\) occurs at \(2u\).
+For \(n\ge i\), \(D_n(0)=\sum_{u=i}^n c_{iu}D_{n-u}(0)\).
+Weight by \(z_i(k)\) and sum over \(i\le n\). The left side
+becomes \(D_n(k)\). Comparing its first-hit decomposition and
+using \(D_0(0)=1\) shows that \(\sum_{i\le u} z_i(k)c_{iu}\)
+is the count of first hits of 0 at time \(2u\) from \(2k\).
+Use this at both ends. For nonoverlapping outer pieces it
+matches the counts of each free middle bridge after forcing the
+outside pieces positive. Overlapping cuts and zero-free lifts
+give only the all-positive word. Matching totals proves (7).
+
+The last coefficient is nonnegative since
+\(|k-l|\le\max(k,l)\). As \(f([m])=1\), substitution of (6)
+gives the first inequality in (2). Also \(H_{kl}\ge M W_m(k)W_m(l)\)
+since each coordinate cut mean is at least \(1/2\).
+This bound is strict if either depth is positive. Indeed
+\(z_m(u)>0\) for \(1\le u\le m\), and a cut of length \(m\)
+activates all marks. This proves the second inequality in (2).
+
+\page{6}{Examples and scope}
+\subhead{Conditions on pairs of words.}
+Hypothesis (1) has no requirement that all pairs share a positive
+mark in \([j+1]\) and also one in \([j,m]\). The latter conditions
+are sufficient in a different comparison,
+\emph{Two adjacent marks}. The present argument uses a related
+decomposition at the return, with a gain of \(1/2\) available when
+either activity forces acceptance.
+
+For example let \(j\ge3\), \(m\ge j+2\). Take the increasing
+family generated by the four supports
+\[
+        [j+1],\quad [j,m],\quad \{1,j+2\},\quad\{2,j+2\}.
+\]
+All generators intersect pairwise, and \(p=j,\ q=j+1\).
+The last two supports project to disjoint sets on \([j+1]\).
+In fact no adjacent pair \(t,t+1\) satisfies the two projection
+tests. The first and third supports have only 1 in common,
+forcing \(t=1\) for intersection on \([t,m]\), but the last
+two have disjoint projections on \([2]\). Every position is
+relevant since the first two supports are minimal and cover
+\([m]\). Both \([j]\) and its complement are rejected. Thus
+\(D\ge\binom{2j}j\binom{2r}r/((j+1)(r+1))\) by counting the
+two sign runs. In particular the deficit can grow without bound.
+
+\subhead{Shifted families.}
+Suppose more generally that an intersecting family \(\mathcal F\)
+is shifted and contains all base bridges with every mark in
+\([j+1]\) positive or every mark in \([j,m]\) positive.
+Use the ordered conditional sampling of \emph{Integer flows for
+mixed shadows through rank sixteen}, Sections~9--10. It produces
+random increasing intersecting rules \(f\) satisfying (1) with
+\[
+ \E|\G_f|=|\mathcal F|,\qquad
+ \E|\Gamma_{kl}\G_f|\le|\Gamma_{kl}\mathcal F|.
+\]
+Average the additive inequality in (2), using \(\E w\) as the
+common weight and \(M-|\mathcal F|\) as deficit. This gives
+the entire conclusion (2) for \(\mathcal F\). By (3), the new
+weight is calculated from the two pattern probabilities of
+\(\mathcal F\) itself. The conclusion also holds before any
+shifts that produced this family.
+
+\subhead{At zero depth.}
+For \(k=l=0\), the first inequality in (2) is equality.
+At positive depths further improvement can depend on the family.
+The comparison here uses two neighbouring positions. It does
+not assert that a single one always suffices.
+
+\page{7}{Finite cross-check}
+Run the following command in the directory containing the
+accompanying Python files, without disabling assertions.
+\begin{center}
+\texttt{python -I -B -S check\_adjacent\_pivots.py}
+\end{center}
+No packages or external data are required. The check covers all
+\(2\le m\le6\) and every mark pair satisfying (1).
+
+\subhead{Independent counts.}
+The script loops over all choices of up-steps, traces the walks
+and records the sign word. For each base bridge the complete list
+of returns identifies the signs affected by every cut. All target
+counts are obtained directly for each endpoint pair, independently
+of the identity (7).
+
+Let \(\mu(x)\) be the base count of word \(x\). The two adjacent
+mixed patterns have the same total count
+\(t=\binom{2j}j\binom{2r}r/4\), by reflection and independence
+on the return slice. Formula (3) becomes
+\[
+    2tw=t+\sum_x \mu(x)(x_j-x_{j+1})f(x).
+\]
+Thus after denominators are cleared, both (4) and the first
+inequality of (2) are affine in the truth table of \(f\).
+
+\subhead{Minimizing over the tables.}
+Initially accept all supersets of the two required supports and
+reject their complements. From the remaining free words take a
+maximal one \(x\). Rejecting it removes all free subsets.
+Accepting it adds its coefficient and excludes the free subsets
+of \(\bar x\). All strict supersets were already accepted.
+The restrictions at each stage leave only the original order
+and intersection constraints on the free words. Memoize this
+free set, summing the two branch counts and taking each minimum
+separately. No common minimizing table is required.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Rank & Pairs of rules and marks & Subproblems\\
+\midrule
+2 & 3 & 3\\
+3 & 12 & 12\\
+4 & 87 & 59\\
+5 & 2,814 & 628\\
+6 & 1,497,698 & 30,420\\
+\bottomrule
+\end{tabular}
+\end{center}
+These \(31{,}122\) subproblems represent \(146{,}981{,}800\)
+inequalities. The finite tests check instances of the proof.
+Sections~2--5 give the unrestricted argument.
+\end{document}

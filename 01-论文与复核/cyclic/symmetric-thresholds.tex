@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{sea}{HTML}{006F70}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Research draft},pdftitle={Two sharp cyclic thresholds}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two sharp cyclic thresholds}
+\fancyhead[R]{\small\color{ink}Equal exponents}
+\fancyfoot[L]{\footnotesize\color{ink}Research draft \enspace / \enspace 28 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{sea}{\small\bfseries CLASSICAL INEQUALITIES}\hfill
+{\small Research draft \enspace / \enspace 28 December 2026}
+\par\medskip\hrule\bigskip
+{\LARGE\bfseries\color{ink} Two sharp cyclic thresholds\par}
+\medskip
+{\large A complete dimension formula for equal exponents\par}
+\bigskip
+\noindent\textbf{Abstract.}
+We solve the equal-exponent case of Javaheri's dimension problem
+by treating the two exceptional dimensions. Writing $p=1/(2a)$ for
+the common exponent $a>0$, the true upper thresholds in dimensions
+three and four are $2.18868693077\ldots$ and $1.99780524133\ldots$.
+Each is defined by a unique nonconstant tangency. We prove uniqueness,
+classify equality, and certify both thresholds within intervals of
+width $10^{-30}$. The three-variable extremizer has two equal smaller
+coordinates. In four variables an extremizer has one opposite pair
+equal. For the latter problem we prove that the optimized profile in
+the ratio of the remaining pair has at most one interior local maximum.
+The analytic proof of the two thresholds is self-contained.
+This is an AI-assisted draft without external peer review or a priority claim.
+
+\section{The two exceptional dimensions}
+Javaheri \cite[Conjecture 1.3]{J} asked whether a second-variation
+condition determines the exact dimension range of a cyclic inequality.
+For equal exponents $a=b>0$ put $p=1/(2a)$ and $u_i=x_i^a$.
+Using cyclic indices, the inequality becomes
+\begin{equation}\label{ineq}
+ Q_{n,p}(u):=\frac{\left(\sum_i u_i^{2p}\right)
+                \left(\sum_i u_i u_{i+1}\right)}
+                      {\left(\sum_i u_i^{p+1}\right)^2}\le1
+   \qquad (u\ge0,\ u\ne0).
+\end{equation}
+Indeed $\sum_i x_i=\sum_i u_i^{2p}$ and
+$\sum_i x_i^{(2a+1)/2}=\sum_i u_i^{p+1}$.
+The zero vector in the original homogeneous inequality gives equality.
+For $n\ge2$ the proposed test is
+$|p-1|\le\sqrt2\sin(\pi/n)$.
+
+\begin{thm}\label{main}
+For $n=3,4$ there are constants $p_n$ such that \eqref{ineq} holds for
+all nonnegative inputs exactly when $0<p\le p_n$. They satisfy
+\begin{align*}
+ 2.188686930773094588250829952217&<p_3<
+ 2.188686930773094588250829952218,\\
+ 1.997805241333980638965782834444&<p_4<
+ 1.997805241333980638965782834445 .
+\end{align*}
+The exact constants are specified by the unique solutions of
+\eqref{t3} and \eqref{t4} below. Below threshold every equality vector
+is constant. At threshold there is exactly one additional positive
+equality vector up to scaling and symmetries of the cycle.
+\end{thm}
+
+\noindent In particular both proposed upper endpoints,
+$1+\sqrt{3/2}$ and $2$, are too large. The open intervals between the
+true thresholds and these endpoints contain strict-interior
+counterexamples. In terms of the original common exponent the two
+lower cutoffs are $1/(2p_3)=0.22844747\ldots$ and
+$1/(2p_4)=0.25027464\ldots$.
+
+\newpage
+\begin{cor}\label{dimension}
+Suppose $a=b>0$, $p\ne1$. Let $N$ be the largest dimension in which
+\eqref{ineq} holds for every nonzero vector. Put
+$\sigma=\sqrt2\sin(\pi/5)$ and $d=|p-1|$. The complete formula is
+\[
+ N(a,a)=
+ \begin{cases}
+ \left\lfloor\pi/\arcsin(d/\sqrt2)\right\rfloor,&d\le \sigma,\\
+ 4,&d>\sigma,\quad p\le p_4,\\
+ 3,&p_4<p\le p_3,\\
+ 2,&p_3<p\le1+\sqrt2,\\
+ 1,&p>1+\sqrt2 .
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+The equal-exponent theorem for $n\ge5$ in the companion paper
+\cite{higher} gives the first range and excludes every $n\ge5$ in
+the others. Theorem~\ref{main} decides dimensions three and four.
+For dimension two the test is exact. To see this directly, use a
+positive input $(e^z,e^{-z})$ in \eqref{ineq} and compare
+$2\cosh(2pz)$ with $1+\cosh(2(p+1)z)$.
+The quadratic coefficient gives $2p^2\le(p+1)^2$, and this implies
+every higher coefficient comparison. Continuity includes zero
+coordinates. Dimension one is immediate.
+\end{proof}
+
+\noindent At the excluded $p=1$, all dimensions are valid by
+$\sum u_i u_{i+1}\le\sum u_i^2$. If $a=b=0$ with zeroth powers taken
+to be one, only $n=1$ works, as shown by one positive coordinate.
+
+\section{Preliminaries}
+\heading{Monotonicity in the exponent.}
+Write $P=\sum_i u_i u_{i+1}$ and
+$\varphi(s)=\log\sum_{u_i>0}u_i^s$. For fixed $u$ with $P>0$,
+\[
+ \frac{d}{dp}\log Q_{n,p}=2(\varphi'(2p)-\varphi'(p+1)).
+\]
+The function $\varphi$ is convex, strictly so unless all positive
+coordinates are equal, because its second derivative is a weighted
+variance of their logarithms. Thus $Q_{n,p}$ is nonincreasing below
+one and nondecreasing above one, strictly in the nondegenerate case.
+For $n=3,4$ one has $P\le(\sum_i u_i)^2/n$, using respectively the
+three pair products and $P=(u_1+u_3)(u_2+u_4)$. The limit as
+$p\downarrow0$ therefore gives \eqref{ineq} for $0<p\le1$, strictly
+for nonconstant inputs. If only $k<n$ entries are positive, that
+limit is at most $k/n$.
+
+\heading{Compactness.}
+By homogeneity take $\sum_i u_i=n$. A maximum exists on the compact
+simplex. For $p>1$ it has no zero entry. Indeed $P>0$ at a maximum
+since the constant gives one. Adding a small positive entry at any
+zero increases $P$ to first order: for $n=3$ its two neighbors sum to
+a positive number and for $n=4$ both opposite pairs have positive
+sums. The changes to the power sums have higher order. Rescaling does
+not change the quotient.
+
+\newpage
+\heading{The first loss of the inequality.}
+Suppose the inequality holds at some $p>1$ and fails at a larger
+exponent. Its upper threshold is attained by continuity and the
+preceding monotonicity. If the threshold is strictly below
+$1+\sqrt2\sin(\pi/n)$, there must be a nonconstant positive equality
+vector at threshold. To see this, set $u_i=1+v_i$ with $\sum v_i=0$,
+and use the average $\mathbb E$ over the cycle. Taylor expansion gives
+\[
+ Q_{n,p}=1+(p-1)^2\mathbb E v_i^2
+              -\tfrac12\mathbb E(v_{i+1}-v_i)^2+
+                O(\|v\|_\infty^3).
+\]
+The remainder is uniform for $p$ near threshold. The difference term
+with factor $1/2$ equals $\tfrac32\mathbb E v_i^2$ for $n=3$
+and is at least $\mathbb E v_i^2$ for $n=4$.
+Hence a neighborhood of the constant is free of violations for all
+nearby exponents. Maximizers at exponents decreasing to threshold
+from above have a subsequential limit outside that neighborhood.
+This limit is a maximizer at threshold and is positive by compactness
+and the preceding boundary argument. At every lower $p>1$, strict
+monotonicity rules out nonconstant equality.
+
+\section{Three variables}
+Set $A=\sum_i u_i^{2p}$, $B=\sum_i u_i^{p+1}$ and $S=\sum_i u_i$.
+At a positive maximizer of the scale-invariant quotient its logarithmic
+gradient vanishes in all coordinates, so the entries are roots of
+\[
+ H(z)=\frac{2p}A z^{2p-1}-\frac{2(p+1)}B z^p+\frac{S-z}P.
+\]
+For $p>1$, $H'(z)/z^{p-1}$ is strictly increasing from negative to
+positive, so $H$ has at most two positive roots. If both occur, the
+larger root $z$ is simple with $H'(z)>0$. It cannot occur twice:
+under the perturbation $(z,z)\mapsto(z+h,z-h)$ the first variations
+of $A,B,S,P$ vanish, so the second variation of $\log Q$ is
+$2H'(z)>0$. Every nonconstant maximizer is therefore a permutation
+of $(t,1,1)$ up to scale, for $t>1$.
+
+At this vector the numerator minus the denominator is
+\[
+ F_p(t)=(2t+1-t^2)t^{2p}-4t^{p+1}+4t-2.
+\]
+At $p=2$ one has $F_p(t)=-(t-1)^2[1+(t^2-1)^2]$, strictly negative
+for $t>1$. At $p=1+\sqrt{3/2}$ the quadratic coefficient at $t=1$
+vanishes and the cubic coefficient $2p^2(p-2)$ is positive.
+Hence $2<p_3<1+\sqrt{3/2}$, the strict lower inequality following
+from the absence of nonconstant equality at $2$ and the first-loss
+argument. The exact system is
+\begin{equation}\label{t3}
+ F_p(t)=0,\qquad F'_p(t)=0,\qquad 2<p<1+\sqrt{3/2},\quad t>1.
+\end{equation}
+
+\newpage
+\noindent
+To prove uniqueness, recall that a nonzero sum of $k$ distinct real
+powers of $t$ has at most $k-1$ positive zeros with multiplicity.
+Divide by the lowest power, differentiate and apply Rolle's theorem
+inductively. The six-term expression $F_p$ is negative at both ends
+of $(0,\infty)$, hence has an even number of positive zeros with
+multiplicity, at most four. A double zero at $1$ is always present.
+A second double zero at $t>1$ leaves no room for any sign change or
+other positive zero. Therefore it occurs exactly at $p=p_3$ and it
+is unique. This also yields the one-variable formula
+\[
+ p_3=\min_{1<t<1+\sqrt2}
+ \frac{\log\!\left(
+ \dfrac{2t+(t-1)\sqrt{4t+2}}{2t+1-t^2}\right)}{\log t}.
+\]
+Indeed for each $t$ in this interval solve the quadratic $F_p(t)=0$
+in $t^p$ and take its larger root, since $F_2(t)<0$. For
+$t\ge1+\sqrt2$ the leading coefficient is nonpositive and the
+expression decreases as $t^p$ increases.
+
+\section{Four variables: reduction to a split pair}
+In this section assume $3/2\le p\le2$. With $A,B$ as before set
+\[
+ H(z)=\frac{2(p+1)}{B}z^p-\frac{2p}{A}z^{2p-1}.
+\]
+At an interior maximum each pair of opposite entries $x,y$ obeys
+\begin{equation}\label{pairs}
+ H(x)=H(y)=\frac1{x+y}.
+\end{equation}
+The function $H$ first increases and then decreases on the positive
+axis, with a unique turning point $z_0$. Moreover $H'''(z)<0$
+for every $z>0$. This follows by
+differentiating both powers. At $p=3/2$ the second power is quadratic,
+and at $p=2$ the first one is quadratic.
+
+A pair with equal entries must lie on the increasing branch, including
+its endpoint. Otherwise the perturbation of that pair by $(h,-h)$
+has positive second variation $-2H'(x)$ for $\log Q$.
+If both pairs are equal within themselves, \eqref{pairs} forces the
+same entry in both, since $2zH(z)$ is strictly increasing up to $z_0$.
+
+For a split pair $x>y$, one has $H'(x)<0<H'(y)$.
+Strict concavity of $H'$ gives
+\[
+ \tfrac12(H'(x)+H'(y))<
+       \frac1{x-y}\int_y^x H'(v)\,dv=0 .
+\]
+Regard $x,y$ as functions of the common value $h=H(x)=H(y)>0$.
+For the fixed function $H$ we have
+\[
+ \frac{d}{dh}(x+y)=\frac1{H'(x)}+\frac1{H'(y)}>0.
+\]
+Hence $h(x+y)=1$ permits at most one split pair, up to order.
+If both opposite pairs were split, they would be identical after
+reordering. Perturb the first by $(\varepsilon,-\varepsilon)$ and
+the second by $(-\varepsilon,\varepsilon)$, aligning their larger
+entries. Both pair sums are fixed and the first variations of $A,B$
+cancel. The second variation of $\log Q$ is
+$-2(H'(x)+H'(y))>0$, a contradiction.
+
+\newpage
+Thus up to scaling and symmetries every nonconstant maximum takes
+the form
+\[
+             (st,1,s,1),\qquad t>1,\ s>0 .
+\]
+It remains to optimize the scale of the split pair and then its ratio.
+
+\subsection{The unique scale for each ratio}
+Define
+\[
+ a=2p+1,\quad h=\frac{2p}{p+1},\quad
+ B_t=\frac{t^{p+1}+1}2,\quad C_t=\frac{t^{2p}+1}{2B_t^h},
+ \quad y=B_t s^{p+1}.
+\]
+Here $a$ is a temporary parameter in this section, distinct from the
+original common exponent. The quotient in these variables is
+\begin{equation}\label{profile}
+  q_p(t,y)=(t+1)(y/B_t)^{1/(p+1)}\,
+                     \frac{1+C_t y^h}{(y+1)^2}.
+\end{equation}
+For each $t\ge1$ the maximum over $y>0$ is attained at a unique
+$y=y_p(t)$, the solution of
+\begin{equation}\label{station}
+  H_p(t,y):=ay-1-C_t y^h(a-y)=0,\qquad 1/a<y<a .
+\end{equation}
+Indeed the logarithmic derivative in $s$ has the sign of $-H_p(t,y)$.
+In the indicated interval the function
+\[
+  G(y)=\frac{ay-1}{y^h(a-y)}
+\]
+increases strictly from zero to infinity. Its logarithmic derivative
+with respect to $\log y$ is
+\[
+ \frac{ay}{ay-1}+\frac y{a-y}-h
+ \ge \frac{a+1}{a-1}-h
+ =\frac{-p^2+2p+1}{p(p+1)}>0 .
+\]
+The minimum is at $y=1$, as is seen by differentiation.
+Writing $t=e^{2x}$ gives
+\[
+ C_t=\frac{\cosh(2px)}{\cosh((p+1)x)^h}.
+\]
+In particular $C_1=1$, and $d\log C_t/dx=2p\,d(x)>0$ for $x>0$,
+where $d(x)=\tanh(2px)-\tanh((p+1)x)$. Thus $y_p(1)=1$ and the
+optimal $y$ increases strictly with $t$.
+
+\subsection{The derivative of the optimized quotient}
+At the optimal $y$ define
+\[
+ Y=\frac{ay-1}{1+y}\in[p,2p),\qquad
+ D_p(t,y)=\tanh x-\tanh((p+1)x)+Yd(x).
+\]
+Differentiating $\log q_p(t,y_p(t))$ in $x$ gives exactly $D_p$:
+the $y$ derivative vanishes, and $2p C_t y^h/(1+C_t y^h)=Y$.
+
+\newpage
+For $x>0$ the derivative has the sign of $Y-B(x)$, where
+\begin{equation}\label{Bfun}
+ B(x)=\frac{\tanh((p+1)x)-\tanh x}{d(x)}
+     =\frac{\sinh(px)\cosh(2px)}
+             {\sinh((p-1)x)\cosh x}.
+\end{equation}
+We show that the optimized quotient has at most one local maximum
+away from $t=1$. The following curvature estimate is useful.
+
+\begin{lem}\label{convex}
+While $\cosh(2px)\le2$, the function $B(x)$ is strictly increasing
+and strictly convex in $v=p^2x^2$. For $\cosh(2px)\ge2$ one has
+$B(x)\ge4$.
+\end{lem}
+\begin{proof}
+Put $z=(2-p)/p\in[0,1/3]$. Using the addition identities in
+\eqref{Bfun} gives
+\[
+ B(x)=2 f(v) k(v),\qquad f(v)=\cosh(2\sqrt v),\qquad
+ k(v)=\frac1{1-g(v)},\quad
+ g(v)=\frac{\sinh(z\sqrt v)}{\sinh\sqrt v}.
+\]
+For $v=0$ use $g(0)=z$. For each fixed $z\in[0,1]$, the function
+$g$ is decreasing and convex in the weak sense. Here is a direct
+argument. As a function of $z$, $g$ solves $g_{zz}=v g$ with fixed
+endpoint values $0,1$. Differentiation in $v$ gives
+\[
+ (\partial_{zz}-v)g_v=g\ge0,\qquad
+ (\partial_{zz}-v)g_{vv}=2g_v\le0
+\]
+with zero boundary data. The first equation implies $g_v\le0$ by
+excluding a positive interior maximum for $v>0$. The second similarly
+gives $g_{vv}\ge0$. Power series at zero justify the limits and yield
+$g_v(0)=-z(1-z^2)/6$.
+
+It follows that $k\ge1$, $k''\ge0$ and
+\[
+       0\le -k'/k=-g'/(1-g)\le z(1+z)/6\le2/27 .
+\]
+On $f\le2$ the power series gives $f'\ge2$, $f''\ge4/3$ and
+$f'\le2f\le4$ since $\tanh w\le w$ for $w\ge0$. We conclude that
+\[
+ \frac{(fk)'}k\ge 2-\frac4{27}>0,\qquad
+ \frac{(fk)''}k\ge\frac43-\frac{16}{27}>0 .
+\]
+The last assertion of the lemma follows directly from $k\ge1$.
+\end{proof}
+
+\noindent
+In particular $B(0)=p/(p-1)$ by continuity. At $p=3/2$ this is
+$2p=3$, and the derivative of the optimized quotient is negative
+for every $x>0$. The reduction to one split pair then proves
+\eqref{ineq} at $p=3/2$, strictly except at constants. At $p=2$,
+the vector $(13,11,10,11)$ gives a positive numerator excess of
+$677$. The first-loss argument now gives $3/2<p_4<2$.
+
+\newpage
+\subsection{At most one nonconstant peak}
+Suppose $3/2<p<2$. The derivative can be nonnegative only for
+$B(x)<2p$. By Lemma~\ref{convex} this range is a single interval
+$0<x<x_0$, and there $p<B(x)<2p$. In terms of $Y$ the scale
+condition is $K(Y)=C_t$, with
+\[
+ K(b)=\frac b{2p-b}\left(\frac{a-b}{1+b}\right)^h,\qquad
+ p\le b<2p,
+\]
+as follows by using $y=(1+Y)/(a-Y)$ in $G(y)=C_t$. With
+$w=b(2p-b)$ one obtains
+\begin{equation}\label{Klog}
+ (\log K)'(b)=2p\frac{a-w}{w(a+w)} .
+\end{equation}
+Since $w$ decreases from $p^2<a$ to zero, this derivative is positive
+and strictly increasing.
+
+Set $\Psi(x)=\log K(B(x))-\log C_t$ on $(0,x_0)$.
+The sign of $D_p$ is the opposite of the sign of $\Psi$. Moreover
+\[
+ \frac{\Psi'(x)}{d(x)}
+ =(\log K)'(B(x))\frac{B'(x)/x}{d(x)/x}-2p
+\]
+is strictly increasing. Indeed $B'(x)/x$ is positive and strictly
+increasing by Lemma~\ref{convex}, and
+\[
+ \frac{d(x)}x=\frac{\tanh((p-1)x)}x
+  \frac{\cosh((p-1)x)}{\cosh((p+1)x)}
+          \frac1{\cosh(2px)}
+\]
+is strictly decreasing as each positive factor decreases.
+The first factor decreases by strict concavity of $\tanh$ on the
+positive axis, the second by logarithmic differentiation.
+
+Now $\Psi$ starts positive since $Y(0)=p<B(0)$ and tends to
+infinity at $x_0$. Its derivative has at most one sign change,
+from negative to positive. Thus the profile either decreases
+throughout, possibly with an isolated stationary point, or first
+decreases, then increases, and finally decreases. In particular
+there is at most one local maximum for $t>1$.
+
+The exact specification of the upper threshold is the system
+\begin{equation}\label{t4}
+ \begin{gathered}
+ H_p(t,y)=0,\qquad D_p(t,y)=0,\qquad q_p(t,y)=1,\\
+           3/2<p<2,\qquad t>1,\qquad 1<y<2p+1 .
+ \end{gathered}
+\end{equation}
+At threshold there is a nonconstant maximizing vector, proving
+existence. Any solution must be at the unique interior peak since
+the profile starts at one and initially decreases. Such a peak of
+height one precludes every violation by the split-pair reduction.
+Strict monotonicity for fixed nonconstant positive inputs therefore
+forces $p=p_4$. The vector is
+$((y/B_t)^{1/(p+1)}t,1,(y/B_t)^{1/(p+1)},1)$.
+This proves all analytic assertions of Theorem~\ref{main}.
+
+\newpage
+\section{Certification of the printed digits}
+The companion program \texttt{check\_thresholds.py} validates both
+intervals with integer arithmetic. This section specifies the logic
+so no optimizer or root-finding routine need be trusted.
+For each $n$ let $p_-$ and $p_+$ denote the endpoints in
+Theorem~\ref{main}. The script gives rational brackets $[a_0,b_0]$
+for the position of the nonconstant peak at $p_-$.
+
+\heading{Dimension three.}
+The derivative $F'_p$ has five terms. It is positive at zero and
+negative near infinity, hence has at most three positive roots counted
+with multiplicity, by the Rolle argument of Section~3. The root at
+$1$ is simple with a change to negative sign for $2<p<1+\sqrt{3/2}$.
+There is at most one local maximum for $t>1$. At $p_-$ the derivative
+is positive at $a_0$ and negative at $b_0$. The interval enclosure
+of $F_{p_-}$ on $[a_0,b_0]$ is strictly negative. This excludes
+nonconstant equality or violation, while $F_{p_+}(a_0)>0$ gives
+a strict violation.
+
+\heading{Dimension four.}
+For $t=a_0,b_0$, bracket $y_{p_-}(t)$ by testing the signs of
+$H_{p_-}$ at both ends of a rational interval. Use those intervals
+to check that $D_{p_-}$ is positive at the left ratio and negative
+at the right. Thus the unique interior peak is inside $[a_0,b_0]$.
+The optimal $y$ increases with $t$, so the two brackets give a
+rectangle enclosing its whole graph over this interval. Direct interval
+evaluation of \eqref{profile} on the rectangle gives a strict upper
+bound below one. At $p_+$ it suffices to evaluate any single pair
+$(t,y)$ giving $q_{p_+}>1$, with no stationarity assumption.
+
+\heading{Arithmetic.}
+The brackets for $t$ have width $2\cdot10^{-40}$ and those for $y$
+have width $2\cdot10^{-60}$. All intermediate interval endpoints
+are rounded outward on the grid of step $10^{-90}$. To take powers,
+the script evaluates $\exp(s\log t)$. Every logarithm uses
+$1\le t\le2$ and every exponential uses an argument in $[0,2]$,
+conditions checked at run time. The logarithm uses 110 terms of
+$2\sum_{k\ge0}v^{2k+1}/(2k+1)$ where $v=(t-1)/(t+1)$.
+The exponential uses its degree-110 Taylor polynomial. Tails are
+bounded respectively by $3/3^{221}$ and $2\cdot2^{111}/111!$,
+both below $10^{-90}$. The program uses only the Python standard library.
+
+\begin{thebibliography}{9}\small
+\bibitem{J}
+M. Javaheri.
+\href{https://arxiv.org/abs/2610.33653}{A new arrangement inequality
+(revised and extended version)}.
+arXiv:2610.33653, Conjecture 1.3.
+\bibitem{higher}
+Companion manuscript on the sharp dimension test in Javaheri's cyclic
+inequality, 28 December 2026. Only Corollary~\ref{dimension} uses this
+manuscript, for the case $n\ge5$.
+\end{thebibliography}
+\end{document}

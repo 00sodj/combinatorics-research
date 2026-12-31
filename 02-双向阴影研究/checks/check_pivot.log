@@ -1,0 +1,16 @@
+k = 0 family and block counts 3603053185578228303492518970 5620074272966924003012453520
+k = 1 family and block counts 6237753049447854445165659810 9730275800488652488297033200
+Strict failure at the prescribed index. Cross-product gap 2065785182521051696048393125367541483272567962772800
+Nonzero masses at indices 1 and 42 21008503065270575379220041/34062458109036521373628958 493567366710703606921/2756064052653595959198
+Mixture verified by exact arithmetic for all 2580 pairs
+Strict and endpoint coefficient checks 779
+Ground-set check (d,m,e,j) (0, 3, 0, 2) families 3 pairs 16
+Ground-set check (d,m,e,j) (1, 3, 0, 2) families 5 pairs 20
+Ground-set check (d,m,e,j) (0, 3, 1, 2) families 5 pairs 20
+Ground-set check (d,m,e,j) (1, 3, 1, 2) families 17 pairs 25
+Ground-set check (d,m,e,j) (2, 3, 0, 2) families 9 pairs 24
+Ground-set check (d,m,e,j) (0, 3, 2, 2) families 9 pairs 24
+Ground-set check (d,m,e,j) (3, 3, 0, 2) families 17 pairs 28
+Ground-set check (d,m,e,j) (0, 3, 3, 2) families 17 pairs 28
+Total direct family / neighbourhood checks 2057
+PASS

@@ -1,0 +1,650 @@
+% !TEX program = xelatex
+% Compile twice. Font fallbacks allow the usual TeX Live + Fandol set.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=23pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array}
+\usepackage{lmodern,fontspec,xeCJK}
+\IfFontExistsTF{Cambria}{\setmainfont{Cambria}}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Latin Modern Mono}}
+\IfFontExistsTF{Microsoft YaHei}{
+  \setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold, ItalicFont=KaiTi]
+  \setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+  \setCJKmonofont{SimSun}
+}{
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \setCJKmonofont{FandolFang-Regular.otf}
+}
+\usepackage{fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{132F48}
+\definecolor{teal}{HTML}{007565}
+\definecolor{light}{HTML}{EAF5F2}
+\definecolor{rulec}{HTML}{B7CED0}
+\definecolor{quiet}{HTML}{50677A}
+\definecolor{ochre}{HTML}{AC531E}
+\definecolor{rice}{HTML}{FBF2E6}
+\definecolor{body}{HTML}{182C38}
+\usepackage[unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={超立方体平衡猜想的证明},pdfsubject={Hadas 与 Peled 猜想 14.5 的候选证明},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\small\color{quiet}概率组合学\quad / \quad 超立方体上的平衡独立集}
+\rhead{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\lfoot{\sffamily\footnotesize\color{quiet}2026 年 12 月 30 日\quad\textcolor{rulec}{/}\quad 研究稿，未经同行评审}
+\rfoot{\sffamily\color{ink}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.45em plus .03em minus .08em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\sect}[4]{\clearpage\markboth{#2}{#2}\pdfbookmark[1]{#3}{#1}\hypertarget{p-#1}{}%
+  {\parskip=0pt\par{\sffamily\bfseries\fontsize{20}{26}\selectfont\color{ink}#3\par}\vspace{2mm}%
+  {\color{quiet}\sffamily\fontsize{10}{15}\selectfont #4\par}\vspace{2mm}}}
+\newcommand{\pg}[2]{\hyperlink{p-#1}{#2}}
+\newcommand{\sub}[1]{\par\vspace{.25em}{\sffamily\bfseries\color{teal}\fontsize{12.2}{16}\selectfont #1\par}\nobreak}
+\newcommand{\emphb}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\smallnote}[1]{{\par\color{quiet}\fontsize{9.8}{15.2}\selectfont\raggedright #1\par}}
+\newcommand{\evidence}[1]{\vfill\par{\color{rulec}\hrule height .45pt}\vspace{1.5mm}\smallnote{#1}}
+\newcommand{\key}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{%
+ \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\setlength{\parskip}{3pt}#1}}\endgroup\par}
+\newcommand{\tagg}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\bfR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\tfile}[1]{{\ttfamily\small\color{quiet}#1}}
+\newcommand{\mpage}[3]{\noindent\begin{minipage}[t]{.18\linewidth}\sffamily\bfseries\color{teal}\hyperlink{p-#1}{#2}\end{minipage}%
+\begin{minipage}[t]{.81\linewidth}#3\end{minipage}\par\vspace{.5em}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\gam}[2]{\Gamma_{#1,#2}}
+\newcommand{\coverrow}[3]{\noindent\begin{minipage}[t]{.12\linewidth}\sffamily\bfseries\color{teal}\hyperlink{p-#1}{#2}\end{minipage}%
+\begin{minipage}[t]{.86\linewidth}#3\end{minipage}\par\vspace{.42em}}
+\newcommand{\decl}[2]{\par\noindent{\sffamily\bfseries\color{teal}#1}\quad#2\par}
+\newcommand{\lab}[1]{{\footnotesize\sffamily\color{quiet}#1}}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\Bal}{\mathsf{Bal}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\br}{\par\vspace{1mm}}
+\begin{document}
+\color{body}\fontsize{11.3pt}{18.25pt}\selectfont
+\thispagestyle{empty}\markboth{猜想与定理}{猜想与定理}\pdfbookmark[1]{猜想与定理}{r-cover}\hypertarget{p-cover}{}
+{\sffamily\bfseries\color{teal}概率组合学\quad / \quad 研究稿\hfill 2026 年 12 月 30 日}
+\vspace{1.3mm}
+{\color{teal}\hrule height 1.1pt}\vspace{7mm}
+{\sffamily\bfseries\fontsize{26}{33}\selectfont\color{ink}超立方体平衡猜想的证明\par}
+\vspace{2mm}
+{\sffamily\fontsize{13.2}{20}\selectfont\color{quiet}Hadas 与 Peled 猜想 14.5 的候选证明\par}
+\vspace{5mm}
+在 $d$ 维立方体的 $2^d$ 个顶点中随机选一批点，相邻的两个点禁止同时选中。按二进制串中 1 的个数，把顶点分成奇、偶两类。当两类都选到相当多的点时，这种情形究竟有多罕见？
+
+\sub{模型与事件}
+令 $V=\{0,1\}^d$，$n=2^d$。一条边连接恰差一位的两个顶点。用 $E,O$ 表示偶类、奇类。满足禁邻要求的点集称为独立集。给定活度 $\lambda>0$，每个独立集 $I$ 的概率为 $\mu(I)=\lambda^{|I|}/Z$，其中 $Z=\sum_I\lambda^{|I|}$。记
+\[
+ p=\frac{\lambda}{1+\lambda},\qquad L=\log(1+\lambda),\qquad
+ s=\min\{p,d^{-1/2}\},\qquad
+ \Bal_\theta=\{\min(|I\cap E|,|I\cap O|)>\theta pn\}.
+\]
+本文所有对数均取自然底。原文式 (77) 取 $\theta=1/10$，两侧都要严格超过门槛。
+\key{\emphb{定理}\quad 固定 $0<\theta<1/4$。存在只依赖于 $\theta$ 的正数 $C,d_0,c_1,c_2$，当 $d\ge d_0$、$\lambda\ge C/d$ 时，
+\[
+              c_1 Lsn\le-\log\mu(\Bal_\theta)\le c_2 Lsn .\tag{1}
+\]
+当 $\theta=1/10$ 时，改写即为原文猜想 14.5 的两个区间。}
+\[
+ -\log\mu(\Bal_{1/10})=
+ \begin{cases}
+ \Theta(\lambda^2\,2^d),& C/d\le\lambda\le1/\sqrt d,\\
+ \Theta\big(\log(1+\lambda)\,2^d/\sqrt d\big),&\lambda\ge1/\sqrt d .
+ \end{cases}
+\]
+在第一区间 $p,L$ 都与 $\lambda$ 同阶。第二区间的 $s$ 与 $d^{-1/2}$ 同阶，包括 $\lambda$ 无上界的情形。
+
+\sub{读这个估计时要注意什么}
+当 $\lambda$ 固定时，两个奇偶类都被大量选中的概率以 $\exp(-\Theta(2^d/\sqrt d))$ 衰减。当 $\lambda=C/d$ 且常数 $C$ 足够大时，指数的量级降为 $2^d/d^2$。两段在 $\lambda=d^{-1/2}$ 处给出相同的量级 $2^d/d$。
+
+定理给出的是上下界的共同量级。它没有确定最佳常数 $C$，也没有确定概率指数的首项系数。下页给出一个可以直接数清的例子。
+\evidence{本文由 OpenAI Codex 撰写，尚未经外部同行评审，未对首创性作判断。原文可直达
+\href{https://arxiv.org/pdf/2603.27144\#page=33}{第 33 页式 (77)} 和
+\href{https://arxiv.org/pdf/2603.27144\#page=36}{第 36 页式 (81)}。本稿保留了英文稿的公式编号。}
+
+\sect{example}{从三维开始}{01　从八个顶点看平衡事件}{奇偶由二进制串决定。圈出的两个点可以一起选，任何相邻的两点都不可以。}
+\begin{minipage}[c]{.43\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a/\x/\y in {000/0/0,100/3.25/0,010/0/3.25,110/3.25/3.25,001/1.37/1.13,101/4.62/1.13,011/1.37/4.38,111/4.62/4.38}
+  \coordinate (v\a) at (\x,\y);
+\foreach \a/\b in {001/101,001/011,001/000}
+ \draw[rulec,line width=.8pt,dashed] (v\a)--(v\b);
+\foreach \a/\b in {000/100,100/110,110/010,010/000,100/101,101/111,110/111,010/011,011/111}
+ \draw[quiet,line width=.8pt] (v\a)--(v\b);
+\foreach \a/\co/\pos in {000/teal/below,100/ochre/below,010/ochre/left,110/teal/below left,001/ochre/below right,101/teal/right,011/teal/above,111/ochre/above}
+ {\fill[\co] (v\a) circle(3.2pt);\node[\pos=4pt,font=\ttfamily\small,text=\co] at (v\a) {\a};}
+\foreach \a in {000,111} \draw[ink,line width=1.1pt] (v\a) circle(6pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.535\linewidth}
+\emphb{取 $d=3,\lambda=1,\theta=1/10$。}
+
+此时每个独立集等可能，门槛是 $0.4$ 个点。要平衡，必须至少各选一个奇点和偶点。
+
+每个偶点的四个异类顶点中，只有唯一的对角点与它不相邻。因此两类同时出现时，整个集合只能是一对对角点，共 4 种。
+\end{minipage}
+
+只用一类的独立集共有 $2\cdot 2^4-1=31$ 个，空集被减去一次。因此在这个例子里，平衡概率恰是 $4/35$。高维定理研究的是维数趋于无穷时的量级，这个小例子只用来说明事件的定义。
+\sub{证明要处理的两个方向}
+概率下界靠构造。活度较小时拼接两个面，活度较大时在汉明层中间留一道空隙。两个构造分别解释指数里的 $\lambda^2$ 与 $L/\sqrt d$。
+
+概率上界用反证。设平衡没有那么罕见，则可以从条件分布中提取出一个固定顶点集 $U$，满足某个固定 $\kappa>0$ 及
+\[
+ |U\cap E|,\ |U\cap O|\ge\kappa n,\quad
+ |U|\ge n/2-o(n/\sqrt d),\quad e(U)=o(n). \tag{2}
+\]
+其中 $e(U)$ 统计两端都落在 $U$ 的边。第 5 页用几何不等式排除这种集合。
+\sub{阅读顺序}
+\coverrow{small}{03--05}{两个概率下界，以及不可能出现的集合。}
+\coverrow{entropy}{06--11}{从相对熵到可用率，再到每个顶点邻居的平均可用率。}
+\coverrow{sort}{12--16}{用两次不同的排序比较压缩误差，构造出式 (2) 中的集合。}
+\coverrow{scope}{17--18}{核查量词、推论、证明的适用范围与文献。}
+\evidence{图中绿色为偶点，棕色为奇点。可在材料包的交互页改变维数、活度与门槛，查看有限维计数。}
+
+\sect{small}{概率下界}{02　把两个面拼起来}{本页证明低活度时平衡事件有足够大的概率。拼接时只为同一位置的冲突付费。}
+令 $d\to\infty$ 且 $d\lambda\to\infty$。只要在每条这种序列上排除式 (1) 中比值趋于无穷，就有统一上界。量词的说明见第 17 页。先取 $\lambda\le d^{-1/2}$，于是 $L\sim p\sim\lambda$。
+\sub{一个只差 $O(M/r)$ 的配分函数估计}
+令 $Z_r(t)$ 为 $r$ 维立方体在活度 $t>0$ 下的配分函数，$M=2^r$，$r\ge1$。有
+\[
+ \frac M2\log(1+t)\le\log Z_r(t)\le
+ \frac M2\log(1+t)+\frac{M\log2}{2r}.
+\]
+下界只用偶点。为求上界，先让每个偶点以概率 $t/(1+t)$ 独立入选，再对每个没有入选邻居的奇点乘 $1+t$，其余奇点乘 1。乘积期望乘 $(1+t)^{M/2}$ 就是 $Z_r(t)$。每个偶点涉及 $r$ 个因子，每个因子的 $r$ 阶矩为 $2-(1+t)^{-r}$。用下一页的乘积不等式即得。
+\sub{两个独立样本的局部计数可以对齐}
+令 $r=d-1$，$M=n/2$。在同一个 $r$ 维立方体上独立采样 $J,K$，活度为 $\lambda$。对任意固定实数 $a$，上式与 $rp\to\infty$ 给出
+\[
+ \frac{\log\E\exp(a|J|)}{pM}
+ =\frac{\log Z_r(\lambda\ee^a)-\log Z_r(\lambda)}{pM}\longrightarrow
+ (\ee^a-1)/2 .
+\]
+对正负两个方向各取足够小的 $|a|$，指数型马尔可夫不等式给出 $|J|/(pM)\to1/2$ 依概率成立。取 $\eps>0$ 使 $1/2-3\eps>2\theta$。在总数与 $pM/2$ 相差不超过 $\eps pM$ 的事件上，将局部奇、偶计数分别按宽度 $\eps pM$ 分箱。箱数有只依赖 $\eps$ 的上界。箱概率的平方和有正下界，所以两个样本同时落入同一箱的概率也有正下界。
+
+每个顶点的入选概率至多为 $p$，故 $\E|J\cap K|\le p^2M$。因 $p\to0$，再要求 $|J\cap K|\le\eps pM$ 只损失 $o(1)$ 概率。
+\sub{删除冲突并计算总权重}
+两个平行面分别放 $J$ 与 $K\setminus J$。第二个面局部的奇偶性在整体中反转，故每类至少选中 $(1/2-3\eps)pM>\theta pn$ 个点。固定输出，只有第二个面上的 $J$ 的子集可能被恢复，全部原像的权重和至多为输出权重乘 $(1+\lambda)^{|J|}$。再用 $Z\le Z_r(\lambda)^2$，得到
+\[
+ -\log\mu(\Bal_\theta)\le (1/2+\eps)pML+O_\eps(1)=O(Lsn).
+\]
+这里 $p^2n\to\infty$，故常数项可以吸收。
+\evidence{只在事件概率上求下界，因此可舍弃发生概率趋于零的坏样本。对原像权重只求上界，恢复后违反独立性约束的点集也可计入。}
+
+\sect{band}{概率下界}{03　用空出的汉明层隔开两类点}{活度较大时，只要牺牲 $O(n/\sqrt d)$ 个可放点的位置，就能保证两类点之间没有边。}
+\sub{乘积不等式}
+若非负函数 $f_i$ 依赖一组相互独立的输入，每个输入至多被 $b$ 个函数用到，其中 $b$ 是正整数，则
+\[
+                   \E\prod_i f_i\le\prod_i(\E f_i^b)^{1/b}.
+\]
+逐个积分消去输入。在每一步，对包含当前输入的所有因子使用指数为 $b$ 的 Hölder 不等式，不足 $b$ 项就用常数 1 补齐。各因子变成对已消去输入的 $b$ 次矩开 $b$ 次方，所以上一步的形式得以保留。
+\sub{保留一段偶层和一段奇层}
+现在取 $\lambda\ge d^{-1/2}$。汉明重量是串中 1 的个数，沿每条边恰好变化 1。记 $j=\lfloor d/2\rfloor$。只准用重量不超过 $j-2$ 的偶点和重量至少 $j+2$ 的奇点。
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=.68cm]
+\foreach \i/\h in {0/.25,1/.7,2/1.25,3/2.05,4/2.95,5/3.5,6/3.7,7/3.5,8/2.95,9/2.05,10/1.25,11/.7,12/.25}{
+\fill[rulec!45] (\i-.32,0) rectangle (\i+.32,\h);
+\ifnum\i<5 \ifodd\i\else\fill[teal] (\i-.32,0) rectangle (\i+.32,\h);\fi\fi
+\ifnum\i>7 \ifodd\i\fill[ochre] (\i-.32,0) rectangle (\i+.32,\h);\fi\fi
+\node[below,text=quiet,font=\footnotesize] at (\i,0){\i};}
+\draw[quiet](-.5,0)--(12.5,0);
+\draw[ink,thin] (4.5,4.2)--(4.5,4.47)--(7.5,4.47)--(7.5,4.2);
+\node[above,font=\small\sffamily,text=ink] at (6,4.47){空出的层};
+\node[font=\small\sffamily,text=teal] at (1.45,3.45){低层的偶点};
+\node[font=\small\sffamily,text=ochre] at (10.8,3.45){高层的奇点};
+\end{tikzpicture}\\[-1mm]
+\lab{以 $d=12$ 为例。横轴为汉明重量，柱高仅示意各层规模。浅色层不放点。}
+\end{center}
+两部分各有 $n/4+O(n/\sqrt d)$ 个点。确实，最大层为 $O(n/\sqrt d)$，由二项式的对称性，两半各占约 $n/2$。每一半中的奇偶差也至多为同阶，因为
+\[
+ \sum_{i=0}^r(-1)^i\binom di=(-1)^r\binom{d-1}r,\qquad
+ 4^{-k}\binom{2k}k=\prod_{i=1}^k(1-1/(2i))=O(k^{-1/2}).
+\]
+后一式用 $1-x\le\ee^{-x}$，奇数维再用帕斯卡公式。对允许的位置以概率 $p$ 独立选点。每类均值超过门槛至少常数倍 $pn$，方差至多 $pn$。切比雪夫不等式表明，充分大时平衡概率至少为 $1/2$。将这些集合的权重和除以上页的 $Z$ 上界，得
+\[
+   -\log\mu(\Bal_\theta)=O(1+Ln/\sqrt d+n/d)=O(Lsn).
+\]
+\evidence{本页只需 $L\gtrsim d^{-1/2}$ 和 $s\asymp d^{-1/2}$。当 $\lambda$ 很大时依旧保留 $L=\log(1+\lambda)$，不能把它统一替换成 $\lambda$。}
+
+\sect{geometry}{几何障碍}{04　几乎没有内边的集合能有多大}{这一步独立于概率模型。把立方体沿不同方向投影，能同时利用集合的大小和内部边数。}
+\sub{只在集合外计数的边界不等式}
+在任意维的均匀符号立方体上，$f$ 为某集合的指示函数，$u=\E f$，$k(x)$ 为 $x$ 的邻居中落在集合内的个数。我们证明
+\[
+ u(1-u)\le\frac{\pi}{4}\E[(1-f(x))\sqrt{k(x)}].\tag{3}
+\]
+记 $x^{(i)}$ 为翻转第 $i$ 位所得的串。令 $D_i f=(f(x)-f(x^{(i)}))/2$，令 $T_t f(x)=\E f(x\xi)$，其中各 $\xi_i$ 为独立的均值 $t$ 的符号，乘法逐坐标进行。在正交基 $\chi_J(x)=\prod_{i\in J} x_i$ 上，两个算子的乘子分别为 $\one_{\{i\in J\}}$ 和 $t^{|J|}$。对每个非空 $J$ 积分 $|J|t^{|J|-1}$ 得 1，因此
+\[
+ u(1-u)=\int_0^1\E\sum_iD_i f\,D_i T_t f\ \frac{\dd t}{t}.
+\]
+按 $\xi_i$ 的值分解期望，得到 $D_iT_t f=t\E[f(x\xi)(\xi_i-t)]/(1-t^2)$。对标准化后的中心符号用贝塞尔不等式，再用 $\Var(f(x\xi))\le1/4$，得
+\[
+ \sum_i(D_iT_t f)^2\le t^2/(4(1-t^2)).
+\]
+跨界边的两个端点对积分的贡献相等。只取外端点再乘 2，此时 $\sum_i(D_i f)^2=k(x)/4$。用柯西不等式与 $\int_0^1(1-t^2)^{-1/2}\dd t=\pi/2$ 即得式 (3)。
+\sub{式 (2) 不可能成立}
+设有这样的 $U$。记 $A=U\cap E$，$W=U\cap O$，$t_y=|N(y)\cap A|$，其中 $N(y)$ 表示邻居集。则 $\sum_{y\in W}t_y=o(n)$、$\sum_{y\in O}t_y=d|A|$。于是 $u=2|A|/n$ 与 0、1 都保持固定正距离，其中上界来自 $d|A|\le d(n/2-|W|)+o(n)$。
+
+删去第 $i$ 位，把 $E$ 一一对应到 $(d-1)$ 维立方体。与奇点 $y$ 沿 $i$ 相配的偶点若在 $A$ 外，它在小立方体中恰有 $t_y$ 个邻居落在 $A$ 内。对 $i$ 平均式 (3)，得
+\[
+ \frac{2n}{\pi}u(1-u)\le\sum_{y\in O}(1-t_y/d)\sqrt{t_y}
+ \le\sum_{y\in W} t_y+\sqrt d\left(n/2-|U|+d^{-1}\sum_{y\in W}t_y\right)=o(n).
+\]
+左端至少为常数倍的 $n$，矛盾。
+\evidence{最后一步在 $W$ 上用 $\sqrt{t_y}\le t_y$，在 $O\setminus W$ 上用 $\sqrt{t_y}\le\sqrt d$。这一页解释了为何后文需要把顶点误差压到 $o(n/\sqrt d)$、内边误差压到 $o(n)$。}
+
+\sect{entropy}{相对熵与可用率}{05　如果平衡太常见，会发生什么}{从现在起证明概率上界，即式 (1) 中负对数的下界。各个小量都沿同一条反证序列取极限。}
+假设不存在所需的统一下界。取 $d\to\infty$、$d\lambda\to\infty$，使 $-\log\mu(\Bal_\theta)=o(Lsn)$。有 $dp\to\infty$ 和 $ds\to\infty$。再取子序列，可以一直满足 $p\ge d^{-1/2}$，或一直满足 $p<d^{-1/2}$。
+\sub{只保留一种记录}
+给每个独立集附一份记录，至多有 $\exp(o(Lsn))$ 种可能，第 8 页给出具体做法。在平衡事件内选联合概率最大的一种记录。记 $\nu$ 为在平衡且记录取该值的条件下得到的概率律，样本记为 $X$。条件事件的负对数概率就是相对熵，因此
+\[
+ D=\KL(\nu\Vert\mu)=o(Lsn),\qquad
+ \F(X):=\Ent(X)+\E|X|\log\lambda=\log Z-D. \tag{4}
+\]
+这里 $\Ent$ 是香农熵。第二式由 $\KL(\nu\Vert\mu)=\sum_x\nu(x)\log(\nu(x)/\mu(x))$ 展开得到。任意独立集分布的自由能 $\F$ 至多为 $\log Z$，因为相对熵非负。
+\sub{一个点什么时候可用}
+若 $v$ 没有已占邻居，就称它可用。每个已占点都可用，空点也可能可用。令
+\[
+ A_v=\one_{\{N(v)\cap X=\varnothing\}},\qquad
+ a_v=\E_\nu A_v,\qquad r_v=\nu(v\in X).
+\]
+给定一类的所有占据位，原分布 $\mu$ 下另一类各点条件独立，入选概率为 $pA_v$。对 $\nu$ 而言，给定同样的信息，条件律与这个乘积律的相对熵平均至多为 $D$。这是相对熵的链式法则。
+
+写 $d_v$ 为给定异类占据位时，$v$ 的条件分布相对于上述单点分布的平均相对熵。对乘积参考律，由熵的次可加性，联合相对熵至少为各边缘相对熵之和。两类分别计算得到
+\[
+       \sum_v d_v\le2D,\qquad r_v\le(\ee-1)pa_v+d_v,\qquad r_v\le a_v .\tag{5}
+\]
+第二个不等式在条件律上使用下式，取 $Y$ 为占据位，再用 $\log(1+t)\le t$。
+\key{\emphb{熵不等式}\quad 对有限空间上的分布 $\eta,\pi$ 和任意实函数 $Y$，
+\[
+ \E_\eta Y\le\KL(\eta\Vert\pi)+\log\E_\pi\ee^Y .
+\]
+将 $\pi$ 乘以 $\ee^Y$ 再归一化，与 $\eta$ 比较相对熵即得。}
+\evidence{条件于平衡与记录后，$\nu$ 通常不再有条件独立性。全文凡用乘积律，都在参考分布 $\mu$ 或专门重新采样的分布上使用。}
+
+\sect{binary}{单点的代价}{06　偏离可用率需要多少相对熵}{为了同时处理无界活度，偏差的代价必须保留因子 $L=-\log(1-p)$。}
+令 $J(u,p)=\KL(\Ber(u)\Vert\Ber(p))$，即 $u\log(u/p)+(1-u)\log((1-u)/(1-p))$。对 $0\le u\le1$、$0<p<1$，有
+\[
+ J(u,p)\ge\frac L2\,\frac{(u/p-1)^2}{\max(1,u/p)}.\tag{7}
+\]
+\sub{向上偏移与向下偏移}
+若 $u>p$，函数 $J(t,p)$ 对第一变量的二阶导数为 $1/(t(1-t))$。在 $[p,u]$ 上它至少为 $1/(u(1-p))$。于 $p$ 处展开至二阶，用 $p/(1-p)\ge L$ 即得。
+
+若 $u=(1-b)p$，$0<b<1$，则积分余项给出
+\[
+ \begin{aligned}
+ J(u,p)&=b^2p\int_0^1\frac{1-t}{(1-bt)(1-p+bpt)}\,\dd t\\
+ &\ge b^2p\int_0^1\frac{1-t}{1-p+pt}\,\dd t
+ \ \ge b^2 L/2 .
+ \end{aligned}
+\]
+最后一步因 $1-t$ 与 $1/(1-p+pt)$ 都递减，乘积的积分至少是两积分之积。对两个独立均匀点比较两函数之差的乘积即可证明。端点用连续性，$u=p$ 时等号成立。
+\sub{由单点推回全图}
+在可用的条件下，$\nu$ 的平均入选概率为 $r_v/a_v$。不可用时入选概率为零。由凸性及式 (7)，
+\[
+ d_v\ge a_v J(r_v/a_v,p)
+ \ge\frac L2\frac{(r_v/p-a_v)^2}{\max(a_v,r_v/p)}.\tag{8}
+\]
+分母为零时整项取零。对每个固定 $\eta>0$，因此有
+\[
+ r_v\le 2pa_v+8p d_v/L,\qquad
+ \card{\{v:|r_v/p-a_v|>\eta\}}=o(sn).\tag{9}
+\]
+第一项只需检查 $r_v/p>2a_v$。第二项中每个偏差都耗费至少 $L\eta^2/(2(1+\eta))$，因为分母不超过 $1+|r_v/p-a_v|$。再用式 (5) 求和。
+\sub{比较任意不超过 $p$ 的参考参数}
+若 $0\le t\le p$，则
+\[
+        (u-p)_+\le p\big(\sqrt{2J(u,t)/L}+2J(u,t)/L\big).\tag{10}
+\]
+只需考虑 $u>p$。此时 $J(u,t)\ge J(u,p)$，将式 (7) 对 $u/p-1$ 解二次不等式即可。
+\evidence{中文稿把这条单点不等式提前，方便后面连续使用。式 (6) 在下一页。遇到参考概率为零但样本概率为正时，相对熵取正无穷。}
+
+\sect{record}{邻域平均}{07　一次谱投影足以记录什么}{这一页给出条件分布的具体选取方法，并估算“可用邻居多、自己也可用”的概率。}
+令 $P$ 为邻接矩阵除以 $d$，$A=(A_v)_{v\in V}$，$h=PA$。于是 $h_v$ 是 $v$ 的邻居中可用点所占比例。邻居的可用性只取决于与 $v$ 同类的占据位。以下欧氏范数均不除以 $\sqrt n$。
+\sub{只记录 $A$ 的少数方向}
+令 $\rho=\sqrt{40\log d/d}$。取正交投影 $Q$ 到 $P$ 的特征值绝对值大于 $\rho$ 的所有特征子空间之和。第 5 页的字符 $\chi_J$ 对应特征值 $1-2|J|/d$，所以
+\[
+ \operatorname{rank}Q\le 2n d^{-20},\qquad
+ \norm{(1-Q)P}_{\rm op}\le\rho .
+\]
+第一项是 $d$ 个独立公平符号的和偏离零超过 $\rho d$ 的概率乘 $n$ 的上界，可由 $\cosh t\le\exp(t^2/2)$ 与指数型马尔可夫不等式得到。
+
+把 $QA$ 在该空间一组标准正交基下的系数向下取整到 $d^{-6}$ 的倍数，作为第 6 页所用的记录。每个系数绝对值至多 $\sqrt n$，故记录种数的对数为 $O(d\operatorname{rank}Q)=o(Lsn)$。这里 $L\ge p$，且 $pd\to\infty$。同一记录下，任意两份 $QA$ 的距离至多为 $d^{-6}\sqrt n$。
+\sub{同时可用的条件尾界}
+给定固定集合 $Y\subseteq V$ 与固定 $\alpha>0$。令 $B_v(\alpha)=\{h_v\ge\alpha,\ A_v=1\}$。先只看 $Y$ 中一类点 $Y_0$，并给定该类全部占据位。对 $v\in Y_0$，现在 $h_v$ 已知。在参考条件乘积律下，若 $h_v\ge\alpha$，则至少 $\alpha d$ 个可用邻居必须全空，概率至多为 $\exp(-\alpha dL)$。
+
+任一异类输入影响至多 $d$ 个事件。用第 4 页乘积不等式与 $\log(1+x)\le x$ 得
+\[
+ \log\E_\mu\left[\exp\left(\frac{\alpha L}{2}
+       \sum_{v\in Y_0}\one_{B_v(\alpha)}\right)
+        \,\middle|\,\text{同类占据位}\right]
+ \le\frac{|Y_0|}{d}\exp(-\alpha dL/2).
+\]
+对 $\nu$ 的条件律用第 6 页熵不等式，两类相加即得
+\[
+ \sum_{v\in Y}\nu(B_v(\alpha))\le
+       \frac{4D}{\alpha L}+\frac{2|Y|}{\alpha dL}\exp(-\alpha dL/2).\tag{6}
+\]
+\evidence{先固定概率律 $\nu$，然后可以用它的边缘概率选择 $Y$。该集合必须独立于具体抽到的样本。本页只记录 $QA$，后面出现的非线性函数无须再记录。}
+
+\sect{couple}{低活度的重采样}{08　先固定另一类，再重新采样}{低活度时，需要比普通谱估计更小的误差。重新采样的参考分布只替换一类点。}
+写 $\bar h=Pa=\E_\nu h$，$Y^\circ=Y-\E Y$ 表示中心化。目标是对任意固定 $\eps>0$ 证明
+\[
+   \sum_v\nu(|h_v-\bar h_v|>\eps,\ v\notin X)=o(sn).\tag{11}
+\]
+若 $p\ge d^{-1/2}$，还可去掉 $v\notin X$。事实上，不论参数如何，记录和谱范数给出
+\[
+ \norm{h^\circ}_2\le\norm{PQA^\circ}_2+\norm{(1-Q)P A^\circ}_2
+            \le(d^{-6}+\rho)\sqrt n .
+\]
+当 $s=d^{-1/2}$ 时，右端平方已经是 $o(sn)$。小参数下 $s=p$ 可能比 $(\log d)/d$ 小，故还需要下一步。
+\sub{小参数下的耦合}
+现在设 $p<d^{-1/2}$，所以 $s=p$ 且 $L\sim p$。任选一类顶点 $U$ 作中心，另一类为 $W$。保留 $X_W=X\cap W$，把 $X_U$ 与原分布 $\mu$ 给定同一 $X_W$ 后的样本耦合。按固定顺序，每步用一个新的公共均匀数与各自历史下的入选概率比较。参考样本记为 $X'$。给定 $X_W$，参考位的参数 $t=pA_v$ 与两份 $U$ 上的历史无关。
+
+若另一个条件概率为 $u$，两位不同的概率就是 $|u-t|$。二阶导数估计给出
+\[
+ J(u,t)\ge\frac{(u-t)^2}{2\max(u,t)},\qquad
+ |u-t|\le\sqrt{2pJ(u,t)}+2J(u,t),
+\]
+第二项用 $\max(u,t)\le p+|u-t|$。逐步求和，用条件相对熵的链式法则和柯西不等式，得到
+\[
+ \E|X\mathbin{\triangle}X'|\le\sqrt{2pnD}+2D=o(p^{3/2}n).\tag{12}
+\]
+\sub{参考样本的残差}
+令 $A'$ 为 $X'$ 的可用指示向量。对 $w\in W$，给定 $X_W$ 已知 $h_w$，且
+$\E[A'_w\mid X_W]=f(h_w)$，其中 $f(t)=\exp(-dLt)$。这是因为 $dh_w$ 个可用邻居各以概率 $1-p$ 留空。令 $R'_w=A'_w-f(h_w)$ 于 $W$ 上，其他坐标为零。
+
+给定 $X_W$，邻居集不交的两项独立。条件协方差矩阵每行至多有 $1+d^2$ 个非零项，绝对值至多 1，故算子范数至多为 $1+d^2$。对 $QP$ 的各行用此上界并求和，得
+\[
+             \E\norm{QP R'}_2^2\le(1+d^2)\operatorname{rank}Q=o(pn).\tag{13}
+\]
+\evidence{公共均匀数只在同一步的两个样本之间共用。不同步骤使用独立的新数，这是式 (12) 和第 12 页排序论证的共同前提。}
+
+\sect{errors}{低活度的误差估计}{09　为什么只看空着的中心}{若中心已占，它的全部邻居都不可用。先让中心固定为空，剩余每个独立输入只会影响两个邻居。}
+对 $v\in U$，在上页的条件乘积律下强制 $v$ 为空。这使每个邻居 $w$ 的 $A'_w$ 均值改变至多 $p$。其余每个输入至多进入这 $d$ 项中的两项，因为不同顶点至多有两个公共邻居。于是
+\[
+ \Prob\big(|(PR')_v|>\eps,\ v\notin X'\big)
+       \le2\exp(-\eps^2d/4).\tag{14}
+\]
+确实，中心化二元变量的对数矩母函数至多为 $t^2/8$，因为二阶导数为指数倾斜后的方差，至多 $1/4$。用第 4 页的乘积不等式取 $b=2$，强制留空后重新中心化的和的对数矩母函数至多为 $dt^2/4$。因 $p\to0$，所需偏差至少是 $\eps d/2$。取 $t=\pm\eps$ 并用指数型马尔可夫不等式。去掉给定的 $X_W$ 后界仍成立。
+\sub{把误差分成五项}
+记 $M_U,M_W$ 为只保留相应坐标、其余置零的算子，令 $P_0=(1-Q)P$。因 $Q$ 是 $P^2$ 的谱投影，它保持奇偶子空间，$P_0$ 交换两类。由 $\E R'=0$ 有恒等式
+\[
+ \begin{aligned}
+ M_U h^\circ={}&M_U QP A^\circ+M_U P_0 f(h)^\circ\\
+ &+M_U P_0 M_W(A-A')^\circ - M_U QP R'+M_U PR' .
+ \end{aligned}
+\]
+第一项的模长至多为 $d^{-6}\sqrt n$。第二项用 $f$ 的利普希茨常数 $dL$，及中心化使均方误差最小，得到均方范数上界
+\[
+ \rho^2(dL)^2\E\norm{h^\circ}_2^2
+     \le \rho^2(dL)^2(\rho+d^{-6})^2n=o(pn),
+\]
+因为 $p\log^2 d=o(1)$。第三项用改变一个占据位至多影响 $d$ 个可用位，均方范数至多为
+\[
+ \rho^2d\,\E|X\mathbin{\triangle}X'|=o(pn),
+\]
+其中用了式 (12) 和 $\sqrt p\log d=o(1)$。第四项直接用式 (13)。
+\sub{从均方误差得到异常点数}
+若某点偏差超过 $\eps$，至少一项的绝对值超过 $\eps/5$。前四项的预期异常点数至多为均方范数之和乘 $25/\eps^2$。对最后一项用式 (14)，再加 $\E|X\mathbin{\triangle}X'|$ 支付 $X$ 为空而 $X'$ 非空的中心。总数为 $o(pn)$。两类各做一次即证式 (11)。
+\evidence{不能在低活度时对所有中心直接套用式 (14)。下一页会单独处理已占中心带来的 $\sum r_v$，利用小因子 $p$ 把它移回左端。}
+
+\sect{types}{顶点分类}{10　可用点的邻居大多不可用}{这里的“可用”指概率超过一个固定小阈值。所有集合都由概率律决定，与具体样本无关。}
+取 $\tau=\min(10^{-8},\theta/100)$。定义
+\[
+ \begin{gathered}
+ H=\{v:a_v\ge\tau\},\qquad B=V\setminus H,\qquad k_v=|N(v)\cap H|,\\
+ T=\{v:k_v\ge\tau d\},\qquad S=B\setminus T,\qquad
+ J_*=\{v\in B\cap T:r_v>\tau/d\}.
+ \end{gathered}
+\]
+$H$ 是以后保留的点的来源。$T$ 表示邻居中有许多点属于 $H$。需要证明
+\[
+       |H\cap T|=o(sn),\qquad \sum_{v\in J_*}a_v=o(sn).\tag{15}
+\]
+第二项只对可用率求和，这足以支付后面的清空成本。
+\sub{对 $T$ 的任意子集统一估计}
+若 $v\in T$，则 $\bar h_v\ge\tau^2$。令 $\alpha=\tau^2/2$，$z=\alpha dL/2$。对确定的 $Y\subseteq T$，用式 (6) 控制 $h_v\ge\alpha$ 时的可用概率。若 $h_v<\alpha$，则偏差超过 $\alpha/2$。用式 (11) 得
+\[
+ \sum_{v\in Y}a_v\le \frac{4D}{\alpha L}+\frac{\ee^{-z}}z|Y|
+              +o(sn)+\one_{\{p<d^{-1/2}\}}\sum_{v\in Y}r_v .
+\]
+误差对 $Y$ 一致，因为它只计全图的异常点。小参数下，式 (9) 将最后一项控制在 $2p\sum_{v\in Y}a_v+16pD/L$ 以内。移项后两个参数区间都得到
+\[
+ \sum_{v\in Y}a_v\le\beta |Y|+o(sn),\qquad
+ \beta=2\ee^{-z}/z,\qquad\beta pd\longrightarrow0 .\tag{16}
+\]
+最后一个极限由 $dL\ge dp\to\infty$ 得到。
+\sub{两个例外集}
+先取 $Y=H\cap T$，左端至少为 $\tau|Y|$，故 $|H\cap T|=o(sn)$。再取 $Y=J_*$。由式 (9)、(16)，
+\[
+ \tau |Y|/d\le\sum_{v\in Y}r_v\le 2p\beta |Y|+o(psn).
+\]
+故 $|J_*|=o(pdsn)$。代回式 (16) 得式 (15) 的第二项。
+\sub{两类都留下了足够多的点}
+令 $J_0=\{v:|r_v/p-a_v|>\tau\}$。式 (9) 给出 $|J_0|=o(sn)$。对任一类 $U$，由平衡和 $J_0$ 的定义有
+$\theta pn\le \E|X\cap U|\le p(|H\cap U|+2\tau n)+|J_0|$。
+因 $s\le p$，充分大时 $|H\cap U|\ge\theta n/2$。
+\evidence{下一步的目标是只从 $H$ 中去掉 $o(sn)$ 个点，就使剩余内部边数为 $o(n)$。式 (15) 本身还没有达到这个要求。}
+
+\sect{sort}{第一次与第二次排序}{11　把两份样本逐位排序}{同一套熵比较将使用两次。第一次只排偶点，再最优补齐奇点。第二次直接对完整的独立集排序。}
+\sub{保持边缘分布的顺序耦合}
+给定两份二元向量的概率律，按同一固定顺序揭示各位。在每一步，分别计算两份样本在各自历史下的条件入选概率 $u,v$，再用一个独立的新均匀数 $t\in[0,1]$ 产生两位 $\one_{\{t<u\}}$、$\one_{\{t<v\}}$。这样两个输入各自的分布都正确。
+
+每一位预先指定哪个输出取较小值，另一个取较大值。给定两份输入的历史，输出概率恰是 $\min(u,v)$ 与 $\max(u,v)$，所以两项二元熵之和保持不变。只给定各输出自己的历史，条件熵只会增加。对各位应用熵的链式法则，得到
+\key{两份输出的熵之和至少等于两份输入的熵之和。每对样本的总占据数不变，所以两份输出的自由能之和也不会减少。}
+\sub{第一次比较，只排偶点}
+令 $\sigma$ 翻转立方体的某一坐标。翻转保持边、交换奇偶，也保持 $\mu$。把 $\nu$ 和翻转后的 $\sigma\nu$ 限制到偶点，按上述方法耦合成 $X_E,Y_E$。输出取交集、并集。对奇点 $y$，令
+\[
+ G_y=\Prob\big(X_E\cap N(y)\ne\varnothing,\ 
+ Y_E\cap N(y)\ne\varnothing,\ X_E\cap Y_E\cap N(y)=\varnothing\big).
+\]
+逐个样本比较两份可用指示量之和，唯一会增加的就是上述事件，增加值为 1。于是
+\[
+                         L\sum_{y\in O}G_y\le2D .\tag{17}
+\]
+具体地，固定偶点的边缘律后，总自由能最大值等于该边缘的自由能加 $L$ 乘可用奇点数的期望。在每个可用奇点上独立以参数 $p$ 入选即可达到最大值。两份输入如此补齐后自由能之和至少为 $2(\log Z-D)$，而两份输出补齐后的和又至少增加 $L\sum_yG_y$。上限为 $2\log Z$，即式 (17)。
+\sub{第二次比较，同时排两类}
+两份完整独立集在一类上取交，在另一类上取并，第二个输出作相反选择。每个输出都是独立集，因为交集侧的每个已占点在两份输入中都排除了全部邻居。由式 (4)，两份输出相对于 $\mu$ 的相对熵之和不会增加。
+\evidence{任意耦合都能保持两位的总数，熵之和的比较还用到了同一步共用一个新的均匀数。这也是材料包中 Lean 形式化的主要内容。}
+
+\sect{edge}{高可用率点的内边}{12　让一条内边产生可测的代价}{边的两个端点若都经常可用，翻转一个坐标通常会把它们送到可用率很低的位置。}
+设
+\[
+ R=\{v\in H:a_v\ge0.95\}\setminus(T\cup J_0),\qquad b=\lceil1/p\rceil .
+\]
+本页和下一页证明，$R$ 内任意最大度不超过 $b$ 的边集 $F$ 都满足
+\[
+                              |F|=o(sn/p).\tag{18}
+\]
+固定 $\sigma$，做上页的第一次比较，再对所有偶点揭示顺序均匀平均。对每个给定顺序，两份输入各自的概率律都不变。因此每份输入单独与顺序独立。这里不要求两者的联合分布也与顺序独立。
+\sub{给定历史后的超额}
+在偶点 $x$ 处，令 $s_x$ 为第一份输入给定顺序及自身历史后的下一位入选概率。给定双方历史时仍是这个值，因为本步使用新均匀数。令 $t_x$ 为原分布 $\mu$ 的偶点边缘律在第一份输入同一历史下的概率。它是完整单点条件概率的平均，故 $t_x\le p$。写
+\[
+        g_x=\E J(s_x,t_x),\qquad \Delta_x=\E(s_x-p)_+ .
+\]
+对每个顺序用相对熵链式法则，再取平均，有 $\sum_{x\in E}g_x\le D$，因为取边缘不增加相对熵。由式 (10) 与平方根的凹性，
+\[
+             \Delta_x\le p\big(\sqrt{2g_x/L}+2g_x/L\big).\tag{19}
+\]
+第一份输入与顺序的联合分布不随 $\sigma$ 改变，因此这些量也不随 $\sigma$ 改变。
+\sub{什么样的边能计入收益}
+写 $xy\in F$，$x\in E$、$y\in O$。只计 $\sigma x,\sigma y\in B$ 且 $\sigma x\notin J_0$ 的边。对这样的边有
+\[
+ r_x\ge(0.95-\tau)p,\quad a_y\ge0.95,\quad
+ r_{\sigma x}\le2\tau p,\quad a_{\sigma y}<\tau .
+\]
+\key{考虑如下事件。$x$ 是 $X_E$ 在 $N(y)$ 内唯一的点，$x\notin Y_E$，且 $Y_E$ 在 $N(y)$ 中至少有一点比 $x$ 更早揭示。该事件一定计入 $G_y$。对于同一个 $y$，不同 $x$ 的这些事件互不相交。}
+\evidence{最大度上限 $b$ 有两个用途。对 $\Delta_x$ 求和时控制同一个点的重复次数，最后还允许只删去少数已经达到度上限的顶点。}
+
+\sect{gain}{顺序的作用}{13　为什么要看更早出现的邻居}{先出现的邻居在比较 $x$ 这一位时已经知道，因而可以真正使用条件入选概率。}
+令 $C$ 表示 $Y_E$ 中有 $y$ 的邻居比 $x$ 更早出现。$Y_E$ 含有至少一个不同于 $x$ 的邻居的概率至少为 $1-a_{\sigma y}-r_{\sigma x}\ge1-3\tau$。固定一份有这样邻居的 $Y_E$，随机顺序使某个邻居先于 $x$ 的概率至少为 $1/2$。在 $x$ 揭示前，已知 $C$ 是否发生，故
+\[
+ \Prob(x\in X_E,C)=\E[\one_C s_x]\ge p(1-3\tau)/2-(p-r_x+\Delta_x).
+\]
+这里 $\E(p-s_x)_+=p-r_x+\Delta_x$。为排除 $x\in Y_E$ 再扣去至多 $r_{\sigma x}$。
+\sub{排除同一份输入内的第二个邻居}
+若 $X_E$ 同时含 $x$ 和 $y$ 的另一邻居，则给定 $X_E$ 后，另一邻居中有点先于 $x$ 的概率至少为 $1/2$。而 $x$ 被选中并且已有邻居先出现的概率，按历史条件化后至多是 $p(1-a_y)+\Delta_x$。因此为保证唯一性只须再扣除这个上界的两倍。
+
+合并三步，并用
+$(1-3\tau)/2-(0.05+\tau)-2\tau-2(0.05)>1/4$，
+上页框内事件的概率至少为 $p/4-3\Delta_x$。
+\sub{平均翻转方向}
+令 $m=|F|$，$m_x$ 为 $x$ 在 $F$ 中的度。每条边因端点被翻到 $H$ 而不能计入的方向占比至多 $2\tau$，因为端点均不在 $T$ 中。再排除 $\sigma x\in J_0$ 的情形，每次翻转损失至多 $b|J_0|=o(sn/p)$ 条边。用式 (17)、(19)，以及 $\sum_{x\in E}m_x^2\le bm$，得
+\[
+ \frac p4\big((1-2\tau)m-o(sn/p)\big)
+ \le 2D/L+3p\sqrt{2bmD/L}+6pbD/L .
+\]
+若某条子序列上 $m$ 至少为 $sn/p$ 的固定正倍数，则因 $D/L=o(sn)$、$pb\le2$，右端为 $o(pm)$，与左端矛盾。式 (18) 得证。
+\sub{从边数转到删除的点数}
+取一个按包含关系极大的此类 $F$，从 $R$ 中删去在 $F$ 内度恰为 $b$ 的所有点，至多删去 $2m/b=o(sn)$ 个点。剩余集合记为 $R'$。任何未选边至少有一端已经达到度上限，否则还能加入 $F$。于是
+\[
+                       e(R')\le m=o(n),
+\]
+其中用到 $s\le p$。
+\evidence{这次比较只处理 $a_v\ge0.95$ 的点。要使 $R'$ 足够大，还需要排除过多中间可用率的点。下一页为此改用完整独立集的排序。}
+
+\sect{erase}{第二次比较}{14　先清空一类中的少数位置}{对一个位置清空占据位，最坏的自由能损失由它原来的可用概率决定。}
+设
+\[
+                     M=\{v\in H:a_v<0.95\}\setminus T .
+\]
+由式 (9)、(15) 及前页的删除过程，$|H\setminus(R'\cup M)|=o(sn)$。$H$ 的内部边或者在 $R'$ 内，或者接触 $M$，或者接触余下的例外点。对 $v\in M$ 有 $k_v<\tau d$，且 $1/d=o(s)$，故
+\[
+                  e(H)/d\le\tau|M|+o(sn).\tag{20}
+\]
+\sub{清空的代价}
+取某一类内的确定子集 $C$，把样本 $X$ 在 $C$ 上的位全部清零，其余不变。新分布相对于 $\mu$ 的相对熵至多为
+\[
+                         D+L\sum_{x\in C}a_x .\tag{21}
+\]
+按式 (4)，要估计的是损失的自由能。它等于给定其余位时被清空部分的条件熵，加被清空部分原来的预期占据数乘 $\log\lambda$。保留了完整的另一类，所以给定其余位后 $C$ 中哪些点可用已知。每个可用点对条件自由能至多贡献 $L$，不可用点贡献零。这对 $\log\lambda$ 的正负两种情形都成立。
+\sub{两份输入各清哪些点}
+固定翻转 $\sigma$。任选一类 $U$，另一类为 $W$。从 $\nu$ 和 $\sigma\nu$ 出发，分别清空下列位置，得到两个新的概率律。
+\[
+ \begin{array}{ll}
+  \text{第一份}& U\cap\big(S\cup J_*\cup(H\cap\sigma H)\big),\\
+  \text{第二份}& U\cap\sigma(S\cup J_*).
+ \end{array}
+\]
+再按第 12 页对这两份完整的概率律顺序耦合。第一份输出在 $U$ 取交，在 $W$ 取并，相对熵记为 $D_{U,\sigma}$。若 $x,\sigma x\in H$，则 $x\in U$ 时第一份输入已清空它。否则至少有一个点落在 $B$，它或已清空或入选概率不超过 $\tau/d$。因此第一份输出在 $U$ 每个点的入选概率都不超过 $\tau/d$，在 $W$ 每个点的可用概率都至少为 $1-\tau$。
+\sub{合计费用}
+对两种 $U$ 求和，再平均翻转方向。第二份输出的相对熵非负，由排序比较及式 (21)，
+\[
+ \begin{aligned}
+ \E_\sigma\sum_U D_{U,\sigma}
+ &\le4D+L\left(2\tau|S|+2\sum_{J_*}a_x+\sum_H a_x k_x/d\right)\\
+ &\le L\left(2\tau|S|+2\tau|M|+o(sn)\right).
+ \end{aligned}\tag{22}
+\]
+最后一项 $\sum_H a_x k_x/d\le 2e(H)/d$，再用式 (15)、(20)。
+\evidence{先由清空定义两份新的分布，再按新分布的条件概率构造耦合。这样才能直接套用排序引理。}
+
+\sect{endproof}{导出矛盾}{15　第二次排序迫使例外点消失}{并集侧的可用率已很高，若该处入选率仍明显偏低，每个这样的点都要支付固定比例的 $L$。}
+对 $W$ 中满足下列条件的 $y$ 逐个计费，
+\[
+ y\in B\cup M,\qquad \sigma y\in B,\qquad y,\sigma y\notin J_0 .
+\]
+用 $r'_y,a'_y$ 表示第一份输出的入选概率和可用概率。因为 $W$ 取并，且该类未被清空，结合 $J_0$ 的定义有
+\[
+       r'_y\le r_y+r_{\sigma y}\le (0.95+3\tau)p,\qquad
+       a'_y\ge 1-\tau .
+\]
+将式 (8) 用于\emphb{新的输出分布}，给定 $U$ 后在 $y$ 的平均条件相对熵至少是
+\[
+                 \frac L2\frac{(a'_y-r'_y/p)^2}{a'_y}\ge0.0008L .
+\]
+对 $W$ 的单点条件相对熵之和至多为 $D_{U,\sigma}$。这里使用的是清空、排序后的可用率，即使原来阻挡 $y$ 的邻居已被清空，估计依然成立。
+\sub{有多少点要计费}
+每个方向对两种 $U$ 求和，排除 $J_0$ 及其翻转至多损失 $2|J_0|=o(sn)$ 个点。排除之前的平均数为
+\[
+ K=\sum_{y\in B\cup M}(1-k_y/d)\ \ge\ 2e(B)/d+(1-\tau)|M| .
+\]
+其中 $B$ 的贡献恰为 $2e(B)/d$。又因 $S,M$ 互不相交且均在 $T$ 外，有 $K\ge(1-\tau)(|S|+|M|)$。于是式 (22) 给出
+\[
+ 0.0008 K\le2\tau(|S|+|M|)+o(sn)\le\frac{2\tau}{1-\tau}K+o(sn).
+\]
+因 $\tau\le10^{-8}$，移项得 $K=o(sn)$，从而 $|M|=o(sn)$ 且 $e(B)/d=o(sn)$。
+\sub{回到第 5 页的几何障碍}
+立方体是 $d$ 正则图。对 $H,B$ 分别计算总度数并相减，交叉边抵消，得到
+\[
+       |H|-n/2=(e(H)-e(B))/d\ge-o(sn).
+\]
+现在 $|H\setminus R'|=o(sn)$，故 $R'$ 至少有 $n/2-o(sn)$ 个点。由第 11 页，两类各至少占 $\theta n/3$ 个点。第 14 页已经证明 $e(R')=o(n)$。又 $s\le d^{-1/2}$，所以 $R'$ 恰好满足式 (2)，矛盾。
+\key{因此平衡事件的负对数概率至少为常数倍的 $Lsn$。结合第 3、4 页的两个构造，式 (1) 两侧均已得到。\hfill$\square$}
+\evidence{两次比较的用途各不相同。第一次确保删除少数点后内边足够少，第二次确保剩余顶点总数足够大。两项同时满足才能用式 (3) 排除。}
+
+\sect{scope}{量词与推论}{16　从反证序列返回统一常数}{需要特别检查 $\lambda=C/d$ 的情形，因为这条序列本身的 $d\lambda$ 并不趋于无穷。}
+\sub{统一常数为什么存在}
+固定 $\theta\in(0,1/4)$，记 $R(d,\lambda)=-\log\mu(\Bal_\theta)/(Lsn)$，概率为零时比值视为无穷。若不存在正的下限 $d_0,C$ 和有限统一上界，则对每个正整数 $j$，取候选 $d_0=C=j$ 和上界 $j$，必可找到
+\[
+   d_j\ge j,\qquad d_j\lambda_j\ge j,\qquad R(d_j,\lambda_j)>j.
+\]
+这条序列与第 3、4 页矛盾。若不存在统一正下界，同理选 $R(d_j,\lambda_j)<1/j$，就得到第 6 页所用的反证序列。最后把两个证明给出的 $d_0,C$ 分别取较大者。因而结论确实包含该固定 $C$ 对应的全部边界点。
+\sub{切换参数时的小区间}
+概率下界的构造以 $\lambda=d^{-1/2}$ 为界，概率上界按 $p=d^{-1/2}$ 分段。两者没有遗漏中间区域。精确地说，
+\[
+ \begin{aligned}
+ \lambda\le1/\sqrt d&\quad\Longrightarrow\quad
+ s=p,\qquad \lambda/2\le p\le L\le\lambda,\\
+ \lambda\ge1/\sqrt d&\quad\Longrightarrow\quad
+ (\sqrt d+1)^{-1}\le s\le d^{-1/2}.
+ \end{aligned}
+\]
+因而 (1) 对两个区间都给出所需指数。这也解释了用 $s$ 写成一个式子的好处。
+\sub{可直接读出的两个推论}
+\decl{推论一}{沿任意 $\lambda\to0$ 且 $d\lambda\to\infty$ 的序列，有}
+\[
+       \limsup\frac{-\log\mu(\Bal_\theta)}{\lambda^2 2^d}\le\frac14 .
+\]
+第 3 页的构造实际只用到以上两个极限，所以即使 $\lambda>d^{-1/2}$ 仍然适用。用 $M=n/2$ 和 $pL/\lambda^2\to1$，再令 $\eps\downarrow0$ 即得。这里没有证明反方向的同常数估计。
+
+\decl{推论二}{对任意固定 $\delta>0$，若 $[\delta,1/4-\delta]$ 非空，整个闭区间内的 $\theta$ 可共用一组只依赖 $\delta$ 的常数。}
+对两个端点应用定理，再用 $\Bal_\theta$ 随 $\theta$ 增大而缩小即可。
+\evidence{本论证对任意固定 $0<\theta<1/4$ 成立。它没有断言端点 $\theta=1/4$ 同样成立，也没有给出当门槛趋向端点时最优的常数依赖。}
+
+\sect{references}{复核与文献}{17　如何独立核对这份证明}{主证明用有限概率、熵、立方体的字符与初等不等式。读者可沿下表直接定位关键依赖。}
+\begin{center}
+\begin{tabular}{@{}p{.21\linewidth}p{.57\linewidth}p{.13\linewidth}@{}}
+\toprule
+\emphb{核查对象}&\emphb{需要确认的事实}&\emphb{页码}\\
+\midrule
+概率下界 & 拼接计算的是原像的总权重。中间层构造需要 $\theta<1/4$。&\pg{small}{3--4}\\[2mm]
+几何不等式 & 沿匹配投影并平均，保留外侧因子 $1-t_y/d$。&\pg{geometry}{5}\\[2mm]
+条件概率 & 乘积概率用于参考律。固定记录后只用相对熵转移。&\pg{entropy}{6--8}\\[2mm]
+小参数的误差 & 先固定另一类，强制中心为空，再为变动的中心单独计费。&\pg{couple}{9--11}\\[2mm]
+排序与早邻居 & 顺序与每份输入各自独立。以新均匀数耦合，保留正确条件律。&\pg{sort}{12--14}\\[2mm]
+清空与计数 & 对一个输出的相对熵同时给出上、下界，再排除式 (2)。&\pg{erase}{15--16}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{复核材料的范围}
+英文稿 \emph{Balanced independent sets in the discrete cube} 为 16 页独立论证。中文稿展开了若干条件化步骤，两份稿件的公式编号一致。随附逐式审查记录和分段证明，便于比对。它们都由本项目的 AI 助手撰写，尚无外部同行评审。
+
+材料包中的 Lean 源码检查了顺序耦合与排序比较等有限概率步骤。有限维程序可核对具体计数、排序恒等式和几何计算。整个渐近证明不依赖这些程序，整项定理也尚未完成形式化。
+\sub{原题与相关文献}
+\decl{[1]}{Daniel Hadas 与 Ron Peled，\emph{On the critical fugacity of the hard-core model on regular bipartite graphs}，\href{https://arxiv.org/abs/2603.27144}{arXiv:2603.27144}。平衡定义见\href{https://arxiv.org/pdf/2603.27144\#page=33}{式 (77)}，原猜想和两种构造的背景见\href{https://arxiv.org/pdf/2603.27144\#page=35}{第 14.3 节}与\href{https://arxiv.org/pdf/2603.27144\#page=36}{猜想 14.5}。}
+
+\decl{[2]}{Peter Keevash，\emph{The critical activity of the lattice hard-core model}，\href{https://arxiv.org/abs/2612.37337}{arXiv:2612.37337}。其中使用可用率与条件自由能研究无限格点上的问题。本稿针对有限超立方体，无须引用无限体积结论。}
+
+\decl{[3]}{Michel Talagrand，\emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity theorem}，Geom. Funct. Anal. 3 (1993)，295--314。本文第 5 页给出了所用单侧平方根边界估计的证明。}
+\evidence{文献链接需联网打开。两份主稿、审查、源码及复算结果均可在解压后的材料包中离线查看。}
+
+\end{document}

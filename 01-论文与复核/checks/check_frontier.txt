@@ -1,0 +1,8 @@
+n <= 50: 625 parameter pairs, 5200 strict-case rows, 65000 telescoping terms passed.
+Example: 127 top-layer types, all pairs intersect.
+Direct shadow profile: (8755980, 10822695, 10320969, 7723032, 4598065, 2220055, 888029, 296010, 80730, 17550, 2925, 351, 27, 1)
+Three-point certificate with denominator 3003: {5: 27, 6: 2966, 7: 10}
+Scaled gaps: (0, 179828649, 373526010, 380001765, 191681490, 38588550, 31317, 0, 0, 0, 0, 0, 0, 0)
+All 91 pairs excluded. Of these, 40 match the size and obey the depth-six bound.
+Their best first shadow is 227324092/21 at (5, 7), exceeding the target by 47497/21.
+All finite checks passed.

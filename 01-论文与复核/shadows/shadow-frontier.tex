@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The Pareto frontier of intersecting shadow profiles}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Intersecting shadows}}
+\fancyhead[R]{\small\color{ink}Pareto frontier}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 28 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\conv}{\operatorname{conv}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 28 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+The Pareto frontier of intersecting shadow profiles}
+\par\medskip
+\noindent
+One choice of positive shadow prices makes every majority block tie with
+the empty family. This identity turns the simultaneous bound in the
+companion paper~\cite{weighted} into a description of an entire facet.
+A separate example shows why optimizing one weighted sum at a time
+can conceal the need for more than two blocks.
+
+\head{1}{The profile and its efficient points}
+Let \(R\ge 1\), \(n\ge 2R\), and \([n]=\{1,\ldots,n\}\).
+For an intersecting family \(\G\subseteq\binom{[n]}R\), let
+\(p_k(\G)\) count the \((R-k)\)-sets contained in a member,
+for \(0\le k\le R\). In particular \(p_0(\G)=|\G|\). Put
+\[
+  P=\conv\left\{p(\G)=(p_0(\G),\ldots,p_R(\G)):
+                    \G\subseteq\tbinom{[n]}R\text{ intersecting}\right\}.
+\]
+These are the level sizes of the downward closure of \(\G\), in
+decreasing order of level. For the profile polytope viewpoint of
+Erd\H os, Frankl and Katona see~\cite[\S1.1]{profile}.
+A point of \(P\) is \emph{efficient} if no other point has at least
+as large a first coordinate and at most as large a value in each
+remaining coordinate.
+
+For \(1\le j\le R\) set
+\[
+ \Hh_j=\big\{G\in\tbinom{[n]}R: |G\cap[2j-1]|\ge j\big\},
+ \qquad C(j)=p(\Hh_j).
+\]
+Use \(C(R+1)=0\) for the empty family, indexed last for convenience.
+The simultaneous bound of~\cite[Theorem 1]{weighted} gives, for each
+\(p(\G)\), a point of \(\Delta=\conv\{C(1),\ldots,C(R+1)\}\) of the
+same size with weakly smaller shadows. By convexity this also holds
+for every point of \(P\).
+
+\begin{thm}\label{facet}
+Suppose \(n>2R\). The efficient points of \(P\) form the
+\(R\)-simplex \(\Delta\). For \(R\ge2\) this is a facet of \(P\).
+Every nonempty face of \(\Delta\), including \(\Delta\) itself,
+is exactly the maximizing face in \(P\) of a functional
+\(x_0-\sum_{k=1}^R b_k x_k\) with all \(b_k>0\).
+\end{thm}
+
+\noindent
+In particular, any prescribed nonempty subset of the \(R+1\) candidates
+can be exactly the set of optimal indices. By the equality theorem
+of~\cite{weighted}, the individual families on this frontier are
+precisely the empty family and the permutations of the majority blocks.
+
+\newpage
+\head{2}{A simultaneous equality}
+Use the convention that an out-of-range lower binomial index gives zero.
+A set of size \(R-k\) extends to a member of \(\Hh_j\) if and only if
+it contains at least \(j-k\) elements of the block. Hence
+\begin{equation}\label{counts}
+ C_k(j)=\sum_{q=\max(0,j-k)}^{R-k}
+           \binom{2j-1}{q}\binom{n-2j+1}{R-k-q}.
+\end{equation}
+
+\begin{lem}\label{tel}
+Let \(T=n-2R>0\). Define
+\[
+ b_1=\frac{T}{n-R-1},\qquad
+ b_{k+1}=b_k\frac{R+k}{n-R-k-1}\quad (1\le k<R).
+\]
+Then \(b_k>0\) for all \(k\) and
+\(C_0(j)=\sum_{k=1}^R b_k C_k(j)\) for every \(j\).
+\end{lem}
+\begin{proof}
+Fix \(j\in[R]\). Write \(D_k=C_k(j)-C_k(j+1)\), and set
+\[
+ A_j=\binom{n-2j-1}{R-j},\qquad
+ \rho_j=\frac{R-j}{n-R-j},\qquad
+ u_k=\binom{2j-1}{j-k}.
+\]
+We claim
+\begin{equation}\label{adj}
+ D_k=A_j(u_k-\rho_j u_{k+1})\qquad (0\le k\le R).
+\end{equation}
+For \(j<R\), adding two points to the block raises the required
+threshold by one. The sets lost have \(j-k\) old block points and
+neither new point. The sets gained have \(j-k-1\) old block points
+and both new points. The numbers of ways to choose the remaining
+points are \(A_j\) and \(\binom{n-2j-1}{R-j-1}=\rho_j A_j\),
+respectively. For \(j=R\), the family consists of all \(R\)-sets
+inside \([2R-1]\), so \(D_k=u_k\), in agreement with~\eqref{adj}.
+
+Put \(\alpha_k=b_k(n-R-k)/(n-R-j)\) for \(1\le k\le R\)
+and \(\alpha_{R+1}=0\). Since \((j-k)u_k=(j+k)u_{k+1}\),
+the recurrence gives
+\[
+ \frac{b_kD_k}{A_j}
+ =\frac{b_k}{n-R-j}\big((n-R-k)u_k-(R+k)u_{k+1}\big)
+ =\alpha_k u_k-\alpha_{k+1}u_{k+1}.
+\]
+At \(k=R\) the last product vanishes. Summing yields
+\[
+ \sum_{k=1}^R b_kD_k=A_j\alpha_1u_1
+ =A_j(1-\rho_j)u_0=D_0,
+\]
+where \(u_1=u_0\). Summing these differences from \(j\) to \(R\)
+proves the identity. All denominators in the price recurrence are
+positive since \(T>0\).
+\end{proof}
+
+\newpage
+\head{3}{Faces and interpolation}
+\begin{proof}[Proof of Theorem~\ref{facet}]
+By Lemma~\ref{tel} and the simultaneous bound, the functional
+\(L(x)=x_0-\sum b_k x_k\) is nonpositive throughout \(P\) and vanishes
+on \(\Delta\). A point outside \(\Delta\) has a competitor in \(\Delta\)
+of the same size and strictly smaller value in at least one shadow
+coordinate. Thus \(L<0\) there. Strict positivity of the \(b_k\)
+also makes every point of \(\Delta\) efficient.
+
+The matrix with rows \((C_k(j)-C_k(j+1))_{k=1}^R\) for \(j=1,\ldots,R\)
+is lower triangular by~\eqref{adj}, with diagonal \(A_j>0\).
+Consequently the matrix \((C_k(j))_{1\le j,k\le R}\) is invertible,
+and \(\Delta\) has dimension \(R\).
+If \(R\ge2\), a family consisting of one set is neither empty nor a
+permuted majority block. Indeed all such blocks have size at least
+\(\binom{2R-1}R>1\) by~\eqref{adj}. The equality theorem
+in~\cite{weighted} gives \(L<0\) for that family, so \(P\) has
+dimension \(R+1\). For \(R=1\) one simply has \(P=\Delta\).
+
+Let \(I\subseteq[R+1]\) be nonempty. Give each candidate the target
+score \(t_j=\mathbf1_{\{j\in I\}}-\mathbf1_{\{R+1\in I\}}\).
+Thus \(t_{R+1}=0\). Solve the nonsingular system
+\(-\sum_{k=1}^R c_k C_k(j)=t_j\), \(1\le j\le R\).
+For all sufficiently small \(\varepsilon>0\), the prices
+\(b_k+\varepsilon c_k\) are positive and the candidate scores are
+\(\varepsilon t_j\). Every point outside \(\Delta\) remains strictly
+dominated, so the maximizing face is precisely the convex hull of the
+candidates indexed by \(I\).
+\end{proof}
+
+\noindent\textbf{The boundary \(n=2R\).}
+Each block takes one set from each complementary pair, so all block
+sizes are equal. At every depth \(C_k(R)\le C_k(j)\), by~\eqref{adj}
+for \(j<R\), where \(\rho_j=1\) and \(u_k\ge u_{k+1}\).
+Thus the simultaneous bound reduces to the segment \([0,C(R)]\).
+Every point of this segment is efficient, since both size and first
+shadow increase strictly along it and the segment dominates all other
+points at their own sizes.
+
+\medskip\noindent\textbf{The first shadow.}
+For \(T>0\) write \(M_j=C_0(j)\). Equation~\eqref{adj} shows that
+\(M_1>\cdots>M_{R+1}=0\) and
+\begin{equation}\label{slope}
+ \frac{C_1(j)-C_1(j+1)}{M_j-M_{j+1}}
+ =1+\frac{2(R-j)}{(j+1)T}.
+\end{equation}
+The slopes are strictly increasing in order of increasing size.
+The polygonal line through \((M_j,C_1(j))\) is therefore strictly
+convex at its interior vertices. This fact detects an obstruction
+to simultaneous interpolation.
+
+\newpage
+\head{4}{An individual family requiring three candidates}
+A single weighted sum of shadows at a fixed expected size can be minimized
+over \(\Delta\) by interpolating between two candidates. To satisfy all
+shadow inequalities at once, two may fail even for the profile of one
+intersecting family.
+
+\begin{thm}
+For \(n=27,\ R=13\) there is an intersecting family \(\G\) for which
+the minimum support of a random \(J\in[14]\) satisfying
+\[
+ \E M_J=|\G|,\qquad \E C_k(J)\le p_k(\G)\quad (1\le k\le13)
+\]
+is exactly three.
+\end{thm}
+\begin{proof}
+Split the block \([11]\) into \(X=[5]\) and \(Y=[11]\setminus X\),
+and put \(Z=[27]\setminus[11]\). Fix a seven-set \(B\subset Z\).
+From \(\Hh_6\) remove all members whose intersection with \([11]\)
+is \(Y\), and all members containing \(B\). Then add
+\[
+              X\cup U,\qquad U\in\tbinom Z8,\quad B\nsubseteq U .
+\]
+Every surviving old member meets \(X\). Thus the new family \(\G\)
+is intersecting. We removed \(\binom{16}7+\binom{11}6-1=11\,901\)
+members and added \(\binom{16}8-9=12\,861\), giving
+\[
+                  |\G|=M_6+960=8\,755\,980 .
+\]
+For \(1\le k\le13\), its exact shadows are
+\begin{equation}\label{exact}
+ p_k(\G)=C_k(6)-\binom{11}{6-k}+12\,861\binom5k .
+\end{equation}
+Indeed the old shadow loses exactly the sets containing \(B\).
+Any other old shadow set has at most seven outside points and can
+avoid a missing point of \(B\) while being extended. If it has fewer
+than six block points, extend that part to six meeting \(X\).
+If it has exactly the block part \(Y\), add a point of \(X\),
+which is possible since \(k\ge1\). Otherwise its block part already
+suffices. Fill the remaining places from \(Z\).
+The new shadow sets outside the old shadow are exactly those obtained
+by deleting all \(k\) points from \(X\) alone in an added member.
+
+The probabilities \((27,2966,10)/3003\) on \((5,6,7)\) work.
+By~\eqref{counts} and~\eqref{exact} the size difference is zero,
+and \(3003(p_k(\G)-\E C_k(J))\) for \(1\le k\le6\) equals
+\[
+ (179\,828\,649,\ 373\,526\,010,\ 380\,001\,765,\
+   191\,681\,490,\ 38\,588\,550,\ 31\,317).
+\]
+All later differences vanish.
+
+\newpage
+\noindent
+For the lower bound, the size exceeds \(M_6\), so some index
+\(i\le5\) must receive positive mass. Yet
+\(p_6(\G)=\binom{27}7-1\), since \(B\) is missing.
+All indices \(1,\ldots,6\) have full sixth shadow. Therefore any
+two-point solution must use \(i\le5\) and \(\ell\ge7\), including
+the possibility \(\ell=14\) of the empty family.
+
+By~\eqref{slope}, among all such pairs the chord from \(5\) to \(7\)
+has the least interpolated first shadow. Indeed, replacing either
+endpoint of a chord of a convex polygonal line by a point between
+the endpoints weakly lowers the chord on the remaining interval.
+The three relevant rows of~\eqref{counts} are
+\[
+\begin{array}{c@{\qquad}r@{\qquad}r@{\qquad}r}
+\toprule
+ j&M_j&C_1(j)&C_6(j)\\
+\midrule
+ 5&8\,935\,200&11\,419\,512&888\,030\\
+ 6&8\,755\,020&10\,758\,852&888\,030\\
+ 7&8\,556\,822&10\,164\,258&884\,598\\
+\bottomrule
+\end{array}
+\]
+Writing \(m=|\G|\), the lowest possible interpolation gives
+\[
+ \frac{(m-M_7)C_1(5)+(M_5-m)C_1(7)}{M_5-M_7}
+ =\frac{227\,324\,092}{21}
+ >10\,822\,695=p_1(\G).
+\]
+This rules out every two-point solution.
+\end{proof}
+
+\medskip\noindent\textbf{Randomized input.}
+If the input may itself be a distribution on intersecting families,
+the exact worst-case support is \(R+1\) for \(n>2R\). Any point in
+the relative interior of \(\Delta\) already has optimal shadow
+coordinates at its size in the Pareto sense. A dominating mixture at
+that size must coincide with it. Its barycentric coordinates are unique
+and strictly positive. For deterministic input the example above leaves
+open whether some family requires more than three candidates.
+
+\medskip\noindent\textbf{Verification.}
+The companion script \texttt{check\_frontier.py} checks the algebra on
+small parameter grids, the example by a direct enumeration of intersection
+counts with the four parts \(X,Y,B,Z\setminus B\), and every possible
+two-point interpolation for it. All computations are exact. The
+general proof uses the simultaneous bound and classification cited below.
+
+\begin{thebibliography}{9}
+\bibitem{weighted} \emph{Weighted shadows of intersecting families:
+a size-preserving mixture of block majorities}. Companion research
+draft, 28 December 2026, Theorems 1 and 2.
+\bibitem{profile} D.~Gerbner. \emph{The profile polytope of non-trivial
+intersecting families}. SIAM Journal on Discrete Mathematics 37 (2023).
+\href{https://arxiv.org/abs/2109.05615}{arXiv:2109.05615}.
+\end{thebibliography}
+\end{document}
+

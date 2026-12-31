@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A polynomial separation bound for simultaneous neighbourhoods},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A polynomial separation bound}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sign}{\mathcal S}
+\newcommand{\markproof}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Neg}{\mathcal N}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A polynomial separation bound\\[3pt]for simultaneous neighbourhoods}
+\par\medskip\noindent
+A bridge with $r$ observation times admits a common mixture for every increasing intersecting sign rule when consecutive odds ratios differ by a factor of order $r^4$. The number of observations can thus grow on the scale $\log n/\log\log n$. The proof controls the error relative to the slack of each forcing inequality. This avoids a lower bound on the smallest mass of an individual word.
+
+\head{1}{Statement for intersecting families}
+Let $n=2m$, fix $r\ge2$ odd observation times $1\le s_1<\cdots<s_r<n$, and put
+\[
+ \rho(s,t)=\sqrt{\frac{s(n-t)}{t(n-s)}}\quad(0<s\le t<n),\qquad
+ \eta=\max_{i<r}\rho(s_i,s_{i+1}).
+\]
+The block family at $s_i$ is $\HH_i=\{A\in\binom{[n]}m:2|A\cap[s_i]|>s_i\}$. For $0\le k,l\le m$ define
+\[
+ \Gamma_{kl}\mathcal A
+  =\{B\in\tbinom{[n]}{m-k+l}: |A\setminus B|\le k
+                      \text{ for some }A\in\mathcal A\}.
+\]
+
+\subhead{Theorem.}
+Suppose $\G\subseteq\binom{[n]}m$ has the following property. For each $A,B\in\G$, including $A=B$, some $s_i$ satisfies
+\[
+                   |A\cap[s_i]|+|B\cap[s_i]|>s_i.                  \tag{1}
+\]
+If $\eta\le 1/(2048r^2)$, there exist nonnegative $\lambda_i$ of sum at most one such that
+\[
+ |\G|=\sum_{i=1}^r\lambda_i|\HH_i|,\qquad
+ |\Gamma_{kl}\G|\ge\sum_{i=1}^r\lambda_i|\Gamma_{kl}\HH_i|
+                   \qquad(0\le k,l\le m).                         \tag{2}
+\]
+The same coefficients work in every inequality. The unused mass belongs to the empty family. A single observation also works by containment in the one block.
+
+The proof gives a specific choice for families defined by a rule on signs. The reduction for (1) averages such choices. The spacing condition concerns the prescribed witnesses for intersections. It is a sufficient condition and no necessity claim is made.
+
+\page{2}{From signs to deterministic cuts}
+A low path is a uniform simple walk from $0$ to $0$ of length $n$. Use its positive signs at the $s_i$ to form a subset of $[r]$. A high path goes from $2k$ to $2l$ in the same time. Write $P_{kl} f$ for the expectation of a function $f$ of these signs. We prove
+\[
+ P_{00} f=\tfrac12\sum_i\lambda_i,\qquad
+ P_{kl} f\ge\sum_i\lambda_i P_{kl} x_i,\qquad x_i(S)=\ind_{\{i\in S\}}       \tag{3}
+\]
+for every increasing Boolean $f$ whose accepted sets pairwise intersect. Take $f\ne0$ throughout. The zero rule has all weights zero.
+
+\subhead{Excursions.}
+Consecutive zeros at times $2u,2v$ define a block of odd times in $(2u,2v)$. Given the partition into blocks, their signs are independent and fair, by reflection. A deterministic cut forces to positive all blocks touching the first $a$ or last $b$ odd times, $0\le a,b\le m$. Let $K_{ab} f$ denote the resulting expectation over the original path.
+
+We recall the identity from the companion note on excursion cuts and include its proof. Write
+\[
+ D_u(k)=\binom{2u}{u-k},\quad W_u(k)=D_u(k)/D_u(0),\quad
+ w_u(k)=W_u(k)-W_{u-1}(k).
+\]
+Out-of-range coefficients and $W_{-1}$ are zero. The weights are nonnegative by the product $W_u(k)=\prod_{j=0}^{k-1}(u-j)/(u+j+1)$ for $u\ge k$. Then
+\[
+\begin{aligned}
+ D_m(k-l)P_{kl} f
+   &=D_m(0)\sum_{a,b=0}^m w_a(k)w_b(l) K_{ab} f\\
+   &\quad+\left(D_m(k-l)-D_m(k)D_m(l)/D_m(0)\right)f([r]).
+\end{aligned}\tag{4}
+\]
+The last coefficient is nonnegative since $|k-l|\le\max(k,l)$.
+
+Indeed let $c_{a,v}$ count low walks of length $2v$ whose first zero at or after $2a$ occurs at $2v$. For $a\le u$ one has $D_u(0)=\sum_{v=a}^u c_{a,v}D_{u-v}(0)$. Multiply by $w_a(k)$ and sum over $a$. The left side is $D_u(k)$. First hitting of zero by a walk from $2k$ gives another expansion with the same triangular kernel. By uniqueness, the first-hit count at time $2v$ equals $\sum_{a\le v} w_a(k)c_{a,v}$. Use this at both ends. When the first and last zeros are ordered, the central path is a fresh low bridge and the outer signs are positive. All remaining terms on both sides have every sign positive. Comparing totals proves (4).
+
+\page{3}{A quantitative forcing inequality on the fair cube}
+It now suffices to prove (3) for every deterministic cut, with $\sum_i\lambda_i=2P_{00} f\le1$. The last inequality follows by pairing a low path with its reflection. For the moment consider $r$ \emph{independent} fair signs. Write $F_T=\E f(S\cup T)$, $F=F_\varnothing$, and
+\[
+ h(S)=f(S)-f(S^c),\qquad M=2F=\E h^2,\quad e=1-M .
+\]
+Here $h$ is odd under sign reversal, with values in $\{-1,0,1\}$. In its orthonormal Walsh expansion on the fair cube let $\widehat h_D$ be the coefficient of the product of the signs in $D$. Use the following symmetric version of the squared-coefficient allocation in \cite{EFF}.
+\[
+ c_i=\sum_{D\ni i}\frac{\widehat h_D^2}{|D|},\qquad
+ c_T=\sum_{i\in T} c_i,\qquad \sum_i c_i=M .
+\]
+Define
+\[
+ g(T)=2(F_T-F),\qquad \Delta_T=g(T)-c_T,\qquad
+ u_T=\min(c_T,1-c_T).
+\]
+\subhead{Quantitative lemma.}
+For every $T$ we have
+\[
+             \Delta_T\ge0,\qquad u_T\le 36r\Delta_T.                \tag{5}
+\]
+
+\subhead{Orthogonal components.}
+Write $X$ for the bits in $T$, $Y$ for the rest. Let $A=\E[h\mid X]$, $B=\E[h\mid Y]$ and
+\[
+   a_0=\E A^2,\qquad b_0=\E B^2,\qquad V=\E(h-A-B)^2.
+\]
+Since $\E h=0$, the squared mass of coefficients meeting both sides is $V$. Thus
+\[
+ M=a_0+b_0+V,\qquad a_0\le c_T\le a_0+(1-1/r)V .
+\]
+For a fixed $Y$ let $\alpha=\E_X f(S)$ and $\beta=\E_X f(S^c)$. We have $\alpha+\beta\le1$, $B=\alpha-\beta$, and forcing $T$ gives acceptance exactly when $\alpha>0$. Put
+\[
+ L_Y=\ind_{\{\alpha>0\}}+\ind_{\{\beta>0\}}-2(\alpha+\beta)+B^2.
+\]
+When both probabilities are positive $L_Y=2(1-\alpha-\beta)+B^2$. When exactly one is positive $L_Y=(1-|B|)^2$. Otherwise $L_Y=0$. In particular
+\[
+ \Delta_T=\E L_Y+a_0+V-c_T\ \ge\ \E L_Y+V/r.                      \tag{6}
+\]
+
+\page{4}{Bounding the slack without a smallest atom}
+Let $G=\{Y:\alpha\beta>0\}$ and $V_Y=\E_X(h-A-B)^2$. We claim
+\[
+                        a_0\Prb(G^c)\le16(\E L_Y+V).              \tag{7}
+\]
+For $\alpha=\beta=0$ one has $V_Y=a_0$. If exactly one is positive put $d=1-|B|$. For $d\ge1/4$ use $a_0\le1\le16 L_Y$.
+
+For $d<1/4$, changing the overall sign if necessary, the slice $h$ is zero or one with probability of zero $d$. Its centered version $h-B$ has squared norm $d(1-d)$. Its odd part under $X\mapsto-X$ has squared norm at most $d/2$, since it is nonzero only if one of the paired values vanishes and then has absolute value $1/2$. The function $A$ is odd under this reversal. Orthogonality of the even and odd parts gives
+\[
+ V_Y\ge d(1-d)-d/2\ge d/4,\qquad
+ a_0\le 2V_Y+2d(1-d)\le10V_Y.
+\]
+This proves (7) after averaging.
+
+Now $1-a_0=\E(1-\alpha-\beta+B^2)+V$. The integrand is bounded by $L_Y$ on $G$ and by one elsewhere. Therefore
+\[
+ a_0(1-a_0)\le17(\E L_Y+V),\qquad
+ u_T\le2a_0(1-a_0)+V\le35r\Delta_T .
+\]
+This proves (5) with room in the constant.
+
+\subhead{A second useful estimate.}
+Set
+\[
+ D_0(Y)=2\big(f(T\cup Y)-\E_X f(X\cup Y)\big).
+\]
+If $c_T\ge1/2$, then
+\[
+                 \E|D_0(Y)-1|\le5u_T+2r\Delta_T .                \tag{8}
+\]
+Indeed $2(1-F_T)=2-M-g(T)\le 2(1-c_T)$ and
+$\E|1-2\alpha|\le e+\E|B|$. Further, $\E|B|\le \E|h-A|$. Given $X$, compare $h$ to an independent copy on the remaining bits. By convexity and the inequality $|z|\le z^2$ for integer $z$,
+\[
+         \E|h-A|\le 2\E\var(h\mid X)=2(b_0+V).
+\]
+Use $e,b_0\le 1-c_T$ and $V\le r\Delta_T$. This gives (8). The estimate will be applied when the gain is close to one.
+
+\page{5}{The cost of requiring an excursion to extend}
+Return to the low bridge $P$. For odd $0<s\le t<n$ write $C(s,t)$ for the event that the two times belong to the same excursion, and $R(s,t)=\Prb(C(s,t))$. We will use
+\[
+ \rho(s,t)/12\ \le\ R(s,t)\ \le\ \rho(s,t),                        \tag{9}
+\]
+and, for $s_j\le t_j\le s_{j+1}$ in an ordered list of odd endpoints,
+\[
+      \Prb\left(\bigcap_j C(s_j,t_j)\right)\le\prod_j\rho(s_j,t_j).  \tag{10}
+\]
+
+\subhead{An operator estimate.}
+The conditional expectation $K$ from functions of $P_t$ to functions of $P_s$ has operator norm at most $\rho(s,t)$ on mean-zero functions of the respective marginal laws. To see this, write $U_s=(s+P_s)/2$, the number of up steps to time $s$, and use the corresponding $U_t$. Given $U_t$, sampling the first $s$ positions is hypergeometric. Thus the adjoint $K^*$ takes the degree $j$ falling factorial $(U_s)_j$ to $(s)_j(U_t)_j/(t)_j$. In reverse time use the count $m-U_t$ of later up steps. It follows that $K$ preserves the degree filtration with leading factor $(n-t)_j/(n-s)_j$. On polynomials on the support of $U_s$ up to degree one less than the support size, the matrix of $KK^*$ is triangular with diagonal
+\[
+                \frac{(s)_j(n-t)_j}{(t)_j(n-s)_j}.
+\]
+These polynomials span. If the intermediate support is smaller the corresponding high-degree factors are zero. The largest nonconstant diagonal entry is at most $\rho(s,t)^2$.
+
+For functions of the magnitudes consider the operator
+\[
+ Qw(x)=\E[\ind_{C(s,t)}w(|P_t|)\mid |P_s|=x].
+\]
+Its norm on the full space is at most $\rho(s,t)$. Indeed apply $K$ to $\operatorname{sgn}(P_t)w(|P_t|)$, which has mean zero. Conditional on $P_s$, contributions after a visit to zero before $t$ cancel by reflection of the remaining path at its first such visit. What remains is $\operatorname{sgn}(P_s)Qw(|P_s|)$. This proves the norm estimate. Composing these operators in temporal order, with ordinary magnitude transition contractions in the gaps, proves (10) by the Markov property and symmetry.
+
+\page{6}{Pointwise comparison with independent signs}
+For the lower bound in (9) write $\sigma_s^2=\E P_s^2=s(n-s)/(n-1)$ and $w_s=|P_s|/\sigma_s$. We have $\E w_s^4\le12$. Indeed by reversal take $s\le n/2$. The product of two distinct increments has mean $-1/(n-1)$, and for four distinct increments the mean is $3/((n-1)(n-3))$, by sampling equally many signs of each type without replacement. In the expansion
+\[
+ \E P_s^4=3s^2-2s-\frac{4(s)_2+6(s)_3}{n-1}
+                        +\frac{3(s)_4}{(n-1)(n-3)}
+\]
+the last term is omitted when $s<4$. The result is at most $3s^2$, while $\sigma_s^2\ge s/2$.
+
+Conditioning on the excursion shapes and using independent colors, we have
+\[
+ \E[w_s w_t\ind_{C(s,t)}]=\frac{\E P_sP_t}{\sigma_s\sigma_t}=\rho(s,t).
+\]
+Cauchy--Schwarz and the norm estimate for $Q$ give
+\[
+   \rho(s,t)^2\le R(s,t)\ \E[w_s^2w_t^2\ind_{C(s,t)}]
+              \le 12 R(s,t)\rho(s,t),
+\]
+which proves (9).
+
+\subhead{A relative error estimate.}
+Put $\kappa=2r\eta$. At any $j\le r$ of our marks the probability of each word, divided by $2^{-j}$, belongs to $[1-\kappa,1+\kappa]$. In fact if $L$ of the $j-1$ consecutive pairs share blocks, any given word has conditional probability at most $2^{L-j}$, with equality when $L=0$. The union bound gives $\Prb(L>0)\le r\eta$, and (10) gives
+\[
+ \E 2^L=\E\prod_{\text{consecutive pairs}}(1+\ind_C)
+               \le (1+\eta)^{j-1}\le 1+2r\eta .
+\]
+The same estimate holds on a fresh low bridge in any subinterval with even endpoints for all marks strictly inside it. The ratio $\rho(s,t)$ for two of its marks cannot increase on moving either endpoint inward. Empty lists of marks cause no problem.
+
+\subhead{Calibrating the weights.}
+Let $M'=2P_{00} f$. Since $1-M'$ measures the event $h=0$, the relative estimate gives
+\[
+ |M'-M|\le\kappa\min(M,e),\qquad
+ \lambda_i=(M'/M)c_i,\qquad
+ \left|\sum_{i\in T}\lambda_i-c_T\right|\le\kappa u_T .              \tag{11}
+\]
+Here $M>0$ because the independent law has full support and $f\ne0$.
+
+\page{7}{The cost of discarding repeated marks}
+Fix two cuts as in Section 2. When $a+b\ge m$ the whole comparison follows from $f([r])=1$ and $M'\le1$. Otherwise expose the forced blocks, including their endpoints but not their signs. What remains between them is a fresh low bridge, possibly empty. This follows by factoring walk counts over the exposed excursions and the middle. Let $T$ be the set of forced mark indices.
+
+Designate the blocks touching the first $a$ odd times as left blocks. All other forced blocks are right blocks. In each nonempty group of marked indices in a left block retain only the last, and in each right block retain only the first. Let $A\subset T$ be the discarded marks, allowing $A=\varnothing$ or $T=\varnothing$. We claim that every nonnegative increasing set function $v$ with $v(\varnothing)=0$ satisfies
+\[
+    \E v(A)\le \zeta\,\E v(T),\qquad
+    \zeta=24r\eta+144r^2\eta^2.                                    \tag{12}
+\]
+
+\subhead{Reaching a specified mark.}
+If $a>0$ the left cut is at $\ell=2a-1$. Let $L_i$ be the event that the block of $s_i$ touches the first $a$ odd times. When $s_i\le\ell$ put $\theta_i=1$. Otherwise $L_i=C(\ell,s_i)$ and put $\theta_i=\rho(\ell,s_i)$. Thus $\Prb(L_i)\ge\theta_i/12$. Define $R_j^*$ and $\phi_j$ similarly for the last $b$ odd times, at $z=n-2b+1$ if $b>0$, without excluding a block touching both cuts. Ignore requirements on an absent side.
+
+We have $\Prb(L_i\cap R_j^*)\ge\Prb(L_i)\Prb(R_j^*)$. Indeed both events decrease as the set of interior zeros increases. The mass of a zero set, with endpoint zeros included, is proportional to the product of
+\[
+                  h_g=2\binom{2g-2}{g-1}/g
+\]
+over successive gaps of length $2g$, by the usual count of excursions of either sign. The sequence $h_g$ is log-convex since $h_{g+1}/h_g=4-6/(g+1)$. Inserting a zero in a gap of half-length $u+v$ multiplies mass by $h_u h_v/h_{u+v}$. This ratio increases when other zeros are added, since either adjacent distance can only decrease. The mass is therefore log-supermodular. Positive association follows by the finite FKG inequality \cite{FKG}. This argument includes cuts with deterministic reach.
+
+\page{8}{Paying for collisions and comparing gains}
+On $A\ne\varnothing$ let $i$ be the largest index discarded on the left and $j$ the smallest discarded on the right, using $0,r+1$ on absent sides. Set $U_{ij}=[i]\cup\{j,\ldots,r\}$. Then $A\subseteq U_{ij}$ and $U_{ij}\subseteq T$ on this event with these specific extremes.
+
+If $i>0$, this event requires $L_i$ and $C(s_i,s_{i+1})$. If $j\le r$, it requires $R_j^*$ and $C(s_{j-1},s_j)$. When both occur, $i+1<j-1$ since the forced blocks on the two sides are distinct. On each side the two required intervals are consecutive when both are nontrivial. Therefore (10) bounds the probability of the specified extremes by $\eta\theta_i$ for left only, $\eta\phi_j$ for right only, or $\eta^2\theta_i\phi_j$ for both. On the other hand $U_{ij}\subseteq T$ whenever the corresponding reach requirements hold. By Section 7 the probability of the specified extremes is at most
+\[
+  12\eta\Prb(U_{ij}\subseteq T)
+       \quad\text{or}\quad 144\eta^2\Prb(U_{ij}\subseteq T)
+\]
+for one or both sides, respectively. Multiply by $v(U_{ij})$ and sum over at most $2r$ single and $r^2$ double choices. This proves (12).
+
+\subhead{The gain at fixed exposed blocks.}
+For the unforced marks $Y$, let $w(Y)$ be their density relative to the fair cube. Then $|w-1|\le\kappa$ by Section 6. Write $X_\pi$ for the old signs of the forced marks, independent of $Y$, with a fair color on each exposed block. Define
+\[
+ D(Y)=2\big(f(T\cup Y)-\E f(X_\pi\cup Y)\big).
+\]
+This is nonnegative. All expectations over $Y$ without $w$ in the rest of the proof use the independent fair law.
+
+The signs at retained marks are independent. Replacing the discarded signs by positive signs can only increase the old value of $f$. Thus
+\[
+ D(Y)\ge D_A(Y):=2\left(f(T\cup Y)-\E_X f(A\cup X\cup Y)\right),
+\]
+where $X$ is a fair subset of $T$. We have $0\le D_A\le D_0$ and $\E D_A=g(T)-g(A)$. Also $\E D\ge2F_T-1=g(T)-e$, by sign symmetry and intersection. Consequently
+\[
+                 \E D\ge g(T)-\min(g(A),e).                      \tag{13}
+\]
+
+\page{9}{The same allocation for every cut}
+We claim the following bound conditional on the exposed blocks:
+\[
+ \E[wD]\ \ge\ g(T)-(1+\kappa)\min(g(A),e)
+                     -\kappa\big(2r\Delta_T+5u_T\big).              \tag{14}
+\]
+If $c_T\le1/2$, use $w\ge1-\kappa$ in (13) and $g(T)=u_T+\Delta_T$.
+
+If $c_T>1/2$, the estimate using retained marks is
+\[
+\begin{aligned}
+ \E[wD]&\ge \E[wD_A]\\
+       &\ge g(T)-\kappa\E|D_0-1|-(1+\kappa)g(A).
+\end{aligned}
+\]
+Indeed $\E(w-1)=0$ and $\E(D_0-D_A)=g(A)$. Apply (8). Independently, even with the actual law of $Y$, the old signs are invariant under simultaneous reversal. Thus
+\[
+ \E[wD]\ge 2F_T-1-2\kappa(1-F_T)
+                    \ge g(T)-e-2\kappa u_T .
+\]
+Taking the better bound proves (14).
+
+\subhead{Averaging.}
+The left side of (14), averaged over exposed blocks, equals $2(K_{ab} f-P_{00} f)$. On a coordinate the same gain is $\Prb(i\in T)$. Apply (12) to $v(S)=\min(g(S),e)$. Since $e\le1-c_T$, one has $v(T)\le u_T+\Delta_T$. Using (11), the deficit of the proposed comparison is bounded as follows:
+\[
+\begin{aligned}
+ 2\left(K_{ab} f-\sum_i\lambda_i K_{ab}x_i\right)
+ &\ge\E\left[\Delta_T-\kappa(2r\Delta_T+6u_T)
+                        -(1+\kappa)\zeta(u_T+\Delta_T)\right].
+\end{aligned}
+\]
+By (5) the expression on the right is at least
+\[
+          \left[1-218r\kappa-(1+\kappa)\zeta(36r+1)\right]\E\Delta_T .
+\]
+Here $\kappa=2r\eta$ and $(1+\kappa)\zeta\le26r\eta$ when $r^2\eta\le1/2048$. The bracket is at least $1-1398r^2\eta>0$. This proves (3) by (4).
+
+The important error in (12) is paid only on sets of marks lost to repeated colors. When their forcing gain is high, the cap $e$ in (13) still makes their effect small. The cap is zero for self-dual rules.
+
+\page{10}{Set families and the number of marks}
+\subhead{Passing from (3) to (2).}
+We use the sign reduction of \cite[Sections 12--13]{sep}. Here is how its hypotheses and normalizations enter the proof. Left shifts preserve (1) because all prefix counts can only increase. They preserve size and do not increase any $\Gamma_{kl}$. For the shifted family one draws, for each prescribed sign word $S$ at the $r$ marks, one low path $P^S$ uniform in its class. These paths are coupled in increasing order under inclusion of the words. In addition $P^S_{s_i}\le -P^{S^c}_{s_i}$ at the marks. The finite construction in \cite{sep} uses ordered conditional quantiles, first at the marks with complementary random ranks on opposite signs, then at the remaining positions.
+
+The resulting membership rule $f(S)$ is increasing. If two complementary words were accepted, their paths would violate (1) because the height of the path of $A$ at time $s$ equals $2|A\cap[s]|-s$. Thus the accepted sets intersect. The base density is $\E P_{00} f$ and every neighbourhood density is at least $\E P_{kl} f$, by conditional path comparison with the same prescribed signs. For a coordinate the neighbourhood density is exactly $P_{kl} x_i$, since a set $B$ of size $m-k+l$ can meet the block within the allowed distance precisely when $|B\cap[s_i]|+k>s_i/2$. Averaging (11) over the sampled rules and multiplying by the corresponding layer sizes proves (2).
+
+\subhead{A growing number of witnesses.}
+For example take the odd integer $B=2^{22}r^4+1$ and $s_i=B^{i-1}$. For any even $n>B^{r-1}$ we have $\eta\le B^{-1/2}<1/(2048r^2)$. In particular one can take $r$ of order $\log n/\log\log n$. This is an existence statement about well-spaced locations. It does not assert a bound on the number of coefficients needed by unrestricted families.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{EFF} D. Ellis, Y. Filmus and E. Friedgut, \emph{Chv\'atal's conjecture: a proof from The Book}, \href{https://arxiv.org/abs/2609.28404}{arXiv:2609.28404}, Section 3.
+\bibitem{FKG} C. Fortuin, P. Kasteleyn and J. Ginibre, Correlation inequalities on some partially ordered sets, \emph{Commun. Math. Phys.} \textbf{22} (1971), 89--103.
+\bibitem{sep} \emph{Common mixtures for separated observations of a lattice bridge}, companion draft, \texttt{separated-marks.tex}.
+\end{thebibliography}
+\endgroup
+\noindent{\small\color{teal}Scope.} {\small This is a written proof. The separated sign reduction and the fair non-strict allocation are covered by accompanying formal work. The quantitative estimates here have no claim of machine formalization.}
+\end{document}

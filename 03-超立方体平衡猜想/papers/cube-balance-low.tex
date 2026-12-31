@@ -1,0 +1,415 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The balance probability on the cube at low activities}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Probabilistic combinatorics}}
+\fancyhead[R]{\small\color{ink}Balance at low activities}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Opt}{\mathcal O}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\linespread{1.08}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{13pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\Bal}{\mathcal B}
+\newcommand{\ind}{\operatorname{Ind}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Ber}{\mathrm{Ber}}
+\newcommand{\free}{\mathcal F}
+\newcommand{\degh}{k}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\edge}{\mathsf e}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Probabilistic combinatorics}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+The balance probability on the cube\\[3pt]at low activities}
+\par\medskip\noindent
+We bound the probability that a hard-core sample occupies many sites of both parities. The range begins at a sufficiently large constant times the inverse degree. We use a conditional law to locate neighbourhood averages, then compare it with its translate under a single coordinate flip. Two applications of entropy under intersection and union control different kinds of edges.
+
+\head{1}{Statement}
+Write $V=\{0,1\}^d$, $n=2^d$, with even and odd classes $E,O$. Vertices differing in one coordinate are neighbours. Give each independent set $I$ probability $\mu(I)=\lambda^{|I|}/Z$, with $Z$ the sum of the weights. Set
+\[
+ p=\frac{\lambda}{1+\lambda},\qquad L=\log(1+\lambda),\qquad
+ \Bal=\big\{I:\min(|I\cap E|,|I\cap O|)>pn/10\big\}.
+\]
+This is the balance event of Hadas and Peled [1, equation (77)].
+
+\subhead{Theorem.}
+For every fixed $K>0$ there exist $C,\gamma>0$ and $d_0$ such that
+\[
+       \mu(\Bal)\le\exp(-\gamma\lambda^2 n)
+   \qquad\left(d\ge d_0,\quad C\le d\lambda\le K\log d\right).     \tag{1}
+\]
+All logarithms are natural. Combined with the higher-activity estimate in [2] and the lower bound in [3], (1) gives the two orders of magnitude proposed in [1, Conjecture 14.5]. The assertion concerns the finite cube. The infinite lattice problem in [1, Conjecture 1.2] is a different statement, proved by Keevash [4].
+
+\subhead{Contradiction sequence.}
+If (1) fails, fix a failing $K$. By choosing $C,d_0$ tending to infinity and $\gamma$ tending to zero, we obtain a sequence satisfying
+\[
+ d\to\infty,\qquad c=dp\to\infty,\qquad c=O(\log d),\qquad
+ -\log\mu(\Bal)=o(p^2 n).
+\]
+In particular $p\sim L\sim\lambda$. All limits below refer to this sequence.
+
+\page{2}{Conditioning with a small list of field values}
+Let $P$ be the normalized adjacency matrix. Given a configuration, put $A_v=\Ind_{\{N(v)\cap I=\varnothing\}}$ and
+\[
+                  h=PA,\qquad f(x)=\exp(-dLx).
+\]
+Thus $h_v$ is the fraction of available neighbours of $v$. It is determined by the occupations on the parity of $v$. Given all those occupations under $\mu$, each site of the other parity is independently occupied with probability $p$ if available, and zero otherwise. In particular the conditional mean of $A_v$ is $f(h_v)$.
+
+\subhead{Encoding.}
+Set $\rho=\sqrt{40\log(d)/d}$. Let $Q$ be orthogonal projection onto the eigenvectors of $P$ with eigenvalues of absolute value above $\rho$. Its rank is at most $2n d^{-20}$. Indeed the characters $(-1)^{\sum_{i\in S}x_i}$ form an orthogonal basis with eigenvalues $1-2|S|/d$. Thus the rank fraction is the probability that the average of $d$ independent uniform signs exceeds $\rho$ in absolute value. Exponential Markov with $\cosh t\le e^{t^2/2}$ gives the bound.
+
+Record the coefficients of $QA$ in a fixed orthonormal basis of the range of $Q$, rounding down to a grid of mesh $d^{-6}$. Each coefficient has absolute value at most $\sqrt n$ in the ordinary Euclidean norm. Hence the logarithm of the number of records is $O(d\operatorname{rank}Q)=o(p^2 n)$.
+
+Choose the record whose intersection with $\Bal$ has largest probability, and condition $\mu$ on that intersection to obtain $\nu$. Its relative entropy is
+\[
+                 D=\KL(\nu\Vert\mu)=o(p^2 n).                    \tag{2}
+\]
+For every sample in this law the recorded projection lies within $d^{-6}\sqrt n$ of its mean. Put
+\[
+ a_v=\E_\nu A_v,\qquad r_v=\nu(v\in I),\qquad \bar h=Pa=\E_\nu h .
+\]
+
+\subhead{Goal of the conditioning.}
+We will show, for every fixed $\eps>0$,
+\[
+   \sum_v\nu\big(|h_v-\bar h_v|>\eps,\ v\notin I\big)=o(pn).      \tag{3}
+\]
+The exclusion of occupied centres matters. Occupying $v$ itself makes all its neighbours unavailable.
+
+\page{3}{Conditional entropy tools}
+We write $\KL$ for relative entropy with natural logarithms. We recall the estimates used below. Relative entropy is nonnegative by Jensen's inequality. Its chain rule follows by factoring joint probability into marginal and conditional probabilities and adding the logarithms. Thus taking a marginal cannot increase relative entropy. For an event of probabilities $u,v$ under the two laws, respectively,
+\[
+       \KL(\nu_1\Vert\nu_2)\ge t u-\log(1+v(e^t-1))              \tag{4}
+\]
+for every real $t$. This follows by comparing $\nu_1$ to $\nu_2$ reweighted by the exponential of $t$ times the event indicator.
+
+\subhead{Single coordinates and blocks.}
+For one parity class $U$ let $W=V\setminus U$. Under $\mu$ conditioned on $I\cap W$, the coordinates on $U$ have a product law. The mean divergence of the corresponding conditional law under $\nu$ from this product is at most $D$. If blocks of $U$ cover each coordinate at most $k$ times, the sum of their mean conditional divergences is at most $kD$. Indeed, expose $U$ in a fixed order. The chain rule contribution at a coordinate within a block is no more than its contribution when exposing all coordinates, by convexity of relative entropy in the first law and the product reference law.
+
+Let $d_v$ denote this mean divergence for the single site $v$ given its opposite parity. Let $b_v$ be the mean divergence on the entire neighbourhood $N(v)$ given the parity of $v$. Summing over both choices of $U$,
+\[
+             \sum_v d_v\le 2D,\qquad \sum_v b_v\le 2dD .         \tag{5}
+\]
+Applying (4) conditionally, then using $\log(1+x)\le x$, gives
+\[
+                  r_v\le (\ee-1)p a_v+d_v .                     \tag{6}
+\]
+
+\subhead{Binary estimates.}
+Write $J(u,v)=\KL(\Ber(u)\Vert\Ber(v))$. Then
+\[
+              |u-v|\le\sqrt{2v J(u,v)}+2J(u,v).                 \tag{7}
+\]
+For interior values the second derivative in $u$ equals $1/(u(1-u))$. Taylor's formula gives $J(u,v)\ge (u-v)^2/(2\max(u,v))$, implying (7). Endpoints follow by limits. In particular, by convexity $J(r_v,p a_v)\le d_v$, so for fixed $\eta>0$ there are only $o(pn)$ vertices with $|r_v/p-a_v|>\eta$, by (2), (5) and (7).
+
+\page{4}{Returning to the conditional product}
+For a random vector $Y$ write $Y^\circ=Y-\E Y$. In (3) it suffices to work on one parity $U$ at a time. Let $W$ be its opposite. For a sample from $\nu$, keep $I\cap W$ and couple the occupations on $U$ to fresh occupations on $U$ with the product law of $\mu$ given $I\cap W$. Expose the sites of $U$ sequentially, using a new independent uniform number at each step, common to the two binary choices. Let $I'$ denote the resulting reference sample.
+
+Each conditional product parameter is at most $p$. The chance of disagreement at a step, given the histories, is the absolute difference of the two inclusion probabilities. Thus by (7), Cauchy--Schwarz and the conditional chain rule,
+\[
+           \E|I\mathbin{\triangle} I'|
+                  \le\sqrt{2pnD}+2D=o(p^{3/2}n).                 \tag{8}
+\]
+Let $A'$ denote availability for $I'$. On $W$ the field $h$ is fixed by $I\cap W$. Thus the vector $R'$ equal to $A'-f(h)$ on $W$ and zero on $U$ has conditional mean zero. Its conditional covariance has operator norm at most $1+d^2$. Indeed entries vanish for distinct vertices with disjoint neighbourhoods, and each row has at most $1+d^2$ possibly nonzero entries of absolute value at most one. Consequently
+\[
+                \E\|QP R'\|_2^2\le (1+d^2)\operatorname{rank}Q
+                               =o(pn).                            \tag{9}
+\]
+This follows by summing the conditional second moments along an orthonormal basis of the range of $Q$.
+
+\subhead{A tail at each unoccupied centre.}
+For $v\in U$ condition on $I\cap W$ and force $v$ vacant in the product sample. Each of the $d$ bits $A'_w$ for $w\sim v$ changes its conditional mean by at most $p$. Each remaining independent input affects at most two of the bits, since two distinct cube vertices have at most two common neighbours. Thus for each fixed $\eps>0$ and all large $d$,
+\[
+     \Prb\big(|(P R')_v|>\eps,\ v\notin I'\big)
+                            \le 2\exp(-\eps^2 d/4).                \tag{10}
+\]
+We give details of this bound on the next page.
+
+\page{5}{Proof of field localization}
+To see (10), for functions of the remaining product inputs, each occurring in at most two functions, the expectation of a product of nonnegative functions is at most the product of their $L^2$ norms. Integrate one input at a time by Cauchy--Schwarz, inserting a constant factor of one when needed. A centred binary variable has log moment generating function at argument $t$ at most $t^2/8$, since the second derivative is a tilted variance at most $1/4$. Applying the product inequality at argument $t$ gives a log moment bound of $dt^2/4$ for the sum of the $d$ centred bits after forcing $v$ vacant. As $p<\eps/2$ eventually, a deviation in (10) requires this sum to have absolute value at least $\eps d/2$. Exponential Markov with $t=\pm\eps$ proves (10).
+
+\subhead{A centred comparison.}
+Let $P_0=(1-Q)P$, using $1$ for the identity operator, so $\|P_0\|\le\rho$. Write $M_U,M_W$ for the projections restricting a vector to a parity and setting its other entries to zero. Then
+\[
+ \begin{split}
+ M_U h^\circ={}& M_U\big(QP A^\circ+P_0 f(h)^\circ\big)\\
+ &+M_U P_0 M_W(A-A')^\circ + M_U P_0 R'.
+ \end{split}\tag{11}
+\]
+Indeed $Q$ preserves each parity subspace. It is a spectral projection of $P^2$, which preserves those subspaces. Thus $P_0$ maps each parity subspace to the opposite one. We also used $\E R'=0$.
+
+The first line of (11) has mean squared norm $o(pn)$. The recorded projection gives $\|QP A^\circ\|_2\le d^{-6}\sqrt n$ and $\|h^\circ\|_2\le(d^{-6}+\rho)\sqrt n$. The second summand has mean squared norm at most
+\[
+          \rho^2 (dL)^2(d^{-6}+\rho)^2n=o(pn)
+\]
+by the Lipschitz constant of $f$ and the minimum mean square property of the mean. For the next term of (11), each changed occupation affects at most $d$ bits, so its mean squared norm is at most
+$\rho^2d\,\E|I\mathbin{\triangle} I'|=o(pn)$ by (8) and $\sqrt p\log d=o(1)$.
+
+By (9) only $M_U P R'$ remains. For any fixed deviation threshold, (10) controls its entries unless $v\in I'$. Among $v\notin I$ the expected number of such exceptions is $o(pn)$ by (8). Markov's inequality on the preceding squared errors, followed by the other choice of parity, proves (3).
+
+\page{6}{Sites with many available neighbours}
+Fix $\tau=\delta=10^{-8}$ and define
+\[
+ H=\{v:a_v\ge\tau\},\qquad B=V\setminus H,\qquad
+ k_v=|N(v)\cap H|,\qquad T=\{v:k_v\ge\delta d\}.
+\]
+For $v\in T$ we have $\bar h_v\ge\tau\delta$. Let
+$z=dL\tau\delta/4$, which tends to infinity with $c$. By (3) the total of
+$\epsilon_v=\nu(h_v<\tau\delta/2,\ v\notin I)$ over $T$ is $o(pn)$.
+
+\subhead{A quantitative bound on $T$.}
+Condition on the occupations of the parity containing $v$. If $h_v\ge\tau\delta/2$, the product probability for the event $A_v=1$ is $f(h_v)\le e^{-2z}$. Formula (4) at $t=z$ bounds the conditional probability under $\nu$ by the conditional divergence on $N(v)$ divided by $z$, plus $e^{-z}/z$. Otherwise use one. Averaging gives
+\[
+ a_v\le r_v+\epsilon_v+b_v/z+e^{-z}/z.
+\]
+By (5)--(6) and $(\ee-1)p\le1/2$ for large $d$,
+\[
+  a_v\le \beta+\xi_v,\qquad \beta=2e^{-z}/z,\qquad
+  \sum_{v\in T}\xi_v=o(pn),\qquad \xi_v\ge0,                     \tag{12}
+\]
+where $\xi_v=2(d_v+\epsilon_v+b_v/z)$. In particular $|T\cap H|=o(pn)$ and $\beta c\to0$.
+
+\subhead{The exceptional low sites.}
+Define $S=B\setminus T$ and $J=\{v\in B\cap T:r_v>\tau/d\}$. Then
+\[
+                    \sum_{v\in J} a_v=o(pn).                    \tag{13}
+\]
+Those with $a_v>2\beta$ contribute at most $2\sum_T\xi_v$. At each remaining site in $J$, (6) gives $d_v\ge\tau/(2d)$ for large $d$, since $\beta c\to0$. There are at most $4dD/\tau$ of them, with total availability at most $8\beta dD/\tau=o(pn)$.
+
+Finally $H$ has at least $n/25$ vertices in each parity. Indeed (6) and balance give, for either parity $U$,
+$pn/10\le(\ee-1)p(|H\cap U|+\tau n/2)+2D$.
+
+\page{7}{Two entropy comparisons}
+Write $\free(\pi)=\Ent(\pi)+\log(\lambda)\E_\pi |I|$ for the entropy plus the mean log weight of any law on independent sets. Direct expansion gives
+\[
+             \log Z-\free(\pi)=\KL(\pi\Vert\mu)\ge0.
+\]
+
+\subhead{Sequential sorting.}
+Given two laws on binary vectors, reveal their coordinates in a common fixed order. Use at each step a fresh common uniform number, comparing it with the two inclusion probabilities given the respective histories. Both marginals are correct. Form two output vectors by taking the smaller and larger bit at each step, with the choice of which output receives the smaller bit fixed in advance for each coordinate.
+
+The sum of the output entropies is at least the sum of the input entropies. Indeed, conditional on both input histories, the output probabilities are the smaller and larger input probabilities in the chosen order. Their two binary entropies sum to the input sum. Conditioning instead on the past of each output alone can only increase its conditional entropy. Sum over steps. The sum of the two expected sizes is unchanged.
+
+\subhead{Sorting one parity.}
+Let $\sigma$ flip one fixed coordinate of the cube. Sort the two marginals on $E$ of $\nu$ and $\sigma\nu$ in any order. Denote the coupled even sets by $X,Y$. For odd $y$, write $A_y(X)$ for the indicator that $X$ avoids its neighbours. The expected gain
+\[
+ G_y=\E\big[A_y(X\cap Y)+A_y(X\cup Y)-A_y(X)-A_y(Y)\big]
+\]
+is the probability that $X,Y$ both meet $N(y)$ but their intersection misses it. We have
+\[
+                         L\sum_{y\in O}G_y\le2D.                \tag{14}
+\]
+Indeed, for a fixed even marginal the largest possible free energy adds $L$ times the mean number of available odd sites to the even free energy. This follows by optimizing the conditional odd law, which is product Bernoulli with parameter $p$ on the available sites. Completing the sorted output marginals in this way gives free energy at least $2(\log Z-D)+L\sum G_y$, and at most $2\log Z$.
+
+\subhead{Sorting both parities.}
+For two laws on full independent sets take the first output to have even intersection and odd union. The second uses even union and odd intersection. Both outputs are independent sets, since an occupied site on the intersection side forbids its neighbours in both inputs. Thus the sum of their divergences from $\mu$ cannot increase.
+
+\page{8}{Edges with two frequently available endpoints}
+Set $\kappa=1/20$ and let
+\[
+   J_0=\{v: |r_v/p-a_v|>\tau\},\qquad
+   R=\{v\in H:a_v\ge1-\kappa\}\setminus(T\cup J_0).
+\]
+By page 3, $|J_0|=o(pn)$. Let $F$ be any collection of edges internal to $R$ with degrees at most $b=\lceil 1/p\rceil$. We claim that
+\[
+                              |F|=o(n).                          \tag{15}
+\]
+
+\subhead{Excess above the one-site bound.}
+For the comparison (14), average also over a uniform random order of $E$ independent of the input laws. Write $s_x$ for the inclusion probability of even $x$ in $X$ conditional on the order and its own history, and set
+$\Delta_x=\E(s_x-p)_+$. Under the reference law $\mu$ the corresponding probability $t_x$ given that history is at most $p$, by conditioning on all other sites first. By the marginal chain rule and (7) there are nonnegative numbers $g_x$ with
+\[
+       \sum_{x\in E}g_x\le D,\qquad
+       \Delta_x\le\sqrt{2p g_x}+2g_x .                           \tag{16}
+\]
+Indeed take $g_x=\E J(s_x,t_x)$. Under the common-uniform coupling, $s_x$ remains the inclusion probability at this step when both histories are given.
+
+\subhead{One contributing edge.}
+Fix $\sigma$. For $xy\in F$, $x$ even, $y$ odd, call the edge usable if $\sigma x,\sigma y\in B$ and $\sigma x\notin J_0$. Then
+\[
+ r_x\ge(1-\kappa-\tau)p,\qquad r_{\sigma x}\le2\tau p,\qquad
+ a_y\ge1-\kappa,\qquad a_{\sigma y}<\tau .
+\]
+Consider the event that
+\begin{itemize}
+\item $x$ is the only site of $X$ in $N(y)$,
+\item $x\notin Y$ and $Y$ has a site of $N(y)$ preceding $x$ in the order.
+\end{itemize}
+It contributes to $G_y$. Events for distinct $x$ at this $y$ are disjoint. We next show that its probability is at least $p/4-3\Delta_x$.
+
+\page{9}{The gain from one edge}
+The marginal sample $Y$ is independent of the order, since every order produces the same law. With probability at least $1-a_{\sigma y}-r_{\sigma x}\ge 1-3\tau$, it contains a neighbour of $y$ other than $x$. Given this, at least one such neighbour comes before $x$ with probability at least $1/2$. Denote this last event of a preceding occupied neighbour in $Y$ by $C$. Since $C$ is determined before the step at $x$,
+\[
+ \Prb(x\in X,C)=\E[\Ind_C s_x]
+   \ge p(1-3\tau)/2-(p-r_x+\Delta_x).
+\]
+Subtract at most $r_{\sigma x}$ for $x\in Y$.
+
+We must also exclude the presence of another site of $X$ in $N(y)$. As $X$ alone is independent of the order, the probability that $x$ and another such site are present is at most twice the probability that $x$ is present with another such site preceding it. The latter event has probability at most $p(1-a_y)+\Delta_x$, again conditioning on the histories. The required lower bound follows from
+\[
+          (1-3\tau)/2-(\kappa+\tau)-2\tau-2\kappa > 1/4.
+\]
+
+\subhead{All coordinate flips.}
+Let $m=|F|$ and now average over a uniform choice of coordinate flip $\sigma$. Since both endpoints lie outside $T$, the chance of sending either to $H$ is at most $2\delta$. For the additional exclusion $\sigma x\in J_0$, each flip loses at most $b|J_0|=o(n)$ edges. Combining (14)--(16), writing $m_x$ for the degree of $x$ in $F$, gives
+\[
+ \begin{split}
+ \frac p4\big((1-2\delta)m-o(n)\big)
+   &\le 2D/L+3\sum_{x\in E}m_x\Delta_x\\
+   &\le 2D/L+3\sqrt{2p b mD}+6bD .
+ \end{split}
+\]
+Here $\sum m_x^2\le bm$. If $m$ were bounded below by a positive multiple of $n$ along a subsequence, the right side would be $o(pm)$ by (2). This proves (15).
+
+Fix an inclusion-maximal such $F$. Delete from $R$ every vertex of degree $b$ in $F$, at most $2m/b=o(pn)$ sites. The remaining set $R'$ has only $o(n)$ internal edges, since every unchosen edge of $R$ has a deleted endpoint.
+
+\page{10}{The cost of clearing occupied sites}
+The sites not covered by the preceding argument include the intermediate set
+\[
+                  M=\{v\in H:a_v<1-\kappa\}\setminus T .
+\]
+Write $\edge(U)$ for the number of internal edges of a vertex set $U$. By (12) and page 9 we have $|H\setminus(R'\cup M)|=o(pn)$. The internal edges of $H$ either lie in $R'$, touch $M$ or touch the exceptional sites. As $k_v<\delta d$ on $M$ and $1/d=o(p)$,
+\[
+                  \edge(H)/d\le\delta |M|+o(pn).                \tag{17}
+\]
+
+\subhead{Clearing within one parity.}
+Force all sites of a deterministic subset $U$ of one parity vacant in a sample from $\nu$, without changing anything else. The resulting law has divergence at most
+\[
+                           D+L\sum_{x\in U}a_x                  \tag{18}
+\]
+from $\mu$. Indeed the free energy lost is the conditional entropy of the removed bits given all retained bits, plus their mean count times $\log\lambda$. Given the retained bits, the available sites in $U$ are known. The largest possible conditional free energy there is $L$ per available site. This proves (18). In particular we do not need any bound on the entropy of the removed bits without the opposite parity.
+
+\subhead{A comparison depending on the flip.}
+Fix $\sigma$ and one parity $U$, with $W=V\setminus U$. Use two full input laws $\nu,\sigma\nu$ and clear sites on $U$ only. In the first clear
+\[
+              U\cap\big(S\cup J\cup(H\cap\sigma H)\big),
+\]
+and in the second clear $U\cap(\sigma S\cup\sigma J)$. The sets $S,J$ are those of page 6. Apply full sequential sorting as on page 7, using intersection on $U$ and union on $W$ in the first output. Write $\pi_{U,\sigma}$ for this output law.
+
+For each $x\in U$, its output occupation probability is at most $\tau/d$. In fact if both original sites $x,\sigma x$ belong to $H$, one was cleared. Otherwise at least one is in $B$, hence cleared or of occupation probability at most $\tau/d$. It follows by a union bound that every $y\in W$ is available in the output with probability at least $1-\tau$.
+
+\page{11}{The gain after clearing and sorting}
+Write $D_{U,\sigma}=\KL(\pi_{U,\sigma}\Vert\mu)$. Sum the comparison over the two choices of $U$ and average over coordinate flips. By (18) and the entropy of sorting,
+\[
+ \begin{split}
+ \E_\sigma\sum_U D_{U,\sigma}
+ &\le 4D+ L\left(2\tau |S|+2\sum_J a_x
+                  +\sum_{x\in H}a_x k_x/d\right)\\
+ &\le L\left(2\tau|S|+2\delta|M|+o(pn)\right).
+ \end{split}\tag{19}
+\]
+Indeed, for fixed $\sigma$ each cleared site occurs once across the two comparisons in its respective input. The expected cost of clearing $H\cap\sigma H$ uses $\Prb_\sigma(\sigma x\in H)=k_x/d$, so the last sum is at most $2\edge(H)/d$. We used (2), (13) and (17).
+
+\subhead{A divergence forced by a vacant neighbourhood.}
+For $y\in W$, suppose
+\[
+         y\in B\cup M,\qquad \sigma y\in B,\qquad
+                         y,\sigma y\notin J_0 .
+\]
+The output occupation probability $r'_y$ is at most $r_y+r_{\sigma y}\le (1-\kappa+3\tau)p$, since the union takes no sites outside the two inputs. The output availability probability $a'_y$ is at least $1-\tau$. Comparing with the conditional product law given $U$ and using convexity as in (5), this site contributes at least
+\[
+           J(r'_y,pa'_y)
+            \ \ge\ \frac{(r'_y-pa'_y)^2}{2\max(r'_y,pa'_y)}
+            \ \ge\ 0.0008p
+\]
+to the sum of conditional divergences on $W$. This charges also those sites whose blocking neighbours were removed during clearing.
+
+Summing over $U$, the two exclusions involving $J_0$ cost at most $2|J_0|=o(pn)$ sites per flip. The expected count before exclusion is at least
+\[
+       \sum_{y\in B}(1-k_y/d)+(1-\delta)|M|
+           =2\edge(B)/d+(1-\delta)|M| .                           \tag{20}
+\]
+The sum of the single-site divergences on $W$ is at most $D_{U,\sigma}$ by the conditional product comparison. Thus (19) bounds the count (20) times $0.0008p$, up to $o(p^2n)$.
+
+\page{12}{Combining the comparisons}
+Every $y\in S$ has $k_y<\delta d$, so $(1-\delta)|S|\le 2\edge(B)/d$. Combining (19)--(20) and $L\sim p$ therefore gives
+\[
+ \begin{split}
+ 0.0008\left(2\edge(B)/d+(1-\delta)|M|\right)
+   &\le \frac Lp\left( \frac{2\tau}{1-\delta}\cdot
+                    \frac{2\edge(B)}d+2\delta |M|\right)+o(pn).
+ \end{split}
+\]
+Since $\delta=\tau=10^{-8}$, both terms on the right can be absorbed for large $d$. We conclude that
+\[
+        |M|=o(pn),\qquad \edge(B)/d=o(pn),\qquad
+                                      |H\setminus R'|=o(pn).    \tag{21}
+\]
+By regularity, $|H|-n/2=(\edge(H)-\edge(B))/d\ge-o(pn)$. We have constructed $R'$ with
+\[
+ |R'|\ge n/2-o(pn),\qquad \edge(R')=o(n),\qquad
+              |R'\cap E|,|R'\cap O|\ge n/30 .                   \tag{22}
+\]
+The last inequalities follow from page 6. Here $p=O((\log d)/d)=o(d^{-1/2})$. The one-sided cube estimate and projection of [2, Sections 7--8] exclude (22). We include the argument.
+
+\subhead{Projecting along the matchings.}
+Put $U=R'\cap E$, $W=R'\cap O$, $u=2|U|/n$ and $t_y=|N(y)\cap U|$ for $y\in O$. Then
+\[
+             \sum_{y\in W} t_y=o(n),\qquad
+             \sum_{y\in O}t_y=d|U|.
+\]
+In particular $|U|\le n/2-|W|+o(n/d)$, so $u$ stays away from zero and one. Drop coordinate $i$ to identify $E$ with a $(d-1)$-cube. The neighbours of the even point matched to $y$ along $i$ in this smaller cube correspond to the other $d-1$ even neighbours of $y$ in the original cube. If the matched even point lies outside $U$, it has exactly $t_y$ neighbours in $U$ in the smaller cube.
+
+\page{13}{A one-sided boundary contradiction}
+For a set of density $u$ in a cube, let $g$ be its indicator and $k(x)$ the number of its neighbours at $x$. The one-sided boundary inequality we use is
+\[
+              u(1-u)\le\frac\pi4\E_x[(1-g(x))\sqrt{k(x)}].
+                                                                  \tag{23}
+\]
+Indeed, in sign coordinates let $D_i g(x)=(g(x)-g(x^{(i)}))/2$, where $x^{(i)}$ flips sign $i$. Let $T_t g(x)=\E_\xi g(x\xi)$ for independent signs of mean $0<t<1$. On character $J$ the multipliers are $\Ind_{\{i\in J\}}$ and $t^{|J|}$, so
+\[
+          u(1-u)=\int_0^1 \E_x\sum_i D_i g(x)D_i T_t g(x)\,\frac{dt}{t}.
+\]
+At fixed $x$, $D_i T_t g(x)=t\E_\xi[g(x\xi)(\xi_i-t)]/(1-t^2)$ by conditioning on the other signs. Orthogonality of the centred normalized signs gives
+$\sum_i(D_i T_t g(x))^2\le t^2/(4(1-t^2))$ since the variance of a bit is at most $1/4$. Each crossing edge contributes the same at both ends. Sum twice over the outside ends, apply Cauchy--Schwarz and integrate to obtain (23).
+
+Applying (23) on each smaller cube and averaging over $i$ yields
+\[
+      u(1-u)\le\frac{\pi}{2n}\sum_{y\in O}(1-t_y/d)\sqrt{t_y}.
+\]
+The sum over $W$ is at most $\sum_W t_y=o(n)$. The sum over $O\setminus W$ is at most $\sqrt d\left(n/2-|W|-|U|+d^{-1}\sum_W t_y\right)=o(n)$ by (22). This contradicts the bounds on $u$ and proves (1).\done
+
+\subhead{References and scope.}\small
+[1] D. Hadas and R. Peled, \href{https://arxiv.org/abs/2603.27144}{\emph{On the critical fugacity of the hard-core model on regular bipartite graphs}} (2026), Sections 14.2--14.3.
+
+\noindent [2] \emph{The cost of balance in a high-dimensional cube}, \texttt{cube-balance-upper.pdf}.
+
+\noindent [3] \emph{A lower bound for balance in the hard-core model on the cube}, \texttt{cube-balance-lower.pdf}.
+
+\noindent [4] P. Keevash, \href{https://arxiv.org/abs/2612.37337}{\emph{The critical activity of the lattice hard-core model}} (2026). Its use of conditional laws, availability and comparison of translated configurations is relevant background. Our low-activity proof uses no infinite-volume result.
+\end{document}

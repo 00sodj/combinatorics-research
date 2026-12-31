@@ -1,0 +1,1485 @@
+% Self-contained source. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{162937}
+\definecolor{teal}{HTML}{04635E}
+\definecolor{muted}{HTML}{4C6372}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={The dimension gap in Javaheri's cyclic inequality},
+  pdfsubject={A sharp bound on the dimension gap and an exact test in dimensions at least five}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textit{Javaheri's cyclic inequality}}
+\fancyhead[R]{\small\color{muted}The second-variation test}
+\fancyfoot[L]{\footnotesize\color{muted}Research note \enspace\textperiodcentered\enspace 28 December 2026}
+\fancyfoot[R]{\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead[L,R]{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.0pt}
+\linespread{1.055}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Nstar}{N^{*}}
+\newcommand{\sinp}{\sin(\pi/n)}
+\newcommand{\cosp}{\cos(\pi/n)}
+\newcommand{\pheading}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{\(\square\)}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{opening}
+\noindent{\small\bfseries\color{teal}CLASSICAL INEQUALITIES \hfill RESEARCH NOTE}
+\par\vspace{2pt}\hrule height 0.7pt\relax
+\vspace{12pt}
+{\noindent\color{ink}\bfseries\fontsize{24}{27}\selectfont
+The dimension gap in\\[2pt]Javaheri's cyclic inequality\par}
+\vspace{9pt}
+\noindent\textbf{Abstract.}
+Javaheri proposed a dimension threshold for a cyclic inequality by testing the
+second variation at a constant vector. The conjecture fails in small dimensions.
+We prove that the proposed dimension exceeds the true one by at most one,
+and this bound is sharp. The test is exact for all \(n\ge5\), uniformly in
+both exponents. This cutoff is optimal.
+On the critical curve, arbitrarily small perturbations violate the inequality
+in dimensions three and four, while every higher dimension has a strict
+local maximum modulo scaling. We also give counterexamples strictly inside
+the predicted region, including an unbounded two-dimensional family.
+
+\sect{The dimension problem}
+Let \(a,b\ge0\), \(s=a+b\ne1\), and \(c=(s+1)/2\). For \(x_i\ge0\) with
+\(x_{n+1}=x_1\), consider
+\begin{equation}\label{ineq}
+ \left(\sum_{i=1}^n x_i\right)
+ \left(\sum_{i=1}^n x_i^a x_{i+1}^b\right)
+ \le \left(\sum_{i=1}^n x_i^c\right)^2 .
+\end{equation}
+Zeroth powers are taken to be \(1\). Let \(N(a,b)\) denote the largest
+dimension in which \eqref{ineq} holds for every vector. For \(n\ge2\),
+Javaheri's necessary condition \cite[Theorem 1.2]{J} is
+\begin{equation}\label{test}
+ (s-1)^2\le 8ab\sin^2(\pi/n).
+\end{equation}
+Write \(\Nstar(a,b)\) for the largest \(n\ge2\) satisfying \eqref{test},
+or \(1\) if none exists. Conjecture 1.3 of \cite{J} states that
+\(N=\Nstar\). Counterexamples in dimensions three and four already appear in
+\cite{T3,T4}. Our results confine all failures to these two dimensions.
+
+\begin{theorem}\label{main}
+For every \(n\ge5\) and every \(a,b\ge0\) with \(a+b\ne1\), inequality
+\eqref{ineq} holds for all nonnegative vectors if and only if \eqref{test}
+holds. In this case only constant vectors attain equality.
+\end{theorem}
+
+\begin{cor}\label{gap}
+For all admissible exponents, \(0\le\Nstar-N\le1\), and the upper
+bound is sharp. If \(\Nstar\ge5\), then
+\[
+ N(a,b)=\Nstar(a,b)=
+ \left\lfloor\frac{\pi}{\arcsin\!\left(|s-1|/\sqrt{8ab}\right)}\right\rfloor .
+\]
+\end{cor}
+Consequently only \(\Nstar\in\{3,4\}\) can exhibit a discrepancy.
+The appendices treat equal exponents, local behavior on the critical curves,
+and a three-variable certificate used in the proof of the gap bound.
+
+\pheading{Idea of the proof.}
+We choose a power coordinate that depends on both exponents. A weighted
+Cauchy inequality and a discrete antiderivative reduce the exact test to
+two cubic terms. These vanish on the first harmonic alone. We control mixed
+frequencies by Fourier estimates in large dimensions and finite calculations
+in the remaining ones.
+
+\newpage
+\sect{The first two nontrivial dimensions}
+\begin{prop}\label{two}
+For \(n=2\), condition \eqref{test} is necessary and sufficient.
+\end{prop}
+\begin{proof}
+By homogeneity, take \(x=(e^t,e^{-t})\) for positive inputs. The resulting
+inequality is
+\[
+ \cosh((1+a-b)t)+\cosh((1-a+b)t)\le1+\cosh((1+s)t).
+\]
+Put \(U=(1+a-b)^2,\ V=(1-a+b)^2,\ W=(1+s)^2\).
+Condition \eqref{test} is \(U+V\le W\). This is necessary at order two, and
+\(U^k+V^k\le(U+V)^k\le W^k\) for each \(k\ge1\) gives sufficiency by
+coefficient comparison. Continuity covers zero coordinates.
+\end{proof}
+
+For completeness, validity descends in dimension \cite[Proposition 4.1]{J}.
+For \(s>0\), write \(S,A,P\) for the three sums in \eqref{ineq}, in order.
+If dimension \(k+1\) is valid, duplicate the \(i\)-th entry immediately after
+itself in a \(k\)-tuple. This gives
+\((S+x_i)(A+x_i^s)\le(P+x_i^c)^2\).
+Summing over \(i\) and cancelling equal powers gives
+\((k+1)SA+S\sum_i x_i^s\le(k+2)P^2\). Weighted AM--GM yields
+\(A\le\sum_i x_i^s\), as required. When \(ab=0\), strict Cauchy--Schwarz on
+any positive nonconstant vector gives failure for every \(n\ge2\).
+
+\begin{prop}\label{three}
+For \(a,b>0\), the entire curve \((s-1)^2=6ab\) satisfies
+\(N=2<3=\Nstar\). The same strict gap occurs on open parameter sets
+where \((s-1)^2<6ab\).
+\end{prop}
+\begin{proof}
+Put \(B=6ab-(s-1)^2\). At \(x=(1,1,e^t)\), the left side of
+\eqref{ineq} minus the right side is
+\begin{align*}
+ F(t)&=(2+e^t)(1+e^{at}+e^{bt})-(2+e^{ct})^2\\
+ &=-\frac B2 t^2+\frac{(s-1)^2-(3s+2)B}{12}t^3+O(t^4).
+\end{align*}
+For \(B=0\), the cubic coefficient is positive. A sufficiently small fixed
+\(t>0\) still works on a neighborhood by continuity. The boundary is regular
+since \(\nabla B=(6b-2(s-1),6a-2(s-1))\) cannot vanish in the positive quadrant.
+This gives nearby strict points with \(4ab<(s-1)^2<6ab\). Proposition
+\ref{two} and descent finish the proof.
+\end{proof}
+
+\pheading{An integer witness.} At \(a=2,\ b=9\), the strict comparisons are
+\(4ab=72<100=(s-1)^2<108=6ab\). With \(x=(5,6,7)\),
+\[
+ \begin{aligned}
+ 18(5^2\,6^9+6^2\,7^9+7^2\,5^9)&=32\,406\,756\,786,\\
+ (5^6+6^6+7^6)^2&=32\,374\,804\,900 .
+ \end{aligned}
+\]
+The excess is \(31\,951\,886\). At fixed coordinate sum the constant vector
+is a strict local maximum of the ratio. Indeed, the expansion in Section 4
+for any centered \(v\) has \(\E(v_{i+1}-v_i)^2=3\E v^2\) in dimension
+three, so strictness of \eqref{test} makes the Hessian negative definite on
+the tangent space.
+
+\pheading{Earlier counterexamples.}
+The public record \cite{T3} uses \(a=6,\ b=1\) with \(x=(6,5,5)\).
+The four-variable record \cite{T4} uses \(a=4,\ b=1\) with
+\(x=(10,9,7,7)\). Both lie on the respective second-variation boundaries.
+Proposition \ref{three} also fixes the exact value \(N(6,1)=2\).
+
+\newpage
+\sect{A strict counterexample region}
+\begin{prop}\label{wedge}
+Suppose \(a,b>0\) satisfy
+\begin{equation}\label{region}
+ s\ge45,\qquad \tfrac72\le b/a\le2+\sqrt3.
+\end{equation}
+Then \(N=2\) and \(\Nstar=3\). The conclusion persists after interchanging
+\(a\) and \(b\).
+\end{prop}
+\begin{proof}
+We have \(4ab\le56s^2/81<(s-1)^2<s^2\le6ab\). It suffices to exhibit a
+failure in dimension three. First take \(s=45,\ q=26/25\) and
+\(x=(q^{-1},1,q)\). At \(a=10,\ b=35\), rational comparisons give
+\begin{align*}
+ (1+q+q^{-1})(q^{-10}+q^{35}+q^{-25})
+ &>3(0.675+3.946+0.375)=14.988,\\
+ (1+q^{23}+q^{-23})^2&<(1+2.465+0.406)^2=14.984641.
+\end{align*}
+At fixed \(s=45\), the derivative of \(q^{-a}+q^b+q^{a-b}\) with respect to
+\(a\), divided by \(\log q\), is \(-q^{-a}-q^b+2q^{a-b}<0\) for
+\(0<a\le10\). This proves the claim for \(s=45\).
+
+For general \(s\), let \(r=45/s\) and replace each \(x_i\) by \(x_i^r\).
+The cyclic sum is then the one for \((ra,rb)\) at the original vector.
+Writing \(M(t)=\sum_i x_i^t\), the remaining factor in the ratio of the two
+sides is \(M(r)/M((45+r)/2)^2\). This decreases for \(0<r\le1\) because
+\((\log M)'\) is nondecreasing. This is the ray monotonicity argument of
+\cite[Theorem 1.4]{J}. Reversing the cycle swaps the exponents.
+\end{proof}
+
+\sect{Power coordinates}
+Assume \(a,b>0\). By reversing the cycle, take \(a\ge b\). Write
+\(\E\) for the uniform average and put
+\[
+ p=\frac1s,\qquad \delta=\frac{a-b}{s},\qquad
+ f_i=x_i^{s/2},\qquad \lambda=\lambda_n=4\sin^2(\pi/n).
+\]
+Thus \(0\le\delta<1\). Introduce a projection error and an edge energy,
+\begin{equation}\label{HD}
+ \begin{aligned}
+ H&=\min_{c_0\in\R}\E\left(\frac{f_i-c_0f_i^p}{1-p}\right)^2,
+ \qquad D=\E d_\delta(f_i,f_{i+1}),\\
+ d_\delta(x,y)&=\frac{(1+\delta)x^2+(1-\delta)y^2-
+ 2x^{1+\delta}y^{1-\delta}}{1-\delta^2}.
+ \end{aligned}
+\end{equation}
+For \(f\ne0\), minimizing the quadratic gives
+\((1-p)^2H=\E f^2-(\E f^{1+p})^2/\E f^{2p}\). Consequently
+\eqref{ineq} and \eqref{test} take the respective forms
+\begin{equation}\label{equiv}
+ (1-p)^2H\le \tfrac12(1-\delta^2)D,\qquad
+ (1-p)^2\le \tfrac12(1-\delta^2)\lambda.
+\end{equation}
+For \(f=1+\varepsilon v\), \(\E v=0\), the minimizer is
+\(c_0=1+O(\varepsilon^2)\), whence
+\[
+ H=\varepsilon^2\E v^2+O(\varepsilon^3),\qquad
+ D=\varepsilon^2\E(v_{i+1}-v_i)^2+O(\varepsilon^3).
+\]
+Taking \(v_i=\cos(2\pi i/n)\) recovers necessity in every dimension \(n\ge2\).
+
+\newpage
+\sect{An edge comparison}
+We begin with two sufficient conditions. The second gives a direct
+four-variable estimate. Section 11 treats dimension five separately.
+\begin{equation}\label{ranges}
+ \begin{array}{ll}
+ \text{I.}& n\ge6,\quad (1-p)^2\le \lambda_n(1-\delta^2)/2,\\
+ \text{II.}& n=4,\quad (1-p)^2\le \lambda_5(1-\delta^2)/2.
+ \end{array}
+\end{equation}
+Define
+\[
+ r=\min(p,1),\quad \mu=1+r,\quad \kappa=\frac{2r}{\mu},\quad
+ q=\frac{p-r}{2r},\quad t=\frac{\delta}{r},\quad \eta=\frac12+\frac t6.
+\]
+If \((1-p)^2\le L(1-\delta^2)\), \(0<L<1\), then
+\(r\ge1-\sqrt L\) and \(t\le(1-L)^{-1/2}\). Indeed for \(p<1\)
+use \(Lp^2-(1-L)(L-(1-p)^2)=(p-1+L)^2\).
+Since \(\lambda_6/2=1/2\) and \(\lambda_5/2=(5-\sqrt5)/4<56/81\),
+we may use the following bounds.
+\[
+ \begin{array}{c|ccc}
+ &r&t&\xi\\\hline
+ \text{I}&>1/4&\le\sqrt2&1\\
+ \text{II}&>1/6&\le9/5&19/20
+ \end{array}
+\]
+\begin{lemma}\label{edge}
+In either range of \eqref{ranges}, for \(x,y\ge0\) one has
+\begin{equation}\label{edgeineq}
+ \mu^2 d_\delta(x,y)\ge
+ \xi\,\frac{(y^\mu-x^\mu)^2}{\bigl((1-\eta)x^\mu+\eta y^\mu\bigr)^\kappa}.
+\end{equation}
+The right side is set to zero at \(x=y=0\).
+\end{lemma}
+\begin{proof}
+By homogeneity and continuity take \(x=1,\ y>0\). Put
+\(T=y^\mu,\ k=2/\mu,\ l=(1-\delta)/\mu\), and define
+\begin{align*}
+ C(T)&=1+\delta+(1-\delta)T^k-2T^l,\\
+ F(T)&=\frac{(1-\delta^2)(T-1)^2}
+  {\mu^2 (1-\eta+\eta T)^{2-k} C(T)} .
+\end{align*}
+It suffices to prove \(F\le 1/\xi\). Here \(C(T)>0\) off \(1\) by strict
+weighted AM--GM. Expansion at \(1\) gives
+\[
+ F((1+h)^\mu)=1-\frac{r(3(1+2r)-t^2)}{36}h^2+O(h^3).
+\]
+For instance, the coefficient of \(h^3\) in \(d_\delta(1,1+h)\) is
+\(-\delta/3\) and that of \(h^4\) is \(\delta(2+\delta)/12\).
+The coefficient of \(h^2\) in the displayed expansion of \(F\) is strictly
+negative in both ranges. Logarithmic differentiation gives
+\[
+ \frac{F'(T)}{F(T)}=
+ \frac{G(T)}{(1-\eta+\eta T)(T-1)C(T)},\qquad
+ G=(2-k\eta+k\eta T)C-(1-\eta+\eta T)(T-1)C'.
+\]
+Thus \(G\) has a zero of order four at \(1\) and is negative on both sides
+near \(1\).
+
+\newpage
+\noindent The operation taking \(C\) to \(G\) sends a monomial \(T^j\) to
+\[
+ T^{j-1}\!\left(j(1-\eta)+
+ (2-k\eta-(1-2\eta)j)T+\eta(k-j)T^2\right).
+\]
+All three coefficients are nonnegative for \(0\le j\le k\).
+The positive terms can have exponents \(0,1,k-1,k\) and the negative
+ones \(l-1,l,l+1\). Since \(0<l<1\le k<2\), in increasing order there
+are at most four changes of sign if \(l\ge k-1\), and at most five
+otherwise. Combining equal exponents cannot increase this count.
+
+We use Descartes' rule for real powers. To recall its short proof,
+divide a sum of powers by the lowest power and differentiate. This drops
+the first term, preserving the remaining signs. Rolle's theorem, counting
+multiplicities, allows at most one more positive zero before differentiation.
+When the first two coefficients have the same sign, the derivative has
+an extra zero before the first positive zero of the sum, if one exists.
+Indeed the function initially moves away from zero. Induction proves the
+rule.
+
+The lowest exponent of \(G\) has negative coefficient. Hence its
+order-four zero at \(1\) permits no other positive zero when \(l\ge k-1\).
+In the other case there is at most one additional zero, necessarily to the
+right of \(1\) since \(G\) is negative near \(0\) and immediately to the left of \(1\).
+It follows from the derivative formula that
+\[
+ F(T)\le\max\{1,F(+\infty)\},\qquad
+ F(+\infty)=\frac{1+rt}{(1+r)^2\eta^\kappa}.
+\]
+This last expression increases with \(t\), by logarithmic differentiation.
+In range I take \(t=17/12>\sqrt2\), so \(\eta=53/72>e^{-1/3}\). Then
+\[
+ (1+r)^2\eta^\kappa\ge (1+r)(1+r/3)\ge1+17r/12.
+\]
+In range II take \(t=9/5\), so \(\eta=4/5>e^{-1/4}\). Now
+\[
+ (1+r)^2\eta^\kappa\ge (1+r)(1+r/2)>
+ \tfrac{19}{20}(1+9r/5)
+\]
+since the difference in the last step is \(1/20-21r/100+r^2/2>0\).
+This proves the lemma.
+\end{proof}
+
+\pheading{A projection estimate.}
+For the rest of the proof assume that \(f\) is nonconstant. By homogeneity
+normalize
+\[
+ U=f^\mu,\qquad \E U=1,\qquad h=U-1,\qquad
+ \sigma^2=\E h^2>0,\qquad W=\E h^3 .
+\]
+For any \(B=1+\Delta>0\), we claim
+\begin{equation}\label{proj}
+ \mu^2 H<
+ B^{-\kappa}\left(\sigma^2+\Delta^2+
+ \frac{\kappa q}{B}(W-3\Delta\sigma^2-\Delta^3)\right).
+\end{equation}
+
+\newpage
+\noindent To see this, take \(c_0=B^{(1-p)/\mu}\) in \eqref{HD}.
+For \(z=U/B>0\), the inequality
+\(\left|\sinh(\nu y)\right|\le|\nu|\left|\sinh y\right|\),
+with \(\nu=(1-p)/\mu,\ y=\tfrac12\log z\), gives
+\[
+ \left|\frac{z^{1/\mu}-z^{p/\mu}}{(1-p)/\mu}\right|^2
+ \le (z-1)^2 z^{\kappa q}
+ \le (z-1)^2\bigl(1+\kappa q(z-1)\bigr).
+\]
+Here \(0<|\nu|<1\) and \(0\le\kappa q<1\). The combined inequality is
+strict away from \(z=1\), including \(z=0\) by continuity. Multiplying by
+\(B^{2/\mu}\), averaging and expanding \(\E(h-\Delta)^3\) proves
+\eqref{proj}.
+
+\sect{A discrete antiderivative}
+Let \(z\) be the unique mean-zero vector with
+\(z_{i-1}-z_i=\sqrt\lambda\,h_i\). Set
+\[
+ Z^2=\E z^2,\quad M_i=(1-\eta)U_i+\eta U_{i+1},\quad
+ L=\E M_i^\kappa z_i^2,\quad C_t=\E(M_i-1)z_i^2 .
+\]
+Summation by parts gives
+\(\E(U_{i+1}-U_i)z_i=\sqrt\lambda\,\sigma^2\). Thus \(Z,L>0\).
+By Lemma \ref{edge}, weighted Cauchy--Schwarz and the concavity of
+\(x^\kappa\) we get
+\begin{equation}\label{dual}
+ \frac{\mu^2D}{\lambda}\ge\frac{\xi\sigma^4}{L},
+ \qquad L\le Z^2\left(1+\frac{C_t}{Z^2}\right)^\kappa .
+\end{equation}
+Edges with \(M_i=0\) contribute zero. The second inequality uses weights
+\(z_i^2/(nZ^2)\).
+
+Define the linear operator \(T\) on centered vectors by
+\((Th)_i=z_{i-1}+z_i\). Then
+\begin{equation}\label{ct}
+ C_t=\frac{\lambda}{6}W+\frac{t\sqrt\lambda}{6}\E h^2Th .
+\end{equation}
+Indeed \(M_i-1=(h_i+h_{i+1})/2+t(h_{i+1}-h_i)/6\). For the first part use
+\[
+ (X-Y)(X^2+Y^2)/2=(X^3-Y^3)/3+(X-Y)^3/6
+\]
+with \(X=z_{i-1},Y=z_i\), and telescope. For the second part use
+\(z_{i-1}^2-z_i^2=\sqrt\lambda\,h_i(Th)_i\).
+
+\pheading{Fourier notation.}
+Write \(\theta=\pi/n\) and \(m_k=\sin^2\theta/\sin^2(k\theta)\),
+\(1\le k\le n-1\). On the mode \(e^{2\mathrm{i}k\theta j}\) the multiplier
+of \(h\mapsto z\) has modulus \(\sqrt{m_k}\), while that of \(T\) is
+\(\mathrm{i}\sqrt\lambda\cot(k\theta)\). Hence \(T\) is skew-adjoint and
+\begin{equation}\label{fourier}
+ Z^2=\sum_{k=1}^{n-1}m_k|\widehat h_k|^2\le\sigma^2,\quad
+ d^2:=\sigma^2-Z^2\ge0,\qquad
+ \norm{Th}_2^2=4Z^2-\lambda\sigma^2 .
+\end{equation}
+Fourier coefficients and norms use the uniform probability measure.
+
+\newpage
+\sect{A four-variable sufficient condition}
+\begin{prop}\label{fourvalid}
+If \(a,b>0\) and \((s-1)^2\le8ab\sin^2(\pi/5)\), then \eqref{ineq}
+holds in dimension four, strictly on nonconstant vectors.
+\end{prop}
+\begin{proof}
+This is range II of \eqref{ranges}. Decompose the centered \(h\) as
+\[
+ h=(A,B_0,-A,-B_0)+J(1,-1,1,-1),\qquad
+ P^2=(A^2+B_0^2)/2.
+\]
+Put \(X=(A^2-B_0^2)/2,\ Y=AB_0\). Then \(X^2+Y^2=P^4\).
+Here \(\lambda=2\), and the operator \(T\) sends the first summand to
+\(\sqrt2(B_0,-A,-B_0,A)\) and kills the second. Thus
+\[
+ W=3XJ,\qquad C_t=J(X+2tY/3),\qquad
+ Z^2=P^2+J^2/2,\qquad \sigma^2=P^2+J^2 .
+\]
+Set \(y=J^2/\sigma^2,\ v=1-y/2\) and
+\(c_1=(\sqrt{61}/5)\sqrt y(1-y)/v\).
+Since \(t\le9/5\), Cauchy--Schwarz gives
+\[
+ C_t\le c_1\sigma Z^2,\qquad W\le3c_1\sigma^3 .
+\]
+Choose \(\Delta=c_1\sigma\) in \eqref{proj}. The term with \(q\) is
+nonpositive. Using the second bound in \eqref{dual} now gives
+\[
+ \frac{\mu^2 H L}{\sigma^4}<v(1+c_1^2)\le\frac43 .
+\]
+For the last inequality, substitute \(y=u/(1+u)\), \(u\ge0\). Then
+\[
+ (1+u)^3\!\left(\frac{4v}{3}-v^2-\frac{61}{25}y(1-y)^2\right)
+ =\frac13-\frac{83}{75}u+\frac{17}{12}u^2+\frac5{12}u^3>0
+\]
+by the negative discriminant of the quadratic part. Continuity covers \(y=1\).
+The first bound in \eqref{dual} implies \(H<(80/57)D/\lambda_4<D/\lambda_5\),
+as \((80/57)(56/81)<1\). This proves the proposition by \eqref{equiv}.
+\end{proof}
+
+\sect{The cubic estimate needed for the exact test}
+We now work in range I. Set \(x=Z^2/\sigma^2\), so \(\lambda/4\le x\le1\).
+We shall prove
+\begin{equation}\label{key}
+ C_t+q x^2 W\le b_0\sigma d Z,\qquad b_0=1+q(1+2x).
+\end{equation}
+To see why this suffices, take \(\Delta=\sigma d/Z,\ B=1+\Delta\).
+Then \(\sigma^2+\Delta^2=\sigma^4/Z^2\). By \eqref{proj} and \eqref{dual},
+\[
+ \frac{\mu^2HL}{\sigma^4}<(1+u)^\kappa(1+v),\qquad
+ u=\frac{C_t/Z^2-\Delta}{B},\quad
+ v=\frac{\kappa q(W-3\Delta\sigma^2-\Delta^3)}{B(\sigma^2+\Delta^2)}.
+\]
+Both factors are positive. Equation \eqref{key} is exactly
+\(\kappa u+v\le0\), after multiplying by \(BZ^2/\kappa\).
+Thus \(\mu^2HL<\sigma^4\) by \(\log(1+y)\le y\), and
+\eqref{dual} gives \(H<D/\lambda\).
+
+\newpage
+\sect{A uniform proof in dimensions at least fourteen}
+Let \(n\ge14\), so \(\lambda<2/9\). Write \(h=v+w\), where \(v\) is the
+first harmonic projection. Put \(P=\norm v_2,\ Q=\norm w_2\). Then
+\[
+ P^2+Q^2=\sigma^2,\quad P\le Z,\quad
+ d^2\ge\rho Q^2,\qquad
+ \rho=1-\frac1{4\cos^2\theta}>0.73.
+\]
+The last estimate uses \(m_k\le m_2\) off the first harmonic.
+The cubic form in \eqref{key} is \(\E h^2\mathcal R h\), where
+\[
+ \mathcal R=(\lambda/6+q x^2)I+(t\sqrt\lambda/6)T .
+\]
+We claim that
+\begin{equation}\label{Rbounds}
+ \norm{\mathcal R h}_2\le b_0\sqrt{\lambda/8}\,Z,\qquad
+ \norm{\mathcal R w}_2\le b_0\sqrt\lambda\,Q/2 .
+\end{equation}
+By \eqref{fourier}, \(\norm{Tw}_2^2\le(\sec^2\theta-\lambda)Q^2\le Q^2\).
+If \(p<1\), then \(q=0,\ t^2\le(1-\lambda/2)^{-1}\le9/8\). Hence
+\[
+ \frac{36}{\lambda}\norm{\mathcal R h}_2^2
+ =\lambda\sigma^2+t^2(4Z^2-\lambda\sigma^2)\le\tfrac92Z^2 ,
+ \qquad
+ \frac{36}{\lambda}\norm{\mathcal R w}_2^2\le(\lambda+9/8)Q^2 .
+\]
+If \(p>1\), then \(t=\delta,\ q=(p-1)/2\), and
+\(t^2\le1-8q^2/\lambda\). Using skew-adjointness in \eqref{fourier} gives
+\begin{align*}
+ \frac{36\norm{\mathcal R h}_2^2}{\lambda Z^2}
+ &\le4+12qx+\frac{4q^2}{\lambda}\bigl(9x^3-8+2\lambda/x\bigr)\\
+ &\le4+12qx+\tfrac12+8q^2\le\tfrac92 b_0^2 .
+\end{align*}
+The parenthesis is convex in \(x\in[\lambda/4,1]\), so it is at most
+\(1+2\lambda\) by evaluating both endpoints. We used
+\(q^2\le\lambda/8\) and \(q<1/2\). Likewise
+\[
+ \frac{36}{\lambda}\norm{\mathcal R w}_2^2
+ \le(\lambda+12q+36q^2/\lambda+1)Q^2\le9b_0^2Q^2 .
+\]
+This proves \eqref{Rbounds}.
+
+By the Fourier expansion, \(\norm w_\infty\le\sqrt{n-3}\,Q\),
+\(\norm v_\infty\le\sqrt2 P\), and \(\norm{v^2-P^2}_2=P^2/\sqrt2\).
+Also \(\E v^2\mathcal Rv=0\) since a product of three first harmonics has
+zero mean. Consequently,
+\begin{align*}
+ |\E h^2\mathcal R h|
+ &\le\norm{h^2-v^2}_2\norm{\mathcal R h}_2+
+       \norm{v^2-P^2}_2\norm{\mathcal R w}_2\\
+ &\le b_0\sqrt{\lambda/8}\,ZQ
+       \bigl(\sqrt{n-3}\,Q+(2\sqrt2+1)P\bigr)
+ \le b_0\sigma d Z .
+\end{align*}
+The last step uses Cauchy--Schwarz and
+\(\lambda(n-3+(2\sqrt2+1)^2)<8\rho\).
+Indeed replace \(\lambda\) by \(4\pi^2/n^2\) and \(\rho\) by \(0.73\).
+The resulting bound decreases with \(n\) and holds at \(14\).
+
+\newpage
+\sect{Dimensions six to thirteen}
+Let \(6\le n\le13\). The next table gives upper bounds for the three
+constants in
+\begin{equation}\label{finite}
+ \begin{aligned}
+ |C_t|&\le B'_n\sigma dZ
+ &&\text{for }0\le t\le(1-\lambda/2)^{-1/2},\\
+ |C_t|&\le B_n\sigma dZ
+ &&\text{for }0\le t\le1,\\
+ |W|&\le A_n\sigma^2d. &&
+ \end{aligned}
+\end{equation}
+\[
+ \begin{array}{c|ccc}
+ n&B'_n&B_n&A_n\\\hline
+ 6&1&0.84&3.40\\
+ 7&0.90&0.76&3.67\\
+ 8&0.90&0.72&4.00\\
+ 9\text{--}13&0.90&0.61&4.40
+ \end{array}
+\]
+For \(p<1\), the first bound implies \eqref{key} directly since \(q=0\).
+For \(p>1\), we have \(t\le1,\ q\le\sqrt{\lambda/8}\). The table gives
+\[
+ B_n+\sqrt{\lambda/8}\,(A_n-3)<1.
+\]
+Since \(3x^{3/2}\le1+2x\), the last two bounds in \eqref{finite} imply
+\[
+ C_t+q x^2 W\le\sigma dZ(B_n+q x^{3/2}A_n)\le b_0\sigma d Z .
+\]
+Thus it remains only to verify the table.
+
+\pheading{Grouping the Fourier terms.}
+Let \(l^*=\min(l,n-l)\). For \(1\le i\le\lfloor n/2\rfloor\) put
+\[
+ e_i=\#\{l:l^*=i,\ 1\le l\le n-1\},\qquad
+ X_i=\sqrt{e_i}\,|\widehat h_i|,\qquad s_i=1-m_i .
+\]
+As \(h\) is real, \(\sigma^2=\sum X_i^2,\ Z^2=\sum m_i X_i^2\) and
+\(d^2=\sum s_i X_i^2\). For each of the three bounds let \(b_{ijk}\)
+be defined for \(i\le j\le k\) by the following finite sum.
+Take all ordered triples \(l,r,u\in\{1,\ldots,n-1\}\) of sum \(0\)
+modulo \(n\) for which sorting \(l^*,r^*,u^*\) gives \(i,j,k\).
+For each triple add to \(b_{ijk}\) the number
+\begin{equation}\label{freqcoef}
+ \frac{1}{\sqrt{e_i e_j e_k}}\,
+ \frac{\lambda}{6}
+ \sqrt{1+\frac{t_{\max}^2}{9}
+       \bigl(\cot(l\theta)+\cot(r\theta)+\cot(u\theta)\bigr)^2}.
+\end{equation}
+Use the appropriate upper endpoint \(t_{\max}\) from \eqref{finite}.
+For the bound on \(W\), add just \(1/\sqrt{e_i e_j e_k}\).
+Then
+\[
+ |C_t|\ \text{or}\ |W|\ \le\sum_{i\le j\le k} b_{ijk}X_iX_jX_k .
+\]
+Indeed in \(\E h^2Th\) the multiplier of \(T\) can be averaged over the
+three factors. Taking absolute values in \eqref{ct} then gives exactly
+\eqref{freqcoef} with \(t\) in place of \(t_{\max}\).
+
+\newpage
+\pheading{Dimensions seven to thirteen.}
+Here is a small matrix certificate for the three cubic bounds.
+For any pair \(j\le k\) put
+\[
+ w_{jk}=\frac{m_j+m_k}{1+\mathbf1_{j=k}}
+ \quad\text{for }C_t,\qquad
+ w_{jk}=\frac{2}{1+\mathbf1_{j=k}}\quad\text{for }W .
+\]
+Use distinct values \(i\) in each unordered triple, writing \(j\le k\)
+for the two remaining entries. Let
+\[
+ S=\sum_{\text{distinct }i}s_i w_{jk}
+\]
+be computed separately on each triple. The first harmonic alone gives
+no term, so \(S>0\) whenever \(b_{ijk}>0\). Form a matrix \(K\), indexed
+by \(i\ge2\) and the pairs \(j\le k\), with entries
+\[
+ K_{i,(j,k)}=b_{\operatorname{sort}(i,j,k)}
+                 \frac{\sqrt{s_i w_{jk}}}{S}
+\]
+on the contributing triples, and zero otherwise. Then the bounding cubic
+is exactly the matrix product
+\[
+ \sum_{i\le j\le k} b_{ijk}X_iX_jX_k
+  =\sum_{i\ge2,\ j\le k}
+    (\sqrt{s_i}X_i)\,K_{i,(j,k)}\,(\sqrt{w_{jk}}X_jX_k).
+\]
+The two vectors have norms \(d\) and \(\sigma Z\) for \(C_t\), or \(d\)
+and \(\sigma^2\) for \(W\). The operator norm of \(K\) is bounded by the
+square root of the maximum row sum of \(KK^\top\). Substitution gives the
+following upper bounds for that square root, rounded upward.
+\[
+ \begin{array}{c|ccc}
+ n&\text{first bound}&\text{second bound}&\text{third bound}\\\hline
+ 7&0.8500&0.7529&3.6599\\
+ 8&0.7771&0.7103&3.9920\\
+ 9&0.6452&0.6002&3.8874\\
+ 10&0.5938&0.5639&4.0630\\
+ 11&0.5431&0.5204&4.1109\\
+ 12&0.5313&0.5126&4.3346\\
+ 13&0.4875&0.4729&4.3260
+ \end{array}
+\]
+This verifies \eqref{finite} in these dimensions.
+
+\pheading{Reproducing the arithmetic.}
+The function \texttt{check\_middle} in \texttt{verify\_gap.py} computes
+the entries using rational enclosures. It bounds \(\pi\) between
+\(3.1415926\) and \(3.1415927\) by Machin's formula and alternating series.
+Sines and cosines on the first quadrant use their first ten Taylor terms,
+with the next term bounding the error. The supplementary angles are obtained
+by reflection. Square roots are bounded by integer squaring, always rounding
+outward. All entries are nonnegative, so upper bounds for the matrix
+entries suffice for the row sums.
+
+\newpage
+\pheading{Dimension six.}
+Write \(X=X_1,\ Y=X_2,\ Z_0=X_3\). Then
+\[
+ \sigma^2=X^2+Y^2+Z_0^2,\qquad
+ Z^2=X^2+Y^2/3+Z_0^2/4,\qquad
+ d^2=2Y^2/3+3Z_0^2/4 .
+\]
+The only unordered triples are \((1,1,2),(1,2,3),(2,2,2)\).
+By \eqref{freqcoef}, the three bounding cubics are at most
+\(P=uX^2Y+vXYZ_0+wY^3\), with
+\[
+ \begin{array}{c|ccc|c}
+ &u&v&w&\text{target}\\\hline
+ \text{first}&0.60&1.48&0.16&\sigma dZ\\
+ \text{second}&0.50&1.27&0.14&0.84\,\sigma d Z\\
+ \text{third}&2.13&6&0.71&3.4\,\sigma^2d
+ \end{array}
+\]
+To verify \(P\) is bounded by the target in each row, let \(R\) be the
+square of the target minus \(P^2\). The following is a finite coefficient
+certificate. For each of the six permutations of
+\[
+ (X,Y,Z_0)=(1+a+b,1+b,1),\qquad a,b\ge0,
+\]
+all coefficients of \((1+a+b)^2R\) are nonnegative. This is checked by
+the following direct procedure, implemented in \texttt{check\_six}.
+\begin{enumerate}
+ \item Form \(S=X^2+Y^2+Z_0^2,\ T=X^2+Y^2/3+Z_0^2/4\)
+ and \(V=2Y^2/3+3Z_0^2/4\) after the indicated permutation.
+ \item Subtract \((uX^2Y+vXYZ_0+wY^3)^2\) from
+ \(SVT,\ 0.84^2SVT,\ 3.4^2 S^2V\), respectively.
+ \item Multiply by \(1+2a+2b+a^2+2ab+b^2\) and test the coefficients
+ of \(a^i b^j\), \(i+j\le8\). None is negative in the eighteen cases.
+\end{enumerate}
+The permutations cover the positive octant up to scaling by the smallest
+coordinate. Homogeneity and continuity give the bounds on the entire closed
+octant, verifying \eqref{finite} for \(n=6\).
+
+\pheading{Conclusion of the proof.}
+This proves \eqref{key} in every dimension \(n\ge6\). By the argument
+following \eqref{key}, \(H<D/\lambda\) on nonconstant vectors. Equation
+\eqref{equiv} proves sufficiency, strictly off the constants. Necessity
+was proved in Section 4. Only \(n=5\) remains in Theorem \ref{main}.
+
+\newpage
+\sect{Dimension five}
+Let \(n=5\), and assume
+\[
+ \lambda=(5-\sqrt5)/2,\qquad (1-p)^2\le\lambda(1-\delta^2)/2 .
+\]
+Thus \(0.168<p<1.832\). We keep the antiderivative from Section 6 but
+modify the exponent \(r\) on a short interval. This makes it possible
+to take \(\xi=1\) in the edge bound. We also retain a fourth-order
+correction in the scalar estimate for \(H\).
+
+\pheading{Parameters.}
+For \(p<1\) set \(a_0=1/80\) on \([0.220,0.365]\) and \(a_0=0\)
+elsewhere. For \(p>1\) set \(a_0=(1-p)/2\). Use
+\begin{equation}\label{fivepars}
+ \begin{gathered}
+ r=\frac{p+a_0}{1-a_0},\qquad
+ \mu=1+r,\qquad \kappa=\frac{2r}{\mu},\qquad
+ \nu=\frac{|1-p|}{\mu}=|1-\kappa+a_0|,\\
+ t=\frac{\delta}{r},\qquad \eta=\frac12+\frac t6,\qquad
+ a_0=\frac{r-p}{\mu},\qquad \ell=\kappa-3a_0>0.
+ \end{gathered}
+\end{equation}
+In particular \(r=1\) if \(p>1\), and
+\(\min(p,1)\le r\le1\). From Section 5, \(r>1/6\) and \(t\le9/5\).
+As before take \(U=f^\mu,\ \E U=1,\ h=U-1\) and
+\(\sigma^2=\E h^2,\ W=\E h^3\). For nonconstant inputs \(0<\sigma\le2\)
+since \(0\le U_i\le5\).
+
+The table specifies a coefficient \(c_5\) used below, with \(c_*=(1-\nu^2)/3\).
+It also gives the integer exponent \(j\) for the adjusted powers and
+the counts in the two interval checks. At a shared endpoint either
+adjacent row works. The checks include the full closed interval in each row.
+\begin{equation}\label{tab5}
+\begin{array}{c|ccc|rr}
+ p\text{ interval}&a_0&c_5&j&\text{edge intervals}&\text{boxes}\\ \hline
+ {[0.168,0.220]}&0&c_*&-&15&217\\
+ {[0.220,0.240]}&1/80&0.16&51&7&253\\
+ {[0.240,0.260]}&1/80&0.17&49&22&380\\
+ {[0.260,0.280]}&1/80&0.18&47&57&722\\
+ {[0.280,0.300]}&1/80&0.19&45&58&1190\\
+ {[0.300,0.320]}&1/80&0.20&43&24&1535\\
+ {[0.320,0.330]}&1/80&0.21&41&7&756\\
+ {[0.330,0.365]}&1/80&0.22&40&11&2701\\
+ {[0.365,1]}&0&c_*&-&38&4106\\
+ {[1,1.832]}&(1-p)/2&1/8&-&1&4615
+\end{array}
+\end{equation}
+
+\pheading{The edge bound.}
+The proof of Lemma \ref{edge} up to the estimate by
+\(\max\{1,F(+\infty)\}\) uses only \(1/6<r\le1,\ 0\le t\le9/5\)
+and \(\delta=rt<1\). It remains to show
+\begin{equation}\label{edge5}
+ 1+rt\le(1+r)^2\eta^\kappa.
+\end{equation}
+For \(p>1\), the right side is \(4\eta=2+2\delta/3\).
+For \(p<1\) the following one-variable interval check suffices.
+
+\newpage
+\noindent On a subinterval \([p_-,p_+]\) of one row use the corresponding
+endpoint values \(r_\pm\). Write \(\bar\lambda=1.381967>\lambda\) and take
+\[
+ t_+=\frac{\sqrt{\max(0,1-2(1-p_+)^2/\bar\lambda)}}{r_-}.
+\]
+Round the square root upward to a multiple of \(10^{-10}\). Bisect if
+\(t_+>2\). Otherwise put
+\[
+ u=\frac{3-t_+}{9+t_+},\qquad
+ w=\frac{2r_+}{1+r_+}\,2u\left(1+\frac{u^2}{3(1-u^2)}\right).
+\]
+Since \(1+rt\) divided by the right side of \eqref{edge5} increases
+with \(t\), it suffices to use \(t_+\) in both factors. At this value,
+\(-\log\eta=2\operatorname{arctanh} u\), so \(-\kappa\log\eta\le w\).
+The following test therefore proves \eqref{edge5} on this subinterval:
+\[
+ 1+r_+t_+\le(1+r_-)^2
+ \left(1-w+\frac{w^2}2-\frac{w^3}6+\frac{w^4}{24}-\frac{w^5}{120}\right).
+\]
+Bisect any subinterval failing the test. The function
+\texttt{edge\_endpoint} of \texttt{verify\_five.py} checks the resulting
+finite subdivisions in \eqref{tab5}. Thus \eqref{edgeineq} and \eqref{dual}
+hold with \(\xi=1\).
+
+\pheading{The strengthened scalar estimate.}
+For \(0\le T_0\le5\) we claim
+\begin{equation}\label{fivepower}
+ \left(\frac{T_0^{1/\mu}-T_0^{p/\mu}}{\nu}\right)^2
+ \le (T_0-1)^2\left(
+  1-a_0(T_0-1)-c_5\frac{(T_0-1)^2}{(T_0+1)^2}\right).
+\end{equation}
+For \(T_0=e^{2y}\), division of the left side by \((T_0-1)^2\)
+gives \(T_0^{-a_0}R_\nu(y)\), where
+\[
+ R_\nu(y)=\left(\frac{\sinh(\nu y)}{\nu\sinh y}\right)^2,\qquad
+ 1-R_\nu(y)\ge\frac{1-\nu^2}{3}\tanh^2 y.
+\]
+Indeed the series for \(\sinh^2\) gives
+\(\sinh^2(\nu y)/\nu^2\le y^2+\nu^2(\sinh^2 y-y^2)\).
+Also \(1-(y/\sinh y)^2\ge\tfrac13\tanh^2 y\). On clearing denominators
+the latter follows from
+\[
+ \cosh(4y)+2\cosh(2y)-3\ge6y^2(\cosh(2y)+1).
+\]
+The coefficients at orders zero and two agree. For \(y^{2k}\) with
+\(k\ge2\) the comparison reduces to
+\(4^k+2\ge\tfrac32(2k)(2k-1)\), immediate by induction.
+This proves \eqref{fivepower} for \(a_0=0\).
+
+For \(p>1\) put \(a'=-a_0=\nu<5/12\). If \(T_0^{a'}\ge11/24\),
+the estimate just proved for \(1-R_\nu\), together with
+\(T_0^{a'}\le1+a'(T_0-1)\), yields \(c_5=1/8\), since
+\((11/24)(1-(5/12)^2)/3>1/8\). Otherwise
+\(1+a'(T_0-1)-T_0^{a'}\ge7/12-11/24=1/8\).
+Continuity includes zero in all these comparisons.
+
+\newpage
+\pheading{The seven adjusted rows.}
+When \(a_0=1/80\), the quantity
+\[
+ \frac{T_0^{1-a_0}}{\nu^2}
+ \bigl(T_0^\nu+T_0^{-\nu}-2\bigr)
+\]
+equals the left side of \eqref{fivepower} for \(T_0>0\).
+It increases with \(\nu\ge0\) by the series for the hyperbolic cosine.
+Use the upper bound \(v=j/80\) for \(\nu\) from \eqref{tab5}. With
+\(T_0=y^{80}\), it suffices to verify \(P(y)\ge0\), where
+\begin{align*}
+ P(y)={}&(T_0-1)^2
+ \bigl((1+a_0-a_0 T_0)(1+T_0)^2-c_5(T_0-1)^2\bigr)\\
+ &\quad-y^{79-j}(y^j-1)^2(1+T_0)^2/v^2 .
+\end{align*}
+This polynomial has degree at most \(400\). For \(0\le y\le1\) all
+coefficients of \((1+u)^{400}P(1/(1+u))\) are nonnegative.
+For \(1\le y\le49/48\) all partial sums of the coefficients, in
+increasing degree, of \(P(1+u/48)\) are nonnegative.
+These two integer checks after clearing denominators are implemented
+in \texttt{shifted\_power}. The latter criterion follows by writing
+\[
+ \sum_{j=0}^{m} b_j u^j
+ =(1-u)\sum_{j=0}^{m-1}\left(\sum_{i=0}^j b_i\right)u^j
+   +\left(\sum_{i=0}^m b_i\right)u^m,\qquad 0\le u\le1.
+\]
+Since \((49/48)^{80}>5\), these checks prove \eqref{fivepower}
+throughout the required range.
+
+\pheading{Using the correction.}
+Put \(S=\sigma^2\). For \(B=1+\Delta\ge1\), \(T_0=U/B\le5\).
+As in Section 5 use \(c_0=B^{(1-p)/\mu}\) in \eqref{HD}. After applying
+\eqref{fivepower}, the correction term is bounded using
+\[
+ \E\frac{(U-B)^4}{(U+B)^2}
+ \ge\frac{(S+\Delta^2)^2}{S+(1+B)^2}.
+\]
+Thus, with \(G=1+\Delta^2/S\), we obtain
+\begin{equation}\label{fiveH}
+ \frac{\mu^2 B^\kappa H}{S}\le H_0,\quad
+ H_0=G-\frac{a_0}{B}
+ \left(\frac{W}{S}-3\Delta-\frac{\Delta^3}{S}\right)
+ -\frac{c_5 S G^2}{S+(1+B)^2}.
+\end{equation}
+We shall use
+\[
+ \omega=\begin{cases}9/50,&p<1,\\2/5,&p>1,\end{cases}
+ \qquad R=2+\omega S,\quad D_0=\ell/R,\quad
+ \Delta=S D_0,\quad B=1+\Delta .
+\]
+The choice is independent of the phases of the Fourier coefficients.
+
+\newpage
+\pheading{Reduction to three real variables.}
+Let \(y\in[0,1]\) be the norm of the second harmonic of \(h\), divided
+by \(\sigma\). Set \(P=\sqrt{1-y^2}\). Equation \eqref{fourier} gives
+\[
+ \rho=(\sqrt5-1)/2,\qquad x=Z^2/S=1-\rho y^2 .
+\]
+By \eqref{dual} and \eqref{fiveH},
+\[
+ \frac{\mu^2 H L}{\sigma^4}\le x H_0 J^\kappa,
+ \qquad J=\frac{1+C_t/(xS)}{B}>0.
+\]
+By weighted AM--GM, a sufficient condition for \(xH_0J^\kappa\le1\) is
+\[
+ H_0-1+\kappa(J-1)
+ \le (1+\kappa)\bigl(x^{-1/(1+\kappa)}-1\bigr).
+\]
+The right side is at least \(y^2\Psi\), where
+\[
+ \Psi=\rho\left(1+\frac{2+\kappa}{2(1+\kappa)}\rho y^2
+ +\frac{(2+\kappa)(3+2\kappa)}{6(1+\kappa)^2}\rho^2 y^4\right)
+\]
+by the binomial series. This lower bound is strict when \(y>0\).
+Multiplying by \(B\), the sufficient condition with this smaller right
+side becomes
+\begin{align}
+ S A+B y^2\Psi&\ge
+ \frac{\kappa C_t-a_0 x W}{xS},\label{prebox}\\
+ A&=\ell D_0-BD_0^2-a_0 S D_0^3+
+             \frac{c_5 BG^2}{S+(1+B)^2}.\notag
+\end{align}
+
+The two unordered frequency triples in dimension five are
+\((1,1,2)\) and \((1,2,2)\) after reflection. As in \eqref{freqcoef},
+put
+\[
+ U_\pm=\frac{3}{\sqrt2}
+ \sqrt{\left(\frac{\kappa\lambda}{6}-a_0x\right)^2
+  +\frac{\lambda^2}{324}\left(5\pm\frac{2}{\sqrt5}\right)(\kappa t)^2},
+ \qquad \mathcal L=\frac{P(PU_++yU_-)}{x}.
+\]
+Each triple has six ordered signed copies. The two squared cotangent
+sums are \((2\cot\theta-\cot(2\theta))^2=5+2/\sqrt5\) and
+\((\cot\theta+2\cot(2\theta))^2=5-2/\sqrt5\). Using the two harmonic
+norms \(\sigma P,\sigma y\) in the Fourier calculation shows that the
+right side of \eqref{prebox} is at most \(\sigma y\mathcal L\).
+Hence it suffices to check
+\begin{equation}\label{box5}
+ A\sigma^2-\mathcal L\sigma y+B\Psi y^2\ge0,\qquad
+ 0\le\sigma\le2,\quad 0\le y\le1 .
+\end{equation}
+If \(y=0\), then \(x=1,\ C_t=0,\ J=1/B<1\). Equality in the
+AM--GM step combined with \(xH_0J^\kappa=1\) would require \(J=1\).
+Thus \eqref{box5} gives strictness also for \(y=0\).
+
+\newpage
+\pheading{A rational interval certificate for \eqref{box5}.}
+We describe the algorithm in \texttt{verify\_five.py}. On a box for
+\((p,y,\sigma)\), use subscripts \(-,+\) for enclosing lower and upper
+bounds. Compute endpoint bounds for \(a_0,\kappa,\ell,\nu,c_5\) from the
+row, and for \(S,R,B,G\) by monotonicity. In particular \(S/R^2\) is
+nondecreasing since \(\omega S\le2\). In the first three terms of \(A\)
+use the identity
+\[
+ \ell D_0-BD_0^2-a_0 S D_0^3
+ =\frac{\ell^2}{R^3}
+ \left(2+(3\omega-(1+a_0)\ell)S+\omega^2 S^2\right).
+\]
+Bound the parenthesis below by using
+\(F=3\omega-(1+(a_0)_+)\ell_+\) in the linear coefficient,
+\(\min(FS_-,FS_+)\) for that product, and \(S_-^2\) in the last term.
+Use the lower or upper bound of the prefactor according to the sign.
+For the last term of \(A\), use lower bounds in its numerator and upper
+bounds in the denominator. This gives \(A_-\).
+
+For \(\Psi_-\) use \(\kappa_+\) and the lower endpoints of \(\rho,y\).
+Use \(0.618033\le\rho\le0.618034\). In \(U_\pm\) use
+\[
+ (\kappa t)^2\le (2-\kappa)^2-8\nu^2/\lambda
+ \le(2-\kappa_-)^2-8\nu_-^2/\bar\lambda .
+\]
+The first inequality is \eqref{equiv}. Negative upper bounds correspond
+to empty parameter ranges and may be replaced by zero. The real part
+\(\kappa\lambda/6-a_0x\) is positive. Bound it above by taking
+\(\kappa_+,\bar\lambda\) and the lower bound of \(a_0x\). The two
+coefficients \(\lambda^2(5\pm2/\sqrt5)/324\) are bounded above by
+\(0.034745,0.024201\), respectively. Write \(u,v\) for the resulting
+upper bounds on \(U_+,U_-\). To get \(\mathcal L_+\) maximize
+\[
+ \frac{u+vw}{1+mw^2},\qquad w=\frac{y}{\sqrt{1-y^2}},\quad m=1-0.618034
+\]
+on the \(y\)-interval. This function increases to its unique maximum
+\((u+\sqrt{u^2+v^2/m})/2\) and then decreases. All square roots are
+rounded outward by integer squaring.
+
+Finally check \(A_- -\mathcal L_+ z+B_-\Psi_- z^2\ge0\) over the range
+of \(z=y/\sigma\) in the box. It suffices to test the vertex or the
+nearest endpoint of the interval. A zero denominator is covered by
+continuity in \eqref{box5}. If the check is inconclusive, bisect the
+widest of \(4p,2y,\sigma\), in that order for ties. Start from each
+row of \eqref{tab5} with the full ranges in \eqref{box5}.
+All \(16\,475\) terminal boxes pass. This proves \eqref{box5}.
+
+Consequently \(\mu^2HL<\sigma^4\), so \(H<D/\lambda\) by \eqref{dual}.
+This completes the five-variable proof. \hfill\(\square\)
+
+
+\newpage
+\sect{The optimal bounds}
+The proof in Section 11 together with the argument for dimensions at least
+six establishes Theorem \ref{main}. The critical behavior in dimension four,
+proved in Theorem \ref{critical}, shows that the cutoff \(5\) cannot be
+lowered.
+
+\pheading{Proof of Corollary \ref{gap}.}
+For \(\Nstar\ge5\), Theorem \ref{main} and necessity give \(N=\Nstar\).
+For \(\Nstar=4\), Theorem \ref{threevalid} gives \(N\ge3\).
+For \(\Nstar\le3\) use Proposition \ref{two}. Proposition \ref{three}
+shows that the bound \(1\) is attained. Solving \eqref{test} for \(n\)
+proves the formula. \hfill\(\square\)
+
+\pheading{Scope.}
+This leaves the precise extent of the failure regions for
+\(\Nstar\in\{3,4\}\) undetermined. Proposition \ref{fourvalid} also gives
+a proof of \(N\ge4\) for \(\Nstar=5\) independent of the interval
+certificate for dimension five.
+
+\pheading{Reproducibility.}
+Finite decimals in the proof are exact rationals. The program
+\texttt{verify\_gap.py} checks the witnesses, algebraic identities,
+numerical margins, Fourier bounds and six-variable coefficient test.
+Section 11 uses \texttt{verify\_five.py} for dimension five, and Theorem
+\ref{threevalid} uses \texttt{verify\_three.py} for integer coefficients
+in dimension three. All three programs use only Python 3.9 or later and
+its standard library, with no floating-point arithmetic. The analytic
+reasoning appears in the text.
+
+\pheading{Attribution.}
+The counterexamples in \cite{T3,T4} already disprove the universal
+conjecture. Their roles here are to document this prior result and to give
+small examples for which the exact dimension can be identified. This note
+has not undergone peer review and makes no claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{J}
+M. Javaheri, \emph{A new arrangement inequality (revised and extended
+version)}, \href{https://arxiv.org/abs/2610.33653v1}{arXiv:2610.33653v1},
+24 October 2026. See Theorem 1.2, Conjecture 1.3, Theorem 1.4 and Proposition 4.1.
+\bibitem{T3}
+trureturing, \emph{Refutation of Javaheri's cyclic arrangement dimension
+conjecture}, \href{https://www.trureturing.org/research/javaheri-2026-cyclic-arrangement-conjecture-refutation/}{public proof record}
+for the three-variable witness. Accessed 28 December 2026.
+\bibitem{T4}
+trureturing, \emph{Refutation of the four-variable square-root triangle
+prediction}, \href{https://www.trureturing.org/research/javaheri-2026-four-variable-square-root-triangle-refutation/}{public proof record}
+for the four-variable witness. Accessed 28 December 2026.
+\bibitem{E}
+L. Eriksson, \emph{Sharp quartic and cubic Sobolev inequalities, uniform quantitative
+stability, and the \((n,q)\) spectral-gap phase diagram on finite cycles},
+\href{https://airr.science/papers/ARR-2026-4FAJZ921EK97MRQT/versions/v1/}{AIRR preprint,
+version 1}, 13 December 2026. See Theorem 1.
+\end{thebibliography}
+\newpage
+\appendix
+\sect{The full symmetric range in dimensions at least five}
+
+When \(a=b\), a moment estimate gives a stronger functional inequality
+and a proof of the exact test in all \(n\ge5\) without finite certificates.
+
+\begin{theorem}\label{sym}
+Let \(n\ge5\), \(0<p\le2\), \(p\ne1\). For every nonnegative nonzero
+vector \(f\) on the cycle,
+\begin{equation}\label{sob}
+ \frac{1}{(p-1)^2}
+ \left(\E f^2-\frac{(\E f^{1+p})^2}{\E f^{2p}}\right)
+ \le Q(f),\qquad
+ Q(f)=\frac{\E(f_{i+1}-f_i)^2}{4\sin^2(\pi/n)} .
+\end{equation}
+Equality holds only for constants. The result also holds for \(n=4\) if
+\(0<p<1\).
+\end{theorem}
+
+In particular, for \(a=b>0\) and \(n\ge5\), the necessary condition
+\eqref{test} is sufficient. Indeed put \(p=1/(2a)\). Then
+\(0<p\le1+\sqrt{\lambda/2}<2\), and
+\(D=\E(f_{i+1}-f_i)^2\), so \eqref{sob} is exactly \(H\le D/\lambda\).
+This also gives a short proof, without polynomial enumeration, of
+\(N(1,1)=8\) from \cite[Theorem 1.1]{J}. For \(a=b\ge1/2\) the test is
+also sufficient in dimension four, using the last assertion of
+Theorem \ref{sym} when \(a>1/2\).
+
+\pheading{Moment estimates.}
+By homogeneity set \(\E f=1\) and write \(u=f-1\). Denote
+\[
+ V=\E u^2,\qquad W=\E u^3,\qquad Z=\E u^4,\qquad G=Q(f)-V .
+\]
+For \(n\ge5\) we claim that
+\begin{equation}\label{moment}
+ G\ge0,\qquad |W|\le C_3 V\sqrt G,\qquad Z\le C_4 V(V+G),
+ \qquad C_3^2+C_4<9.
+\end{equation}
+Write \(u=v+w\) as the sum of the first harmonic and the remaining
+frequencies. Let \(\theta=\pi/n\), \(r_k=\sin^2(k\theta)/\sin^2\theta\) and
+\(R=r_2=4\cos^2\theta\). If \(\widehat u_k\) are the Fourier coefficients for
+the uniform measure, then
+\[
+ G=\sum_{k=2}^{n-2}(r_k-1)|\widehat u_k|^2
+ \ \ge\ (R-1)\norm{w}_2^2.
+\]
+The Cauchy inequality applied to the Fourier series gives
+\[
+ \norm{u}_\infty^2\le C_4 Q(f),\qquad
+ \norm{w}_\infty^2\le(2-2/R)G ,
+\]
+where
+\[
+ C_4=\sum_{k=1}^{n-1}r_k^{-1}=\frac{(n^2-1)\sin^2\theta}{3},
+ \qquad\sum_{k=2}^{n-2}\frac1{r_k-1}=2-\frac2R.
+\]
+The first sum follows by differentiating the cotangent multiplication
+formula and comparing constant terms at zero. A sum equivalent to the second
+occurs in \cite[Theorem 1]{E}. Here we sum
+\[
+ \frac1{r_k-1}=
+ \frac{\tan\theta}{2}\bigl(\cot((k-1)\theta)-\cot((k+1)\theta)\bigr).
+\]
+Since \(Z\le V\norm{u}_\infty^2\), the fourth moment bound follows.
+
+\newpage
+\noindent For the third moment put \(A=\E v^2\). We have
+\(\E v^3=0,\ \norm{v^2-A}_2=A/\sqrt2\) and
+\[
+ \norm{uv-A}_2^2=\E u^2v^2-A^2\le 2AV-A^2\le V^2 .
+\]
+Using \(\E w=0\), we conclude that
+\begin{align*}
+ |W|&=|\E w(u^2+uv+v^2)|\\
+ &\le \norm{w}_\infty V+\norm{w}_2(V+A/\sqrt2)\le C_3 V\sqrt G,\\
+ C_3&=\sqrt{2-2/R}+\frac{1+1/\sqrt2}{\sqrt{R-1}}.
+\end{align*}
+The expression for \(C_3\) decreases for \(R>1\), as follows by
+differentiation using \(\sqrt2(R-1)/R^{3/2}<1+1/\sqrt2\). If \(n=5\), then
+\(R=(3+\sqrt5)/2\), \(C_3<2.46\) and \(C_4=5-\sqrt5<2.77\). If
+\(n\ge6\), then \(R\ge3\), \(C_3<2.37\) and \(C_4<\pi^2/3<3.30\).
+Both pairs of bounds give \(C_3^2+C_4<9\).
+
+For \(n=4\), the weaker bound \(|W|\le3V\sqrt G\) suffices. Indeed
+\(v=(x,y,-x,-y)\) and \(w=(t,-t,t,-t)\) give
+\(G=t^2,\ W=3t(x^2-y^2)/2\).
+
+\pheading{Proof of Theorem \ref{sym}.}
+The left side of \eqref{sob}, denoted here by \(H_p\), is the minimum over
+\(c_0\) of \(\E(f-c_0f^p)^2/(1-p)^2\). For \(t>0\), writing \(t=e^{2x}\)
+gives
+\[
+ \left|\frac{t-t^p}{1-p}\right|
+ \le |t-1|\,t^{p/2}.
+\]
+Indeed \(|\sinh((1-p)x)|\le |1-p|\,|\sinh x|\) for \(|1-p|\le1\).
+Continuity includes \(t=0\).
+For any \(B=1+\delta>0\), take \(c_0=B^{1-p}\) and \(t=f/B\). Then
+\begin{equation}\label{trial}
+ H_p\le\E (f-B)^2(f/B)^p .
+\end{equation}
+We treat nonconstant \(f\), so \(V>0\).
+
+\pheading{Case \(0<p<1\).}
+Use \(t^p\le1-p+pt\) in \eqref{trial}. This gives
+\[
+ B(H_p-V)\le \delta^2+(1-p)\delta^3+pW-3pV\delta.
+\]
+Choose \(\delta>0\) by \(\delta B=3pV/2\). Then
+\[
+ B\bigl(3pV\delta-\delta^2-(1-p)\delta^3\bigr)
+ =\frac94p^2 V^2+p\delta^3 B>\frac94p^2V^2.
+\]
+Since \(pB|W|\le 3pBV\sqrt G\le B^2G+9p^2V^2/4\), we obtain
+\(H_p<V+G=Q(f)\). This also proves the four-variable assertion.
+
+\newpage
+\pheading{Case \(1<p\le2\).}
+Here \(n\ge5\). Use the convexity of \(t^p\) as a function of \(p\),
+so that \(t^p\le(2-p)t+(p-1)t^2\). In \eqref{trial} let \(B=1+\delta\)
+with \(\delta=3pV/2\). Expanding the polynomial bound yields
+\begin{align*}
+ B^2(H_p-V)
+ &\le \delta^2-3pV\delta+(2-p)\delta^2(\delta-3V)\\
+ &\qquad + [p+(4-3p)\delta]W+(p-1)Z.
+\end{align*}
+Since \(\delta\le3V\), the term with \(2-p\) is nonpositive. Apply
+\eqref{moment} and set \(T=1+(4/p-3)\delta\) to obtain
+\begin{align}
+ B^2(H_p-V-G)
+ &\le-\left(\frac94p^2-C_4(p-1)\right)V^2\notag\\
+ &\quad +p|T|C_3V\sqrt G
+ -\bigl(B^2-C_4(p-1)V\bigr)G. \label{endpoly}
+\end{align}
+For the coefficient of \(G\), observe that
+\[
+ B^2-C_4(p-1)V-T^2
+ =(12-C_4)(p-1)V+\bigl(1-(4/p-3)^2\bigr)\delta^2\ge0 .
+\]
+Also \(4(p-1)\le p^2\), and hence
+\[
+ \frac94p^2-C_4(p-1)
+ \ge\frac{9-C_4}{4}p^2>\frac{C_3^2}{4}p^2 .
+\]
+Consequently the right side of \eqref{endpoly} is strictly less than
+\[
+ -\left(\frac{p C_3 V}{2}-|T|\sqrt G\right)^2\le0,
+\]
+which completes the proof. \hfill\(\square\)
+
+\pheading{Logarithmic limit.}
+For \(p\to1\) the expression \(H_p\) tends to
+\(\min_c\E f^2(\log f-c)^2\), with zero summands at \(f_i=0\).
+The estimates for \(p<1\) retain a positive margin \(p\delta^3/B\) for fixed
+nonconstant \(f\) in the limit. Therefore for every \(n\ge4\),
+\[
+ \min_{c\in\R}\E f^2(\log f-c)^2\le Q(f)
+\]
+with strict inequality on nonconstant vectors. The constant is sharp by
+first-harmonic perturbations of the constant vector. This is a separate
+limiting inequality. The original problem excludes the case \(s=1\).
+
+\pheading{Scope of this appendix.}
+For \(a=b>0\), any failure of the proposed dimension formula must therefore
+have \(\Nstar\in\{3,4\}\). The asymmetric estimate of Theorem \ref{main}
+and the symmetric estimate proved here are independent once the normalization
+in \eqref{HD} has been made.
+
+\newpage
+\sect{Local behavior on the entire critical set}
+\begin{theorem}\label{critical}
+Suppose \(a,b>0\) and \((a+b-1)^2=8ab\sin^2(\pi/n)\). For \(n=3,4\),
+arbitrarily small perturbations of a positive constant vector violate
+\eqref{ineq}. For every \(n\ge5\) the constant vector is a strict local
+maximizer of the left-to-right ratio modulo scaling.
+\end{theorem}
+
+The three-variable assertion is Proposition \ref{three}. In all remaining
+dimensions use \(p=1/s\), \(\delta=(a-b)/s\) as in Section 4. Then
+\[
+ (p-1)^2=\tfrac{\lambda}{2}(1-\delta^2).
+\]
+Under this condition the desired inequality reduces to \(D/\lambda-H\ge0\)
+in the notation of \eqref{HD}. Write \(\Delta u_i=u_{i+1}-u_i\) and normalize
+\(f=1+u,\ \E u=0\). For fixed \(n,p,\delta\), as \(\norm{u}_\infty\to0\),
+\begin{align}
+ H&=\E u^2+p\E u^3+\tfrac{p(7p-8)}{12}\E u^4
+      -\tfrac{9p^2}{4}(\E u^2)^2+O(\norm{u}_\infty^5),\label{expH}\\
+ D&=\E(\Delta u)^2-\tfrac{\delta}{3}\E(\Delta u)^3
+       +\tfrac{\delta}{3}\E u_i(\Delta u_i)^3
+       +\tfrac{\delta(2+\delta)}{12}\E(\Delta u)^4
+       +O(\norm{u}_\infty^5).\label{expD}
+\end{align}
+Indeed \(H=\E g^2-(\E gf^p)^2/\E f^{2p}\) with
+\[
+ g=\frac{f^p-f}{p-1}
+  =u+\tfrac p2 u^2+\tfrac{p(p-2)}6u^3+O(u^4).
+\]
+For \eqref{expD}, factor out \(f_i^2\) from the summand of \(D\) and
+expand \((1+\Delta u_i/f_i)^{1-\delta}\).
+
+\pheading{Dimension four.}
+Now \(\lambda=2\) and \(\delta^2=p(2-p)\).
+Set \(u=\varepsilon v+\varepsilon^2 w\), with
+\[
+ v=(A,B,-A,-B),\quad A^2+B^2=2,\qquad
+ w=t(1,-1,1,-1),\quad X=(A^2-B^2)/2,\quad Y=AB.
+\]
+The pair \((X,Y)\) runs over the unit circle. Substitution in
+\eqref{expH}--\eqref{expD} cancels all terms of order less than four.
+The coefficient of \(\varepsilon^4\) in \(D/2-H\) is
+\[
+ t^2-t(3pX+2\delta Y)+\frac{9p^2}{4}
+ -\frac{p(7p-8)}{12}(1+X^2)
+ +\frac{\delta}{3}XY+\frac{\delta^2}{6}(1+Y^2).
+\]
+To check the mixed terms, use
+\(\E v^2 w=tX\), \(\E(\Delta v)^2\Delta w=4tY\), and
+\(\E (v_i+v_{i+1})(\Delta v_i)^3/2=2XY\).
+Minimizing in \(t\) gives
+\[
+ \frac{p(5-4p)X^2+\delta(1-9p)XY+p(7p-2)Y^2}{3}.
+\]
+The matrix of this quadratic form has determinant
+\[
+ -\frac{p}{36}(31p^3+8p^2+3p+2)<0 .
+\]
+A unit vector in a negative direction and its minimizing \(t\) now give
+the required violations for all sufficiently small \(\varepsilon>0\).
+
+\newpage
+\pheading{Dimensions at least five.}
+Let \(\theta=\pi/n,\ \varphi_i=2i\theta+\varphi_0\), and take
+\[
+ u=\varepsilon v+\varepsilon^2w,\qquad v_i=\sqrt2\cos\varphi_i ,
+\]
+where \(w\) is orthogonal to the constants and the first harmonic.
+Write \(w_i=A\cos(2\varphi_i)+B\sin(2\varphi_i)+w_i^\perp\), separating
+the second harmonic. The coefficient of \(\varepsilon^4\) in
+\(D/\lambda-H\) is
+\begin{align}
+ &\frac{\E(\Delta w^\perp)^2}{\lambda}-\E(w^\perp)^2
+ +\frac{3-\lambda}{2}(A^2+B^2)-\frac{3p}{2}A+\delta\sin(2\theta)B
+ \notag\\[-2pt]
+ &\hspace{35mm}+\frac{11p^2+8p+\lambda\delta^2}{8} .\label{critcoef}
+\end{align}
+Here \(\E v^4=3/2,\ \E(\Delta v)^4=3\lambda^2/2\). The symmetric part
+\(\E(v_i+v_{i+1})(\Delta v_i)^3\) vanishes by trigonometric orthogonality.
+Also
+\[
+ \E v^2w=A/2,\quad
+ \E(\Delta v)^2\Delta w=-\lambda\sin(2\theta)B .
+\]
+Only frequencies through four enter these averages of pure first harmonics,
+so the same formulas apply for \(n=5\). The first two terms of
+\eqref{critcoef} together are nonnegative by the spectral gap. Completing
+the squares in \(A,B\) and using
+\(\lambda\delta^2=\lambda-2(p-1)^2\) therefore gives the lower bound
+\begin{equation}\label{localpositive}
+ \frac{(26-11\lambda)p^2+(20-8\lambda)p+2-\lambda}{8(3-\lambda)}>0,
+\end{equation}
+since \(0<\lambda<2\).
+
+To justify the local conclusion for arbitrary perturbations, suppose
+that a sequence of nonzero centered vectors \(u\to0\) satisfies
+\(D/\lambda-H\le0\). Let \(\varepsilon\) be the norm of the first
+harmonic projection of \(u\) and \(\eta\) the norm of its orthogonal
+remainder, both in normalized \(L^2\). The quadratic part of the
+difference is at least \((3-\lambda)\eta^2\). The cubic part vanishes
+on the first harmonic alone. Since \(n\) is fixed, all norms are
+equivalent and the expansion gives
+\[
+ (3-\lambda)\eta^2
+ \le C\bigl(\varepsilon^2\eta+\varepsilon\eta^2+\eta^3+
+              (\varepsilon+\eta)^4\bigr).
+\]
+For small perturbations absorb the terms of order \(o(\eta^2)\) and
+use Young's inequality on \(\varepsilon^2\eta\). This yields
+\(\eta=O(\varepsilon^2)\). In particular \(\varepsilon>0\) eventually.
+We may now use \eqref{critcoef} with \(w\) in a bounded set, for
+which the error after division by \(\varepsilon^4\) is \(O(\varepsilon)\).
+Equation \eqref{localpositive} contradicts the assumed sign. This proves
+Theorem \ref{critical}. \hfill\(\square\)
+
+\pheading{Implication.}
+The dimensions three and four are precisely the dimensions \(n\ge3\)
+in which the second-variation boundary itself has a local obstruction.
+Local positivity alone makes no assertion about distant nonconstant inputs.
+
+\newpage
+\sect{A sufficient region in dimension three}
+
+\begin{theorem}\label{threevalid}
+If \(a,b>0\) and \((a+b-1)^2\le4ab\), then \eqref{ineq} holds in dimension
+three. In particular, for \((a+b-1)^2=4ab\) one has
+\(N=3<4=\Nstar\). The strict gap also occurs on open sets of parameters
+satisfying \((a+b-1)^2<4ab\).
+\end{theorem}
+
+The proof of sufficiency uses a finite integer certificate.
+The accompanying \texttt{verify\_three.py} implements the coefficient test
+below, using only elementary polynomial arithmetic. The equality on the
+boundary follows by Theorem \ref{critical} and descent. To see the open-set
+assertion, fix any strict witness from that theorem and vary \(a,b\) by
+continuity into the region \(8ab\sin^2(\pi/5)<(s-1)^2<4ab\).
+Such a variation is possible by moving \(s\) toward \(1\) at fixed ratio
+\(a/b\).
+
+\pheading{Reduction to the boundary.}
+By reversing the cycle we can take \(a\le b\). For positive inputs put
+\(x_i^c=\exp(y_i)\), keeping the \(y_i\) fixed as the parameters vary.
+Then the right side of \eqref{ineq} is fixed, and the left side is
+\[
+ \sum_{i,j=1}^3\exp\!\left(
+ R y_i+T y_j+V y_{j+1}\right),\qquad
+ R=1/c,\quad T=a/c,\quad V=b/c.
+\]
+At fixed \(a/b=\gamma^2\), \(0<\gamma\le1\), the triple \((R,T,V)\)
+is affine in \(V\), with \(T=\gamma^2V,\ R=2-(1+\gamma^2)V\).
+The assumption is equivalent to
+\[
+ \frac1{1+\gamma+\gamma^2}\le V\le\frac1{1-\gamma+\gamma^2}.
+\]
+By convexity in \(V\) it suffices to check the endpoints, parameterized by
+\[
+ z\in[-1,1],\quad D_z=1+z+z^2,\qquad
+ (R,T,V)=\frac1{D_z}\bigl((1+z)^2,z^2,1\bigr).
+\]
+The endpoint \(z=-1\) is allowed by continuity in these auxiliary variables.
+
+\pheading{Reduction to a positive-part inequality.}
+Let \(F(t)=(t_+)^3\), where \(t_+=\max(t,0)\). We prove for every real
+triple \(y\) and each orientation \(\epsilon=\pm1\) that
+\begin{equation}\label{pos3}
+ \sum_{i,j}F(Ry_i+Vy_j+Ty_{j+\epsilon})
+ \le\sum_{i,j}F(y_i+y_j).
+\end{equation}
+Both linear forms have coefficient sum two. Replace every \(y_i\) by
+\(y_i-t/2\), multiply by \(e^t/6\), and integrate over \(t\in\R\).
+The identity
+\[
+ \frac16\int_{\R} e^t F(r-t)\,dt=e^r
+\]
+recovers the exponential inequality after reindexing the cycle.
+Continuity covers zero inputs.
+
+\newpage
+\pheading{The cones.}
+If all \(y_i\le0\), inequality \eqref{pos3} is immediate.
+Otherwise set \(M=\max_i y_i>0\). Raise every coordinate below \(-M\)
+to \(-M\). This leaves the right side unchanged and can only increase
+the left side. Permute the coordinates so
+\(y_1=M\ge |y_2|\ge |y_3|\), allowing either orientation since there are
+only two directed three-cycles. With \(e,f\in\{-1,1\}\), this places \(y\)
+in one of the four cones generated by
+\[
+ R_0=(1,0,0),\qquad S_0=(1,e,0),\qquad T_0=(1,e,f).
+\]
+For each cone form the additional rays
+\(A_0=R_0+S_0,\ B_0=R_0+T_0,\ C_0=R_0+B_0\). Use the four subcones
+generated by
+\begin{equation}\label{cells}
+ (R_0,A_0,C_0),\quad (C_0,A_0,B_0),\quad
+ (S_0,A_0,B_0),\quad (S_0,T_0,B_0).
+\end{equation}
+They cover the cone by splitting first along \(B_0\), then along \(A_0\)
+in the cone containing \(R_0\), and finally along \(C_0\) in the remaining
+cone containing \(R_0\). Each split replaces two generators by their sum
+and one or the other original generator. On a subcone write
+\(y=\xi_1 g_1+\xi_2g_2+\xi_3g_3\), with \(\xi_i\ge0\).
+
+\pheading{The parameter intervals.}
+Set \(z=A/B\), taking
+\[
+\begin{array}{c|ccc}
+ \text{interval}&[-1,0]&[0,1/4]&[1/4,1]\\ \hline
+ (A,B)&(-1,1+t)&(t,1+4t)&(1+t,4+t)
+\end{array}
+\qquad(t\ge0).
+\]
+Limits at infinity are covered by continuity. Let \(D=A^2+AB+B^2\).
+For each ordered pair \(i,j\) define the following polynomials in the
+nonnegative variables \(\xi_1,\xi_2,\xi_3,t\),
+\begin{align*}
+ S&=y_i+y_j,\qquad M=y_{j+\epsilon}-y_j,\qquad
+ N=B(y_i-y_j)+AM,\\
+ P&=DS+AN=(A+B)^2y_i+B^2 y_j+A^2 y_{j+\epsilon}.
+\end{align*}
+Then \eqref{pos3} is equivalent to
+\(\sum_{i,j}F(P)\le\sum_{i,j}F(DS)\).
+
+For a polynomial \(P\), let \([P]\) denote the polynomial obtained by
+discarding its negative coefficients. On the nonnegative orthant
+\([P]\ge P_+\). Each \(S\) has constant sign on its cone, since the
+coordinates are ordered by absolute value. Thus \([S]=S_+\) exactly.
+
+\pheading{Direct certificate on \([1/4,1]\).}
+It suffices to verify that every coefficient of
+\begin{equation}\label{dircert}
+ \sum_{i,j}\bigl((D[S])^3-[P]^3\bigr)
+\end{equation}
+is nonnegative. This polynomial is homogeneous of degree three in the
+\(\xi_i\) and has degree at most six in \(t\).
+
+\newpage
+\pheading{Certificate on \([-1,0]\) and \([0,1/4]\).}
+Near \(z=0\), retaining the first-order cancellation is important.
+For real \(x,h\) one has
+\begin{equation}\label{taylorpos}
+ F(x+h)\le F(x)+3x_+^2 h+
+ \bigl(2x_++(x+h)_+\bigr)h^2 .
+\end{equation}
+This is exact when both \(x,x+h\) are nonnegative. When \(x\le0<x+h\),
+use \(x+h\le h\). When \(x>0\ge x+h\), the right side equals
+\(x(x+h)(x+2h)\ge0\). The case of two nonpositive arguments is immediate.
+
+Apply \eqref{taylorpos} with \(x=DS,\ h=AN\). The term involving
+\(AB\) in the linear part cancels in the sum since
+\(\sum_{i,j}[S]^2(y_i-y_j)=0\). Thus
+\[
+ \sum_{i,j}\bigl(F(P)-F(DS)\bigr)
+ \le A^2\sum_{i,j}\left(3D^2[S]^2 M+
+                     (2D[S]+[P])N^2\right).
+\]
+It therefore suffices to check that every coefficient of
+\begin{equation}\label{taylorcert}
+ -\sum_{i,j}\left(3D^2[S]^2 M+(2D[S]+[P])N^2\right)
+\end{equation}
+is nonnegative. The polynomial has degree three in the cone variables
+and degree at most four in \(t\).
+
+\pheading{Integer check.}
+Each interval uses \(4\) sign patterns, \(4\) subcones and \(2\)
+orientations. There are \(\binom{5}{2}=10\) monomials of degree three in
+three variables. Expanding \eqref{dircert} or \eqref{taylorcert} by exact
+integer arithmetic gives the following counts, including zero coefficients
+through the specified degree in \(t\).
+\[
+\begin{array}{c|rrrr}
+ \text{interval}&\text{positive}&\text{zero}&\text{negative}&
+     \text{sum of coefficients}\\\hline
+ {[-1,0]}&1569&31&0&361\,556\\
+ {[0,1/4]}&1570&30&0&25\,821\,914\\
+ {[1/4,1]}&2198&42&0&131\,317\,556
+\end{array}
+\]
+This covers all \(96\) cells and \(5440\) coefficients. No rounding or
+parameter sampling is involved. It proves \eqref{pos3} and completes the
+proof of Theorem \ref{threevalid}. \hfill\(\square\)
+
+\pheading{An explicit strict four-variable interval.}
+For \(b=1,\ 4-1/8000\le a<4\), one has \(N=3<4=\Nstar\).
+Indeed use the tuple \((10,9,7,7)\) from \cite{T4}. Its left-to-right
+ratio at \(a=4\) is \(R=1+327/5832225\). At \(a=4-h\) the numerator is
+at least \(10^{-h}\) times its original value, while the denominator is at
+most \(7^{-h}\) times its original value. Bernoulli's inequality yields
+\[
+ R^{8000}\ge1+\frac{8000\cdot327}{5832225}>\frac{10}{7}.
+\]
+The tuple thus still violates \eqref{ineq}. Since
+\(8\sin^2(\pi/5)=5-\sqrt5<a<4\), the second-variation test is strict
+for dimension four and fails for dimension five. Theorem \ref{threevalid}
+gives the asserted exact dimension.
+
+\end{document}

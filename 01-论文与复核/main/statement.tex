@@ -1,0 +1,68 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{相交族的深层阴影}{top}
+{\sffamily\color{teal}\bfseries 极值集合论\quad/\quad 有限组合证明\hfill 2026 年 12 月 28 日\par}
+\vspace{4mm}{\color{ink}\hrule height 1.1pt}\vspace{7mm}
+{\sffamily\bfseries\fontsize{29}{37}\selectfont\color{ink}相交族的深层阴影\par}
+\vspace{2mm}
+{\sffamily\fontsize{15}{23}\selectfont\color{quiet}Li 与 Wu 的有限参数问题及其等号情形\par}
+\vspace{6mm}
+从 $n$ 个点里选出一批 $R$ 元集，要求任意两集有公共点。把每个集合删掉 $k$ 个点，记录所有不同的结果。原来那批集合最多能比这些结果多出多少个？答案只需比较 $R$ 个整数。
+
+记 $[n]=\{1,\ldots,n\}$，$[0]=\varnothing$。设 $R\ge1$，$n\ge 2R$，$1\le k\le R$。对
+$\GG\subseteq\binom{[n]}R$，定义深度 $k$ 的下阴影为
+\[
+  \partial^k\GG=\left\{B\in\binom{[n]}{R-k}:\ \exists A\in\GG,\ B\subseteq A\right\}.
+\]
+对 $1\le j\le R$，在前 $2j-1$ 个点上要求严格多数，写成
+\[
+  \HH_j=\left\{A\in\binom{[n]}R: |A\cap[2j-1]|\ge j\right\}.
+\]
+\key{\emphb{定理一}\quad 记 $V_k(\GG)=|\GG|-|\partial^k\GG|$。对以上全部参数都有
+\[
+ \boxed{\displaystyle\max_{\GG\ \text{两两相交}} V_k(\GG)
+   =\max_{1\le j\le R} V_k(\HH_j).}
+\]
+当 $n>2R$ 且 $k\ge2$ 时，所有最优族都由某个取到最大值的 $\HH_j$ 重新标号得到。}
+\smallskip
+
+取 $R=r+1$，等式左边就是 \LW{}定义的 $g(n,r,k)$。论文定理 1.10 后提出的问题覆盖 $2\le k<r$、$n\ge 2r+3$。上述结论包含这整个范围。
+
+\vfill
+{\color{rulec}\hrule height .5pt}\vspace{2mm}
+\smallnote{\emphb{核验范围}\quad 主等式、全部深度的共同分布、任意非负价格下的最优值与等号分类均有 Lean 4 证明。可从
+\pg{example}{算例}、\pg{shift}{证明}、\pg{rigid}{等号分类}或\pg{sources}{核验与文献}进入。\\
+\pg{chaincls}{增补一}处理链限制，\pg{general}{增补二}处理一般交数，\pg{starcase}{增补三}确定星族分界。三篇增补均未形式化。\\
+OpenAI Codex 协作研究稿，未经同行评审，不主张发表优先权。}
+
+\sect{example}{公式与算例}{一个中间候选胜出的例子}{01 \quad 先算答案，再看为什么只需考虑这些候选}
+设 $m=2j-1$。若 $B$ 是一个 $(R-k)$ 元集，它能够补成 $\HH_j$ 的成员，当且仅当
+$|B\cap[m]|\ge j-k$。必要性来自至多能补 $k$ 个点。反过来，先补足块内缺少的点，再任意补齐即可。因此，令
+\[
+ B_j(h)=\sum_{q=\max(0,j-h)}^{R-h}
+    \binom{2j-1}{q}\binom{n-2j+1}{R-h-q}
+   \qquad (0\le h\le R),
+\]
+便有 $V_k(\HH_j)=B_j(0)-B_j(k)$。约定不可能的选法数为零。这个公式含至多 $R$ 组有限和，不需要枚举相交族。
+
+\sub{取 $n=22$，$R=10$，$k=2$}
+表中第三列把重复出现的 8 元子集只计一次。负分是允许的。
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$j$ & $|\HH_j|$ & $|\partial^2\HH_j|$ & $V_2(\HH_j)$ & 块大小 $2j-1$\\
+\midrule
+1 & 293\,930 & 319\,770 & $-25\,840$ & 1\\
+2 & 277\,134 & 319\,770 & $-42\,636$ & 3\\
+3 & 262\,548 & 295\,460 & $-32\,912$ & 5\\
+4 & 248\,248 & 268\,290 & $-20\,042$ & 7\\
+5 & 233\,233 & 241\,263 & $-8\,030$ & 9\\
+6 & 216\,601 & 214\,335 & $2\,266$ & 11\\
+7 & 197\,197 & 186\,615 & $10\,582$ & 13\\
+8 & 173\,173 & 156\,585 & $16\,588$ & 15\\
+\textcolor{teal}{\bfseries 9}&\textbf{140\,998}&\textbf{121\,550}&$\boldsymbol{19\,448}$&\textbf{17}\\
+10 & 92\,378 & 75\,582 & $16\,796$ & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emphb{读数。} 最优族从固定的 17 个点中至少取 9 个。它比完整星族 $\HH_1$ 小，却省下更多阴影。它与末端的 $\HH_{10}$ 相比，多出 $48\,620$ 个成员，阴影只多 $45\,968$ 个，净增 $2\,652$。
+\evidence{最优下标也可能并列。取 $n=27,R=12,k=2$ 时，$j=10,11$ 同为最优，得分都是 $293\,930$。因此分类需保留全部并列情形。}

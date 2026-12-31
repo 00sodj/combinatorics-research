@@ -1,0 +1,478 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The width of the missing pairs and a large common subfamily}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Width and a common subfamily}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+The width of the missing pairs\\[3pt]and a large common subfamily}
+\par\medskip\noindent
+An interval of missing sets limits the number of signs that can
+change on a walk. Using this parameter in the mixed-neighbourhood
+comparison covers families missing a positive fraction of the maximum
+size. We also give a direct comparison for every intersecting family
+containing a prescribed threshold family, with an explicit constant.
+
+\head{1}{The two criteria}
+Let \(\G\subseteq\binom{[2m]}m\) be intersecting and put
+\(N=\binom{2m}m/2\), \(\gamma=|\G|/(2N)\). For \(1\le s\le m\)
+and \(0\le k,l\le m\) write
+\[
+ \Hh_s=\{A\in\tbinom{[2m]}m:|A\cap[2s-1]|\ge s\},
+ \qquad \Hh_0=\varnothing ,
+\]
+\[
+ \Gamma_{kl}\G=\{B\in\tbinom{[2m]}{m-k+l}:
+                  |A\setminus B|\le k\text{ for some }A\in\G\}.
+\]
+Our conclusion in each theorem is a random index \(J\) such that
+\begin{equation}\label{goal}
+ \EE|\Hh_J|=|\G|,\qquad
+ \EE|\Gamma_{kl}\Hh_J|\le|\Gamma_{kl}\G|
+                         \quad(0\le k,l\le m).
+\end{equation}
+The same distribution is used for all pairs, including the two
+directions of ordinary shadows.
+
+For each \(m\)-set \(A\), let \(S(A)=\{s:A\in\Hh_s\}\).
+Order the sets by their walks \(Z_t^A=2|A\cap[t]|-t\), writing
+\(A\preceq B\) when \(Z_t^A\le Z_t^B\) at every time \(t\).
+The signs at odd times are positive exactly on \(S(A)\).
+Call \(A\) missing if neither \(A\) nor its complement is chosen.
+Define
+\[
+ \omega(\G)=\max_{A\preceq B\ {\rm both\ missing}}
+                       |S(B)\setminus S(A)| ,
+\]
+with maximum \(-1\) over the empty list.
+\begin{thm}\label{width}
+Suppose a fully shifted image of \(\G\) has \(\omega<\ell\)
+for a positive integer \(\ell\). Then \eqref{goal} holds if
+\[
+ \ell\le2\qquad\text{or}\qquad
+ m\ge\min\{4\ell^2,\ 110\ell^{3/2},\ C\ell\}
+\]
+for an absolute constant \(C\).
+\end{thm}
+The second criterion, Theorem~\ref{core}, applies without estimating
+\(\omega\). It includes explicit examples with a deficit proportion
+approaching \(1/4\).
+
+\newpage
+\head{2}{Testing the width after shifting}
+A shift replaces \(j\) by \(i<j\) in an eligible member if the
+result is absent. As proved in \emph{Mixed shadows near the
+middle-layer maximum} [M, Section 2], shifting preserves size and
+intersection and cannot increase any \(\Gamma_{kl}\) count.
+After any preliminary relabelling and repeated shifts take a fully
+shifted image \(\G'\). It is an upper set in \(\preceq\).
+It suffices to prove \eqref{goal} for this one image.
+We require no invariance of \(\omega\) under shifting.
+
+\subhead{An equivalent test on the boundary.}
+Write \(\mathcal M\) for the maximal elements of the rejected sets,
+that is, of \(\binom{[2m]}m\setminus\G'\), in the walk order.
+Then
+\begin{equation}\label{boundary}
+ \omega(\G')=\max_{\substack{U,L\in\mathcal M\\
+                                  \overline L\preceq U}}
+                   \big(|S(U)|+|S(L)|-m\big).
+\end{equation}
+Indeed complementation negates the walk. The condition on \(U,L\)
+means that
+\[
+               |U\cap[t]|+|L\cap[t]|\ge t\quad(0\le t\le2m).
+\]
+Every set between \(\overline L\) and \(U\) is rejected, as is its
+complement by comparison with \(L\). The number of changing signs
+between the endpoints is \(|S(U)|+|S(L)|-m\), because
+\(S(\overline L)=[m]\setminus S(L)\subseteq S(U)\).
+Conversely, given comparable missing sets \(A\preceq B\), extend
+\(B\) and \(\overline A\) upwards to maximal rejected \(U\) and
+\(L\). The enlarged interval contains the original one, proving
+\eqref{boundary}.
+
+\subhead{Comparison with a cardinality test.}
+If \(\omega(\G')=w\ge0\), an interval attaining \(w\) contains
+at least \(2^w\) different missing sets. For each desired choice
+of intermediate signs use a walk consisting solely of two-step
+excursions with those signs. Clip it pointwise between the
+lower and upper walks. This preserves the desired signs and gives
+another legal walk since the pointwise minimum and maximum preserve
+the step condition by parity.
+
+When \(w<m\), a fixed sign prevents any two of these sets from
+being complements. When \(w=m\) there are at least \(2^{m-1}\)
+missing pairs. Thus \(N-|\G|<2^\ell\), for \(\ell\le m-1\),
+implies \(\omega(\G')<\ell\). Section 4 exhibits the much larger
+deficits permitted by \eqref{boundary}.
+
+\newpage
+\head{3}{The width substitution in the proof}
+We give the details permitting the change of hypothesis. Use the
+coupling in [M, Sections 2--4]. For each word \(X\subseteq[m]\)
+it selects a uniform low bridge \(P^X\) of that sign word, with
+\(P^X\le P^Y\) whenever \(X\subseteq Y\) and
+\(P^{\overline X}=-P^X\). Here a low bridge is a walk of \(2m\)
+unit steps from zero to zero. For a sample let \(f(X)\) indicate
+membership of the selected path in \(\G'\). The rule is increasing
+and intersecting. If \(X\subseteq Y\) are both missing words for
+this rule, then their paths are comparable missing sets. Hence
+\begin{equation}\label{short}
+ X\subseteq Y,\qquad f(Y)=f(\overline X)=0
+                \quad\Longrightarrow\quad |Y\setminus X|<\ell .
+\end{equation}
+This implication is unchanged by a permutation of the positions,
+in particular by reversal. A zero rule needs no weights.
+
+The following consequences of \eqref{short} replace the uses of
+the missing-pair count in the cited proofs. Write
+\(p=\max_{f(X)=1}\min X\) and \(q=\min_{f(X)=1}\max X\).
+The accepted suffix \([p,m]\) and prefix \([q]\) give \(p\le q\).
+
+\subhead{Gap and occupation.}
+When \(p<q\), apply \eqref{short} to \([p]\subseteq[q-1]\),
+giving \(q-p\le\ell\). If a rejected word \(Y\) contains \([p]\),
+take \(X=[p]\) since every word disjoint from it is rejected.
+This bounds the additional positives by \(\ell-1\).
+The same reasoning applies to the reversed suffix.
+
+\subhead{Projected rejections.}
+If a prefix \(X\subseteq[v]\) has its opposite prefix rejected even
+after all later signs are made positive, then \(f(\overline X)=0\).
+Every rejected completion \(Y\) of \(X\) thus has fewer than \(\ell\)
+positive signs after \(v\). In particular the two orientations cannot
+both be rejected with all later signs positive if \(m-v\ge\ell\).
+This argument includes the intermediate prefixes in
+\emph{An earlier position under simultaneous cuts}, Section 5.
+
+\subhead{A large excursion.}
+If one excursion has size at least \(\ell\), fix the signs of all
+other excursions. Its two orientations cannot both give missing
+words, by \eqref{short}. This gives the uniform lower bound on the
+density used in Section 11 of \emph{Both shadow directions near
+the middle-layer maximum}.
+
+\newpage
+\subhead{Applying the proofs.}
+The gap at most two is treated in \emph{Deterministic cuts of
+excursions in a balanced bridge}, Theorem 1. For \(\ell\ge3\)
+the gap and occupation bounds suffice in \texttt{square-deficit.pdf}
+and [M, Section 5]. For \texttt{growing-deficit.pdf}, additionally
+use the projected-rejection assertion in \texttt{local-defect.pdf}.
+This gives the two explicit rank bounds. Finally the same
+substitutions, including the large excursion, apply to
+\texttt{exponential-deficit.pdf} and its accompanying estimates in
+\texttt{free-continuation.pdf}. In particular the latter only needs
+the actual tail on a forced failure to have fewer than \(\ell\)
+positives. All remaining estimates in these arguments use the
+resulting probabilities, with no count of missing words. Thus
+each rule has the requisite cut weights. Averaging and undoing the
+size-preserving shifts gives Theorem~\ref{width}.\hfill\(\square\)
+
+\head{4}{A family with an early pivot and many missing pairs}
+Let \(m=n+2\), \(1\le k\le n/2\). For \(X=S(A)\), write
+\(x_j=\ind_{\{j\in X\}}\) and \(u=|X\cap[3,m]|\). Accept when
+\begin{equation}\label{asym}
+          (x_2=1,\ u\ge k)
+             \quad\text{or}\quad (x_1=1,\ u\ge n-k+1).
+\end{equation}
+The rule is increasing and intersecting, since the two thresholds
+sum to \(n+1\). The induced family is fully shifted. Here
+\(p=2,\ q=k+2\). If the first two signs disagree, precisely one
+of the word and its opposite passes. The missing words are
+\[
+  (x_1,x_2)=(1,1),\ u<k,\qquad\text{or}\qquad
+  (x_1,x_2)=(0,0),\ u> n-k .
+\]
+The two classes are incomparable and each has maximum sign
+difference \(k-1\) along a chain. These words can be realized
+by comparable paths of two-step excursions. Therefore
+\[
+       \omega=k-1,\qquad
+       \#\{\text{missing word pairs}\}=\sum_{t=0}^{k-1}\binom nt .
+\]
+The number of missing complementary \emph{sets} is much larger.
+Write \(N_t=\binom{2t}t\). In each missing pair count the member with two initial positive
+signs. If the walk returns to zero after position 2, the two
+possible positive prefixes each allow \(kN_n/(n+1)\) continuations,
+by uniform occupation on the remaining bridge. Consequently
+\[
+             \frac{N-|\G|}{N}\ge\frac{4kN_n}{(n+1)N_m}
+                                      \ge\frac{k}{4(n+1)} .
+\]
+
+\newpage
+\subhead{Exact count.}
+Put \(D_t=N_t/(t+1)\).
+For \eqref{asym} the exact deficit is
+\begin{equation}\label{count}
+              N-|\G|=\sum_{r=2}^{k+1}
+                (k+2-r)(D_{r-1}+D_{r-2})D_{m-r}.
+\end{equation}
+Indeed take the excursion covering position 2 to end at \(r\).
+It either starts at the origin, or follows one positive two-step
+excursion. With both initial signs positive these possibilities
+give \(D_{r-1}+D_{r-2}\) choices through position \(r\).
+The remaining bridge must have between 0 and \(k+1-r\) positives.
+Each count occurs \(D_{m-r}\) times.
+
+If \(k\to\infty\) with \(k\le n/2\), it follows that
+\[
+                \frac{N-|\G|}{N}\sim\frac{3k}{4m}.
+\]
+To see this, divide the right side of \eqref{count} by \(kN_m/m\).
+For fixed \(r\), \(mD_{m-r}/N_m\to4^{-r}\), and this ratio is
+\(O(4^{-r})\) throughout the sum since \(r\le m/2\).
+Now use the convergent sum
+\(\sum_{r\ge2}4^{-r}(D_{r-1}+D_{r-2})=3/8\)
+from \(\sum_{t\ge0}4^{-t}D_t=2\).
+In particular one may take \(k=\lfloor\epsilon m\rfloor\) for
+any sufficiently small absolute \(\epsilon>0\). Theorem~\ref{width}
+applies with \(\ell=k\), even though the deficit is then a positive
+fraction of \(N\). No fixed bound \(2^{c m}\) with \(c<2\) can
+cover these deficits in all large ranks.
+
+\head{5}{A second criterion with explicit constants}
+For \(m/2<b\le m\) let \(a=m-b+1\) and put
+\[
+                 \mathcal C_b=\{A\in\tbinom{[2m]}m:|S(A)|\ge b\}.
+\]
+This is an intersecting shifted family, of size \(2Na/(m+1)\)
+by uniform occupation. For this criterion \(\G\) may contain
+an arbitrary choice of additional members preserving intersection.
+\begin{thm}\label{core}
+Suppose \(\G\) contains \(\mathcal C_b\), possibly after
+relabelling. Then \eqref{goal} holds if
+\begin{equation}\label{core-bound}
+        a\ge (1+\gamma)\,\frac{\lfloor(m+2)^2/4\rfloor}{m+2}.
+\end{equation}
+In particular \(b\le(5m+2)/8\) suffices for all such families.
+The core itself satisfies \eqref{goal} for every \(b>m/2\).
+\end{thm}
+
+\newpage
+\head{6}{An interval bound supplying the weights}
+Shifting preserves the inclusion of \(\mathcal C_b\).
+Indeed every leftward exchange of a member of \(\mathcal C_b\)
+still belongs to it, so no such member moves. Thus every rule in
+the coupling of Section 3 accepts all words of size at least \(b\).
+
+A cut forces all excursions of a low bridge that meet its first
+\(i\) or last \(h\) positions, for \(0\le i,h\le m\). Write
+\(G_{i,h}(f)\) for the acceptance probability after the cut and
+\(A_s\) for the event that \(s\) is forced. The mean original
+density, averaged over the sampled rules, is
+\(\EE_f G_{0,0}(f)=\gamma\). By the cut identity in
+\emph{Localizing the defect of an intersecting sign rule},
+Section 9, it is enough to find a probability vector \(w\) with
+\begin{equation}\label{averaged}
+ \EE_f G_{i,h}(f)-\gamma\ \ge\
+                    \gamma\sum_s w_s\Prb(A_s)
+                        \qquad(0\le i,h\le m).
+\end{equation}
+Indeed the cut identity is linear, and its remaining term on the
+all-positive word is nonnegative since \(2\gamma\le1\). Then
+\(\Prb(J=s)=2\gamma w_s\) for \(s>0\), with the remaining mass
+at 0. Only the mean over samples is used for \(\gamma\).
+
+\subhead{Conditioning at the two boundaries.}
+The unforced positions form an interval, possibly empty. Condition
+on the endpoints of the forced prefix and suffix. If the remaining
+length is \(L>0\), its signs come from a fresh low bridge of size
+\(L\). The two outer restrictions end and start at zeros and
+do not involve the middle part. Since \(m-L\) signs are positive
+after forcing, uniform occupation gives conditional acceptance
+at least
+\[
+                H(L)=\min\{1,a/(L+1)\}.
+\]
+The formula also holds for \(L=0\). Before forcing, conditional
+acceptance is at most \(1/2\) by reflection and intersection.
+Thus the conditional gain is at least \((H(L)-1/2)_+\) for
+every sampled rule.
+
+It suffices that \(w\) assign to each interval of length \(L\)
+mass at least
+\begin{equation}\label{d}
+ d(L)=\min\{1,\max\{0,1+(1/2-a/(L+1))/\gamma\}\}.
+\end{equation}
+Indeed the active mass multiplied by \(\gamma\) is then at most
+the conditional gain bound. Average over the two boundaries and
+over the rules to get \eqref{averaged}.
+
+\newpage
+\head{7}{The distribution and the endpoint cases}
+The function \(d\) is nondecreasing, with \(d(0)=0,d(m)=1\).
+We claim \(d(x+y)\ge d(x)+d(y)\) for \(x,y\ge0,\ x+y\le m\).
+This is immediate if either term on the right vanishes.
+Otherwise \(x,y\ge a\) since \(\gamma\le1/2\). Hence
+\(d(x+y)=1\), and
+\[
+ d(x)+d(y)\le
+  2+\frac{1-a(1/(x+1)+1/(y+1))}{\gamma}\le1
+\]
+by \eqref{core-bound}. Indeed \((x+1)(y+1)/(x+y+2)\)
+is maximized when \(x+y=m\) with the two lengths as equal as
+possible. Consequently
+\[
+              w_s=d(s)-d(s-1)\qquad(1\le s\le m)
+\]
+is a probability vector, and an interval \([x+1,x+L]\) receives
+\(d(x+L)-d(x)\ge d(L)\). Since \(1+\gamma\le3/2\), the uniform
+sufficient condition stated in Theorem~\ref{core} follows.
+Taking \(b=\lfloor(5m+2)/8\rfloor\) in large rank, the core
+deficit as a fraction of \(N\) tends to \(1/4\).
+
+\subhead{Sharpness of the interval test.}
+If \eqref{core-bound} fails, the two complementary intervals with
+lengths \(x=\lfloor m/2\rfloor\) and \(y=m-x\) require more than
+unit mass in \eqref{d}. Before truncation, the two right sides sum
+to more than 1. The smaller must be positive. Otherwise
+\(a\ge(1/2+\gamma)(x+1)>(x+1)/2\), whence integrality gives
+\(a\ge(y+1)/2\) and the larger side is at most 1, a contradiction.
+Thus their sum still exceeds 1 after truncation. This is sharpness
+only for the test \eqref{d}.
+
+\subhead{The core at every threshold.}
+For \(\G=\mathcal C_b\), take the uniform vector \(w_s=1/m\).
+Since \(\gamma=a/(m+1)\), on each unforced interval of length \(L\)
+one has
+\[
+                  H(L)\ge\gamma(2-L/m).
+\]
+If \(H(L)=1\) this uses \(2\gamma\le1\). Otherwise it follows
+from \(m(m+1)-(2m-L)(L+1)=(m-L)(m-L-1)\ge0\).
+Averaging and then subtracting the global \(\gamma\) gives
+\eqref{averaged}, concluding Theorem~\ref{core}.\hfill\(\square\)
+
+\newpage
+\head{8}{A relative margin at every threshold}
+For every \(b>m/2\), the comparison \eqref{goal} holds for any
+intersecting family containing \(\mathcal C_b\) and satisfying
+\begin{equation}\label{margin}
+       |\G|\le\left(1+\frac{1}{20\sqrt a}\right)|\mathcal C_b|,
+                 \qquad a=m-b+1 .
+\end{equation}
+In particular the relative margin stays positive when \(m-b\)
+is fixed. We give a stronger finite test in the proof.
+
+Put \(\gamma_0=a/(m+1)\) and use uniform weights \(w_s=1/m\).
+Write \(U=m-L\) for the total number of active positions. From
+the last calculation on the preceding page,
+\[
+ \frac{H(m-U)}{\gamma_0}\ge1+\frac Um+h(U),\qquad
+ h(r)=\min\left\{\frac{r(r-1)}{m(m+1-r)},\
+                  \frac1{\gamma_0}-2\right\}.
+\]
+Here \(h\) is nonnegative and nondecreasing on integer arguments.
+On every nontrivial cut \(U\) is at least the first return index
+\(R\) of the low bridge when read from an end with a positive cut
+length. Its law is
+\[
+  \Prb(R=r)=\frac{a_{r-1}a_{m-r}}{2r a_m},\qquad
+  a_s=4^{-s}\tbinom{2s}s ,
+\]
+by splitting at this first return. Thus \eqref{averaged} holds
+provided
+\[
+             \gamma\le\gamma_0\big(1+\EE h(R)/2\big).
+\]
+Indeed \(1+\EE U/m\le2\), and the trivial cut has zero gain.
+
+Suppose \(a\le2(m+1)/5\). On \(R=m-s\) for \(0\le s<a\)
+we have \(R\ge3(m+1)/5,\ R-1\ge m/3\) and
+\(1/\gamma_0-2\ge(m+1)/(5a)\). Thus \(h(R)\ge m/(5a)\).
+The probability of each such \(R\) is at least \(a_s/(2m)\).
+Using \(\sum_{s=0}^{a-1}a_s=2a\,a_a\ge\sqrt a\) by the binomial
+ratios gives \(\EE h(R)\ge1/(10\sqrt a)\), proving \eqref{margin}.
+
+If \(a>2(m+1)/5\), then \(a\ge(2m+3)/5\ge3(m+2)/8\)
+for \(m\ge6\), so Theorem~\ref{core} applies even without
+\eqref{margin}. For smaller \(m\), the only possible
+\((m,a)\) in this last case are \((1,1),(3,2),(5,3)\),
+all covered by \eqref{core-bound}.
+
+\newpage
+\head{9}{A complementary estimate for small ranks}
+Suppose \(m\ge6\), \(\mathcal C_b\subseteq\G\) and
+\[
+                    \gamma\le a/m .
+\]
+Then \eqref{goal} also holds, even when \eqref{core-bound} fails.
+This allows at most \(1/m\) times the core size in additional
+members. Here is a direct verification.
+
+Set \(z=a/\gamma\), so \(m\le z\le m+1\). Define
+\[
+                 e(L)=\max(0,2-z/(L+1))\quad(0\le L<m),
+           \qquad e(m)=1 .
+\]
+This nondecreasing function is superadditive on \([0,m]\).
+To check this, let \(x+y\le m\), both \(e(x),e(y)>0\).
+Then \(x,y\ge\lfloor m/2\rfloor\).
+For \(m=2n\), both must be \(n\) and the sum of their values
+is at most \(4/(n+1)\le1\).
+For \(m=2n+1\) the possible lengths are \(n,n+1\) or \(n,n\).
+The first pair gives at most \(1/(n+1)+3/(n+2)\le1\).
+The second gives at most \(2/(n+1)\le1-1/m\le e(m-1)\).
+
+Use \(w_s=e(s)-e(s-1)\). On any nontrivial cut the unforced
+length is \(L<m\), and the unforced mass is at least \(e(L)\).
+Conditional acceptance after the cut therefore satisfies
+\[
+          H(L)\ge\gamma(2-e(L))
+                    \ge\gamma\left(1+\sum_{s\ {\rm active}}w_s\right).
+\]
+As for the core alone, average first and then subtract \(\gamma\).
+The trivial cut gives equality directly.
+
+\subhead{Finite checks.}
+The companion \texttt{check\_width.py} uses exact integer and
+rational arithmetic. The checks cover the boundary formula, sign
+intervals of the early-pivot family, actual set deficits and the
+interval constructions. The boundary tests cover \(4\,085\)
+shifted families, including all those through \(m=4\). The early
+example is checked on actual sets through \(m=10\). The program
+also computes all mixed neighbourhood sizes for examples of
+supersets through \(m=8\), including ones chosen without imposing
+any shiftedness. The rank-independent proofs use no
+search. This research draft has not been externally peer reviewed.
+\end{document}

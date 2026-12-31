@@ -1,0 +1,395 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The balance probability in a high-dimensional cube},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Probabilistic combinatorics}}
+\fancyhead[R]{\small\color{ink}Balance on the cube}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\linespread{1.07}
+\setlength{\parskip}{5pt}
+\newcommand{\mU}{U}
+\newcommand{\sg}{\sigma}
+\newcommand{\asin}{\arcsin}
+\newcommand{\Del}{\Delta}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\Ga}{\Gamma_{kl}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\subt}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+
+\newcommand{\Bal}{\mathsf{Bal}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\dist}{\mathrm{dist}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Probabilistic combinatorics}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}The cost of balance in a\\[3pt]high-dimensional cube}
+\par\medskip\noindent
+We give an upper bound on the probability that both parity classes
+contain many occupied vertices in the hard-core model on a cube.
+Together with the two lower constructions in [1] or the companion
+note [2], this gives the order of the negative logarithm in
+Conjecture 14.5 of Hadas and Peled [1] above a large constant
+times $(\log d)/d$.
+
+\head{1}{Statement}
+Let $V=\{0,1\}^d$, $n=2^d$, and let $E,O$ be the vertices of even
+and odd weight. Neighbours differ in one coordinate. Give each
+independent set $I$ probability $\mu(I)=\lambda^{|I|}/Z$ where
+$Z$ normalizes the weights. Put
+\[
+  p=\frac{\lambda}{1+\lambda},\qquad L=\log(1+\lambda),
+  \qquad s=\min\{p,d^{-1/2}\}.
+\]
+All logarithms are natural. Define the event in [1, (77)] by
+\[
+              \Bal=\{\min(|I\cap E|,|I\cap O|)>pn/10\}.
+\]
+
+\subhead{Theorem.}
+There exist absolute constants $c,C,d_0>0$ such that for
+$d\ge d_0$ and $\lambda\ge C(\log d)/d$,
+\[
+                  \mu(\Bal)\le\exp(-cLsn).                       \tag{1}
+\]
+Here $Ls$ is comparable to $\lambda^2$ for $\lambda\le d^{-1/2}$
+and to $\log(1+\lambda)/\sqrt d$ otherwise.
+
+\subhead{Proof plan.}
+We encode the smooth part of the field of available vertices.
+On a single code cell, a small loss in free energy forces a set $H$
+of vertices to occupy almost half the cube and to have few internal
+edges even when counted with a degree cap. A one-sided boundary
+inequality rules this out for a set spread over both parity classes.
+The proof is asymptotic and does not specify a practical $d_0$.
+
+\page{2}{Entropy and the contradiction sequence}
+If (1) is false, there is a sequence with $d\to\infty$,
+$\lambda d/\log d\to\infty$ and
+\[
+            -\log\mu(\Bal)=o(Lsn).
+\]
+Indeed take $c=1/j$, $C=d_0=j$ in the negation.
+Then $pd/\log d\to\infty$, $dL/\log d\to\infty$ and
+$s\gg(\log d)/d$, where $\gg$ here means that the ratio
+tends to infinity. Constants below are fixed along this sequence.
+
+For a law $\nu$ of a random independent set $X$ on a finite graph,
+write
+\[
+       \F(X)=\Ent(X)+\E |X|\log\lambda,\qquad
+       D=\KL(\nu\Vert\mu)=\log Z-\F(X).
+\]
+Here $\Ent$ is Shannon entropy with natural logarithms and $\KL$
+denotes relative entropy. The identity follows by expanding its
+definition. In particular, $\F(X)\le\log Z$. On the whole cube
+$\log Z\ge Ln/2$, by using only even vertices.
+For $U\subseteq V$ write $X_U=X\cap U$. On any set of $k$ sites,
+even with arbitrary conditioning, the free energy is at most $kL$
+by comparison with the law of independent bits of parameter $p$.
+
+\subhead{A conditional estimate.}
+Let $A_v$ indicate that no neighbour of $v$ is occupied, and set
+$a_v=\E_\nu A_v$. Conditional on one parity, under $\mu$ the other
+parity consists of independent bits of parameter $p$ at available
+sites, with the remaining entries zero. The mean conditional
+relative entropy under $\nu$, measured from this product, is at
+most $D$ in either direction by the chain rule. We will use
+\[
+        \E_\nu |X_U|\le(\ee-1)p\sum_{v\in U}a_v+2D .             \tag{2}
+\]
+Indeed the entropy inequality
+$\E_\nu Y\le\KL(\nu\Vert\mu)+\log\E_\mu\exp Y$
+follows by comparison with the tilted law. Apply it conditionally
+to the number of occupied sites of $U$ in each parity and use
+$\log(1+p(\ee-1))\le p(\ee-1)$. We also have
+$\E_\nu|X_U|\le\sum_{v\in U}a_v$ since occupied vertices are available.
+
+\page{3}{Estimating the availability field}
+Write $P$ for adjacency divided by $d$ and $h=PA$.
+For a deterministic set $U\subseteq V$ and any fixed $\alpha>0$,
+define an event at $v$ by
+\[
+  B_v=\left\{\sum_{w\sim v,\ w\in U} A_w\ge\alpha d,\
+                        X\cap U\cap N(v)=\varnothing\right\}.
+\]
+Here $N(v)$ denotes the neighbours of $v$.
+For every law $\nu$ with $D=o(Lsn)$,
+\[
+                        \sum_v \nu(B_v)=o(sn).                 \tag{3}
+\]
+In fact, fix one parity of vertices $v$ and condition on its
+occupation. The $A_w$ in the display are now fixed.
+Under the conditional product law, $\Prb(B_v)\le\exp(-\alpha dL)$.
+Each independent bit occurs in at most $d$ events. With
+$t=\alpha L/2$ we obtain
+\[
+ \log\E_\mu\left[\exp\Big(t\sum_v\ind_{B_v}\Big)
+                           \,\middle|\,\text{fixed parity}\right]
+       \le (n/2d)\exp(-\alpha d L/2).
+\]
+Indeed, for nonnegative functions of independent inputs with
+each input used at most $d$ times,
+$\E\prod f_i\le\prod(\E f_i^d)^{1/d}$.
+Integrate one variable at a time by H\"older, padding with ones
+where necessary. Apply this to $f_v=\exp(t\ind_{B_v})$ and use
+$\log(1+u)\le u$. The conditional entropy inequality of Section 2
+now proves (3), since $dL/\log d\to\infty$.
+
+\subhead{Encoding.}
+On the orthogonal basis of characters
+$(-1)^{\sum_{i\in J}v_i}$, $P$ has eigenvalues $1-2|J|/d$.
+Let $R$ be the orthogonal projection onto modes of absolute
+eigenvalue at least $\rho=\sqrt{24\log d/d}$. Its rank is at
+most $2n d^{-12}$ by the two-sided binomial bound
+$2\exp(-d\rho^2/2)$. This bound follows by applying exponential
+Markov to a sum of fair signs and using
+$\cosh u\le\exp(u^2/2)$. Every indicator $A$ has
+$\|(1-R)PA\|_2^2\le \rho^2 n$, with unnormalized Euclidean norm.
+
+\page{4}{A deterministic set from a code cell}
+Round each coefficient of $Rh$ in the orthonormal character basis
+to a multiple of $1/n$. Each is bounded by $\sqrt n$. Thus the number
+of codes has logarithm $O(nd^{-12}\log n)=o(Lsn)$.
+The reconstructed vector $g$ satisfies
+\[
+       \|h-g\|_2^2=O(n\log d/d)=o(sn)
+\]
+uniformly in the configuration. Choose a code cell maximizing its
+probability of intersection with $\Bal$. Let $\nu$ be $\mu$
+conditioned on this intersection. Then $D=o(Lsn)$, by the number
+of cells and our contradiction hypothesis. From now on $g$ is fixed.
+
+Take $\tau=10^{-6}$, $\beta=10^{-3}$ and
+$\alpha=\beta\tau/4$. Define
+\[
+         T=\{v:g_v<2\alpha\},\qquad B=V\setminus T.
+\]
+All but $o(sn)$ vertices of $B$ have $h_v\ge\alpha$ in each
+configuration. Applying (3) with $U=V$ gives
+$\sum_{v\in B}a_v=o(sn)$. In particular
+$\E|X_B|\le o(psn)$ by (2) for $p\le1/2$, since $L\le2p$ there.
+For $p>1/2$ use $|X_B|\le\sum_B A_v$.
+
+\subhead{Removing both parities of $B$.}
+We claim
+\[
+              \sum_{v\in B}\Prb_\nu(X_T\cap N(v)=\varnothing)
+                         =o(sn).                                \tag{4}
+\]
+Indeed $\E\sum_v (P(A\ind_B))_v=\sum_B a_v=o(sn)$.
+Except at an expected $o(sn)$ sites of $B$, at least
+$\alpha d/2$ neighbours are available in $T$. Use (3) with
+$U=T$ and threshold $\alpha/2$. Conditional on $X_T$ the sites of
+$B$ adjacent to $X_T$ are forced vacant. Even if the remaining
+sites were unconstrained, their conditional free energy would be
+at most $L$ per site. The entropy chain rule and (4) imply
+\[
+                         \F(X)\le\F(X_T)+o(Lsn).                 \tag{5}
+\]
+
+\page{5}{A sparse induced graph}
+The vector $Pa=\E_\nu h$ satisfies $\|Pa-g\|_2^2=o(sn)$ by
+convexity. In $T$ set aside the exceptional vertices
+$J=\{v\in T:(Pa)_v>3\alpha\}$, of size $o(sn)$.
+Partition the remainder into
+\[
+   H=\{v\in T\setminus J:a_v\ge\tau\},\qquad S=T\setminus(J\cup H).
+\]
+For each $v\in H\cup S$,
+\[
+             |N(v)\cap H|\le 3\alpha d/\tau\le\beta d.          \tag{6}
+\]
+Only a small amount of free energy can come from $S$. For any
+$t>0$, direct comparison with product weights of activity
+$\lambda\ee^{-t}$ gives
+\[
+    \F(X_S)\le |S|\log(1+\lambda\ee^{-t})+t\E |X_S|.
+\]
+Take $t=8L/p$. Since $\lambda=\ee^L-1\le L\ee^L$ and $L/p\ge1$,
+the logarithm is at most $\ee^{-7}L$. For $p\le1/2$, (2)
+gives $t\E|X_S|\le8(\ee-1)\tau L|S|+32D$. For $p>1/2$ use
+$\E|X_S|\le\tau |S|$. In either case
+\[
+                     \F(X_S)\le L|S|/100+o(Lsn).
+\]
+Write $Z(H)$ for the partition function of the graph induced by
+$H$. By subadditivity of entropy and (5),
+\[
+              Ln/2\le\log Z(H)+L|S|/100+o(Lsn).                \tag{7}
+\]
+Also $H$ has at least $n/20$ vertices of each parity for all
+large $d$. Indeed (2) bounds $\E|X_J|=o(pn)$ when $p\le1/2$,
+and the cardinality bound suffices otherwise.
+The same estimates on $S$ give $\E|X_S|\le 2\tau pn+o(pn)$.
+Recall $\E|X_B|=o(pn)$. Each parity in $H$ thus carries at least
+$0.09pn$ expected occupied sites. For $p\le 2/3$ use (2) on that parity, since then $L\le 3p$ and
+$0.09/(\ee-1)>1/20$. For $p>2/3$ the occupied sites alone
+have expected count at least $0.06n$ there.
+
+\page{6}{Counting internal edges with a degree cap}
+Let $b=\max\{1,\lfloor1/(4p)\rfloor\}$. In the graph on $H$
+choose a maximal collection of $M$ edges with all degrees at most
+$b$. Then
+\[
+               \log Z(H)\le L|H|-\tfrac14 LpM.                 \tag{8}
+\]
+Start from product weights and insert the $M$ edges one at a time.
+Until each edge is inserted, each endpoint has at most $b-1$
+neighbours. Any site's occupation probability is at most $p$ by
+conditioning on every other site. If $b\ge2$, the chance that
+all current neighbours of the two endpoints are vacant is at least
+$1-2(b-1)p\ge1/2$. Given this, the endpoints are independent with
+occupation probability $p$. Inserting the edge loses a factor at most
+$1-p^2/2$, and $p^2/2\ge Lp/4$ since then $p\le1/2$.
+For $b=1$ the log loss is $-\log(1-p^2)$, at least $Lp/2$.
+Indeed its derivative minus that of $pL/2$ is
+$\tfrac{2p}{1-p^2}-\tfrac{p}{2(1-p)}-\tfrac L2\ge0$
+by $L\le p/(1-p)$. Adding the remaining constraints cannot increase
+the partition function.
+
+Write $e(U)$ for the number of internal edges of $U$ in the cube.
+Every unchosen edge in $H$ touches a saturated vertex, and there
+are at most $2M/b$ such vertices. By (6), $b\ge1/(8p)$ and
+$pd\to\infty$,
+\[
+              e(H)/d\le M/d+2\beta M/b\le pM/25
+\]
+for all sufficiently large $d$. By regularity and (6),
+\[
+ |H|-n/2=\frac{e(H)-e(V\setminus H)}d
+       \le \frac{pM}{25}-\frac{1-\beta}{2}|S|.
+\]
+Substitution in (7)--(8) now forces
+\[
+             pM=o(sn),\quad |S|=o(sn),\quad
+             |H|\ge n/2-o(sn).                                \tag{9}
+\]
+Delete all saturated vertices from $H$, losing at most
+$2M/b=o(sn)$ sites. The remaining $H'$ has
+$e(H')\le M=o(n)$, $|H'|\ge n/2-o(sn)$ and at least $n/25$
+vertices of each parity. The final two sections rule this out.
+
+\page{7}{A one-sided boundary inequality}
+We include a proof of the one-sided square-root boundary estimate
+on a cube, of the type associated with Talagrand. Let $U$ be
+any subset of an $r$-cube, of density $u$. Use sign coordinates
+and write $x^{(i)}$ for a single sign flip. With
+$k(x)=|\{i:x^{(i)}\in U\}|$ we have
+\[
+     u(1-u)\le\frac{\pi}{4}
+          \E_x\left[\ind_{\{x\notin U\}}\sqrt{k(x)}\right].     \tag{10}
+\]
+Here $x$ is uniform on the cube. Put $f=\ind_U$,
+$D_i f(x)=(f(x)-f(x^{(i)}))/2$. For $0<t<1$ let
+$T_t f(x)=\E f(x_1\xi_1,\ldots,x_r\xi_r)$,
+where the independent signs $\xi_i$ have mean $t$.
+
+\subhead{An identity for variance.}
+On each character $\prod_{i\in J}x_i$, $D_i$ acts by the multiplier
+$\ind_{\{i\in J\}}$ and $T_t$ by $t^{|J|}$. Consequently
+\[
+ u(1-u)=\int_0^1 \E_x\sum_i D_i f(x)D_i T_t f(x)\frac{dt}{t}.
+\]
+Each nonconstant squared coefficient receives the integral
+$\int_0^1 |J|t^{|J|-1}\,dt=1$. The constant receives zero.
+
+\subhead{A pointwise gradient bound.}
+For fixed $x$,
+\[
+ D_i T_t f(x)=\frac{t}{1-t^2}
+          \E_\xi[f(x\xi)(\xi_i-t)] .
+\]
+This follows by conditioning on all signs but $\xi_i$.
+The normalized centered signs are orthonormal and orthogonal
+to constants. Squaring and summing thus gives
+\[
+ \sum_i(D_i T_t f(x))^2\le
+     \frac{t^2}{1-t^2}\operatorname{Var}_\xi f(x\xi)
+               \le \frac{t^2}{4(1-t^2)}.
+\]
+The product in the variance identity is the same at both ends of
+an edge, and vanishes on edges that do not cross. Sum twice over
+the outside ends. There $|D_i f|=1/2$ on the $k(x)$ crossing edges.
+Cauchy--Schwarz and
+$\int_0^1(1-t^2)^{-1/2}dt=\pi/2$ give (10).
+
+\page{8}{Projecting along each matching}
+Put $U=H'\cap E$ and $W=H'\cap O$. For odd $y$ let
+$t_y=|N(y)\cap U|$. Then
+\[
+   \sum_{y\in W}t_y=o(n),\qquad \sum_{y\in O}t_y=d|U|.
+\]
+In particular $|U|\le n/2-|W|+o(n/d)$, so the density
+$u=2|U|/n$ stays away from both zero and one.
+
+Identify the even sites with a $(d-1)$-cube by dropping coordinate
+$i$, which is then determined by parity. The neighbours in that
+cube of the even site matched to $y$ along direction $i$ are
+the other $d-1$ even neighbours of $y$. If the matched site
+is outside $U$, the number in $U$ among those neighbours equals
+$t_y$. Averaging (10) over the $d$ matching directions gives
+\[
+  u(1-u)\le \frac{\pi}{4}\,\frac2n
+                   \sum_{y\in O}(1-t_y/d)\sqrt{t_y}.            \tag{11}
+\]
+For $y\in W$, the sum is bounded by $\sum_W t_y=o(n)$.
+For $y\notin W$ it is at most
+\[
+ \sqrt d\sum_{y\in O\setminus W}(1-t_y/d)
+ =\sqrt d\left(n/2-|W|-|U|+\frac1d\sum_{y\in W}t_y\right)=o(n)
+\]
+by (9), the deletion of $o(sn)$ vertices and $s\le d^{-1/2}$.
+This contradicts (11), proving (1).\Proof
+
+\subhead{Range of this argument.}
+The loss $O(n\log d/d)$ in the approximation on page 4 is one
+reason this proof by itself does not address activity of order
+$1/d$. The full conjecture asks for an absolute constant times
+$1/d$ as the lower endpoint.
+
+\subhead{References.}
+[1] D. Hadas and R. Peled,
+\emph{On the critical fugacity of the hard-core model on regular
+bipartite graphs}, \href{https://arxiv.org/abs/2603.27144}
+{arXiv:2603.27144}, Section 14.3, equation (77) in Section 14.2
+and Conjecture 14.5.
+
+\noindent [2] \emph{A lower bound for balance in the hard-core
+model on the cube}, companion research note,
+\texttt{cube-balance-lower.pdf}.
+\end{document}

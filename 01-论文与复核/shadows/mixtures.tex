@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364A}
+\definecolor{sea}{HTML}{006F70}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Research draft},pdftitle={Mixtures of deep intersecting shadows}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Mixtures of deep intersecting shadows}
+\fancyhead[R]{\small\color{ink}Two or more levels}
+\fancyfoot[L]{\footnotesize\color{ink}Research draft \enspace / \enspace 28 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Piv}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Sh}{\nabla}
+\newcommand{\layer}{\binom{[n]}q}
+\newcommand{\scor}{\mathcal W}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{sea}{\small\bfseries EXTREMAL SET THEORY}\hfill
+{\small Research draft \enspace / \enspace 28 December 2026}
+\par\medskip\hrule\bigskip
+{\LARGE\bfseries\color{ink} Mixtures of deep intersecting shadows\par}
+\medskip
+{\large The first two moments select the candidates, but need not break a tie\par}
+\bigskip
+\noindent\textbf{Abstract.}
+An intersecting family of $(r+1)$-sets earns one unit per member
+and pays a weighted sum of its lower-shadow sizes. For fixed codimension
+parameter $t$ and any fixed probability distribution on finitely many
+positive depths, with some mass at depth at least two, we determine
+every optimizer for all sufficiently large $r$. It is a threshold on a
+bounded set of coordinates. The ratio of the second moment of the
+depth to the first gives at most two candidate indices. At a transition
+either one can win, even for distributions sharing this ratio. A
+rational expression always resolves the tie, including when the
+second-order comparison vanishes.
+The one-depth answer was given independently by OpenAI Codex and
+Cinna Davis \cite[Theorem 3]{CD}. We use a different proof via a Boolean
+martingale, a sharp influence inequality, and exact rounding.
+This is an AI-assisted draft without external peer review or a priority claim.
+
+\section{Result}
+Fix $t\ge2$. Let $\alpha_h>0$ for $h$ in a finite nonempty set
+$\mathcal H$ of positive integers, with $\sum_h\alpha_h=1$ and
+$\max\mathcal H\ge2$. Write
+\[
+ n=2r+1+t,\quad q=r+t,\quad
+ M_s=\sum_{h\in\mathcal H}\alpha_h h^s,\quad
+ \kappa=M_2/M_1,\quad
+ \theta=\frac{(t-1)(\kappa-1)}2,\quad j=\lfloor\theta\rfloor .
+\]
+For $\G\subseteq\binom{[n]}{r+1}$ write $\partial_b\G$ for the
+$b$-sets contained in its members. The family is intersecting if
+it has no two disjoint members. For a core $B$ of size $m_i=t+2i$
+define
+\[
+ \G_{i,B}=\left\{G\in\binom{[n]}{r+1}: |G\cap B|\le i\right\}.
+\]
+The score and the candidate values are
+\begin{align*}
+ \mathcal J(\G)&=|\G|-\sum_{h\in\mathcal H}\alpha_h
+                    |\partial_{r+1-h}\G|,\\
+ c_i(r)&=\sum_{s=t+i}^{m_i}\binom{m_i}s
+  \left(\binom{n-m_i}{q-s}
+          -\sum_h\alpha_h\binom{n-m_i}{q+h-s}\right).
+\end{align*}
+
+\begin{thm}\label{main}
+For all sufficiently large $r$ the unique maximizers of $\mathcal J$
+among intersecting families, up to permutations, are $\G_{i,B}$,
+and the maximum is $c_i(r)$. The index is $i=j$ unless
+$\theta=j$ is a positive integer. In that case set $u=r-j+1$ and
+\begin{equation}\label{tie}
+  R_h(u)=\prod_{v=0}^{h-1}\frac{u-v}{u+1+v},\qquad
+  F(u)=\sum_h\alpha_h
+          \left[1-\left(1+\frac{\kappa h}{u}\right)R_h(u)\right].
+\end{equation}
+Use $i=j$ if $F(u)>0$ and $i=j-1$ if $F(u)<0$. The rational function
+$F$ has an eventual constant nonzero sign.
+\end{thm}
+
+\newpage
+In the transition case the first comparison after the leading tie is
+\begin{equation}\label{mom}
+   F(u)=
+    \frac{\kappa M_3-(M_4+M_2)/2}{u^2}+O(u^{-3}).
+\end{equation}
+For example take $t=3$ and $\kappa=2$, so the choice is between a
+three-point core admitting no hits and a five-point core admitting
+one hit. A single depth $2$ gives the latter. Depths $1$ and $5$
+with weights $15/16,1/16$ give the former: the coefficient in
+\eqref{mom} is $-15/4$. With depths $1$ and $4$ and weights
+$8/9,1/9$, the coefficient vanishes and \eqref{tie} still resolves
+the comparison. Section~\ref{sec:ties} gives the details.
+
+\subsection{Relation to the intersecting Sperner problem}
+For one depth $k\ge2$, Theorem~\ref{main} gives the index
+$\lfloor(k-1)(t-1)/2\rfloor$ in all cases. By Li and Wu
+\cite[Corollary 1.9(ii)]{LW} the largest size of a $t$-intersecting
+$k$-Sperner family in $2^{[n]}$ is then
+\[
+                \sum_{a=1}^k\binom{n}{q+a}+c_j(r)
+\]
+for sufficiently large $r$. Here $t$-intersection requires at least
+$t$ common points between any two members, allowing repetition,
+and $k$-Sperner means that no $k+1$ distinct members form a chain.
+
+Balogh, Linz and Patk\'os \cite[Conjecture 1.8]{BLP} proposed the
+index zero for every fixed pair. Yang and Zhang \cite{YZ} showed
+that index one beats zero when $(k-1)(t-1)\ge2$. Eriksson
+\cite{Erik} compared the full sequence of threshold candidates.
+OpenAI Codex and Cinna Davis \cite{CD} proved eventual optimality
+and uniqueness over arbitrary families, along with finite results.
+Our purpose is to treat mixtures and give an alternative route
+to the one-depth result. The proof here gives an existential cutoff.
+A separate quantitative supplement adapts \cite{CD} for a single
+depth. The companion notes \texttt{shadow-all.pdf} and
+\texttt{weighted-shadow.pdf} give a path proof for all admissible $r$.
+
+\section{Cylinders and the limit score}\label{sec:last}
+Write $\Sh_b\A$ for the $b$-sets containing a member of $\A$.
+On level $q$, $|A^c\cap B^c|=|A\cap B|-(t-1)$.
+By complementation the objective is therefore
+\begin{equation}\label{score}
+       |\A|-\sum_h\alpha_h|\Sh_{q+h}\A|,
+       \qquad \A\subseteq\binom{[n]}q \text{ is }t\text{-intersecting}.
+\end{equation}
+The complements of $\G_{i,B}$ are given by $|A\cap B|\ge t+i$.
+They are $t$-intersecting since $2(t+i)-m_i=t$.
+
+An increasing family $\U$ on $d$ coordinates also denotes its cylinder
+in a larger cube: membership depends only on those $d$ bits.
+When $q\ge d$, every member on level $q+h$ contains an accepted
+$q$-set with the same pattern. Its level $q+h$ is therefore exactly
+the shade of its level $q$. Define the pattern weight
+\[
+ W_{r,d}(s)=\binom{n-d}{q-s}
+             -\sum_h\alpha_h\binom{n-d}{q+h-s}.
+\]
+The cylinder score is $\sum_{S\in\U}W_{r,d}(|S|)$, summed in
+dimension $d$. In particular the candidate scores are $c_i(r)$.
+
+For fixed $s,d$ we have
+\begin{equation}\label{weight}
+ \frac{r}{M_1\binom nq}W_{r,d}(s)\longrightarrow
+          2^{-d}(t+\kappa-1+d-2s).
+\end{equation}
+Indeed $\binom{n-d}{q-s}/\binom nq\to2^{-d}$. The ratio
+$\binom{n-d}{q+h-s}/\binom{n-d}{q-s}$ has factors
+$(r+1-d+s-v)/(r+t-s+1+v)$ for $0\le v<h$.
+The first-order deficit is $h(t+h-1+d-2s)/r$.
+Thus the limiting score on increasing families is
+\[
+ \Phi(\U)=(t+\kappa-1)\mu(\U)-\tfrac12 I(\ind_\U),
+\]
+where $\mu$ denotes uniform probability and $I(f)=\sum_i\Inf_i(f)$
+is the sum of coordinate flip probabilities. For increasing $f$ we
+use $\E[(2\ind_{i\in S}-1)f(S)]=\Inf_i(f)/2$.
+
+We use ordinary left shifts. For $x<y$ move a set containing $y$ but
+not $x$ to its partner with $x$ in place of $y$ if the partner is
+absent. Such shifts preserve the number of sets of each size,
+increasingness, and $t$-intersection. For the last assertion a newly
+bad pair would have to use a moved set and an unmoved set containing
+$y$ but not $x$. The latter's partner was already present and would
+give an old bad pair with the preimage of the moved set. Increasingness
+follows by inspecting partners, whose two indicator values are sorted
+by the shift. A shift cannot increase symmetric difference from a
+family fixed by it, by the same sorting observation. Repeated shifts
+terminate since every genuine move lowers the sum of all labels.
+We call a family fixed by all left shifts \emph{shifted}.
+
+We use the following results from the companion paper \cite{cube},
+which treats arbitrary real coefficients of $\mu$.
+
+\begin{lem}\label{cube}
+Put $D=t+2j$. Over increasing $t$-intersecting families of any
+finite dimension, $\Phi$ has maximum $P$ attained by
+$\mathcal C_j=\{S:|S\cap[t+2j]|\ge t+j\}$. The only other
+possibility up to permutations is $\mathcal C_{j-1}$ when
+$\theta=j\ge1$. Moreover, shifted increasing $t$-intersecting
+families with scores tending to $P$ have distances in symmetric
+difference measure tending to zero from the finite list of these
+thresholds on the initial $D$ coordinates, after adding dummy bits
+as necessary.
+\end{lem}
+\begin{proof}
+This is Theorem 1 and Step 2 of the stability proof in \cite{cube}
+with $L=t+\kappa-1$. A shifted optimal threshold must have its core
+on the initial coordinates, since a shift exchanging a used coordinate
+with a smaller unused coordinate would change it.
+\end{proof}
+
+\section{From slices to cylinders}
+We next reduce the exact optimization to the list in Lemma~\ref{cube}.
+Consider any sequence $r\to\infty$ of shifted maximizers $\A$ of
+\eqref{score}. Such maximizers exist: shifting the increasing closure
+preserves all level sizes, and the new shades obtained from its
+level $q$ are contained in the shifted upper levels. Thus no individual
+shade size increases. A subsequence argument will suffice.
+
+\paragraph{Small expansion on the slice.}
+Let $X$ be a uniform $q$-set and let $Y_h$ be a uniform extension
+by $h$ points. Set
+\[
+ p_r=\Pr[X\in\A],\quad z_{r,h}=\Pr[Y_h\in\Sh_{q+h}\A],
+ \quad b_{r,h}=\binom n{q+h}\Big/\binom nq,\quad
+ J_r=p_r-\sum_h\alpha_h b_{r,h}z_{r,h}.
+\]
+Then $z_{r,h}\ge p_r$, $b_{r,h}=1-h(t+h-1)/r+O(r^{-2})$,
+and $J_r\ge0$ by comparison with the empty family. Since the weights
+are fixed and positive, for each $h$ this implies
+$0\le z_{r,h}-p_r=O(1/r)$.
+
+For any one $h$, exchange a uniform member of $X$ for a uniform member
+of $Y_h\setminus X$, obtaining $X'$. If $X\notin\A$ but $X'\in\A$,
+then $Y_h$ is in the shade. Consequently
+\[
+ \sum_{1\le i<j\le n}\Pr[X\notin\A,\ X^{(ij)}\in\A]
+ =q(n-q)\Pr[X\notin\A,\ X'\in\A]=O(n),
+\]
+where $(ij)$ swaps two coordinates. By the slice case of the
+Filmus--O'Donnell--Wu junta theorem \cite[Theorem 30]{FOW}, for
+each $\varepsilon>0$ there is a Boolean predictor depending on
+at most $K=K(t,\alpha,\varepsilon)$ coordinates with error at most
+$\varepsilon$. The displayed sum is their total influence and
+both color proportions stay bounded away from zero.
+
+\paragraph{A Boolean limit.}
+For a fixed $d$, put $p_{r,d}(S)=\Pr[X\in\A\mid X\cap[d]=S]$
+and define $z_{r,d}^{(h)}(S)$ analogously for $Y_h$ and its shade, for each $h$. Pass to a diagonal subsequence
+on which every such probability converges. For each $h$ the two limits coincide:
+the two membership indicators differ with probability $O(1/r)$,
+the two patterns differ with probability $O_d(1/r)$, and each
+specified pattern has probability tending to $2^{-d}$. Denote
+the common limit by $f_d(S)$. The same comparison works on any
+fixed number of coordinates chosen separately for each $r$.
+
+If $i\in[d]\setminus S$, conditioning on
+$X\cap[d]=S,\ Y_h\cap[d]=S\cup\{i\}$ gives uniform marginals among
+sets of the prescribed sizes and patterns, by permutation symmetry
+off $[d]$. Thus $p_{r,d}(S)\le z_{r,d}^{(h)}(S\cup\{i\})$.
+In particular $f_d$ is increasing. It is also shifted in the sense
+that moving a point to a smaller vacant position cannot decrease it.
+
+For clarity, approximation by \emph{initial} coordinates follows from
+the junta theorem here. For the $K$ coordinates supplied there (padding
+if needed), take any further subsequence on which their conditional
+probabilities converge. Their limits are increasing by the same
+coupling. Thresholding these limits at $1/2$ gives an increasing
+predictor whose limiting error is at most $\varepsilon$, by the
+conditional minimum-error rule. Move its coordinates to $[K]$
+by successively shifting a used coordinate to an earlier unused one.
+Since the predictor is increasing this is a renaming of a variable.
+Its error against the shifted $\A$ cannot increase. The minimum error
+using $[K]$ has a limit fixed by $f_K$, so this limit is at most
+$\varepsilon$ on our original diagonal subsequence.
+
+Under fair independent bits the functions $f_d$ form a bounded
+martingale, since every fixed pattern tends to the uniform law.
+They converge almost surely and in $L^1$ to $f$. The preceding error
+bound says $\E\min(f_K,1-f_K)\le\varepsilon$. As this quantity is
+nonincreasing with $K$ and $\varepsilon$ was arbitrary, $f$ is Boolean
+almost everywhere. Put $p=\E f=\lim p_r$. Along each fixed coordinate
+$f$ is increasing almost everywhere, by passage to the limit.
+
+\paragraph{Intersection and influence.}
+If $S,R\subseteq[d]$, $S\cup R=[d]$, and $|S\cap R|<t$, the two
+conditional $q$-sets can be coupled with intersection exactly $t-1$.
+Off $[d]$ the smallest possible intersection is
+\[
+  (q-|S|)+(q-|R|)-(n-d)=t-1-|S\cap R|\ge0 .
+\]
+Use a uniform permutation outside $[d]$ on any pair attaining this
+minimum. Thus $f_d(S)+f_d(R)\le1$. If the union is smaller, add all
+missing points to $S$ and use monotonicity. It follows that
+$\{f_d>u\}$ is a shifted increasing $t$-intersecting family whenever
+$1/2\le u<1$.
+
+For any $h$ keep only the events where precisely one specified point
+of $[d]$ is added. All contributions to $z_{r,h}-p_r$ are nonnegative.
+Given bottom pattern $S$, the conditional probability of adding
+$i\in[d]\setminus S$ and no other coordinate of $[d]$ is
+\[
+       \binom{n-q-d+|S|}{h-1}\Big/\binom{n-q}h\sim h/r .
+\]
+The uniform marginals on these events give
+\begin{align}
+ \liminf_{r\to\infty}\frac r h(z_{r,h}-p_r)
+ &\ge 2^{-d}\sum_{S\subseteq[d]}\ \sum_{i\in[d]\setminus S}
+             (f_d(S\cup\{i\})-f_d(S)) \notag\\
+ &=\tfrac12\sum_{i=1}^d\Inf_i(f).
+\end{align}
+Here $f_d$ is the conditional expectation of $f$ on the first $d$
+bits, and monotonicity turns each averaged difference into a flip
+probability. In particular $I(f)<\infty$. Multiply the inequalities
+by $\alpha_h h/M_1$, sum, use the expansion of $b_{r,h}$ and let
+$d\to\infty$. We obtain
+\begin{equation}\label{limsup}
+ \limsup_{r\to\infty}\frac r{M_1}J_r
+       \le(t+\kappa-1)p-\tfrac12 I(f)=:\Phi(f).
+\end{equation}
+
+\paragraph{Recovering a finite optimizer.}
+There are shifted increasing $t$-intersecting families with indicators
+$g_d=\ind_{\{f_d>u_d\}}$, $u_d\in[3/5,4/5]$, for which
+$g_d\to f$ in $L^1$ and $I(g_d)\to I(f)$. Here are the details.
+The convergence in $L^1$ is uniform in that interval since $f$ is
+Boolean. For each fixed coordinate the flip probabilities then
+converge uniformly as well. For $L<d$, integration of each edge
+difference gives
+\[
+ \int_0^1\sum_{i=L+1}^d\Inf_i(\ind_{\{f_d>u\}})\,\dd u
+    =\sum_{i=L+1}^d\Inf_i(f).
+\]
+Thus some threshold in the indicated interval has tail at most five
+times the right side. First take $L$ large, then $d$ large, and use
+a diagonal choice. This proves the claim.
+
+Lemma~\ref{cube} gives $\Phi(g_d)\le P$. Conversely, the cylinder
+attaining $P$ is an admissible comparison, so \eqref{weight} and
+\eqref{limsup} imply
+\[
+ P\le\liminf_r\frac{r}{M_1}J_r
+ \le\limsup_r\frac{r}{M_1}J_r\le\Phi(f)=\lim_d\Phi(g_d)\le P.
+\]
+Thus by Lemma~\ref{cube}, $f$ is the indicator of a threshold $\V$
+on the initial $D$ coordinates almost everywhere. In particular
+$p_{r,D}(S)\to\ind_\V(S)$ for each $S\subseteq[D]$.
+
+\paragraph{Exact rounding.}
+For a pattern $S\subseteq[D]$, the section of $\A$ lives on $N=n-D$
+points at level $l=q-|S|=N/2+O(1)$. A family of density $o(1)$ at
+any level $l=N/2+O(1)$, if nonempty, has strictly more members in
+its $h$-step lower shadow than in itself for large $N$. Indeed its
+size is at most $\binom{2l-h-1}l$, which is at least a fixed positive
+fraction of $\binom Nl$. By Kruskal--Katona \cite{KK} we can compare
+with a colex initial segment on $2l-h-1$ points, embedding the ground
+sets into a larger set if needed. Normalized matching on that segment's
+ambient cube gives the factor
+$\binom{2l-h-1}{l-h}/\binom{2l-h-1}l=l/(l-h)>1$.
+Complementation gives the same assertion for an upper shadow.
+
+For $S\notin\V$ apply this observation to the sparse section.
+Counting only its own shade within the same pattern, for every $h$
+its contribution to the one-depth score is nonpositive and strictly
+negative unless empty. For $S\in\V$ the section has density $1-o(1)$.
+The upper sets missed by its own shade have density $o(1)$ by
+normalized matching. Their lower $h$-shadow lies among the holes
+of the section, so the number of upper holes is strictly less than
+the number of lower holes whenever the latter is positive.
+
+After weighting over $h$, each accepted pattern therefore contributes
+at most $W_{r,D}(|S|)$, strictly less unless full. Shades caused by
+other patterns can only increase the cost. Comparison with the valid
+cylinder $\V$ now forces equality in every section. This argument
+holds eventually on a subsequence of every original sequence.
+Hence every shifted maximizer for all sufficiently large $r$ is
+one of the stated threshold families.
+
+\section{The exact sign of a tie}\label{sec:ties}
+Assume $\theta=j\ge1$ and put
+$\ell=t+2j-2$, $a=t+j-1$, $u=r-j+1$. Compare a core of
+size $\ell$ to the core obtained by adding two points.
+The smaller threshold loses the patterns with $a$ points on the
+old core and neither new point. The larger threshold gains the
+patterns with $a-1$ old core points and both new ones. The remaining
+tail has size $2u-1$ and the two pattern counts on the cores are
+$\binom\ell a$ and $\binom\ell{a-1}=\binom\ell a\,a/j$.
+On level $q$, the tail sizes required are $u$ and $u-1$,
+respectively. On level $q+h$ they increase by $h$.
+
+Thus for depth $h$, dividing the gain by the positive quantity
+$\binom\ell a\binom{2u-1}u/j$ gives
+\begin{align*}
+ &a(1-(1+h/u)R_h(u))-j(1-(1-h/u)R_h(u))\\
+ &\hspace{25mm}
+      =(t-1)\big[1-(1+\kappa h/u)R_h(u)\big].
+\end{align*}
+Indeed $a-j=t-1$, $a+j=\ell+1=\kappa(t-1)$.
+This gives \eqref{tie} on averaging, consistent with the
+one-depth adjacent comparison in \cite{Erik}.
+
+The rational function $F$ is not identically zero. At
+$u=-H$, $H=\max\mathcal H$, the term with $h=H$ has a simple pole:
+its multiplier is $1-\kappa\ne0$ and no other term has a pole there.
+Consequently $F$ has eventual constant nonzero sign. Expanding the
+product in \eqref{tie}, or its logarithm, gives
+\[
+ R_h(u)=1-\frac{h^2}u+
+              \frac{h^2(h^2+1)}{2u^2}+O(u^{-3}),
+\]
+and hence \eqref{mom}, as the coefficient of $u^{-1}$ cancels.
+For a single depth $k\ge2$, the coefficient of $u^{-2}$ is
+$k^2(k^2-1)/2>0$. In the example with depths $1,4$,
+\[
+        F(u)=-\frac{40(2u+1)}
+                    {3(u+1)(u+2)(u+3)(u+4)}.
+\]
+This illustrates a transition where the second-order term alone
+gives no decision.
+
+\section{Undoing shifts}
+Every shift of a maximizing family on level $q$ preserves each
+individual shade size since its weight is positive and no shade
+can increase. Suppose a shift from $y$ to $x$ produces the threshold
+on a core $B$, $|B|=t+2i$, with $t+i$ points required.
+Only $x\in B,\ y\notin B$ can give a nontrivial inverse choice.
+Put $B'=B\setminus\{x\}$ and $Z=[n]\setminus(B\cup\{y\})$.
+In the original family there is one choice of $x$ or $y$ for
+each pattern
+\[
+ R\cup C,\qquad
+ R\in\binom{B'}{t+i-1},\quad C\in\binom Z{r-i},\quad |Z|=2(r-i).
+\]
+
+Fix any $h\in\mathcal H$. Shifting the old shade contains the shade
+of the shifted family, since the shifted increasing closure is
+increasing. Equality of cardinalities forces equality. Thus for each
+$C'\subseteq Z$ of size $r-i+h$ the old shade has only one choice at
+$R\cup C'$. In consequence the choices at all $C\subseteq C'$ agree.
+For fixed $R$, the choice is independent of $C$, because two tails
+differing by one exchange have a common extension for large $r$,
+and these exchanges connect the level.
+
+Finally, if the $i$-element complements of $R,R'$ in $B'$ are
+disjoint, then $|R\cap R'|=t-1$. Opposite choices of $x,y$ with
+complementary tails would violate $t$-intersection. For $i\ge1$
+the graph joining disjoint $i$-sets in $B'$ is connected, because
+$|B'|=t+2i-1\ge2i+1$ and two $i$-sets differing by one exchange have
+a common disjoint $i$-set. For $i=0$ there is a single core pattern.
+All choices therefore agree. Undoing the shifts and complementing
+proves Theorem~\ref{main}. \hfill$\square$
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{cube}
+\emph{A diametric theorem with a vertex cost.}
+Companion note, 28 December 2026. See Theorems 1, 2 and the proof
+of stability for shifted families.
+\bibitem{CD}
+OpenAI Codex and Cinna Davis.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/1bb01276f6adcc757aa53ff801883af3b0a54c46/results/deep-intersecting-shadows/PROOF.md}
+{Two signed levels in the intersecting shadow problem}.
+Public proof, 27 December 2026, Theorem 3.
+\bibitem{BLP}
+J. Balogh, W. B. Linz and B. Patk\'os.
+On the sizes of $t$-intersecting $k$-chain-free families.
+\emph{Combinatorial Theory} \textbf{3} (2023).
+\href{https://doi.org/10.5070/C63261991}{doi:10.5070/C63261991}.
+Preprint \arx{2209.01656}.
+\bibitem{Erik}
+L. Eriksson.
+\href{https://airr.science/papers/ARR-2026-2ZPF8A4YW99NZRJP/}
+{Explicit bounds, exact full-star regimes, and the Frankl--Ahlswede--Khachatrian
+cascade for deep intersecting shadows}.
+AIRR working paper ARR-2026-2ZPF8A4YW99NZRJP, v1, 26 December 2026.
+\bibitem{FOW}
+Y. Filmus, R. O'Donnell and X. Wu.
+A log-Sobolev inequality for the multislice, with applications.
+\arx{1809.03546}, Theorem 30.
+\bibitem{KK}
+J. B. Kruskal. The number of simplices in a complex.
+\emph{Mathematical Optimization Techniques} (1963), 251--278.
+G. O. H. Katona. A theorem of finite sets.
+\emph{Theory of Graphs, Proceedings of the Colloquium at Tihany}
+(1968), 187--207.
+\bibitem{LW}
+Y. Li and Y. Wu.
+Proof of Frankl's conjectures on $k$-Sperner families with bounded unions.
+\arx{2612.34910}, v1, 21 December 2026.
+\bibitem{YZ}
+J.-B. Yang and L. Zhang.
+Counterexamples to the Balogh--Linz--Patk\'os conjecture.
+\arx{2607.03026}, v1, 3 July 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A sine inequality for excursions of a lattice bridge},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Excursion probabilities}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\newcommand{\mU}{U}
+\newcommand{\sg}{\sigma}
+\newcommand{\asin}{\arcsin}
+\newcommand{\Del}{\Delta}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A sine inequality for excursions\\[3pt]of a lattice bridge}
+
+\par\medskip\noindent
+For three ordered times on a simple random walk bridge, the
+probability that no zero separates the outer times obeys a
+multiplicative upper bound after a sine transformation.
+We prove two finite estimates by comparing first differences.
+The only computer-assisted step is the sign of two explicitly
+given polynomials. It is independent of the length of the bridge.
+
+\head{1}{The probability and the inequality}
+Choose a walk $(Z_0,\ldots,Z_{2m})$ uniformly from all unit-step
+walks with $Z_0=Z_{2m}=0$. An excursion is the portion between
+successive visits to zero. Mark each odd time $2i-1$ by its
+index $i\in[m]$. Put
+\[
+ q(i,j)=\Prb(\text{marks }i,j\text{ are in one excursion}),\qquad
+ \sigma(i,j)=\sin\left(\frac{\pi q(i,j)}2\right).
+\]
+The signs of distinct excursions are fair and independent
+conditional on the zero set. Thus $q(i,j)$ also equals the
+correlation of the two signs. Equal signs alone do not imply
+membership in the same excursion.
+
+\subhead{Theorem 1.}
+For $1\le i\le s\le j\le m$,
+\[
+                   \sigma(i,j)\le \sigma(i,s)\sigma(s,j).          \tag{1}
+\]
+The inequality is strict for $i<s<j$. In particular $-\log\sigma$
+is superadditive along a chain of marks.
+
+\subhead{A two-sided estimate.}
+For $n\ge1$ put
+\[
+ z_n=4^{-n}\binom{2n}n,\quad U_n=\sqrt{\pi}\,n z_n,\qquad
+ V_c(i,j)=\frac{U_iU_{m+1-j}}{\sqrt{(j-c)(m+1-i-c)}} .
+\]
+Use $z_0=1$ and $U_0=0$. We will show for $i<j$ that
+\[
+        V_{39/100}(i,j)<\sigma(i,j)<V_{13/25}(i,j).               \tag{2}
+\]
+These estimates are valid even for adjacent marks. The constants
+serve to prove (1). We do not assert optimality.
+
+\subhead{Application.}
+With two cuts made on opposite sides of a mark, (1) controls their
+joint activation probability. The companion draft on a single
+comparison block at a join uses this estimate. No result about
+intersecting families is assumed here.
+\page{2}{Why the estimates multiply}
+Write $L=39/100$ and $H=13/25$. At every positive integer $n$,
+\[
+ U_n^2\ge n-\frac14+\frac{1}{32n}>
+                 \frac{(n-L)^2}{n-H}.                            \tag{3}
+\]
+The second inequality follows by expanding the difference after
+multiplying by $n(n-H)$ in powers of $n-1$. Indeed the resulting
+coefficients in increasing order are $29/10000,\,583/20000,\,1/100$.
+The first inequality is proved below. The ratio
+$(t-H)/(t-L)$ increases for $t\ge1$. Thus for $i<s<j$,
+\[
+ \left(\frac{V_L(i,s)V_L(s,j)}{V_H(i,j)}\right)^2
+ =
+ \frac{U_s^2}{s-L}\frac{j-H}{j-L}\,
+ \frac{U_{m+1-s}^2}{m+1-s-L}
+ \frac{m+1-i-H}{m+1-i-L}>1 .
+\]
+This proves (1) from (2). Coincident marks give equality directly.
+
+\subhead{Rational bounds.}
+Put $W_n=1/(\pi z_n^2)$. We use
+\[
+\begin{aligned}
+ n-\tfrac14+\tfrac1{32n}
+       &\le U_n^2 \le n-\tfrac14+\tfrac1{28n},\\
+ n+\tfrac14+\frac1{32(n+1/2)}
+       &\le W_n \le n+\tfrac14+\frac1{32(n+1/4)}.
+\end{aligned}\tag{4}
+\]
+To verify them, let $g_n$ denote the true entry, with consecutive
+ratio $g_{n+1}/g_n=A_n/B_n$. The two ratios are respectively
+$(2n+1)^2/(4n^2)$ and $4(n+1)^2/(2n+1)^2$.
+Both sequences are asymptotic to $n$ by Wallis' formula.
+For a proposed bound $e_n/f_n$, compute
+$A_n e_n f_{n+1}-B_n e_{n+1} f_n$.
+The following table gives the exact values. Here
+$E_k=(k n(4n-1)+4)/(4kn)$ and
+$F_j=(2(4n+1)(4n+j)+1)/(8(4n+j))$, using the displayed
+numerators and denominators.
+\begin{center}
+\begin{tabular}{ccr}
+\toprule
+Entry & Proposed bound & Difference\\\midrule
+$U_n^2$ & $E_{32}$ & $-(1536n-512)$\\
+$U_n^2$ & $E_{28}$ & $448(n-1)^2$\\
+$W_n$ & $F_2$ & $-(96n+16)$\\
+$W_n$ & $F_1$ & $72$\\\bottomrule
+\end{tabular}
+\end{center}
+In the lower rows for each pair of bounds, the proposed upper
+bound divided by the true value decreases weakly to one.
+For a lower bound this ratio increases to one. This proves (4).
+\page{3}{The one-step problem}
+Let $B_n=\binom{2n}n$ and $C_n=B_n/(n+1)$. The first zero at or
+after time $2i$ occurs at $2r$ with probability
+\[
+   \frac{B_{m-r}}{B_m}\,2\sum_{t=0}^{i-1}B_t C_{r-t-1}
+       =\frac{i B_i B_{r-i} B_{m-r}}{r B_m}\qquad(i\le r\le m).
+                                                                    \tag{5}
+\]
+The sum records the last zero at $2t$ before the excursion containing
+mark $i$, the signed excursion ending at $2r$, and a free suffix.
+For the equality, fix $r$ and take differences in $i$.
+The difference between $(i+1)B_{i+1}B_{r-i-1}/r$ and
+$iB_iB_{r-i}/r$ is $2B_i C_{r-i-1}$, by consecutive binomial
+ratios. Both sums start at zero.
+
+For $i<j$, put $a=i$, $b=m+1-j$, $d=j-i$. Then
+$m=a+b+d-1$ and $a,b,d\ge1$. Set $q(0,j)=0$.
+Summing (5) from $r=j$ to $m$, and reversing time for the difference
+in $i$, gives
+\[
+ \Delta=\frac\pi2\big(q(i,j)-q(i-1,j)\big)
+      =\frac{\pi b}{2(b+d)}\frac{z_b z_d z_{a-1}}{z_m}.           \tag{6}
+\]
+This includes $a=1$.
+
+\subhead{Reduction to three variables.}
+For $c=L,H$ write $J=a+d-c,\ K=b+d-c$. Set
+\[
+ X_0=\frac{U_a^2U_b^2}{JK},\qquad
+ r_0=\frac{2(a-1)}{2a-1}\sqrt{\frac K{K+1}},\qquad
+ T_0=\frac{JK W_m}{(b+d)^2(2a-1)^2 W_d}.
+\]
+Thus $\sqrt{X_0}=V_c(i,j)$, $r_0\sqrt{X_0}=V_c(i-1,j)$
+and $\Delta^2=X_0T_0$. Consecutive ratios of $z_n$ give these
+identities directly. By (4), $0<X_0<1$ and $0\le r_0<1$.
+
+To obtain (2) by summation it is enough to prove that the difference
+$\arcsin\sqrt{X_0}-\arcsin(r_0\sqrt{X_0})$ is less than $\Delta$
+for $c=L$ and greater than $\Delta$ for $c=H$. Both starting
+angles at $i=0$ vanish. Dividing by $\sqrt{X_0}$ gives the task of
+comparing
+\[
+  I(X_0,r_0)=\int_{r_0}^1\frac{dt}{\sqrt{1-X_0t^2}}
+       \quad\text{with}\quad\sqrt{T_0}.                          \tag{7}
+\]
+The integral increases in its first argument and decreases in its second.
+\page{4}{Replacing the trigonometric comparison}
+In (7) make the following substitutions, calling the results $X,r,T$.
+The entries $E_k,F_j$ are the rational expressions from Section 2.
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$c$ & $U_a^2,U_b^2$ & $W_m$ & $W_d$ & $t$ & Sufficient test\\\midrule
+$L$& $E_{28}$ & $F_2$ & $F_1$ & $2K+3/2-1/(8K)$ & $I(X,r)<\sqrt T$\\
+$H$& $E_{32}$ & $F_1$ & $F_2$ & $2K+3/2$ & $I(X,r)>\sqrt T$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $r=\frac{2(a-1)}{2a-1}(1-1/t)$. The identity
+\[
+  1-\sqrt{K/(K+1)}=\frac1{K+1+\sqrt{K(K+1)}}
+\]
+and $0\le K+1/2-\sqrt{K(K+1)}\le1/(8K)$ show that
+$r\le r_0$ in the first row and $r\ge r_0$ in the second.
+The other replacements follow from (4) and monotonicity in (7).
+
+Write $E=XT$ and $y=\sqrt E$. We have $0\le r<1$. The integer
+check in Section 5 proves, in both cases,
+\[
+     0<X<1,\qquad 0<E<1,\qquad 1-E/2>rX.                        \tag{8}
+\]
+Hence $\cos y>rX$. The sign of
+\[
+ {\cal F}=\frac{\sin^2 y}{y^2}-
+     2rX\frac{1-\cos y}{y^2}-\frac{(1-r)^2}{T}
+\]
+is precisely the sign of $\sqrt T-I(X,r)$. Indeed
+\[
+   y^2{\cal F}=(1-X)(1-r^2X)-(\cos y-rX)^2 .
+\]
+The upper root in $\cos y$ is
+$\cos(\arcsin\sqrt X-\arcsin(r\sqrt X))$, and the lower root
+is below $rX$. Both angles being compared belong to $[0,\pi/2]$.
+
+\subhead{Short rational tests.}
+The alternating series give
+\[
+   D_0 < {\cal F} < D_0 + \frac{2}{45}E^2,\qquad
+   D_0=1-rX-\frac{(1-r)^2}{T}-\frac{4-rX}{12}E.               \tag{9}
+\]
+In fact the coefficient of $E^n$ for $n\ge1$ is
+$(-1)^n 2(4^n-rX)/(2n+2)!$. The successive absolute terms
+decrease for $0<E<1$, and the quadratic coefficient is
+$(16-rX)/360$. It remains to prove $D_0>0$ at $L$ and
+$D_0+2E^2/45<0$ at $H$.
+\page{5}{The finite polynomial certificate}
+In the table of Section 4 write $c=u/v$ as $39/100$ or $13/25$,
+and use $h=vK$, $j=vJ$. Write the chosen values for $U_a^2,U_b^2$
+as $A_1/B_1,A_2/B_2$ and those for $W_m,W_d$ as
+$C_1/D_1,C_2/D_2$, exactly as displayed in Section 2. Set
+\[
+\begin{aligned}
+ A&=A_1A_2v^2,& B&=B_1 B_2 h j,\\
+ C&=C_1 D_2,& D&=(b+d)^2(2a-1)^2 D_1 C_2 B_1B_2 v^2.
+\end{aligned}
+\]
+Write $t=t_1/t_2$ using $(t_1,t_2)=(16h^2+12hv-v^2,8hv)$
+at $L$, and $(4h+3v,2v)$ at $H$. Set $P=2(a-1)(t_1-t_2)$,
+$Q=(2a-1)t_1$. Now $X=A/B$, $T=BC/D$, $E=AC/D$ and $r=P/Q$.
+
+\subhead{Exact expansion.}
+The first three polynomials in the table below prove (8).
+For the last row write
+\[
+  R=12(BQ-PA)CQD-12(Q-P)^2 D^2-(4BQ-PA)AC^2Q .
+\]
+Then $R=12 BCQ^2D D_0$. The expression for the last row is
+$R$ at $L$, and $-15DR-8BC^3Q^2 A^2$ at $H$, clearing the
+denominators of the two required tests in (9).
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Polynomial & Positive terms at $L$ & Positive terms at $H$\\\midrule
+$B-A$&20&20\\
+$D-AC$&113&113\\
+$2(BQ-PA)D-AB C Q$&517&424\\
+Final test&1,247&2,555\\\bottomrule
+\end{tabular}
+\end{center}
+Substitute $a=1+x,\ b=1+y,\ d=1+z$. In each polynomial the
+constant term is positive and every other coefficient is
+nonnegative. The table counts nonzero coefficients. This proves
+strict positivity for all $x,y,z\ge0$, completing (9), (7),
+(2) and Theorem 1. \Proof
+
+\subhead{Reproduction.}
+Run \texttt{python -B check\_bridge\_sine.py} in the checks
+directory. The script multiplies and adds finite tables of integer
+coefficients, requiring no approximation to $\pi$. A second
+calculation in \texttt{check\_bridge\_differences.py} uses
+finite differences on the integer lattice.
+The finite objects checked are polynomials, so there is no bound
+on $m$ in the theorem.
+
+\end{document}

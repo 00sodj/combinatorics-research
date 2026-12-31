@@ -1,0 +1,440 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Products of middle layers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Products of middle layers}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\newcommand{\om}{\omega}
+\newcommand{\Ga}{\overline\Phi}
+\newcommand{\Win}{\mathcal I}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\err}{\varepsilon}
+\newcommand{\Mass}{\mathcal M}
+\newcommand{\size}{\mathcal D}
+\newcommand{\asym}{\mathrel{\sim}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Products of middle layers}
+\par\medskip\noindent
+On a product of middle layers, an intersecting family admits
+weights on the factors that give simultaneous lower bounds on
+all products of mixed shadows. The weights depend on the
+family and are fixed before the depths are specified. We first
+compute an exact nonconstant singular value for a single layer.
+
+\head{1}{Statement}
+Let \(d\ge1\), \(r_i\ge1\) and take disjoint sets \(V_i\)
+of sizes \(2r_i\). Choose a nonempty family
+\[
+     \G\subseteq\prod_{i=1}^d \binom{V_i}{r_i}
+\]
+containing no two tuples that are complements in every
+coordinate. Equivalently, the unions of the entries of its
+tuples form an intersecting family.
+Write \(\gamma\) for its density, so \(0<\gamma\le1/2\).
+Given \(0\le k_i,l_i\le r_i\), let \(\nu_{\mathbf k,\mathbf l}\)
+be the uniform law on the target product with sizes
+\(r_i-k_i+l_i\). Put
+\[
+ \Gamma_{\mathbf k,\mathbf l}\G=
+ \big\{B:\exists A\in\G,\ \ |A_i\setminus B_i|\le k_i
+                       \text{ for every }i\big\}.
+\]
+For one factor put \(b=r-k+l,\ c=r+k-l,\ h=r-k-l\) and
+\[
+ p_r(k,l)=
+ \begin{cases}
+       (bc-h^2)/(bc+h^2),& h>0,\\
+       1,& h\le0 .
+ \end{cases}
+\]
+
+\begin{thm}\label{product}
+There are \(w_i\ge0\) of sum one such that simultaneously
+for all depth vectors,
+\[
+ \nu_{\mathbf k,\mathbf l}(\Gamma_{\mathbf k,\mathbf l}\G)
+           \ \ge\ \gamma\left(1+\sum_{i=1}^d w_i p_{r_i}(k_i,l_i)\right).
+\]
+\end{thm}
+A pure deletion or addition of depth \(k\) has coefficient
+\(k/r\). For \(k+l<r\) the coefficient is at least
+\((k+l)/r\), strictly larger when both depths are positive.
+\newpage
+\head{2}{Exact correlation at fixed overlap}
+Work on \([2r]\), with \(0\le k,l\le r\) and the parameters
+\(b,c,h\) from Section~1. Suppose \(b,c>0\).
+Draw a uniform \(r\)-set \(A\) and a uniform \(b\)-set \(B\)
+jointly by choosing uniformly among the pairs with
+\[
+                          |A\cap B|=r-k.
+\]
+Write \(Tf(B)=\EE[f(A)\mid B]\) for the conditional mean.
+
+\begin{thm}\label{spectral}
+When \(h\ne0\), the norm of \(T\) on the space of mean-zero
+functions, with uniform probability norms, is
+\[
+                     \frac{|h|}{\sqrt{bc}}.
+\]
+\end{thm}
+
+\subhead{A spanning collection.}
+For \(i\) disjoint ordered pairs \((u_a,v_a)\) define the
+contrast
+\[
+ \chi_i(S)=\prod_{a=1}^i
+       \left(\ind_{\{u_a\in S\}}-\ind_{\{v_a\in S\}}\right).
+\]
+Take all choices of pairs, including the constant for \(i=0\).
+These functions span the middle layer. To see this, induct
+on \(r\), starting with the constant on the empty ground set.
+Write \(x_u=\ind_{\{u\in A\}}\) and \(x_D=\prod_{u\in D}x_u\).
+Two \(r\)-set monomials related by a single exchange differ by
+\[
+                        (x_u-x_v)x_D,
+\]
+where \(D\) has size \(r-1\) and avoids \(u,v\).
+Whenever the leading factor is nonzero, the remaining labels
+form a middle layer on \(2r-2\) points. Expand \(x_D\) there by
+induction and multiply by the leading factor. This proves the
+claim for differences of neighbouring monomials, hence all
+differences. The monomials are the point indicators and their
+sum is one, proving the spanning assertion.
+
+Every contrast of positive degree has mean zero by swapping
+the labels in its first pair.
+\newpage
+\head{3}{An elementary recursion}
+By symmetry \(T\chi_i\) is proportional to the corresponding
+contrast on the \(b\)-layer. If any pair has equal membership
+bits in \(B\), swapping its labels makes the conditional mean
+zero. In all other cases, interchanging labels and permuting
+the unmarked ones gives the asserted proportionality.
+When \(i>\min(b,c)\) the image is zero. The adjoint satisfies
+the same symmetry statement. Therefore each contrast is an
+eigenvector of \(T^*T\).
+
+For \(1\le i\le\min(b,c)\), write \(\lambda_i\) for the
+correlation of the two contrasts at \(A\) and \(B\).
+The eigenvalue of \(T^*T\) is \(\lambda_i^2\). Since the
+contrasts span, it suffices to bound these correlations.
+Put \((t)_i=t(t-1)\cdots(t-i+1)\), with \((t)_0=1\).
+Counting the possible orientations gives
+\begin{align*}
+ \EE \chi_i(A)^2&=\frac{2^i(r)_i^2}{(2r)_{2i}},&
+ \EE \chi_i(B)^2&=\frac{2^i(b)_i(c)_i}{(2r)_{2i}} .
+\end{align*}
+In the overlap table, the four cell sizes for membership
+in \(A,B\) are \(r-k,k,l,r-l\). A contrast pair contributing
+a nonzero product uses either the two diagonal cells, with
+sign \(+1\), or the two other cells, with sign \(-1\).
+Hence
+\[
+ \lambda_i=\frac{
+   \displaystyle\sum_{u=0}^i(-1)^u\binom iu
+    (r-k)_{i-u}(r-l)_{i-u}(k)_u(l)_u}
+    {(r)_i\sqrt{(b)_i(c)_i}} .
+\]
+In particular \(\lambda_1=h/\sqrt{bc}\). By separating the
+first pair, for \(i\ge2\) we have
+\begin{equation}
+ r\sqrt{bc}\,\lambda_i
+    =(r-k)(r-l)\lambda'_{i-1}-kl\,\lambda''_{i-1}.          \label{rec}
+\end{equation}
+The primed parameters are \((r-1,k,l)\) and the double-primed
+ones are \((r-1,k-1,l-1)\). Omit a term of zero coefficient.
+Both target sizes in the reduced problems are \(b-1,c-1\).
+\newpage
+\head{4}{Bounding every degree}
+We show by induction on \(r\) that
+\begin{equation}
+     |\lambda_i|\le\frac{\max(1,|h|)}{\sqrt{bc}}
+       \qquad (1\le i\le\min(b,c)).                      \label{norm}
+\end{equation}
+Degree one is settled, which also covers \(r=1\).
+Assume \(i\ge2\). Complementing \(B\) changes the sign of \(h\)
+and preserves the absolute correlation. We may take \(h\ge0\).
+Put \(v=kl\), so
+\[
+    (r-k)(r-l)=rh+v,\qquad b=h+2l,\qquad c=h+2k .
+\]
+In \eqref{rec} the two new values of \(h\) are \(h-1,h+1\).
+Let \(J=\sqrt{(b-1)(c-1)}\).
+
+\subhead{Case \(h\ge2\).}
+By induction the absolute right side of \eqref{rec} is at most
+\[
+  \frac{(rh+v)(h-1)+v(h+1)}J
+                =h\,\frac{r(h-1)+2v}{J}\le rh .
+\]
+Indeed \(J\ge h-1+2\sqrt v\) by the arithmetic-geometric
+mean inequality, and \(r\ge\sqrt v\).
+
+\subhead{Case \(h=1\).}
+Here \(i\ge2\) implies \(k,l\ge1\), so \(J=2\sqrt v\).
+The upper bound for the same expression is
+\[
+                  \frac{r+3v}{2\sqrt v}\le r .
+\]
+For the last inequality,
+\(r(2\sqrt v-1)\ge(2\sqrt v+1)(2\sqrt v-1)=4v-1\ge3v\).
+
+\subhead{Case \(h=0\).}
+Now \(k,l\ge1\) and \(J=\sqrt{(2l-1)(2k-1)}\ge\sqrt v\).
+The bound becomes \(2v/J\le2\sqrt v\le r\).
+
+This proves \eqref{norm}. If \(h\ne0\), degree one realizes
+the bound, proving Theorem~\ref{spectral}. \hfill\(\square\)
+\newpage
+\head{5}{A two-piece bound in one layer}
+For \(p\in[0,1]\) write
+\[
+           T_p(x)=x+p\min(x,1-x),\qquad 0\le x\le1.
+\]
+Every family on the \(r\)-layer of \([2r]\) of density \(x\)
+has mixed neighbourhood on the \(b\)-layer of density at least
+\(T_{p_r(k,l)}(x)\). This statement requires no intersection
+condition on the family.
+
+\subhead{If \(h>0\).}
+Use its indicator \(f\) and the conditional mean from Section~2.
+The neighbourhood contains the support of \(Tf\).
+Put \(\eta=h^2/(bc)\).
+Theorem~\ref{spectral} and Cauchy--Schwarz give, for \(x>0\),
+\[
+ \EE(Tf)^2\le x^2+\eta x(1-x),\qquad
+ \Prb(Tf>0)\ge \frac{x}{x+\eta(1-x)}.
+\]
+With \(p=(1-\eta)/(1+\eta)\), the last ratio is at least
+\((1+p)x\) for \(x\le1/2\). For \(x\ge1/2\) subtract \(x\)
+from it to get at least \(p(1-x)\). The empty case is immediate.
+Also
+\[
+        p-\frac{k+l}{r}
+           =\frac{4klh}{r(bc+h^2)}\ge0 .
+\]
+
+\subhead{If \(h\le0\).}
+Now \(r-k\le b/2\). For every \(B\) at least one of any
+complementary pair of \(r\)-sets meets \(B\) in at least
+\(r-k\) labels. A family containing such a pair has full
+neighbourhood. Otherwise its union with its complements has
+density \(2x\). Draw \(B\) uniformly, then choose \(A\) uniformly
+among \(r\)-sets with \(|A\cap B|=\lfloor b/2\rfloor\).
+These sets exist since \(0\le b\le2r\), and \(A\) is marginally
+uniform by symmetry. Both \(A\) and its complement meet \(B\)
+in at least \(r-k\) labels. Thus \(B\) belongs to the
+neighbourhood whenever \(A\) is in the union, giving
+\(T_1(x)=\min(2x,1)\). This also covers either singleton target layer.
+\newpage
+\head{6}{Compressing the factors}
+Return to the product problem. For the source in a factor
+replace its uniform middle layer by uniform \(u\in(0,1)\).
+For the target in the same factor use \(u\in(0,1)\) with density
+\[
+     1+p\quad\text{on }(0,1/2),\qquad
+     1-p\quad\text{on }(1/2,1),
+\]
+where \(p=p_r(k,l)\). Replace the neighbourhood relation in
+this factor by equality of the two real coordinates.
+
+\subhead{Fibre replacement.}
+For every fixed tuple of other source coordinates \(y\), if
+the allowed section in this factor has density \(x_y\), replace
+it by \(0<u<x_y\). This preserves the source density. It
+also preserves absence of complementary pairs, with reflection
+\(u\mapsto1-u\) as the new complementation. Indeed opposite
+tuples \(y,y^*\) have \(x_y+x_{y^*}\le1\), since the two
+sections after complementing one of them are disjoint.
+
+Fix the other target coordinates and let \(y\) range over
+their related source tuples. Before replacement the union of
+the corresponding factor neighbourhoods has density at least
+\(\sup_y T_p(x_y)\) by Section~5. After replacement the intervals
+are nested, and the measure of \(0<u<x\) in the new target law
+is exactly \(T_p(x)\). Their union therefore has measure
+\(\sup_y T_p(x_y)\), using zero for an empty collection.
+Integration proves that replacement cannot increase the target
+neighbourhood density.
+
+\subhead{Iteration.}
+Do this once in each factor. The source replacements are
+independent of the depth vectors. They preserve decreasing
+order in each previously replaced coordinate because larger
+sections are replaced by larger intervals. The final set
+\(D\subset(0,1)^d\) is a downset of volume \(\gamma\), containing
+no pair \(u,1-u\). All sets involved are given by finite
+partitions into boxes and discrete points. Boundary conventions
+at \(1/2\) do not affect any integrals.
+
+It remains to lower-bound the probability of \(D\) under the
+product of the new target laws.
+\newpage
+\head{7}{A comparison on fair independent signs}
+Let \(f\) be an increasing Boolean rule on \(d\) independent
+fair signs \(\sigma_i\in\{-1,1\}\), with
+\(f(\sigma)+f(-\sigma)\le1\). Set \(g=\EE f\) and
+\(H(\sigma)=f(\sigma)-f(-\sigma)\). Its expansion in the
+orthonormal products \(\prod_{i\in S}\sigma_i\) has coefficients
+\(\widehat H(S)\). We have
+\[
+         \widehat H(\varnothing)=0,\qquad
+         \sum_S\widehat H(S)^2=\EE H^2=2g .
+\]
+For each nonempty \(S\) give the mass \(\widehat H(S)^2/2\)
+to any one index of \(S\). Denote the resulting amounts by
+\(a_i\), so \(\sum_i a_i=g\).
+
+\subhead{Forcing signs.}
+Force every sign in \(J\) positive. Given the signs off \(J\),
+let \(u,v\) be the conditional means of \(f(\sigma)\) and
+\(f(-\sigma)\). Their sum is at most one. The forced value
+equals \(\ind_{\{u>0\}}\) by monotonicity. Reversing the
+given signs gives \(\ind_{\{v>0\}}\) with the same mean.
+Since
+\[
+       \ind_{\{u>0\}}+\ind_{\{v>0\}}
+            \ \ge\ 2(u+v)-(u-v)^2,
+\]
+the forced expectation \(g_J\) satisfies
+\[
+  g_J\ge 2g-\frac12\sum_{S\cap J=\varnothing}\widehat H(S)^2
+      \ge g+\sum_{i\in J}a_i .
+\]
+Indeed, \(u-v\) is the conditional mean of \(H\), retaining
+precisely those products that avoid \(J\).
+
+Choose the forced signs independently with probabilities \(p_i\).
+The signs after forcing are independent with positive probabilities
+\((1+p_i)/2\). The corresponding expectation is at least
+\(g+\sum_i a_i p_i\). The allocation does not depend on the
+probabilities. This is the fixed-coordinate version of the
+Walsh argument in \emph{Deterministic cuts of excursions in a
+balanced bridge}, Section~3.
+\newpage
+\head{8}{One choice for every product neighbourhood}
+For a real coordinate \(u_i\), record
+\(v_i=\min(u_i,1-u_i)\) and give it sign \(+1\) when \(u_i<1/2\).
+Under both the source and target product laws the \(v_i\)
+are independent uniform variables on \((0,1/2)\).
+Given \(v=(v_i)\), the source signs are fair independent,
+while the target signs are independent with positive
+probabilities \((1+p_i)/2\).
+
+At each \(v\), \(D\) induces an increasing rule in the signs
+since it is a downset in the real coordinates. It excludes
+opposite signs because those yield \(u\) and \(1-u\).
+Apply Section~7 to get a base mean \(g(v)\) and coefficients
+\(a_i(v)\). Use the least index of each nonempty support in
+the allocation, for example. The rules are constant on finitely
+many regions, and all these quantities are measurable.
+Now take
+\[
+                    w_i=\frac{\EE_v a_i(v)}{\gamma}.
+\]
+They are nonnegative and sum to one since \(\EE_v g(v)=\gamma\).
+The original target neighbourhood has density at least the
+target probability of \(D\), itself at least
+\[
+       \EE_v\left[g(v)+\sum_i a_i(v)p_i\right]
+                  =\gamma\left(1+\sum_i w_i p_i\right).
+\]
+This proves Theorem~\ref{product}. \hfill\(\square\)
+
+\subhead{Sharpness on pure depths.}
+Take the family requiring a fixed label to be absent in
+factor \(i\). Its density is \(1/2\). Any depth applied only
+in another factor leaves the density unchanged, so every
+admissible vector has \(w_i=1\). Pure deletion of \(k\) in
+factor \(i\) gives target density \((1+k/r_i)/2\), with equality
+in the claimed bound. Requiring a fixed label present gives the
+analogous equality for pure additions.
+
+\subhead{Scope.}
+The conclusion concerns products of prescribed layers.
+It does not resolve the common mixture problem for all block
+majorities on a single middle layer. In one factor it supplies
+a lower bound on density.
+\newpage
+\head{9}{Finite verification}
+The standard-library program \texttt{check\_product\_shadows.py}
+uses integer arithmetic and exact rational prices. A reference
+run appears in \texttt{product-shadows-check.txt}.
+
+\subhead{One factor.}
+The program evaluates the falling-factorial formula of Section~3
+directly, checking \(312\,132\) squared correlations through
+\(r=36\). For \(r\le3\) it computes the smallest neighbourhood
+of each possible source cardinality at every depth. In the
+enumeration, any branch already covering the entire target
+can be stopped. This covers \(16\,777\,808\) pairs of source
+families and depth choices, allowing complementary pairs.
+
+\subhead{Products.}
+Index each source layer by the lexicographic order of its
+increasing label lists. Complementation reverses the index.
+The interval replacements in Section~6 can therefore be
+implemented by sorting each fibre into an initial segment.
+For each resulting sign rule the script assigns each squared
+coefficient to the least index of its support. It then tests
+the same vector on all depths, forming the target neighbourhood
+directly by taking unions of individual images.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Ranks & Selection & Families & Depth rows \\
+\midrule
+\(1,1\) & all & 8 & 128 \\
+\(1,2\) & all & 728 & \(26\,208\) \\
+\(1,1,1\) & all & 80 & \(5\,120\) \\
+\(1,1,1,1\) & all & \(6\,560\) & \(1\,679\,360\) \\
+\(2,2\) & sample & 200 & \(16\,200\) \\
+\(2,3\) & sample & 200 & \(28\,800\) \\
+\(2,2,1\) & sample & 200 & \(64\,800\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete enumerations range over nonempty admissible
+families, with three choices for each unordered pair of
+complementary tuples. The samples use a fixed seed. None of
+the computations is required in the proof.
+\end{document}

@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={An earlier position under simultaneous cuts},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}An earlier position under two cuts}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Hplus}{H_+}
+\newcommand{\R}{\mathcal R}
+\newcommand{\wt}{\widetilde}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Bp}{B^+}
+\newcommand{\Bm}{B^-}
+\newcommand{\Bh}{\widehat B}
+\newcommand{\cw}{\mathcal W}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\Proj}{\mathcal B}
+\newcommand{\ag}{\asymp}
+\newcommand{\cc}{\lesssim}
+
+\newcommand{\early}{s_*}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\EP}{E^*}
+\newcommand{\QP}{Q^*}
+\newcommand{\Pstar}{P^*}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Bstar}{\widetilde{\mathcal B}}
+\newcommand{\CD}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+An earlier position under\\[3pt]simultaneous cuts}
+\par\medskip\noindent
+For a rule on bridge signs, we compare a sequence of prefix probabilities with the gain when two cuts act simultaneously. The comparison uses the successive differences of the prefix probabilities. A restriction on the position of the last zero keeps the total cost bounded independently of the number of scales.
+
+\head{1}{Notation and assumptions}
+Let $f$ be a nonzero increasing Boolean rule on $2^{[m]}$ with pairwise intersecting accepted words. Put
+\[
+ p=\max_{f(T)=1}\min T,\qquad q=\min_{f(T)=1}\max T .
+\]
+Suppose $\ell$ is a positive integer, fewer than $2^\ell$ complementary word pairs are rejected on both sides, and
+\begin{equation}
+                         p<q\le3\ell,\qquad m\ge40\ell .          \tag{1}
+\end{equation}
+In particular $[p,m]$ and $[q]$ are accepted. A low bridge of size $n$ is a uniform walk of $2n$ unit steps from zero to zero, with law $\Prb_n$. Its positive positions are those $s$ with positive height at time $2s-1$. On a bridge of size $m$ use $\Prb=\Prb_m$ and write $W_r$ for the positive positions among the first $r$.
+
+The left and right cuts have lengths $0\le i,h\le m$. Their boundaries are
+\[
+  R_i=\min\{r\ge i: Z_{2r}=0\},\qquad
+  V=\max\{v\le m-h: Z_{2v}=0\},
+\]
+where $Z$ is the walk. The cuts force the positions $[R_i]\cup[V+1,m]$ positive. Write $A_s$ for activation of position $s$ and $\Delta$ for the gain in $f$. Put
+\[
+             Y_z(T)=f(T\cup[z+1,m])\qquad(T\subseteq[z]).
+\]
+When $R_i<p\le v$, let $\Bstar_v$ mean that both $W_v$ and $[v]\setminus W_v$ are accepted by $Y_v$ after $[R_i]$ is added to each. Define
+\[
+      \QP=\Prb(R_i<p\le V<q,\ \Bstar_V).
+\]
+Reflection uses the same $R_i,V$ for the two orientations of the prefix. Throughout, $\lesssim$ and $\asymp$ use absolute constants.
+
+\subhead{Verification.}
+The companion \texttt{check\_early\_mixed.py} uses \texttt{check\_local\_defect.py}. It checks the conditional bridge comparison, gain accounting and reserve inequality with exact arithmetic, and tests the weighted sum on $69\,799$ pairs of cuts. These finite tests use all nonzero increasing intersecting rules with $p<q$ through $m=5$ and selected rules through $m=8$, without requiring the large-rank hypothesis.
+\page{2}{The earlier position and the main estimate}
+For $1\le r<p$ let $H_r$ be the probability of acceptance after forcing $[r]$ positive and using a fresh low bridge of size $m-r$ thereafter. As in \emph{Both shadow directions near the middle-layer maximum} [A], set
+\[
+ \early=\min\{s\in[1,p]: H_r\ge19/25\ \text{for every }s\le r<p\}.
+\]
+The choice $s=p$ is allowed. Write
+\[
+ \mathcal E_1=\{\early\le R_i<p\le V\},\qquad
+ \mathcal E_2=\{R_i<\early\le V<p\},\qquad
+ \EP=\Prb(\mathcal E_1)+\Prb(\mathcal E_2).
+\]
+These are the two differences of activation between $\early$ and $p$.
+
+For a power of two $c\le\min(p,q-p)$ define
+\[
+ M_c=\max_{0\le u\le p-c}\Prb_u\!\left(Y_{p+c-1}(W_u)=1\right),
+ \qquad P'_c=\Prb(R_i<p\le V<p+c).
+\]
+The positions after $u$ through $p+c-1$ are negative in this experiment. The bridge of size zero is empty. Denote this list of powers by $\CD$, and set $M_{2c}=0$ at the index following its largest member. The sequence is nonincreasing since both the set of eligible $u$ and the acceptance events shrink.
+
+\subhead{Theorem.}
+Under (1), for every pair of cuts,
+\begin{equation}
+           \sum_{c\in\CD}(M_c-M_{2c})P'_c\lesssim \QP+\EP .         \tag{2}
+\end{equation}
+In particular $M_cP'_c\lesssim\QP+\EP$ for every $c$ by summing the later differences, since $P'_c$ is nondecreasing. The constants are uniform in the rule and the number of scales.
+
+\subhead{Use in the active-mass inequality.}
+The left side of (2) is the extra active mass on $A_p^c$ from placing $M_c-M_{2c}$ at $p+c$ for each $c$. The estimate thus applies to any constant multiple of these weights. The two terms on the right have different roles. The first provides actual gain outside $A_p$. The second is available when some mass originally assigned to $p$ moves to $\early$. Section 3 quantifies this statement, including overlap between the two sources of gain.
+\page{3}{The two gains can be used together}
+Let $r\in[\early,p-1]$ and $v\ge p$ be feasible cut boundaries. Given $R_i=r,V=v$, the middle part is a fresh low bridge of size $v-r$, independent of the outer pieces. The conditional acceptance probability after both cuts is
+\[
+        H_{r,v}=\Prb_{v-r}\big(f([r]\cup U\cup[v+1,m])=1\big),
+\]
+where $U$ is the positive set in $[r+1,v]$. Then
+\begin{equation}
+                   1-H_{r,v}\le2(1-H_r).                         \tag{3}
+\end{equation}
+Indeed take the experiment for $H_r$. Its bridge height at the boundary $2v$ is nonpositive with probability at least $1/2$. Given such a height, the part through $2v$ is stochastically below the bridge to zero, and forcing every subsequent sign positive can only help. Thus the original failure probability conditional on this height is at least $1-H_{r,v}$. The bridge comparison follows by taking nested sets of up-step locations from one uniform permutation.
+
+Since $(R_i,V)$ is invariant under reflection, the original conditional acceptance is at most $1/2$. By (3) and $H_r\ge19/25$, the conditional gain is at least $1/50$. Therefore
+\[
+       \E[\Delta\ind_{A_p^c}]\ge\Prb(\mathcal E_1)/50.
+\]
+Also $\E[\Delta\ind_{A_p^c}]\ge \QP/2$. On the event counted in $\QP$ both reflected words are accepted after forcing, and at most one was accepted before. Everywhere else the gain is nonnegative. Averaging these estimates gives
+\[
+       \E[\Delta\ind_{A_p^c}]
+              \ge \QP/4+\Prb(\mathcal E_1)/100 .
+\]
+
+\subhead{Moving a weight.}
+Moving mass $w$ from $p$ to $\early$ changes expected active mass by $w(\Prb(\mathcal E_1)-\Prb(\mathcal E_2))$. Consequently, whenever $0\le w\le1/200$,
+\begin{equation}
+ \E[\Delta\ind_{A_p^c}]
+       -w\big(\Prb(A_{\early})-\Prb(A_p)\big)
+                        \ge \QP/4+w\EP .                         \tag{4}
+\end{equation}
+No part of the gain on $A_p$ is used in (4). It can be estimated separately. The formula also holds for $\early=p$, with $\EP=0$.
+\page{4}{A right cut with a restriction on the left}
+For a power of two $d\le q-p$ put
+\[
+ n_d=\min(q-1,p+2d-2),\qquad
+ P_d=\Prb(p\le V\le n_d),\qquad P_d^*=\Prb(R_i<p\le V\le n_d).
+\]
+Only $P_d>0$ is relevant below. Thus $h>0$ and $j=m-h+1>p$. Write $e=\min(d,j-p)$ and $L=\sqrt{p+e}/e$. Define $a_n=4^{-n}\binom{2n}n$ and $c_i(u)$ as the probability of $R_i=u$ on a free fair walk. The identities of [A, Section 5] are
+\[
+    a_n\asymp(n+1)^{-1/2},\qquad c_i(u)=\frac{i a_i a_{u-i}}{u}
+                     \quad(1\le i\le u),\qquad c_0(u)=\ind_{\{u=0\}}.
+\]
+With $\pi_v=\Prb(V=v)$, time reversal gives
+\[
+ \pi_v=\frac{a_v a_{j-1-v}h a_h}{a_m(m-v)}
+      \asymp K a_v\sqrt{\frac{j-p}{j-v}},
+    \qquad K=\frac{h a_h}{m a_m\sqrt{j-p}}\quad(0\le v<\min(j,q)).
+\]
+In particular $P_d\lesssim K/L$ by summing the displayed formula as in [A, Section 5]. Thus with $E=\Prb(\early\le V<p)$,
+\begin{equation}
+       E/P_d\gtrsim L\min(p-\early,e)/\sqrt p,\qquad
+       \pi_v/P_d\gtrsim L a_v\quad(p\le v<p+e).                  \tag{5}
+\end{equation}
+
+\subhead{The earlier position survives conditioning.}
+We have
+\begin{equation}
+              \EP\ge\min(1,E/P_d)\,P_d^*.                       \tag{6}
+\end{equation}
+Given $V=v$ the prefix is a fresh low bridge of size $v$. For $v\ge\early$, the probability of $R_i<\early$ is
+\[
+     J(v)=\sum_{u=i}^{\early-1}c_i(u)a_{v-u}/a_v,
+\]
+zero for $i\ge\early$. Each ratio is nonincreasing in $v$ by $a_{n+1}/a_n=(2n+1)/(2n+2)$. Hence $\Prb(\mathcal E_2)\ge J(p)E$. The part of $P_d^*$ with $R_i<\early$ is at most $J(p)P_d$. Its other part is counted in $\Prb(\mathcal E_1)$, proving (6).
+\page{5}{A local estimate on prefix probabilities}
+Continue with $P_d>0$ and assume $e$ is sufficiently large. Set $z=p+\lfloor e/4\rfloor$. Take $0\le u<p$ and $i<p$. Put
+\[
+     X_{u,z}=\Prb_u(Y_z(W_u)=1),\qquad
+     a=\lfloor\delta\min(p-u,p-i,e)\rfloor,\qquad s=p-a,
+\]
+with a sufficiently small absolute $\delta>0$. Suppose $a\ge1$. In a bridge starting at $s$ and ending at $m$, let $U$ collect the positive positions through $z$ and put $Z(s)=\Prb_{m-s}(Y_z(U)=1)$. The first $s$ positions are negative in this experiment. Define
+\[
+ \mathcal I_e=[p+\lfloor\delta e\rfloor,p+\lfloor e/4\rfloor],
+ \qquad
+ Q^*(\mathcal I_e)=\Prb(R_i<p,\ V\in\mathcal I_e,\ \Bstar_V).
+\]
+
+\subhead{Lemma.}
+If $Z(s)\le1/16$ then $\early\le s$. Otherwise
+\begin{equation}
+          X_{u,z}\sqrt{\frac ap}\sqrt{\frac{p+e}e}
+                       \lesssim \frac{Q^*(\mathcal I_e)}{P_d}.   \tag{7}
+\end{equation}
+When $i\le u$, the definition of $a$ simplifies to $\lfloor\delta\min(p-u,e)\rfloor$.
+
+For the first claim apply [A, Section 8]. For completeness, $Z(r)\le2Z(s)$ when $s\le r<p$ by conditioning the bridge from $s$ to have nonnegative height at $2r$. In the experiment for $H_r$ the complementary prefix through $z$ has no completion unless an event of probability $Z(r)$ holds. Outside this event failure requires fewer than $\ell$ positives after $z$, by varying them and counting missing pairs. The number of positives in the entire fresh bridge is uniform by the occupation law, so
+\[
+             1-H_r\le2Z(s)+\frac{\ell+z-r}{m-r+1}
+                     \le\frac18+\frac{4\ell}{m-3\ell}<\frac6{25}.
+\]
+
+\subhead{The two independent choices.}
+Suppose $Z(s)>1/16$. On the original bridge write $U_b=\max\{v\le b:Z_{2v}=0\}$. For $s-a\le w\le s$,
+\[
+        \Prb(U_s=w)=a_w c_{m-s}(m-w)/a_m
+                         \asymp 1/\sqrt{p(s-w+1)} .
+\]
+These choices have total probability $\gtrsim\sqrt{a/p}$. They ensure $w\ge\max(i,u)$ and $w<p$, hence $R_i<p$.
+\page{6}{Restricting the position of the next selected zero}
+Given $U_s=w$ in the indicated range, the initial bridge of size $w$ is unconditioned and independent of the continuation. With probability at least $X_{u,z}/2$ its signs alone give $Y_z(W_w)=1$. Indeed the height at time $2u$ is nonnegative with probability at least $1/2$. The prefix conditioned on such a height dominates a bridge to zero.
+
+For the opposite orientation use only the positions after $w$ through $z$. Their probability of acceptance by $Y_z$ is at least $Z(s)/2>1/32$. The sign-reversed height at $2s$ is nonnegative with probability at least $1/2$, and the remaining bridge then dominates the one starting at zero there. This uses only the continuation after $w$. Both successes imply $\Proj_z$, meaning that $Y_z$ accepts both orientations without left forcing.
+
+Choose $\xi$ independently and uniformly among the integers from $p+\lfloor e/8\rfloor$ to $z$. Put $b=p+\lfloor\delta e\rfloor$. We need a zero with index in $[b,\xi]$. Given $U_s=w$, failure of this requirement has probability $O(\sqrt\delta)$. Here are the details. On a fresh bridge after $w$, before conditioning on the absence of a return through $s$, the probability of no return through any $k\in[s,\xi]$ is
+\[
+              c_{m-k}(m-w)/a_{m-w}\asymp1/\sqrt{k-w+1}.
+\]
+Thus the conditional probability of first return after $\xi$ is $O(\sqrt{a/e})$. If the first return is at $l$ with $s<l<b$, a new bridge starts there. Its probability of no zero on $[b,\xi]$ is at most
+\[
+     C\sum_{v=l}^{b-1} a_{v-l}/\sqrt{\xi-v+1}
+                   \lesssim\sqrt{(b-l)/e}\lesssim\sqrt\delta ,
+\]
+using the law of the last zero before $\xi$. Fix $\delta<1/32$ small enough that the total conditional failure probability is at most $1/64$.
+
+The zero requirement concerns only the continuation, so it can be imposed along with the second success above. Thus with probability $\gtrsim X_{u,z}\sqrt{a/p}$ we have $U_\xi\in\mathcal I_e$, $R_i<p$ and $\Proj_z$. These imply $\Bstar_{U_\xi}$. Conditional on $U_\xi=v$ the prefix is an ordinary bridge of size $v$. Averaging the last-zero probabilities over $\xi$ bounds the probability of these consequences by
+\[
+ \frac{C}{\sqrt e}\sum_{v\in\mathcal I_e}a_v
+                  \Prb_v(R_i<p,\ \Bstar_v)
+       \lesssim \sqrt{\frac e{p+e}}\frac{Q^*(\mathcal I_e)}{P_d},
+\]
+where the last step uses (5). This proves (7).\Proof
+\page{7}{Paying for the successive differences}
+We prove (2). Assume $i<p$ and $h>0$ with $j=m-h+1>p$, since otherwise the left side vanishes. For each $c\in\CD$ take $d=c$, so $e=\min(c,j-p)$. We first obtain a bound for one term $M_cP'_c$.
+
+\subhead{A short accessible interval.}
+If $e$ is bounded by a fixed absolute constant then $P'_c\le P_c\lesssim e\pi_p$ by (5). Choose $u$ attaining $M_c$. Given $V=p$, the event of a zero at $p-1$ followed by a negative excursion has probability bounded below by an absolute constant. It implies $R_i<p$. In its initial bridge of size $p-1\ge u$, the chance of $Y_{p+c-1}(W_{p-1})=1$ is at least $M_c/2$, by conditioning on nonnegative height at $2u$. Then $Y_p(W_p)=1$ and the opposite orientation is accepted because it contains $p$. Consequently $M_c\pi_p\lesssim\QP$.
+
+\subhead{An early completion.}
+If $M_c>0$ and $i\ge p-c$, then $f([i]\cup[p+c,m])=1$. Both orientations therefore accept after forcing on the event counted by $P'_c$, giving $P'_c\le\QP$.
+
+\subhead{The local comparison.}
+Otherwise assume $M_c>0$, $i<p-c$ and $e$ large. Choose $u$ attaining $M_c$ and apply Section 5. We have $X_{u,z}\ge M_c$, $a=\lfloor\delta e\rfloor\asymp e$, and $e\le c\le p$. If $Z(s)\le1/16$, then $p-\early\ge a$ and (5)--(6) give $P'_c\le P_c^*\lesssim\EP$. In the other case (7) gives
+\[
+                          M_c P'_c\lesssim Q^*(\mathcal I_e).     \tag{8}
+\]
+Together these cases show $M_cP'_c\lesssim\QP+\EP$ individually.
+
+\subhead{Summing.}
+All $c\ge j-p$ have the same $P'_c$, so their differences telescope and the individual bound applies. Among $c<j-p$, a bounded number of small $c$ are handled individually. Terms with $P'_c\lesssim\QP+\EP$ contribute $O(\QP+\EP)$ in total because the differences sum to at most one. In the remaining terms $e=c$ and (8) applies. The intervals $\mathcal I_c$ have bounded overlap for powers of two, since $v\in\mathcal I_c$ implies $\delta c/2\le v-p\le c/4$ for sufficiently large $c$. Hence their contributions sum to $O(\QP)$. This proves (2).\Proof
+
+This AI-assisted research draft has not been externally peer reviewed.
+\end{document}

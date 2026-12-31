@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Mixed shadows near the middle-layer maximum},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Near the middle-layer maximum}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sign}{\mathcal S}
+\newcommand{\markproof}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Neg}{\mathcal N}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\cat}{\operatorname{Cat}}
+\newcommand{\Rhs}{\mathcal R}
+\newcommand{\Lhs}{\mathcal L}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Mixed shadows near the\\[3pt]middle-layer maximum}
+\par\medskip\noindent
+We prove a simultaneous comparison for intersecting families on the middle layer of the Boolean lattice. It applies whenever the number of missing complementary pairs is less than $2^{\lfloor(m/8)^{1/3}\rfloor}$, where $m$ is the rank. We also cover up to three missing pairs at every rank. The argument uses a different notion of defect on sign words and an exact estimate for the last zero before a cut.
+
+\head{1}{The comparison}
+Write $[m]=\{1,\ldots,m\}$ and $N=\tfrac12\binom{2m}m$. For $1\le j\le m$ and $0\le k,l\le m$ put
+\[
+ \HH_j=\{A\in\tbinom{[2m]}m:|A\cap[2j-1]|\ge j\},\qquad
+ \HH_0=\varnothing,
+\]
+\[
+ \Gamma_{kl}\G=\{B\in\tbinom{[2m]}{m-k+l}:
+                     |A\setminus B|\le k\text{ for some }A\in\G\}.
+\]
+The pairs $(k,0)$ and $(0,l)$ describe lower and upper shadows. The pair $(k,k)$ describes a closed metric ball around the family in the Johnson graph.
+
+\subhead{Theorem 1.}
+Let $m\ge1$, and let $\G\subseteq\binom{[2m]}m$ be intersecting. Its deficit is $D=N-|\G|$. Suppose that
+\[
+      D\le3\qquad\text{or}\qquad
+      0<D\ \text{ and }\ m\ge8(1+\lfloor\log_2D\rfloor)^3 .
+\]
+There are nonnegative weights independent of $k,l$ with
+\begin{equation}
+ \sum_{j=1}^m\lambda_j=\frac{|\G|}N,\qquad
+ |\Gamma_{kl}\G|\ge\sum_{j=1}^m\lambda_j|\Gamma_{kl}\HH_j|
+                  \quad (0\le k,l\le m).
+\end{equation}
+Equivalently one may give the remaining mass to $\HH_0$.
+
+\subhead{Scope.}
+This gives an unbounded range of deficits with no structural restriction on the family. We do not claim the exponent or constant is sharp. Even $D=1$ may require at least two nonempty indices, as shown in \emph{The first obstruction to a single block}. The general case of (1) remains open here.
+
+\page{2}{Transferring a deficit to sign words}
+We record the reduction explicitly. A shift of labels $i<j$ moves a set containing $j$ but missing $i$ to its exchanged mate if that mate is absent. It preserves cardinality and intersection. Indeed, if a moved set becomes disjoint from an unmoved one, the latter must contain $j$ and miss $i$. Its mate was present and disjoint from the original moved set.
+
+A shift cannot increase any neighbourhood size. A new neighbour must contain $i$ and miss $j$, and its exchanged mate was an old neighbour. This mate is lost. A stationary witness for it would either work for the new neighbour or have its mate present to do so. If a moved witness worked for the mate, exchanging both sets back would make the original witness work for the new neighbour. Iterating gives a shifted $\G$, since a nontrivial shift decreases the sum of the labels.
+
+Use walks of $2m$ unit steps with endpoints $2k,2l$. The walk of $B$ is $Z_t=2k+2|B\cap[t]|-t$. Its sign word is
+\[
+ S(Z)=\{s\in[m]:Z_{2s-1}>0\},\qquad x_s(S)=\ind_{\{s\in S\}} .
+\]
+Write $A_{kl}(f)$ for the sum of $f(S(Z))$ over these walks. For $k=l=0$ call the walks low. The largest low walk belonging to a candidate witness for $B$ is $\min(Z_t,t,2m-t)$. Add the first $k$ missing labels to $B$, then keep the first $m$ labels. A shifted family is increasing in the walk order, since increasing every prefix count is achieved by shifting elements to the left. Both caps are positive at the observations, so $A_{kl}(x_j)=|\Gamma_{kl}\HH_j|$.
+
+\subhead{Coupling.}
+For each word $S$ sample a uniform low walk $P^S$ with that word. The samples can be joined so that
+\[
+  P^S\le P^T\ (S\subseteq T),\qquad
+  P^{[m]\setminus S}=-P^S .                                    \tag{2}
+\]
+Here is a finite-state construction. Start with two-step excursions of the prescribed signs. At a shared random internal time resample the height uniformly from its legal choices, using a shared fair bit. When there are two choices, order them from lower to higher for a positive prescribed odd sign, and in reverse order for a negative sign. At an even time use the common sign of the two neighbours, with opposite signs forcing height zero. The unconstrained extremes are the larger neighbour minus one and the smaller neighbour plus one. Both increase in the neighbours, and within one sign the truncation preserves this property. Across different signs the choices are ordered. The update preserves (2) and commutes with reflection.
+
+\page{3}{Defects and the two pivots}
+Each marginal chain has symmetric transitions, holding probability at least $1/2$ and a connected state space. For connectivity, take the pointwise minimum of two walks with the same signs, again a legal walk. A walk strictly above this minimum somewhere has a peak at a positive difference that can be lowered by two. Indeed one can climb to a local peak from any such time while keeping the difference positive. Lowering there stays above the minimum and respects the sign. Thus the marginal converges to uniform. A subsequential limit of joint laws gives (2).
+
+For a fixed word realized at both endpoint pairs, a uniform lifted walk can be coupled above a uniform low walk. Start from any such ordered pair, for instance by replacing the low walk by the minimum of the two, and resample both with the same updates. The extremes remain ordered and the same convergence proof applies. This comparison only needs a separate coupling for each word and endpoint pair.
+
+Set $f(S)=\ind_{\{P^S\text{ belongs to }\G\}}$. It is increasing and intersecting, by (2), since the two members of a complementary pair cannot both belong to $\G$. We have
+\[
+        |\G|=\E A_{00}(f),\qquad
+        |\Gamma_{kl}\G|\ge\E A_{kl}(f).                           \tag{3}
+\]
+Indeed an accepted low walk below a lifted walk witnesses the latter's membership in the neighbourhood, by the maximal completion formula. Crucially, for \emph{each sample}, the number $d(f)$ of unordered complementary word pairs with neither word accepted satisfies
+\[
+                               d(f)\le D.                         \tag{4}
+\]
+Each such pair supplies a missing complementary pair of actual sets by (2), and different words require different walks.
+
+\subhead{The pivot gap.}
+Discard the zero rule, for which zero weights suffice. Put
+\[
+ p=\max_{f(S)=1}\min S,\quad q=\min_{f(S)=1}\max S,\quad g=q-p.
+\]
+The prefix $[q]$ and suffix $[p,m]$ are accepted, so $g\ge0$. Every word between $[p]$ and $[q-1]$, inclusively, is rejected along with its complement. For $g>0$ this gives $2^{g-1}\le d(f)$, proving in particular
+\[
+                        D\le3 \ \Longrightarrow\ g\le2.            \tag{5}
+\]
+For $g\le2$ the comparison at every lift follows from Theorem 1 of the companion \emph{Deterministic cuts of excursions in a balanced bridge}. Averaging its weights in (3) already proves the first part of Theorem 1. Below we prove the growing range, including arbitrary gaps, using only elementary bridge counts and the cut identity.
+
+\page{4}{Cuts and occupation counts}
+Write $\Prb$ for the uniform low law, $\gamma=\Prb(f=1)\le1/2$. Break the walk at every zero into excursions. An excursion between $2u$ and $2v$ occupies positions $u+1,\ldots,v$. Given this partition the block signs are independent and fair, by reflection. A cut forces all blocks touching $[i]$ or $[j,m]$ positive, with $0\le i\le m$ and $1\le j\le m+1$. The choices $i=0$ and $j=m+1$ omit the respective cuts. Write $A_s$ for activation of position $s$ and $\Delta$ for the resulting gain of $f$.
+
+It suffices to find fixed coefficients $u_s\ge0$ of sum $\gamma$ such that
+\begin{equation}
+       \E\Delta\ge\sum_s u_s\Prb(A_s)
+              \quad\text{for all cuts}.                           \tag{6}
+\end{equation}
+Indeed the expected sign indicator after the cut is $(1+\Prb(A_s))/2$, giving weights $2u_s$. The cut identity in Section 2 of \emph{Deterministic cuts} writes $A_{kl}$ as a nonnegative combination of these cut expectations and evaluation on the all-positive word. More explicitly, write $B_a(k)=\binom{2a}{a-k}$, $W_a(k)=B_a(k)/B_a(0)$, $W_{-1}=0$. The coefficient of cut $(i,j)$ is
+\[
+ B_m(0)\big(W_i(k)-W_{i-1}(k)\big)
+       \big(W_{m+1-j}(l)-W_{m-j}(l)\big).
+\]
+The remaining coefficient is $B_m(k-l)-B_m(k)B_m(l)/B_m(0)\ge0$. Since $2\gamma\le1$ the all-positive comparison holds as well.
+
+\subhead{Uniform occupation.}
+On a low bridge of length $2a$ the number of positive positions is uniform on $\{0,\ldots,a\}$. Here is a generating function proof. Let $C(z)=\sum_{a\ge0}C_a z^a$ with $C_a=\binom{2a}a/(a+1)$ the Catalan numbers. A positive excursion of length $2h$ has $C_{h-1}$ possibilities by removing its outer steps and reflecting at the first visit below zero to count nonnegative bridges. A bridge is a sequence of signed excursions, so its bivariate generating function, marking positive and negative positions separately, is
+\[
+ \frac{1}{1-xC(x)-yC(y)}
+   =\frac{xC(x)-yC(y)}{x-y}
+   =\sum_{a\ge0} C_a\sum_{v=0}^a x^v y^{a-v}.
+\]
+The middle equality uses $C(z)=1+zC(z)^2$.
+
+\page{5}{A gain from the number of missing words}
+For a nonzero rule let $\ell$ be a positive integer with $d(f)<2^\ell$. We focus on $g\ge1$, thus $g\le\ell$. Since there are $2^a$ subsets of an $a$-element set, we have the following stronger implication:
+\[
+         [p]\subseteq S,\quad f(S)=0
+               \quad\Longrightarrow\quad |S\setminus[p]|<\ell.    \tag{7}
+\]
+Indeed every word between $[p]$ and $S$ is rejected, with its complement rejected because it misses $[p]$. These give distinct pairs. The reversed assertion holds for the suffix $[q,m]$.
+
+Reverse time, with the positions of $f$ reversed as well, if necessary so that $p\le m+1-q$. This only interchanges the roles of the two cuts. Assume $m-p+1\ge 2\ell$ and write
+\[
+                    \delta=\frac{\ell}{m-p+1}.
+\]
+We claim that the conditional gain has the following lower bounds whenever the indicated event has positive probability:
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Activation event & Lower bound on $\E(\Delta\mid\text{event})$\\
+\midrule
+Both $A_p$ and $A_q$ & $1/2$\\
+$A_p$ only & $1/2-\delta$\\
+$A_q$ only & $\max(0,1/2-\ell/q)$\\
+Neither & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row suppose also that $m-q+1\ge\ell$. If one cut reaches both pivots an accepted prefix or suffix is forced. Otherwise the forced prefix contains $[p]$ and the forced suffix contains $[q,m]$, giving acceptance by (7). Before forcing, sign symmetry and intersection bound the conditional acceptance by $1/2$ on any partition event.
+
+For the second row, the forced prefix ends at some $r\in[p,q-1]$, and the forced suffix has length $h\le m-q$. Given these boundaries the middle is a uniform low bridge of length $2(m-r-h)$. Indeed the end restrictions fix the first zero after the left cut and the last zero before the right cut and concern only the outer pieces. With $t=r-p+h$, (7) and uniform occupation bound the failure probability by
+\[
+         \frac{(\ell-t)_+}{m-p+1-t}\le\delta .
+\]
+This proves the second row. For the third, reverse the reasoning, or use nonnegative gain if $q<2\ell$. In particular, if $\delta+\ell/q\le1/2$, the two single-activation guarantees already sum to at least $1/2$.
+
+\page{6}{An extra gain near an end}
+We need another bound for the third row when $q$ is small. Assume that $p$ is not common to all accepted words. Then $[m]\setminus\{p\}$ is accepted. We prove
+\[
+ \E(\Delta\mid A_q\setminus A_p)
+       \ \ge\ \frac{m-q+1}{(4p-2)(2g-1)(m-p)}.                    \tag{8}
+\]
+
+When $A_q\setminus A_p$ is possible, the cuts have $i<p<j\le m$. Denote by $2V$ the last zero at or before $2j-2$. Necessarily $p\le V<q$. Given $V=p$, the prefix bridge of length $2p$ is uniform, and the right cut forces the whole suffix following $p$. If the sign at $p$ is positive, acceptance follows from $[p,m]$. If the prefix has just its last sign negative, acceptance follows from $[m]\setminus\{p\}$. This last event has probability
+\[
+                   c_p=\frac{C_{p-1}}{\binom{2p}p}=\frac1{4p-2}
+\]
+given $V=p$, and precludes the left cut reaching $p$. Given $V=p$ and left avoidance of $p$, the sign at $p$ remains fair, while the displayed event retains probability at least $c_p$. More precisely, multiplying the conditional gain by the conditional probability of left avoidance gives at least $c_p$, because the positive-sign half cancels the upper bound $1/2$ on the original acceptance. The gain is nonnegative elsewhere. Hence
+\[
+ \E[\Delta\,\ind_{A_q\setminus A_p}]\ge c_p\Prb(V=p),\qquad
+ \Prb(A_q\setminus A_p)\le\sum_{v=p}^{\min(j,q)-1}\Prb(V=v).       \tag{9}
+\]
+
+\subhead{The last zero.}
+Put $d_a=4^{-a}\binom{2a}a$. The probability that a free fair walk first returns at time $2a$ is $e_a=2C_{a-1}/4^a=d_{a-1}/(2a)$. Splitting after $2v$ at that first return gives, for $a=j-v\ge1$, $b=m-j\ge0$,
+\[
+  d_m\Prb(V=v)
+     =d_v\sum_{h=0}^b e_{a+h}d_{b-h}
+     =d_v d_{a-1}d_{b+1}\frac{b+1}{a+b}.                         \tag{10}
+\]
+For the last identity the sum equals $e_a$ at $b=0$. Its recursion is $e_a d_b$ plus the sum with indices $(a+1,b-1)$. Substitute $d_{s+1}/d_s=(2s+1)/(2s+2)$ to check the formula by induction.
+
+\page{7}{Combining the two gains}
+Since $d_v$ decreases, division in (10) gives
+\[
+ \sum_{v=p}^{\min(j,q)-1}\frac{\Prb(V=v)}{\Prb(V=p)}
+ \le\frac{m-p}{m-q+1}
+       \sum_{h=0}^{\min(j-p,g)-1}\frac{d_{j-p-1-h}}{d_{j-p-1}}
+ \le\frac{m-p}{m-q+1}(2g-1).
+\]
+Indeed for fixed $h$ the ratio $d_{u-h}/d_u$ decreases with $u\ge h$. At $j-p\le g$ the sum is $2(j-p)-1$, by
+$\sum_{t=0}^u d_t=(2u+1)d_u$. For $j-p\ge g$ use the bound at $j-p=g$. This proves (8) by (9).
+
+\subhead{A usable test for a single rule.}
+In the stated orientation, suppose $g>0$, $d(f)<2^\ell$, $m-p+1\ge2\ell$ and $m-q+1\ge\ell$. If
+\[
+ \frac{\ell}{m-p+1}
+ \ \le\ \max\left\{\frac12-\frac\ell q,\quad
+       \frac{m-q+1}{(4p-2)(2g-1)(m-p)}\right\},                    \tag{11}
+\]
+then the two weights
+\[
+       \lambda_p=2\gamma(1-2\delta),\qquad
+       \lambda_q=4\gamma\delta
+\]
+work whenever $p$ is not common. Indeed $u_p=1/2-\delta$ and $u_q=\delta$ meet all four conditional bounds. Multiplying by $2\gamma$ brings their sum to $\gamma$ as required by (6), and doubling again gives the displayed weights. When there is a common position, Theorem 1 of \emph{Deterministic cuts} gives a single coefficient $2\gamma$ there. For $g=0$, activation of the common pivot forces an accepted prefix or suffix, so that position alone also suffices.
+
+\subhead{A uniform sufficient condition.}
+Take $\ell=1+\lfloor\log_2D\rfloor$. By (4), every sample satisfies $d(f)<2^\ell$. For $D\ge4$ we have $\ell\ge3$. If $m\ge8\ell^3$ and $p\le m+1-q$, then $m-p+1\ge(m+1)/2$ and $m-q+1=m-p+1-g\ge\ell$. For $q\ge2\ell+1$,
+\[
+  \frac{\ell}{m-p+1}\le\frac{1}{4\ell^2}
+        \le\frac1{2(2\ell+1)}\le\frac12-\frac{\ell}{q}.
+\]
+For $q\le2\ell$, the product $(4p-2)(2g-1)=2(2p-1)(2g-1)$ is at most $2(2\ell-1)^2$ by $p+g=q$. Thus
+\[
+      m-q+1\ge8\ell^3-2\ell+1\ge\ell(4p-2)(2g-1),
+\]
+which gives the second bound in (11). The weights for each rule have sum $2\gamma$. Averaging by (3) gives total $|\G|/N$ and proves Theorem 1.\markproof
+
+\page{8}{Finite tests and scope}
+The sufficient condition can be used at a particular rank without the simplification $m\ge8\ell^3$. For example, fix an upper bound $D_0<2^\ell$ for the deficit. For each integer pair $p,q$ with
+\[
+              2\le p,\quad 3\le q-p\le\ell,\quad p+q\le m+1,
+\]
+one can check $m-p+1\ge 2\ell$, $m-q+1\ge\ell$ and (11). If all pairs pass, (1) holds for every $\G$ at that rank with $D\le D_0$. Reversal handles the opposite orientation. The omitted cases have $g\le2$ or a common position, since $p=1$ implies that all accepted words contain $1$. There is no assumption that a passed rank forces the next rank to pass.
+
+\subhead{Verification.}
+The script \texttt{check\_deficit.py} independently enumerates low walks, full sign words and their complementary pairs in small ranks. It tests the occupation law, the zero distribution, the two-cut gains and the weights where (11) applies. It also checks the sufficient numerical conditions beyond the ranks accessible to word enumeration. The script uses integer and rational arithmetic. The finite checks are auxiliary to the proofs.
+
+\subhead{Dependencies.}
+The companion \emph{Deterministic cuts of excursions in a balanced bridge} supplies its Section 2 identity and its Theorem 1 for common positions and gaps at most two. Formula (3) is the middle-layer version of the general sign reduction. The transfer of the \emph{number} of omitted pairs in (4) uses the exact reflection available here. No analogous numerical defect bound for arbitrary endpoints is asserted.
+
+\subhead{Interpretation.}
+All comparisons in the second half of the proof use at most two positions for an individual nonzero sign rule. The rule is random in (3), so the averaged measure may have many more positions. In particular, neither (11) nor Theorem 1 gives a two-position upper bound for arbitrary families. The proof of the numerical range is independent of floating point computations. This is an AI-assisted research draft without external peer review.
+\end{document}

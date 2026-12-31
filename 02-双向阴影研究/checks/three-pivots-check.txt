@@ -1,0 +1,5 @@
+PASS ratios and return masses, 2 <= p,r <= 100
+m=5 p=2 rules=2196 states=314 inequalities=147
+m=6 p=2 rules=1092311 states=15645 inequalities=199
+m=6 p=3 rules=1092311 states=14369 inequalities=199
+PASS 2186818 combinations, 30328 distinct subproblems, 435062590 inequalities.

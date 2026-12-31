@@ -1,0 +1,99 @@
+\sect{reduce}{带符号的计数}{把阴影的代价写进符号类}{07 \quad 真正要优化的是两个不同起点的计数差}
+对相容配置 $x$，给每个从零出发的坐标赋函数 $N_0(S)\chi$，给每个从 $2k$ 出发的坐标赋函数 $-N_{2k}(S)\chi$。记它们在 $x$ 处的总和为 $H(x)$。空的符号类贡献零。
+
+式 (3) 右端恰是 $|\GG|-|\partial^k\GG|$。原因是每个系数的绝对值正好是类大小，它消去了平均中的分母。于是存在一个相容配置，使得
+\begin{align*}
+ V_k(\GG)
+ &\le H(x)\\
+ &=\sum_{S\subseteq[R]}\Big(N_0(S)\chi(P^S)-N_{2k}(S)\chi(Q^S)\Big)\\
+ &\le \sum_{S\subseteq[R]}\big(N_0(S)-N_{2k}(S)\big)f(S)=: L_k(f).
+\end{align*}
+最后一个不等式利用 $Q^S\ge P^S$ 与 $f(S)=\chi(P^S)$，并且阴影项前的符号为负。
+
+\sub{候选族对应单个坐标}
+令 $e_j(S)=\ind_{\{j\in S\}}$。在时刻 $2j-1$ 高度为正，对起点为零的路径等价于前 $2j-1$ 个位置至少选 $j$ 个点。对起点为 $2k$ 的路径，它等价于至少选 $j-k$ 个点。所以
+\[
+                         L_k(e_j)=V_k(\HH_j).
+\]
+同一 $\HH_j$ 的任意两个成员都在这个奇数块内占严格多数，故必有公共点。只要证明某个坐标的得分足够大，最大值就已确定。
+
+\key{\emphb{余下的任务}\quad 对同一个单调相交函数 $f\not\equiv0$，选
+\[
+                    j=\min\{i\in[R]:f([i])=1\}.
+\]
+下两页将证明 $L_k(f)\le L_k(e_j)$。这个 $j$ 只由 $f$ 决定，与深度 $k$ 及路径最后一次回到零的时刻都无关。}
+
+若 $f$ 恒为零，得分是零。末端候选 $\HH_R$ 的得分为
+$\binom{2R-1}R-\binom{2R-1}{R-k}\ge0$，因此零函数也满足所需上界。
+
+\sect{reflect}{桥上的反射}{四类路径与第一种反射}{08 \quad 固定最后一次到达零点的时刻，尾段保持不动}
+从 $0$ 或 $2k$ 出发的路径都终止于 $-T\le0$，所以都到过零。最后一次到零的时刻为 $2d$，其中 $0\le d\le R$。固定这个时刻和之后的整段路径。尾段若非空，离开零后就严格为负。把余下的前 $2d$ 步称为一座桥。
+
+若 $d<j$，则所有正号集都包含于 $[d]$，因而 $e_j$ 和 $f$ 都为零。以下设 $d\ge j$，记 $u=2j-1$。所谓接受，是指 $f(S(P))=1$。只需列出 $f$ 与 $e_j$ 意见不同的四类桥。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+类别 & 起点 & 时刻 $u$ 的符号 & $f$ 接受 & 对 $L_k(e_j)-L_k(f)$ 的贡献\\
+\midrule
+$A$ & $2k$ & 正 & 否 & $-1$\\
+$B$ & $0$ & 负 & 是 & $-1$\\
+$C$ & $0$ & 正 & 否 & $+1$\\
+$D$ & $2k$ & 负 & 是 & $+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+于是要证明 $|A|+|B|\le |C|+|D|$。我们把左边的每座桥送给右边一座不同的桥。
+
+\sub{把 $B$ 送入 $C$}
+对 $P\in B$，将整座桥关于零线反射，得到 $-P$，尾段不动。它的正号集在 $[d]$ 内恰好与原正号集互补，故因相交性而被拒绝。它在 $u$ 处为正，属于 $C$。这个操作可逆，且像的特征是再反射一次便被接受。
+
+\sub{先尝试把 $A$ 送入 $D$}
+取 $Q\in A$。如果前 $j$ 个奇数时刻全为正，$S(Q)$ 就包含 $[j]$，按单调性必被接受，矛盾。因第 $j$ 个符号为正，较早必有负号。由此可知首次到零的时刻 $\tau$ 满足 $\tau<u$。
+
+只将桥从 $\tau$ 到 $2d$ 的部分关于零线反射，记新桥为 $Q'$。它在 $u$ 处为负。若被接受，它便属于 $D$。首次到零的时刻没有改变，所以像唯一确定原桥。
+\evidence{这里所有反射都在固定尾段之前进行。不同尾段或不同的 $d$ 不会互相混淆。}
+
+\sect{finish}{注入的完成}{第二种反射为什么不会撞车}{09 \quad 剩下的桥仍能进入 C，且与刚才的像互不相交}
+现设 $Q\in A$，而上页构造的 $Q'$ 仍被拒绝。回到原来的 $Q$，取它首次到达高度 $k$ 的时刻 $\sigma$。由于起点为 $2k$，有 $\sigma<\tau<u$。将开头一段关于直线 $y=k$ 反射，令
+\[
+ P_s=\begin{cases}2k-Q_s,&0\le s\le\sigma,\\
+                    Q_s,&\sigma\le s\le 2d.
+       \end{cases}
+\]
+它从零出发，在 $u$ 处为正，且逐点不超过 $Q$，因此同样被拒绝。这就得到一座 $C$ 中的桥。
+
+\begin{center}
+\begin{tikzpicture}[x=.66cm,y=.47cm,font=\sffamily\small]
+\begin{scope}
+\draw[rulec!65,step=1,very thin] (0,-1)grid(8,4);
+\draw[quiet,->](-.25,0)--(8.55,0);
+\draw[teal,line width=1.55pt] (0,4)--(5,-1)--(7,1)--(8,0);
+\draw[ochre,line width=1.35pt,dashed](4,0)--(5,1)--(7,-1)--(8,0);
+\draw[quiet,dotted](7,-1.3)--(7,3.7);
+\node[quiet,above]at (7,3.7){$u$};
+\node[teal,above] at (.2,4){$Q$};
+\node[ochre,below] at (7,-1){$Q'$};
+\node[quiet,below left] at (4,-.02){$\tau$};
+\node[ink] at (4,-2.65){在 $\tau=4$ 之后反射};
+\end{scope}
+\begin{scope}[xshift=7.65cm]
+\draw[rulec!65,step=1,very thin] (0,-1)grid(8,4);
+\draw[quiet,->](-.25,0)--(8.55,0);
+\draw[quiet,dashed](-.15,2)--(8.2,2)node[right]{$k$};
+\draw[teal,line width=1.55pt] (0,4)--(5,-1)--(7,1)--(8,0);
+\draw[ochre,line width=1.35pt,dashed](0,0)--(2,2);
+\draw[quiet,dotted](7,-1.3)--(7,3.7);
+\node[quiet,above]at (7,3.7){$u$};
+\node[teal,above]at (.2,4){$Q$};
+\node[ochre,below]at (.15,0){$P$};
+\node[quiet,above right]at (2,2){$\sigma$};
+\node[ink] at (4,-2.65){在 $\sigma=2$ 之前反射};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\smallnote{图 3\quad 取 $k=2,d=j=4$，让 $f$ 要求第 3、4 个符号同时为正。$Q$ 与 $Q'$ 的正号集分别为 $\{1,2,4\}$ 和 $\{1,2,3\}$，两者都被拒绝。两图橙线均标出改变的部分。}
+
+\sub{关键的排重}
+对于桥的奇数时刻有 $S(-P)\subseteq S(Q')$。在 $\tau$ 之前，$Q'$ 的奇数高度全为正。在 $\tau$ 之后，$-P$ 与 $Q'$ 完全相同。于是 $-P$ 也被拒绝。上页从 $B$ 送进 $C$ 的那些桥，取负以后却会被接受，所以两批像不相交。
+
+此外，$P$ 首次到达 $k$ 仍在 $\sigma$，同样反射一次可恢复 $Q$。注入完成。逐个尾段相加有 $L_k(f)\le L_k(e_j)$。结合有限平均引理，任意相交族的得分都不超过某个 $\HH_j$ 的得分，而所有 $\HH_j$ 本身可行。定理一的最大值等式得证。\hfill$\square$

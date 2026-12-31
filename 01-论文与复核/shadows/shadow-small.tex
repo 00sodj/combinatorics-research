@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Mixed neighbourhoods with at most six sign positions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Mixed neighbourhoods}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 28 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Om}{\Omega}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bp}{\mathcal B}
+\newcommand{\lp}{\mathcal L}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{4pt}
+\clubpenalty=9000\widowpenalty=9000
+\usepackage{needspace}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\usepackage{booktabs}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 28 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Mixed neighbourhoods of intersecting families\\[3pt]with at most six sign positions}
+\par\medskip
+\noindent
+We give a common probability distribution on the complete-intersection
+blocks controlling all lower shadows, all upper shadows, all same-layer
+Johnson neighbourhoods and their mixed versions. The assumption is
+\(R-t+1\le6\), with no upper bound on the ground-set size or on \(t\).
+For at most four sign positions the proof is direct. The last two
+cases use a finite certificate with integer arithmetic and polynomial
+identities in two unbounded parameters. We also handle maximum-size
+intersecting families on the middle layer at every rank.
+
+\head{1}{Statement}
+Write \([s]=\{1,\ldots,s\}\). Let \(1\le t\le R\le n\) and
+let \(\G\subseteq\binom{[n]}R\) be \(t\)-intersecting, meaning that
+\(|A\cap A'|\ge t\) for all \(A,A'\in\G\).
+For \(0\le k\le R,\ 0\le l\le n-R\), put
+\[
+ \Gamma_{k,l}(\G)=\{B\in\tbinom{[n]}{R-k+l}:
+                  |A\setminus B|\le k\text{ for some }A\in\G\}.
+\]
+This is the upper \(l\)-shadow of the lower \(k\)-shadow.
+In particular \(\Gamma_{k,k}\) is the closed Johnson neighbourhood
+of radius \(k\).
+
+Suppose \(n>2R-t\), and set
+\[
+ d=t-1,\qquad e=n-2R+d,\qquad m=R-d,\qquad n=d+2m+e.
+\]
+Define the \(t\)-intersecting block families
+\[
+ \Hh_j=\{A\in\tbinom{[n]}R:|A\cap[d+2j-1]|\ge d+j\}
+                 \quad(1\le j\le m),\qquad \Hh_0=\varnothing.
+\]
+\begin{thm}\label{main}
+If \(m\le6\), there is a random \(J\in\{0,\ldots,m\}\) such that
+\[
+      |\G|=\E|\Hh_J|,\qquad
+      |\Gamma_{k,l}(\G)|\ge\E|\Gamma_{k,l}(\Hh_J)|
+                \quad\text{for every }k,l.
+\]
+The same conclusion holds for any \(m\) if \(n=2R,\ t=1\)
+and \(\G\) chooses one set from each complementary pair.
+In this case \(J\ne0\) almost surely.
+\end{thm}
+Consequently for any real \(a\) and any nonnegative \(b_{k,l}\),
+the maximum of
+\(a|\G|-\sum_{k,l}b_{k,l}|\Gamma_{k,l}(\G)|\)
+is attained by a block family or the empty family in the first
+case, and by a nonempty block family among the choices in the second.
+
+When \(n\le2R-t\), every family is \(t\)-intersecting.
+For each \(k,l\) the bipartite incidence relation
+\(|A\setminus B|\le k\) on the two full layers is biregular and
+nonempty, so the neighbourhood density is at least the original
+density. Thus the empty and full layers suffice in that range.
+
+\head{2}{Raising both endpoints}
+We use the low-path sign coupling from~\cite[Section 3]{single}.
+The argument below extends the one-sided reduction to all pairs
+\((k,l)\) at once.
+
+An ordinary left shift \(y\mapsto x\) for \(x<y\) exchanges \(y\)
+for \(x\) in each member containing \(y\) and missing \(x\) whose
+mate is absent. This preserves size and \(t\)-intersection and
+satisfies \(\partial^k(L\G)\subseteq L(\partial^k\G)\)
+for lower shadows, as in~\cite[Section 2]{single}.
+Complementing and reversing the labels gives the same inclusion
+for upper shadows. Applying the inclusions successively shows
+\(|\Gamma_{k,l}(L\G)|\le|\Gamma_{k,l}(\G)|\). A change lowers the
+sum of the labels used, so we may assume that \(\G\) is left shifted.
+
+For \(B\) of size \(R-k+l\) consider the path
+\[
+       P_s=2k-d+2|B\cap[s]|-s,\qquad 0\le s\le n.
+\]
+This bijects the layer with the paths of \(n\) unit up or down
+steps from \(2k-d\) to \(2l-e\).
+Call the paths for \(k=l=0\) low. For an arbitrary path \(P\)
+let \(\chi(P)\) indicate that \(P\) dominates pointwise some low
+path belonging to \(\G\). Membership on the low layer is increasing,
+since prefix domination can be achieved by left shifts.
+
+The greatest low path among \(R\)-sets \(A\) with
+\(|A\setminus B|\le k\) is
+\[
+               \min\{P_s,s-d,n-s-e\}\quad\text{at time }s.
+\]
+Indeed each prefix count is bounded by \(|B\cap[s]|+k,s,R\).
+Adding the first \(k\) missing labels to \(B\) and keeping the first
+\(R\) labels attains these bounds simultaneously in the sense of
+their minimum. There are at least \(k\) missing labels since
+\(l\le n-R\). Every low path obeys the two caps. Thus
+\(B\in\Gamma_{k,l}(\G)\) exactly when \(\chi(P)=1\).
+
+Put \(S(P)=\{i\in[m]:P_{d+2i-1}>0\}\).
+For a function \(f\) of this sign set define \(A_{k,l}(f)\) by summing
+\(f(S(P))\) over all paths with the displayed endpoints.
+Let \(x_j(S)=\ind_{\{j\in S\}}\) for \(j\in[m]\), and \(x_0=0\).
+The two caps are positive at every observed time. Therefore
+\begin{equation}\label{x}
+              A_{k,l}(x_j)=|\Gamma_{k,l}(\Hh_j)|.
+\end{equation}
+
+The coupling supplies simultaneous uniform low paths \(P^S\)
+with prescribed signs \(S\), one for each sign set. They satisfy
+\[
+ P^S\le P^U\quad(S\subseteq U),\qquad P^S\le-P^{[m]\setminus S}.
+\]
+Two low paths satisfying \(P\le-Q\) cannot both be accepted.
+Their prefix counts sum to at most \(s+d\) in every prefix.
+All labels outside the set for \(Q\), together with its first \(d\)
+labels, thus give at least as many points in every prefix as the
+set for \(P\). Their first \(R\) labels dominate \(P\) and meet
+the set for \(Q\) in at most \(d\) points, proving the claim.
+It follows that the random function \(f(S)=\chi(P^S)\) is increasing
+and its accepted sign sets intersect.
+
+We will repeatedly use an elementary comparison of path laws.
+One may prescribe signs on any subset of observation times.
+When both endpoints are raised by even nonnegative amounts and
+the sign prescriptions on the same times are increased or unchanged,
+the uniform law on the new class dominates the old one, provided
+both classes exist. Indeed pointwise minimum and maximum give
+ordered initial paths, by parity and the unit step bound.
+At a random internal time resample each height uniformly among
+its feasible values using a common fair bit for the lower or upper
+choice. The extremes before the sign constraint are
+\(\max(P_{s-1},P_{s+1})-1\) and
+\(\min(P_{s-1},P_{s+1})+1\).
+Order persists by monotonicity and truncation to the allowed sign.
+Each marginal chain is symmetric and connected. For two ordered
+paths, the lower enters an interval of strict difference by a down
+step and leaves by an up step. Raising a valley there by two stays
+below the larger path. Iteration and taking pointwise minima give
+connectivity. Any subsequential limit of the Ces\`aro averages
+of the coupled laws has stationary marginals, which are uniform
+by symmetry and connectivity.
+
+Every low sign set occurs, by taking \(d\) up steps, \(m\)
+two-step returns with the prescribed signs, and \(e\) down steps.
+The comparison with all signs prescribed now gives
+\begin{equation}\label{sample}
+     |\G|=\E A_{0,0}(f),\qquad
+     |\Gamma_{k,l}(\G)|\ge\E A_{k,l}(f).
+\end{equation}
+Empty high classes contribute zero. It remains to replace every
+increasing intersecting Boolean function \(f\) by a mixture of
+\(x_j\)'s with the same low sum and no larger high sums.
+
+\head{3}{Projection onto fewer sign positions}
+Suppose \(f\) depends only on signs in \(D\subseteq[m]\).
+It is convenient to view \(f\) as a function of subsets of \(D\).
+For \(I\subseteq D\), set
+\[
+ \alpha(X)=\Pr\big(f(S(P))=1\mid S(P)\cap I=X\big),\qquad X\subseteq I,
+\]
+under the uniform low law. The path comparison shows that \(\alpha\)
+is increasing and that
+\begin{equation}\label{proj}
+ A_{0,0}(f)= A_{0,0}(\alpha),\qquad
+ A_{k,l}(f)\ge A_{k,l}(\alpha),
+\end{equation}
+where \(\alpha\) ignores the coordinates outside \(I\).
+Furthermore
+\begin{equation}\label{pair}
+            \alpha(X)+\alpha(Y)\le1\qquad(X\cap Y=\varnothing).
+\end{equation}
+To see this, couple a uniform low path with prescriptions \(X\)
+below the negative of one with prescriptions \(Y\). The latter
+has endpoints \(d,e\) and prescriptions \(I\setminus Y\supseteq X\).
+Thus the original two sign sets are disjoint.
+
+If \(\alpha\) is an average of increasing intersecting Boolean
+functions on a proper subset \(I\) of \(D\), we can recurse using
+\eqref{proj}. The zero function and all coordinates already
+have the desired form. Below are three sufficient projection tests.
+
+\subhead{One or two positions.}
+If every accepted set contains the same point, the one-position
+projection is a multiple of its coordinate. Suppose instead that
+\(\{i,j\}\) meets every accepted set. Then
+\(\alpha(\varnothing)=0\) on this pair. If
+\begin{equation}\label{pairtest}
+       \alpha(\{i,j\})\ge \alpha(\{i\})+\alpha(\{j\}),
+\end{equation}
+use the two singleton values as the probabilities of the coordinates,
+the difference in~\eqref{pairtest} for the logical AND, and the
+remaining probability for zero. The AND has a common point.
+In particular an accepted pair always works, since then the
+left side is one and~\eqref{pair} applies.
+
+\subhead{An accepted triple.}
+Let \(I\) be an accepted triple, so \(\alpha(I)=1\) and
+\(\alpha(\varnothing)=0\). Suppose~\eqref{pairtest} holds on
+each of its three pairs with all probabilities conditioned on
+the full triple. Write \(a_i=\alpha(\{i\})\).
+First assign weight \(a_i\) to each coordinate. The remainder
+has mass \(z=1-\sum_i a_i\ge0\), by~\eqref{pairtest}
+and~\eqref{pair}. Each pair has remaining value
+\(\alpha(\{i,j\})-a_i-a_j\in[0,z]\) by the same inequalities.
+If \(z>0\), use this remaining mass on families accepting the
+triple and an arbitrary selection of pairs, including each pair
+with probability equal to its remaining value divided by \(z\).
+These families are increasing and intersecting.
+
+\subhead{Deleting a position.}
+Take \(I=D\setminus\{i\}\). The sets with \(0<\alpha(X)<1\)
+are precisely
+\[
+        T_i=\{X\subseteq I:f(X)=0,\ f(X\cup\{i\})=1\},
+\]
+by full support. Assume \(f\) accepts no singleton.
+Try to colour \(T_i\) in two colours, requiring comparable sets
+to have the same colour and disjoint sets to have opposite colours.
+If possible, draw one uniform \(U\) in \((0,1)\).
+Accept a first-colour set when \(U<\alpha(X)\) and a second-colour
+set when \(1-U<\alpha(X)\). Keep the deterministic values
+outside \(T_i\). The result is increasing by comparability,
+and intersecting by~\eqref{pair}. It has the right expectation.
+
+These tests already give a direct proof when \(|D|\le4\).
+In the absence of an accepted singleton or pair every member of
+\(T_i\) has size at least two, on at most three points. They
+all intersect, and one colour suffices. The induction starts with
+the zero function on the empty set of positions.
+All these arguments work for arbitrary ambient \(m\).
+
+\head{4}{An integer certificate for five and six positions}
+For \(m\le6\) it remains to certify the following finite assertion.
+For \(r=|D|\in\{5,6\}\), every nonempty increasing intersecting
+family on \(D\) with no accepted singleton or pair either passes
+the deletion test or has a proper projection of the two- or
+three-position kind above. The probabilities depend on \(d,e\).
+We explain how the certificate covers every integer \(d,e\ge0\).
+
+For any full word with a positive sign, let \(u\) be the number
+of initial negative signs and \(v\) the number of final negative
+signs. Strip off these two runs and let \(h_1,\ldots,h_b\)
+be the successive constant run lengths in the remaining word.
+Its low count is
+\begin{equation}\label{word}
+ N_S(d,e)=D_d(u) D_e(v)\prod_{j=1}^b D_0(h_j),\qquad
+ D_z(h)=\binom{z+2h}h-\binom{z+2h}{h-1}.
+\end{equation}
+Indeed a sign change forces a zero between the two observations.
+The initial part stays nonpositive until a zero at \(d+2u\),
+since even its unobserved odd heights are negative. If \(u=0\)
+the first observed height is positive and forces a zero at \(d\).
+The terminal part is symmetric. The middle runs are paths from
+zero to zero constrained to one side. Reflection at the first
+forbidden height gives exactly~\eqref{word}.
+
+For a nonempty pattern \(X\subseteq I\), the numerator \(P_X\)
+of \(\alpha(X)\) is the sum of \(N_S\) over all accepted words
+restricting to \(X\), and the denominator \(Q_X\) is the same sum
+over all words restricting to \(X\). Here \(Q_X>0\).
+No all-negative word occurs in these sums. The separate degrees
+in \(d,e\) are at most \(m-1\). Clearing denominators in the
+pair test with \(X=\{i\}\), \(Y=\{j\}\), \(Z=\{i,j\}\)
+gives the polynomial
+\[
+       P_Z Q_XQ_Y-P_X Q_YQ_Z-P_Y Q_XQ_Z
+\]
+of separate degrees at most \(s=3(m-1)\).
+The certificate evaluates this polynomial on
+\(\{0,\ldots,s\}^2\) and takes successive forward differences in
+each variable at zero. These are exactly the coefficients in the
+basis \(\binom d i\binom e j\) for \(0\le i,j\le s\).
+Their nonnegativity proves the test for the entire quadrant of
+nonnegative integer arguments.
+
+\subhead{Exhaustion and reproducibility.}
+The script \texttt{check\_shadow\_small.py} is part of this proof.
+Run it with Python 3.10 or later, with assertions enabled.
+It uses integer masks in decreasing order. A mask of
+size at least three may be inserted exactly when every immediate
+superset was inserted and its complement was not. The latter
+criterion ensures intersection with all previous members by upward
+closure. Skipping and inserting recursively covers all such families.
+The deletion test propagates the forced colours in each connected
+component and rechecks every successful colouring. Relabeling
+\(D\) in increasing order preserves this test.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+\(r\) & Nonempty families tested & No deletion certificate\\
+\midrule
+3 & 1 & 0\\
+4 & 16 & 0\\
+5 & \(1\,450\) & 12\\
+6 & \(1\,317\,870\) & 522\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the remaining families the script tries every possible location
+of the \(r\) positions in the ambient \(m\)-word. It tries pairs
+meeting all accepted sets, then accepted triples, stopping at the
+first projection whose required polynomials all pass.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(m\)&\(r\)&Certified by a pair&Certified by a triple&Unresolved\\
+\midrule
+5&5&12&0&0\\
+6&5&72&0&0\\
+6&6&8&514&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Rechecking the 522 cases.}
+Run \texttt{python check\_shadow\_small.py}. For \(m=r=6\)
+there is just one location of the six positions. For each remaining
+truth table the routine \texttt{project} tries the 15 pairs, skipping
+any pair whose complement is accepted. It next tries the 20 triples,
+skipping each unaccepted triple. For a triple it tests all three
+pairs while conditioning on the entire triple, including the
+prescribed absences. For each test the function \texttt{cell}
+selects the words with exactly the required restriction.
+The routine \texttt{nonnegative} receives the \(16\times16\) grid
+of cleared differences and checks all 256 Newton coefficients.
+Eight truth tables pass a pair test. For the other 514 a single
+accepted triple per table passes all three tests. The program
+requires zero unresolved tables, including for the smaller supports.
+No sampling or floating-point comparison is used.
+
+Each successful projection strictly reduces the number of positions
+still used, or reduces the pair AND to one position. Repeated
+application of~\eqref{proj} proves the sign statement and hence,
+by~\eqref{x} and~\eqref{sample}, the first part of
+Theorem~\ref{main}.
+
+\subhead{An additional comparison.}
+In fact, for \(m\le6\) and any increasing intersecting sign function
+\(f\), the same law of \(J\) produced in Sections 3--4 satisfies
+\[
+ \E_P[f(S(P))w(P)]\ge
+ \E_{J,P}[x_J(S(P))w(P)]
+\]
+for every increasing real function \(w\) of a uniform low path \(P\),
+with \(J\) independent of \(P\). To see this for one projection,
+condition on \(S(P)\cap I=X\) and compare the conditional path law
+with its further conditioning on acceptance whenever this is possible.
+The latter law is above the former. Use the ordered updates of
+Section 2, since the additional increasing constraint can remove
+only a lower choice when two choices are available.
+The restricted class is connected by taking pointwise maxima and
+raising valleys from each path to their maximum. This proves the
+comparison with \(\alpha(X)\) in place of the random coordinate.
+The same recursion gives the claim for the final mixture.
+
+\head{5}{Selectors of complementary pairs at all ranks}
+Assume \(d=e=0\) and \(|\G|=\binom{2m}m/2\).
+Every sample of positive probability in~\eqref{sample} satisfies
+\(f(S)+f([m]\setminus S)=1\) for every \(S\), since negation is
+a bijection on low paths and every sign set has positive mass.
+Set \(j=\min\{i:f([i])=1\}\). Then \([j]\) and \(\{j,\ldots,m\}\)
+are both accepted.
+
+On paths from \(2k\) to \(2l\), those with no zero are entirely
+positive. For the rest, fix the first and last zeros \(2u,2v\),
+including either endpoint if it is zero. The signs through \(u\)
+and after \(v\) are positive. If \(j\le u\) or \(j>v\), both
+\(f\) and \(x_j\) accept every path in this class. Otherwise the
+middle is a uniform zero-to-zero bridge. Its signs and their
+complements have the same law. The coordinate \(x_j\) accepts
+exactly half. The function \(f\) accepts at least half, since
+the exterior signs are positive and \(f\) is increasing and
+self-dual. This includes the case \(u=v\), where only the first
+alternative can occur. Thus
+\(A_{k,l}(f)\ge A_{k,l}(x_j)\) for all \(k,l\), with equality
+for \(k=l=0\). Averaging proves the second assertion.
+\hfill\(\square\)
+
+\newpage
+\head{6}{Why randomization is necessary}
+Even for selectors, a single coordinate need not work.
+For every \(m\ge4\) take \(n=2m,\ t=1\). From the family
+\(\Hh_m=\binom{[2m-1]}m\) remove
+\(X=\{m,\ldots,2m-1\}\) and add its complement
+\(Y=[m-1]\cup\{2m\}\). Call this selector \(\mathcal F\).
+
+The upper one-shadow is missing exactly the set
+\(X\cup\{2m\}\), so \(\Hh_m\) cannot by itself satisfy
+Theorem~\ref{main}. For \(1\le k<m\),
+\[
+ |\Gamma_{k,0}(\mathcal F)|-|\Gamma_{k,0}(\Hh_m)|
+                     =\binom{m-1}k.
+\]
+Indeed every old lower set still extends to a member different
+from \(X\), and the new lower sets contain \(2m\).
+On the other hand \(\Gamma_{k,0}(\Hh_{m-1})\) allows at most
+one point outside \([2m-3]\), so
+\[
+ |\Gamma_{k,0}(\Hh_{m-1})|-|\Gamma_{k,0}(\Hh_m)|
+       =\binom{2m-3}{m-k-1}-\binom{2m-3}{m-k-2}.
+\]
+For \(k=1\) this is \(\binom{2m-2}{m-1}/m>m-1\), starting
+with \(5>3\) at \(m=4\) and growing by a factor greater
+than two at each step. All earlier coordinates have at least
+as large a lower one-shadow. Indeed a path from \(2\) to zero
+accepts at every observation before its first zero, and with
+probability one half at every subsequent observation, conditional
+on the first zero time. Thus no single coordinate suffices.
+
+Two coordinates do suffice for this example. Give \(\Hh_{m-1}\)
+weight \(1/L\), where \(L=\binom{2m-3}{m-2}\), and give
+\(\Hh_m\) the remaining weight. The upper one-shadow of
+\(\Hh_{m-1}\) misses \(L\) sets, namely those containing all three
+outside points. The last displayed difference is at most \(L\)
+for every \(1\le k<m\), so the expected increase is at most one.
+Every other nontrivial neighbourhood of \(\mathcal F\) is full.
+For \(k,l\ge1\) there are at least \(m-k\) labels inside \([2m-1]\),
+and any \(m-k\) of them can be extended there while avoiding \(X\)
+as the extension. For \(k=0,\ l\ge2\) there are at least \(m+1\)
+inside labels. The case \(k=m,\ l=0\) is immediate.
+This proves all the inequalities for the proposed distribution.
+
+
+\subhead{Scope.}
+The result for \(m\le6\) does not assume that \(n\) is small.
+For unbounded \(m\) and unrestricted families the common distribution
+problem remains open in this note. The one-sided theorem
+of~\cite{single} covers arbitrary \(m\) when all charged pairs have
+\(l=0\), and the case \(k=0\) follows by complementation.
+The present AI-assisted research draft has not been externally
+peer reviewed.
+
+\begin{thebibliography}{1}\small
+\bibitem{single}
+\emph{A complete intersection theorem with weighted shadows}.
+Companion research draft, 28 December 2026.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,705 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A sharp threshold for one position}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A sharp threshold for one position}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\raggedbottom
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\pf}{\hfill\(\square\)}
+\newcommand{\wk}{\nu_{kl}}
+\newcommand{\Er}{\mathcal E}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\comp}[1]{\overline{#1}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\mP}{\Prb_{\mathrm{ind}}}
+\newcommand{\al}{\alpha_0}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A sharp threshold for one position\\[3pt]at either axis}
+\par\medskip\noindent
+For every rank \(m\ge2048\), we determine the smallest cutoff
+\(K_m\) for which one nonempty comparison position always
+suffices for increasing intersecting sign rules, simultaneously
+when either depth reaches the cutoff. Two pure shadows of an
+explicit rule on ten signs prove sharpness. For arbitrary
+intersecting families the upper bound follows by averaging.
+
+\head{1}{The problem}
+Let \(\wk\) be uniform on walks from \(2k\) to \(2l\) in \(2m\)
+unit steps, \(0\le k,l\le m\), and let \(\mu=\nu_{00}\).
+Write \(X=\{i\in[m]:Z_{2i-1}>0\}\) for the positive signs
+and \(\comp X=[m]\setminus X\). We also use these symbols for
+the induced laws on words. A nonzero increasing Boolean rule
+\(f\) on the words is intersecting if any two accepted supports
+intersect, including two copies of the same support.
+
+For an integer \(K\), a position \(s\in[m]\) works at cutoff
+\(K\) if
+\begin{equation}
+ \wk(f=1)\ \ge\ 2\mu(f=1)\,\wk(s\in X)
+                  \qquad(\max(k,l)\ge K).                        \tag{1}
+\end{equation}
+It also works at \((0,0)\) with equality. The position may
+depend on \(f\), but is fixed before \(k,l\) are chosen.
+Let \(K_m\) be the least \(K\in\{0,\ldots,m\}\) for which every
+such rule has a working position.
+
+\subhead{Result in numbers.}
+The answer is \(397\) at rank \(2048\), and \(193\,159\) at
+rank one million. We prove
+\[
+       K_m=\left\lceil \alpha_* m+\beta_*+O(1/m)\right\rceil ,
+ \qquad
+  \alpha_*\approx 0.1931573606,\quad \beta_*\approx 0.92286509 .
+\]
+An exact formula uses only the outer five signs at each end.
+
+\page{2}{An exact test with two blocks}
+For \(t\le m/2\) let \(P_t,N_t\) denote positivity and
+negativity, respectively, of all the first \(t\) signs.
+Use \(P'_t,N'_t\) at the right end, and put
+\[
+ M_{uv}=\mu(P_u\cap N'_v),\qquad
+ H_t(m,k)=\nu_{k0}(N'_t),\qquad B_n(j)=\binom{2n}{n-j}.
+\]
+Use \(B_n=B_n(0)\) and zero for infeasible binomials.
+Reflection of signs and reversal of time give \(M_{uv}=M_{vu}\).
+
+\begin{thm}\label{main}
+For \(m\ge2048\),
+\begin{equation}
+      \boxed{\displaystyle K_m=\min\{k:H_5(m,k)\le2M_{55}\}.}      \tag{2}
+\end{equation}
+Moreover, the position in (1) also works for every pair with
+\begin{equation}
+ \min(2k+1,m-l)\min(2l+1,m-k)B_m(k+l)\le B_m(k-l).                \tag{3}
+\end{equation}
+\end{thm}
+
+\subhead{Exact evaluation.}
+Define \(n=2t-1\), \(\fall yr=y(y-1)\cdots(y-r+1)\) and
+\(S_t(j)=(j/t)\binom{2t}{t-j}\) for \(1\le j\le t\).
+Then
+\begin{align}
+ H_t(m,k)
+  &=\frac{\sum_j S_t(j)\fall{m-k}{t+j-1}\fall{m+k}{t-j}}
+             {\fall{2m}n},                                      \tag{4}\\
+ M_{tt}
+  &=\frac{\sum_{j,h} S_t(j)S_t(h)
+              \fall m{2t+j+h-2}\fall m{2t-j-h}}
+             {\fall{2m}{2n}}.                                   \tag{5}
+\end{align}
+By reflection \(S_t(j)\) counts nonnegative paths from zero
+to \(2j-1\) in \(n\) steps. For (4), read the right end
+backwards from zero with all \(t\) signs negative. A path to
+\(-(2j-1)\) has \(t+j-1\) reversed down-steps, sampled from
+\(m-k\) down-steps in that orientation. For (5), read
+both ends towards the centre. Together they use \(2t+j+h-2\)
+original up-steps, giving the ordered sampling factors in (5).
+
+\page{3}{Consequence for arbitrary families}
+For \(\G\subseteq\binom{[2m]}m\) let \(\Gamma_{kl}\G\) consist
+of all \((m-k+l)\)-sets \(B\) with \(|A\setminus B|\le k\)
+for some \(A\in\G\). Put \(\Hh_0=\varnothing\) and
+\[
+        \Hh_s=\{A\in\tbinom{[2m]}m:|A\cap[2s-1]|\ge s\},
+                        \qquad 1\le s\le m.
+\]
+
+\begin{thm}\label{family}
+Let \(\G\) be intersecting and \(m\ge2048\). There is a random
+\(S\in\{0,\ldots,m\}\) with \(\EE|\Hh_S|=|\G|\) and
+\[
+              \EE|\Gamma_{kl}\Hh_S|\le|\Gamma_{kl}\G|
+\]
+simultaneously at \((0,0)\), at all pairs with
+\(\max(k,l)\ge K_m\), and at all pairs satisfying (3).
+\end{thm}
+
+\subhead{Deduction.}
+We use the sign reduction of [D, Sections 2--3]. After shifts,
+jointly sampling ordered bridges with complementary words
+paired by reflection gives random increasing intersecting
+rules \(f\), allowing also the zero rule, with
+\[
+  |\G|=B_m\EE_f\mu(f=1),\quad
+  |\Gamma_{kl}\G|\ge B_m(k-l)\EE_f\wk(f=1).
+\]
+For nonzero \(f\), give mass \(2\mu(f=1)\) to its selected
+position and the rest to zero. A zero rule puts all the mass
+at zero. Average these distributions, using
+\(|\Gamma_{kl}\Hh_s|=B_m(k-l)\wk(s\in X)\) for \(s\ge1\).
+This proves the claim from Theorem~\ref{main}.\pf
+
+\subhead{Scope.}
+The lower bound in Theorem~\ref{main} concerns the restriction
+to one nonempty position for each sign rule. It imposes no
+lower bound on the cutoff when arbitrary mixtures are allowed.
+For the mixed comparison in Theorem~\ref{family}, condition
+(3) alone leaves \(O(m\log^2(m+1))\) pairs uncovered as in
+[D, Section 7]. This paper does not settle those remaining
+pairs simultaneously.
+
+\page{4}{Independent walks at the ends}
+Throughout the proof put
+\[
+ \al=193/1000,\quad z=1-\al^2,\quad T=50,\quad
+ b_t=4^{-t}B_t,\qquad \rho_t=(1-\al)z^{t-1}.
+\]
+An end segment of \(t\) signs uses \(2t-1\) steps, read from
+the corresponding endpoint towards the centre. For a free
+fair walk from zero, the probability of \(t\) signs all
+positive is \(b_t\), by summing \(S_t(j)\). Write \(\mP\)
+for the law of two independent free fair end segments, each
+with \(T\) signs.
+
+\begin{lem}\label{ind}
+For every event \(V\) depending only on the two end sign words,
+\[
+                  \mu(V)\ge g\,\mP(V),\qquad g=35/39.
+\]
+Moreover \(g b_t^2\le M_{tt}\le b_t^2\) for \(t\le T\), and
+\[
+                     M_{uv}^2\ge M_{uu}M_{vv}
+                         \qquad(1\le u,v\le T).                 \tag{6}
+\]
+\end{lem}
+
+\subhead{Proof of the lower bounds.}
+Fix both paths of length \(b=2T-1\). If their terminal heights
+are \(h_1,h_2\), put \(j=(h_1-h_2)/2\).
+Their probability under \(\mu\), divided by the free probability,
+is
+\[
+ \frac{4^b B_{m-b}(j)}{B_m}
+    \ge W_{m-b}(|j|),\qquad W_n(i)=B_n(i)/B_n.
+\]
+Here \(b_n\) decreases. Also, for \(0\le i\le n\),
+\[
+ W_n(i)=\prod_{a=1}^i\left(1-\frac{2a-1}{n+a}\right)
+             \ge 1-\frac{i^2}{n+1}.
+\]
+Given any prescribed sign word, the free endpoint satisfies
+\(\EE h^2\le4T\). In fact, if its final run has length \(d\),
+the path starts this run at zero, and \(|h|=2r-1\) occurs
+with probabilities proportional to \(S_d(r)\).
+The identity \(\sum_r r^2 S_d(r)=d\sum_r S_d(r)\)
+gives the bound.
+
+\page{5}{Mixed block probabilities and sampling costs}
+To verify the identity on page 4, put
+\(F_r=(d+r)B_d(r)\). Then
+\(F_r-F_{r+1}=2r B_d(r)\), so
+\(\sum_{r=1}^d r B_d(r)=dB_d/2\). Also
+\[
+    r^2 B_d(r)=d^2 B_d(r)-2d(2d-1)B_{d-1}(r).
+\]
+Multiply by \(r\) and sum to obtain
+\(\sum_{r=1}^d r^3 B_d(r)=d^2 B_d/2\), as claimed.
+Since \(j^2\le(h_1^2+h_2^2)/2\), the average likelihood on
+each pair of words is at least
+\(1-4T/(m-2T+2)\ge g\). The same proof holds with \(t\le T\)
+in place of \(T\).
+
+\subhead{Completing Lemma~\ref{ind}.}
+On a uniform bridge, positive sign conditions can only
+decrease the probability of a decreasing event. The same
+is true with any other compatible fixed signs. This follows
+by the ordered single-site path updates in [Q, Section 6],
+starting both walks at a path satisfying all the constraints.
+Also \(\mu(P_t)\le b_t\) by conditioning the free endpoint
+on its return, as in [Q, Section 6]. Thus \(M_{tt}\le b_t^2\).
+For \(u\le v\), condition on \(P_u\cap N'_u\). The increasing
+event \(P_v\) and decreasing event \(N'_v\) are negatively
+correlated under this conditioning. This gives
+\(M_{vv}/M_{uu}\le (M_{vu}/M_{uu})(M_{uv}/M_{uu})\),
+which proves (6).\pf
+
+\subhead{A sampling upper bound.}
+For an ordered binary sample of length \(n\) without replacement
+from \(A+B=N\) objects, any path probability is at most
+\(N/(N-n+1)\) times its probability with replacement.
+For a feasible path divide the two probabilities. The numerator
+of the ratio contains \(n\) factors from the lists
+\(1-i/A,\ 1-j/B\), starting at zero indices. Omit empty lists.
+For every integer \(h\ge1\), at most
+\(\lceil hA/N\rceil+\lceil hB/N\rceil\le h+1\)
+entries exceed \(1-h/N\). Thus their product is at most
+\(\prod_{h=0}^{n-2}(1-h/N)\). Dividing by
+\(\prod_{h=0}^{n-1}(1-h/N)\) proves the bound.
+
+\page{6}{Why five signs suffice}
+Define
+\[
+ h_t(x)=\sum_{j=1}^t S_t(j)
+       \left(\frac{1-x}2\right)^{t+j-1}
+       \left(\frac{1+x}2\right)^{t-j}.
+\]
+This is the probability of all \(t\) signs negative for a free
+walk with mean step \(x\). It decreases for \(0\le x<1\).
+
+\begin{lem}\label{dense}
+Write \(K\) for the right side of (2). Then \(K>\al m\) and
+\[
+              H_t(m,k)\le2M_{tt}\qquad(k\ge K,\ 1\le t\le T).
+                                                               \tag{7}
+\]
+\end{lem}
+
+\subhead{Proof.}
+By adding uniformly chosen up-steps in the reversed walk,
+\(H_t(m,k)\) decreases weakly with \(k\). A real comparison
+value of \(k\) near \(\al m\) is valid in (4). Sample with
+the remaining fraction of up-steps at each draw. Both initial
+counts exceed the draw length. At equal heights a larger
+initial up-count favours an up-step, and distinct ordered
+heights cannot cross in one step. This proves monotonicity
+through the fractional comparison value. Higher integer
+parameters also follow by ordinary sampling.
+
+For \(t=4,5,6\), clear the denominator \(\fall{2m}{4t-2}\)
+in \(H_t(m,\al m)-2M_{tt}\) using (4)--(5). In powers of
+\(m-2048\), all coefficients have sign \(-,+,-\),
+respectively. Verification details are in Section 14.
+Thus \(K>\al m\), and the first and third of these tests
+hold at \(k\ge K\). The second follows by definition of \(K\).
+
+For \(1\le t\le50\) outside this triple, the following
+47 rational comparisons hold:
+\[
+    h_t(\al)\ <\
+        2b_t^2\left(1-\frac{t-1}{2048}\right)
+              \left(1-\frac{4t}{2048-2t+2}\right).
+\]
+The sampling upper bound gives
+\(H_t(m,k)\le h_t(\al)/(1-(t-1)/m)\) when \(k\ge K\).
+Use the lower bound of page 5 with \(t\) in place of \(T\)
+to obtain (7).\pf
+
+\page{7}{From a single block to an arbitrary end event}
+Consider an event \(R\) depending only on the last \(T\)
+signs, decreasing in the positive signs and excluding the
+all-positive pattern. Denote \(p=\mP(R)\). Assume \(p>0\),
+and let \(r\) be the least suffix length whose signs can
+force \(R\) regardless of the preceding signs. Then \(N'_r\)
+forces \(R\), by monotonicity. In particular
+\[
+                     p=b_r+d,\qquad d\ge0.
+\]
+For every \(k\ge K\) we claim
+\begin{align}
+  \nu_{k0}(R)&\le 2M_{rr}+ 4g\sqrt{M_{rr}}\,d,                 \tag{8}\\
+  \nu_{k0}(R)&\le gp.                                         \tag{9}
+\end{align}
+
+\subhead{Proof.}
+Partition \(R\) according to the shortest suffix forcing it
+on a sample. Each class is an entire suffix event of length
+\(t\ge r\) starting with a negative sign. In particular the
+all-negative suffix of length \(r\) gives exactly one class.
+For each class the reversed path of length \(2t-1\) ends
+at a negative height. Under free sampling with mean step
+\(k/m\), its probability divided by the fair probability
+is at most \(\rho_t\). Indeed each matched up-step and down-step
+gives factor \(1-(k/m)^2\), and each extra down-step gives
+\(1-k/m\). The largest product occurs with one extra
+down-step.
+
+Now apply the sampling upper bound with \(n=2t-1\), replacing
+its factor by \(C=2048/1999\). Since \(\rho_t\le\rho_r\)
+and \(C\rho_1\le g\), this gives (9).
+Keep the \(N'_r\) class separate and use (7) to get
+\[
+            \nu_{k0}(R)\le2M_{rr}+C\rho_r d.
+\]
+For \(1\le r\le50\),
+\(C\rho_r\le4g^{3/2}b_r\le4g\sqrt{M_{rr}}\)
+by Lemma~\ref{ind}. The first inequality is a rational
+check after squaring, or it suffices to check \(r=13\)
+by consecutive ratios. This proves (8).\pf
+
+\page{8}{Choosing the end to protect}
+For our fixed rule \(f\), define
+\[
+ R=\{f(X\cup[m-T])=0\},\quad
+ L=\{f(X\cup[T+1,m])=0\}.
+\]
+Thus \(R\) is failure forced by the last \(T\) signs, \(L\)
+by the first \(T\). Write \(-A\) for the image of an event
+under sign reflection and let
+\[
+     V=(R\cup L)\cap(-R\cup-L),\qquad
+     \MM=\{f(X)=f(\comp X)=0\}.
+\]
+Then \(V\subseteq\MM\). We may orient the problem so that
+\begin{equation}
+                         \nu_{K0}(R)\le\mu(V).                  \tag{10}
+\end{equation}
+Indeed one of the two ends satisfies (10), by the following
+argument. The orientation is fixed for the rest of the proof.
+
+Put \(p=\mP(R),q=\mP(L)\). If either is zero, choose that
+one on the right. Otherwise let \(r,u\) be their shortest
+forcing lengths. Independence between ends yields
+\[
+ \mP(V)=1-2(1-p)(1-q)+
+       \mP((R\cup-R)^c)\mP((L\cup-L)^c).
+\]
+For \(p,q\ge1/2\) this is at least \(\min(p,q)\). Apply
+(9) at the smaller end, then Lemma~\ref{ind}.
+In all other cases \(\mP(V)\ge2pq\). To see this when both
+are at most \(1/2\), bound the product from below by
+\((1-2p)(1-2q)\). When the two straddle \(1/2\), that
+product of lower expressions is nonpositive.
+
+Write \(p=b_r+d,\ q=b_u+e\). The two opposite configurations
+\(N'_r\cap P_u\) and \(P'_r\cap N_u\) lie in \(V\), are
+disjoint and have total mass \(2M_{ru}\). Apply
+Lemma~\ref{ind} to the remainder to obtain
+\[
+ \mu(V)\ge 2M_{ru}+2g(pq-b_r b_u)
+      \ge2\sqrt{M_{rr}M_{uu}}+2g(b_u d+b_r e).
+\]
+
+\page{9}{The completion and the lighter end}
+For \(A=\sqrt{M_{rr}}, B=\sqrt{M_{uu}}\), use (8) twice:
+\begin{align*}
+ \min\{\nu_{K0}(R),\nu_{0K}(L)\}
+ &\le \sqrt{(2A^2+4gAd)(2B^2+4gBe)}\\
+ &\le 2AB+2g(Bd+Ae)\le\mu(V).
+\end{align*}
+The second inequality follows by applying the arithmetic
+mean bound to \(1+2gd/A\) and \(1+2ge/B\).
+This proves (10). It also holds with \(k\ge K\) instead
+of \(K\), by ordered sampling.
+
+\subhead{Priority at one end.}
+Call nonempty \(D\) a blocker if \(f(\comp D)=0\).
+Beginning with the accepted words, visit the blockers as
+in [D, Section 4]. Admit each one meeting every member
+so far. Visit first those contained in \([T]\), in order
+of increasing \(\max D\), and afterwards the rest by
+increasing
+\(\min(\max D,m+1-\min D)\). Ties are arbitrary.
+This differs from the original order in [D].
+
+The completion \(f^*\) is increasing and chooses exactly
+one from each complementary pair, by maximal intersection.
+Let \(s\) be least with \(f^*([s])=1\), so
+\(f^*([s,m])=1\), and set
+\[
+ \delta=1-2\mu(f=1)=\mu(\MM),\qquad
+ \Er=\{f^*=1,\ f=0\},\qquad \mu(\Er)=\delta/2.
+\]
+By conditioning at the first and last zeros of the lifted
+walk, \(\wk(f^*=1)\ge\wk(s\in X)\), as in [D].
+Only maximality was used there. In particular (3) works
+for this same position by [D, Sections 5--6]. Our task
+is to bound the losses in \(\Er\).
+
+If \(L\) is nonempty then it gives at least one blocker
+in \([T]\). The first such blocker is admitted, so \(s\le T\).
+We first handle this case.
+
+\page{10}{When the initial height is large}
+Suppose \(L\ne\varnothing\) and \(k\ge K\).
+Since \(k\ge\al m>T\), the first \(T\) signs are positive.
+In this case (1) follows once
+\(\nu_{k0}(f=0)\le\delta\), since increasing \(l\)
+only raises the path. The event \(R\) already costs at
+most \(\mu(V)\) by (10).
+
+For a remaining rejected word let \(t>T\) be the shortest
+suffix length forcing rejection. Then \(t\le m-k\). Its
+suffix \(w\) starts with a negative sign. The events
+\(U_w\) of ending in each of these suffixes are disjoint
+and consist entirely of rejected words outside \(R\).
+The events \(P_T\cap U_w\) lie in \(\Er\) since
+\(f^*([T])=1\). They also avoid \(V\), because \(P_T\)
+excludes \(L\). Their reflections avoid \(V\) too, and
+are disjoint from all the original events.
+
+\subhead{A ratio used twice.}
+More generally, if \(T\le h\le k\), \(h\le t\le m-k\),
+and \(w\) is any suffix of length \(t\) starting negative,
+then
+\begin{equation}
+                  \nu_{k0}(U_w)\le2\mu(P_h\cap U_w).              \tag{11}
+\end{equation}
+In fact [Q, Sections 7--8], with its prefix length set
+to \(h\), bounds this ratio by
+\[
+ \frac{v-k}{v-h}\frac{b_v}{b_{v-h} b_h}
+        \prod_{j=v+1}^m(1-k^2/j^2)
+       \le \frac{z^{t-1}}{b_h}\le \frac{z^{h-1}}{b_h},
+                 \qquad v=m-t+1.
+\]
+This part of [Q] uses only \(h\le k\), the suffix condition
+and the path counts, with \(P_h\) automatic on the lifted
+side. The final ratio is below two at \(h=T\) and decreases
+thereafter by consecutive ratios.
+
+Apply (11) at \(h=T\). By the disjointness above, the cost
+outside \(R\) is at most \(\mu(\MM\setminus V)\), completing
+the proof in this direction.
+
+\page{11}{The other direction}
+Now suppose \(L\ne\varnothing\) and the final height is
+large. Reverse the picture temporarily, still calling the
+larger depth at the start \(k\), with \(k\ge K\). Now
+blockers in the last \(T\) positions had priority and the
+selected position is \(s'=m+1-s\ge m-T+1\).
+
+For any feasible \(x\in\Er\), let \(t\) be the length of
+the suffix starting at its first negative sign. Then
+\(t\le m-k<s'\). The blocker \(\comp x\) was skipped
+because it misses an earlier admitted blocker \(E\).
+This \(E\) lies among the last \(t\) positions. Indeed,
+if \(t\le T\) this follows from the priority order. If
+\(t>T\), an earlier blocker either had priority or lay in
+the first or last \(t\) positions. The first option among
+the latter two would imply \(s'\le t\). Every word ending
+in this suffix contains \(E\) and is contained in \(x\),
+so the entire suffix event \(U_w\) lies in \(\Er\).
+Keep maximal suffix events to cover all the losses without
+overlap.
+
+\subhead{Allowing both depths to be positive.}
+For each of these suffix events,
+\begin{equation}
+                    \wk(U_w)\le (1+\al)\mu(U_w).                  \tag{12}
+\end{equation}
+Indeed \(\nu_{k0}(U_w)\le\rho_t\mu(U_w)\) by comparing
+each reversed final path ending negative as in [Q, Section 4].
+If the last positive run has length \(c\), then \(l\le c<t\)
+and \(c+1\le m-k\) for any feasible word. The exact multiplier
+on lifting the other end, from [D, Section 9], is
+\[
+  J_c(l)=(2l+1)\prod_{j=1}^l
+       \frac{c+1-j}{c+1+j}\frac{m-k+j}{m+k+1-j}
+      \le (2l+1)\left(\frac{1-\al}{1+\al}\right)^l<23/10.
+\]
+Here replace \(c+1\) by \(m-k\) and then cancel.
+The last bound is largest at \(l=2\).
+For \(t\ge13\) use \((23/10)\rho_{13}<1+\al\).
+For \(1\le t\le12\), replace \(c+1\) by \(t\) and
+the second factor inside the product by \(7/10\).
+The 78 resulting rational bounds on \(\rho_t J_c(l)\)
+all give (12).
+
+\page{12}{When neither end can force failure}
+As in [D, Section 7],
+\(2\wk(s'\in X)\ge1+k/m\), by comparing at \(l=0\)
+and observing that the final sign is then the least likely
+positive sign. Thus summing (12) over the disjoint suffix
+events of page 11 gives
+\[
+             \wk(\Er)\le (1+\al)\delta/2
+                     \le\delta\,\wk(s'\in X),
+\]
+as required for (1).
+
+It remains to handle \(L=\varnothing\). By (10) as
+constructed on page 8, if just one of \(L,R\) was empty
+it would have been placed on the right. Thus both are empty.
+No blocker had priority. We may now consider either
+orientation, writing \(k\ge K\) for the depth at the start
+and \(s\) for the selected position in that orientation.
+
+\subhead{Case \(s\le k\).}
+It suffices to prove \(\nu_{k0}(f=0)\le\delta\).
+Use the shortest suffixes forcing rejection as on page 10,
+all of lengths \(T<t\le m-k\).
+If \(t\ge s\), apply (11) with \(h=\max(s,T)\).
+The events \(P_h\cap U_w\) lie in \(\Er\).
+If \(t<s\), the word obtained by filling the first
+\(m-t\ge k\) positions positively belongs to \(\Er\).
+The skipped blocker argument of page 11 shows
+\(U_w\subseteq\Er\), and (12) suffices since \(1+\al<2\).
+All the events charged to \(\Er\) are disjoint. Their cost
+under the lifted law is at most \(2\mu(\Er)=\delta\).
+
+\subhead{Case \(s>k\).}
+Use suffixes starting at the first negative of each feasible
+loss word. For \(t<s\), maximal suffix events again lie in
+\(\Er\) and satisfy (12). For the remaining individual words,
+\(t\ge s>k\), and [D, Section 5] bounds their likelihood by
+\[
+       (23/10)(2k+1)\frac{W_{m-t}(k)}{W_m(k)}
+            \le (23/10)(2k+1)z^{k+1}<1,
+\]
+using \(k\ge396\). Omit words already covered. This proves
+the same loss estimate as at the top of the page, completing
+the upper bound in Theorem~\ref{main}.
+
+\page{13}{A ten-sign obstruction just below the cutoff}
+Use \(I=[5]\), \(J=[m-4,m]\), and accept a word \(x\) if
+\[
+ x\cap I\ne\varnothing,\qquad x\cap J\ne\varnothing,\qquad
+          I\subseteq x\ \text{or}\ J\subseteq x\ \text{or}\ 1\in x.
+\]
+This is the equal-block example of [F, Section 6].
+A word containing a whole block meets every accepted word,
+and the remaining accepted words share position 1.
+Exactly one word from each complementary pair is accepted
+except when one block is full and the other empty. Those
+two configurations are missing in both orientations.
+Consequently \(2\mu(f=1)=1-2M_{55}\).
+For \(j=K-1\ge5\),
+\[
+       \nu_{j0}(f=1)=\nu_{0j}(f=1)=1-H_5(m,j).
+\]
+
+At \(c=\lceil m/2\rceil\), the first \(c\) signs are each
+positive with probability at least \(\nu_{j0}(c\in X)\)
+under \(\nu_{j0}\), by [D, Section 7]. The last \(c\)
+positions have the same bound under \(\nu_{0j}\).
+Thus both rows together exclude every position if
+\[
+                   H_5(m,j)-2M_{55}>\nu_{j0}(c\notin X).
+\]
+The left side is strictly positive by (2)'s defining test.
+By the reversed path ratio on page 11 with \(j/m\) replacing
+\(\al\), and \(j/m>\al-1/2048\), the right side is at most
+\[
+                (963/1000)^{\lfloor m/2\rfloor}.
+\]
+Indeed the same path bound holds when only the first sign
+of a suffix is required negative.
+
+For \(2048\le m<10000\) the verifier checks the left
+side exceeds \(10^{-10}\), above this last bound.
+For \(m\ge10000\), by (4)--(5) its denominator divides
+\(\fall{2m}{18}\). Thus it is at least \((2m)^{-18}\),
+again strictly larger than the displayed bound. Check this
+at \(10000,10001\) and then take ratios two ranks apart.
+This proves (2) and Theorem~\ref{main}.\pf
+
+\page{14}{How to evaluate and verify the threshold}
+All checks are in \texttt{check\_sharp\_band.py}, using
+Python integers and rational arithmetic. The finite sign
+tests and the strictness check in Section 13 are part of
+the proof.
+
+\subhead{A numerical bracket.}
+Put \(a_-=0.19315736059858\), \(a_+=0.19315736059859\),
+understood as exact terminating decimals. Then
+\[
+              a_-m+0.922<K_m\le\lceil a_+m+0.925\rceil.
+\]
+Indeed the following polynomial signs certify the bracket
+and the three exceptional comparisons on page 6.
+For \(n=2t-1\), multiply
+\(H_t(m,am+d)-2M_{tt}\) by \(\fall{2m}{2n}\).
+Use (4)--(5), treating the falling factorials as polynomials.
+All the coefficients in powers of \(m-2048\) have the indicated
+strict sign in each row.
+\begin{center}
+\begin{tabular}{ccccr}
+\toprule
+\(t\)&\(a\)&\(d\)&degree&sign\\
+\midrule
+4&\(\al\)&0&14&\(-\)\\
+5&\(\al\)&0&18&\(+\)\\
+6&\(\al\)&0&22&\(-\)\\
+5&\(a_-\)&0.922&18&\(+\)\\
+5&\(a_+\)&0.925&18&\(-\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The routine \texttt{gap\_poly} expands the products in (4)
+and (5) by repeated multiplication by linear factors.
+It clears fractional coefficients with one common positive
+multiplier. The two bracket tests use the ordered sampling
+argument of page 6 at the fractional values of \(k\).
+
+\subhead{Checking strictness.}
+For each of the 7952 bounded ranks, the routine
+\texttt{critical} uses integer bisection between
+\(\lfloor0.193m\rfloor\) and \(\lfloor0.194m\rfloor+4\),
+checking the signs at both ends. The routine \texttt{middle}
+checks the final strict comparison by multiplying through
+by \(10^{10}\fall{2m}{18}\). No tolerance or floating-point
+test enters the proof.
+
+\page{15}{The constant term}
+Let \(\alpha_*\) be the unique root of
+\(h_5(x)=2b_5^2\) in \((0,1)\).
+It exists in \((a_-,a_+)\) by two rational substitutions.
+Each term of \(h_5\) is strictly decreasing there, with
+negative derivative. To see the next term, write
+\[
+ u=4+j,\quad v=5-j,\quad
+ p_j(x)=S_5(j)((1-x)/2)^u((1+x)/2)^v .
+\]
+Expansion of the falling factorials in (4) gives, uniformly
+near \(\alpha_*\),
+\begin{align*}
+ H_5(m,xm)&=h_5(x)+h^{(1)}(x)/m+O(m^{-2}),\\
+ h^{(1)}(x)&=\sum_{j=1}^5 p_j(x)
+        \left(18-\frac{\binom u2}{1-x}-\frac{\binom v2}{1+x}\right).
+\end{align*}
+For (5), put \(w=8+j+h\) inside the sum. Then
+\begin{align*}
+ M_{55}&=b_5^2+d^{(1)}/m+O(m^{-2}),\\
+ d^{(1)}&=\sum_{j,h=1}^5\frac{S_5(j)S_5(h)}{2^{18}}
+      \left(\frac{153}{2}-\binom w2-\binom{18-w}2\right)
+       =-\frac{52621}{131072}.
+\end{align*}
+Since \(h_5'(\alpha_*)<0\), the real crossing is
+\(\alpha_*m+\beta_*+O(1/m)\) by Taylor expansion, where
+\[
+    \beta_*=\frac{2d^{(1)}-h^{(1)}(\alpha_*)}{h_5'(\alpha_*)},
+          \qquad 0.92286508968<\beta_*<0.92286508970.
+\]
+The bounds follow by rational interval evaluation on
+\([a_-,a_+]\). Monotonicity gives the ceiling on page 1.
+
+\subhead{Companion manuscripts.}
+[D] \emph{One mixture for a range of depths}, the sign
+reduction and original completion. [Q] \emph{A quarter of
+the rank at either axis}, the conditional suffix estimate.
+[F] \emph{Four signs can force mixing}, the endpoint examples.
+All three are research drafts in this collection.
+
+\end{document}

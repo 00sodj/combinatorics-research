@@ -1,0 +1,377 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Three mandatory blocks and 127 missing pairs},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Three mandatory blocks}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\half}{\tfrac12}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\fl}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\qu}{\operatorname{bit}}
+\newcommand{\Cat}{\operatorname{Cat}}
+\linespread{1.13}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Three mandatory blocks and\\[3pt]127 missing pairs}
+\par\medskip\noindent
+An addendum to \emph{Counting missing pairs at two cut boundaries},
+cited as [S]. A missing word containing a complete block has two
+effects at a cut. It can cause rejection after forcing, and its original
+occurrence already reduces acceptance. We count the difference for
+each word before optimizing over a bounded number of omissions.
+
+\head{1}{The enlarged range}
+Let \(m\ge1\) and let \(\G\subseteq\binom{[2m]}m\) be intersecting.
+Write \(D=\binom{2m}m/2-|\G|\). Put \(\HH_0=\varnothing\) and
+\[
+ \HH_s=\{A\in\tbinom{[2m]}m: |A\cap[2s-1]|\ge s\},\qquad 1\le s\le m.
+\]
+For \(0\le k,l\le m\), let \(\Gamma_{kl}\G\) contain all
+\((m-k+l)\)-sets \(B\) with \(|A\setminus B|\le k\) for some \(A\in\G\).
+
+\subhead{Theorem.}
+If \(D\le127\), a single random \(S\in\{0,\ldots,m\}\) satisfies
+\[
+ \E|\HH_S|=|\G|,\qquad
+ \E|\Gamma_{kl}\HH_S|\le|\Gamma_{kl}\G|\quad (0\le k,l\le m).
+                                                               \tag{1}
+\]
+More generally, each column in the table gives a sufficient bound
+for all ranks at or above its first entry.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Minimum rank &14&15&16&17&18&20\\
+Maximum \(D\)&127&159&191&223&255&316\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Through rank thirteen [S] cites an unrestricted result. From rank
+twenty onward [S] already gives at least \(316\), with stronger
+bounds at larger ranks. It remains to check \(14\le m\le19\) for
+\[
+                  D\le D_m:=\min\{255,32(m-10)-1\}.
+\]
+
+\subhead{Status.}
+This research draft includes a finite proof with an integer verifier
+and \(52\) explicit vectors. It does not decide all deficits. The
+underlying comparison permits weights that depend on the family.
+
+\page{2}{The sign problem and its two branches}
+By [S, Sections 2--3], take a nonzero increasing intersecting Boolean
+rule \(f\) on subsets of \([m]\). Each sampled rule has at most
+\(D_m\) unordered complementary word pairs with both words rejected.
+Write \(\delta\) for their number. We use this bound separately for
+every sampled rule. Under a uniform simple walk bridge with \(2m\)
+steps, write
+\[
+ W=\{j:Z_{2j-1}>0\},\qquad \gamma=\Prb(f(W)=1),\qquad
+ B_m=\binom{2m}m .
+\]
+For a word \(Y\), the number \(w_m(Y)\) of such paths is the product
+of the Catalan numbers \(C_j=B_j/(j+1)\) for its successive run
+lengths \(j\). Put \(w_0(\varnothing)=1\).
+
+A cut \((i,h)\) forces positive every excursion meeting the first
+\(i\) or last \(h\) signs. Let \(A_s\) be activation of position
+\(s\) and \(\Delta\) the gain in \(f\). It suffices to find fixed
+\(u_s\ge0\) with
+\[
+        \sum_s u_s=\gamma,\qquad
+        \E\Delta\ge\sum_s u_s\Prb(A_s)
+                            \quad\text{for every cut}.          \tag{2}
+\]
+Doubling and averaging the weights in (2), with the unused probability
+at zero, gives (1). The zero rule uses zero weights.
+
+For a nonzero rule set \(p=\max_{f(T)=1}\min T\) and
+\(q=\min_{f(T)=1}\max T\). The prefix \([q]\) and the suffix
+\([p,m]\) are accepted. Every accepted word meets both \(A=[p]\)
+and \(C=[q,m]\). Using the earlier cases of [S] and reversing if
+needed, it suffices to take
+\[
+  G=[p+1,q-1],\quad b=|G|\ge2,\qquad c=|C|\ge p\ge2,\qquad
+  m=p+b+c .
+\]
+Here \(2^b\le\delta\) by the rejected words \(A\cup X\),
+\(X\subseteq G\), and their complements.
+
+\subhead{The split.}
+If \(f(A\cup C)=1\), Section 3 refines the tests of [S] by using
+both orientations. If \(f(A\cup C)=0\), every accepted word meets
+all three blocks. We treat this branch in Sections 4--6 by an
+independent calculation of the gain.
+
+\page{3}{When both ends together are accepted}
+Use \(K_r,J_v\) of [S] for the rejected suffixes with \([r]\)
+forced and rejected prefixes with \([v+1,m]\) forced, respectively.
+For \(p\le v\le r<q\), \(k=|K_r|\), \(d=r-v\), \(a=r-p\), we have
+\[
+  2^d k|J_v|\le\delta,\qquad
+  2^{b-a}\le k\le |K_p|/2^a,\qquad
+  |K_p|+|J_{q-1}|\le D_m+2^b.                                  \tag{3}
+\]
+For the first inequality, the proof of [S, Section 4] applies since
+\(2D_m<(9/4)2^{m/2}\) at all six ranks. The last inequality uses
+\(f(A\cup C)=1\). These statements hold in either orientation.
+
+\subhead{A small downset refinement.}
+Start with the bound \(P(n,k)\) of [S, Section 13] on the bridge
+probability of a downset of at most \(k\) words. If it exceeds \(1/2\),
+\(6\le n\le10\) and \(0<k<2^n\), put \(a'=\lfloor\log_2k\rfloor\).
+If there is no \(a'\)-set, use the weight transfer of [S] restricted
+to words of size at most \(a'-1\). Otherwise choose an \(a'\)-set
+\(X\) in the downset. Count all \(2^{a'}\) subsets with their actual
+weights, then add the \(k-2^{a'}\) heaviest remaining words of
+size at most \(a'\). Take the maximum over both branches and every
+\(X\), normalize by \(B_n\), and retain the smaller of this and the
+original bound. Write \(P^*\) for the result.
+
+\subhead{Testing a direction.}
+For each \(k\) in (3) use
+\[
+ \alpha_r=\max_{0\le s<c,\ 2^s\le k}
+     P^*(m-r-s,\lfloor k/2^s\rfloor).
+\]
+For each \(0\le d\le a,\ 0\le u<p\), take \(n=r-d-u\) and
+\(L=\lfloor D_m/(2^{d+u}k)\rfloor\). Apply [S, Sections 8--12]
+with \(P^*\), including the exact deletion test if needed. These
+arguments require no ordering of \(p,c\).
+
+Start with \(|K_p|\le D_m\). At any failing \(k\) restrict this
+bound further to \(2^a k-1\) and proceed to the next \(a\). If the
+final bound is \(t<D_m\), remaining cases have
+\(|J_{q-1}|\le D_m+2^b-t-1\). The verifier checks every one of
+them in the reversed orientation.
+
+\page{4}{When all three blocks must be met}
+Suppose \(f(A\cup C)=0\). Let \(\MM_0\) consist of words containing
+one whole block and missing another. Each such word and its complement
+are rejected. As in [S, Section 3], these are
+\[
+          d_0=2^p+2^b+2^c-3\quad\text{unordered pairs}.
+\]
+Indeed fix two opposite constant blocks and vary the remaining block.
+Three pairs with all three blocks constant have been counted twice.
+Write \(R=D_m-d_0\) and skip parameters with \(R<0\).
+
+Let \(\mathcal U\) consist of words meeting all blocks and containing
+at least one full block. Every rejected member of \(\mathcal U\)
+produces a new missing pair. The complement misses a block and
+contains no whole block. Thus none of these pairs is counted in
+\(\MM_0\), and distinct rejected members yield distinct pairs.
+There are at most \(R\) such rejections.
+
+\subhead{Testing eligibility by subsets.}
+If \(Y\in\mathcal U\) is rejected, all its subsets in \(\mathcal U\)
+are also rejected. For \(X\in\{A,G,C\}\), set \(t_X=2^{|X\cap Y|}-1\).
+The number of these subsets, including \(Y\), is
+\[
+       \prod_X t_X-\prod_X(t_X-\ind_{\{X\subseteq Y\}}).
+\]
+It must be at most \(R\). This counts first all subsets meeting the
+three blocks and then removes those containing no full block.
+
+\subhead{The candidate lists.}
+Keep only words passing this test and containing neither the accepted
+prefix \([q]\) nor the accepted suffix \([p,m]\).
+Let \(\mathcal U_1\) be those containing \(A\), and
+\(\mathcal U_2\) those containing \(C\) but not \(A\).
+For the rejected portions \(T_1,T_2\) of these lists,
+\[
+                 k=|T_1|\in[0,R],\qquad |T_2|\le R-k.            \tag{4}
+\]
+The same \(k\) works for every cut of the given rule.
+
+We only charge positions \(p,\ldots,q\). If any is active, at least
+one entire end is forced. This explains why a word from \(\mathcal U\)
+containing only \(G\) in full never needs to be on the candidate
+lists. Such words are still counted in the eligibility test.
+
+\subhead{Example.}
+For \(m=14\) and \((p,b,c)=(5,4,5)\), there are \(77\) mandatory
+pairs and \(R=50\). If \(20\le k\le25\), the certificate uses the
+following six entries on positions \(5\) through \(10\), normalized
+to have total \(\gamma\).
+\[
+                 (171658,\ 68405,\ 0,\ 0,\ 44794,\ 173519).
+\]
+A single vector covers this entire interval and every cut. Section 7
+gives the verification inequalities.
+
+\page{5}{A signed cost for each rejected word}
+Fix a cut. Let \(E=A_p\cup A_q\) and write \(e\) for its path count,
+\(a_j\) for the count of \(A_j\). For a word \(Y\), define
+\[
+ \begin{split}
+ g(Y)&=\#\{\text{paths in }E\text{ with forced word }Y\},\\
+ h(Y)&\le\#\{\text{paths in }E\text{ with original word }Y\}.
+ \end{split}
+\]
+We use a nonnegative lower bound \(h(Y)\) specified in Section 6.
+Complete reflection preserves \(E\). The number of original
+acceptances there is exactly half of \(e\) minus half the number
+of paths in \(E\) rejected in both orientations.
+
+That last number is at least
+\[
+       \sum_{Y\in\MM_0}h(Y)+2\sum_{Y\in T_1\cup T_2}h(Y).
+\]
+The first sum includes both words of each mandatory pair. The factor
+two in the second sum comes from reflecting each path to its distinct
+complement. On \(E\), any failure after forcing is a word of
+\(\MM_0\) or \(T_1\cup T_2\), by Section 4. Consequently
+\[
+ B_m\E\Delta\ \ge\
+ \frac{e+\sum_{Y\in\MM_0}h(Y)}{2}
+     -\sum_{Y\in\MM_0}g(Y)-\sum_{Y\in T_1\cup T_2}(g(Y)-h(Y)).
+                                                               \tag{5}
+\]
+Gain off \(E\) is nonnegative.
+
+\subhead{An upper bound on loss.}
+For each list \(\mathcal U_j\) let \(L_j(t)\) be the sum of its
+\(t\) largest positive costs \(g(Y)-h(Y)\), using all positive
+costs when fewer exist. By (4) the final sum in (5) is at most
+\(L_1(k)+L_2(R-k)\).
+
+Each certificate vector is allowed to cover an interval \(I\)
+of \(k\)'s. Replace the final sum in (5) by
+\[
+              \max_{k\in I}\big(L_1(k)+L_2(R-k)\big)
+\]
+and take the maximum of the resulting right side and zero.
+Denote this verified lower bound on \(B_m\E\Delta\) by \(G_I\).
+The lists used for the maximum may vary with the cut. The weight
+vector for an interval is fixed across all cuts.
+
+\page{6}{The path counts for a cut}
+Write \(r=R_i\), the first zero index at or after \(i\), and \(s\)
+for the corresponding index from the right for \(h\). Zero indices
+are half the actual times. Then
+\[
+ A_j=\{r\ge j\}\cup\{s\ge m-j+1\},\qquad
+ E=\{r\ge p\}\cup\{s\ge c\}.
+\]
+The number \(O(r,i)\) of left outer paths with boundary \(r\)
+is \(1\) for \(r=i=0\), zero for \(i=0<r\) or \(i>r\), and otherwise
+\[
+                  O(r,i)=2\sum_{j=r-i+1}^r B_{r-j}C_{j-1}.
+\]
+This splits off the last excursion as in [S, Section 9]. The same
+formula holds at the right.
+
+For \(r+s<m\), put \(n=m-r-s\). The number of paths with these
+boundaries is \(O(r,i)O(s,h)B_n\). The verifier starts \(e\)
+and every \(a_j\), \(p\le j\le q\), at \(B_m\) and subtracts the
+counts for boundaries outside the corresponding event. For \(g(Y)\)
+on \(E\), add
+\[
+                 O(r,i)O(s,h)\,w_n(Y|_{[r+1,m-s]})
+\]
+whenever \(Y\) contains the forced ends. The middle word is reindexed
+from one. We need only \(r<q,\ s<m-p+1,\ r+s<m\). Otherwise
+all charged positions are active and acceptance is certain.
+
+\subhead{Original words.}
+For \(i>0\), the count \(O_Y(r,i)\) with the additional prefix
+word \(Y|_{[r]}\) is obtained from its run product. Replace the
+factor \(C_a\) of its last run by
+\(\sum_{j=r-i+1}^{a} C_{a-j} C_{j-1}\). The last excursion must
+lie in that run. For \(i=0\) use the empty piece only. The number
+of paths of word \(Y\) with \(r\ge p\) is
+\[
+     w_m(Y)-\sum_{r=i}^{p-1}O_Y(r,i)\,w_{m-r}(Y|_{[r+1,m]}).
+\]
+Compute the reversed counterpart for \(s\ge c\).
+Use the larger of the two counts as \(h(Y)\) in (5).
+Both events are subsets of \(E\), so this lower bound remains valid
+even for cuts from both ends.
+
+\page{7}{Checking the fixed vectors}
+Set \(Q=10^6\) and
+\[
+           \gamma_0=\frac12-\frac{\sum_{Y\in\MM_0}w_m(Y)}{2B_m}
+                    \ \ge\ \gamma .
+\]
+For each interval \(I\), the file \texttt{three-block-weights.json}
+gives integers \(z_p,\ldots,z_q\ge0\) satisfying
+\[
+        \sum_{j=p}^q z_j\ge Q\gamma_0,\qquad
+        \sum_{j=p}^q z_j a_j\le Q G_I
+                               \quad\text{at every tested cut}. \tag{6}
+\]
+Thus \(u_j=\gamma z_j/\sum_s z_s\) on \([p,q]\), zero elsewhere,
+satisfies (2) for a rule with \(k\in I\). When \(i=h=0\) both sides of (2) vanish. Each of the conditions
+\(i\ge q\), \(h\ge m-p+1\) and \(i+h\ge m\) alone guarantees
+acceptance after forcing. In those cases gain \(1-\gamma\) covers
+the total mass \(\gamma\). All other cuts are tested.
+
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+\(m\)&\(D_m\)&Ordinary&Reverse&Three blocks&Vectors&Cuts&Splits\\
+\midrule
+14&127&19&4&7&16&603&253\\
+15&159&24&2&8&15&783&280\\
+16&191&27&1&7&8&775&293\\
+17&223&30&2&7&7&874&261\\
+18&255&33&1&4&4&558&172\\
+19&255&36&0&2&2&312&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ordinary and three-block columns count parameter triples
+\((p,b,c)\). Reverse counts the ordinary triples requiring the second
+direction. Splits counts the choices of \(k\) in (4). The verifier
+checks that the intervals partition \([0,R]\) and all inequalities
+in (6) hold. This completes the proof.\done
+
+\subhead{Reproduction.}
+Run \texttt{python -B check\_three\_blocks.py} with Python 3.10
+or later. Keep the JSON file beside the script and
+\texttt{check\_small\_deficit.py} from [S] there or one directory
+above. A floating-point linear program suggested the vectors. The
+proof uses only the saved integers, Python's standard library and
+exact arithmetic. The transcript is \texttt{three-block-check.txt}.
+
+The separate \texttt{crosscheck\_three\_blocks.py} enumerates paths
+directly for five triples through rank eight. It checks the counts
+of activation and forced words as well as the lower bounds on
+original-word counts for \(118\) cuts. This additional test is
+independent of the choice of vectors.
+\end{document}

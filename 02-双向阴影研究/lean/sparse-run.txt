@@ -1,0 +1,106 @@
+SHA256 (LF)  332411b9cabcbe2bf5077b9efad8d78b97baeeb4c73a201b01ed003048f31204  DeepShadows.lean
+SHA256 (LF)  1fd6aa55d5e94c6d21ff0b809bff64ee2055d2456ce6883185f40951efc068e7  MixedLift.lean
+SHA256 (LF)  64f008f2b5aec1a39fde28d2ac6a5d5e9e74fbbc2dcc6553902cb8ae39161a00  MixedSplice.lean
+SHA256 (LF)  80eb99b4f948d2a1053a768fb565ca93a9190e9dc8c20b5984722215aa2e3420  MixedLow.lean
+SHA256 (LF)  697027b94cb2e855c0eefc13aee5ea11650774422d43ee669386bb798617e691  MixedShift.lean
+SHA256 (LF)  9848fe794800742ebdc19964087c603d95cee03e41d0d4b879b63024eb8ac1a6  MixedReduction.lean
+SHA256 (LF)  91733a1926b2bcfe4747ca65a5da3ce46ab9e72ce51e85173bf03ad5650e6497  SparseMean.lean
+SHA256 (LF)  cdbf5a19564eb495d915c53b2281554e9df80c34b655a02d66c60736da944b03  SparsePin.lean
+SHA256 (LF)  c127c1109b64be51df554acaaca1ba2e22334f6c96a07a2fa17462655ad9e7ab  SparseArray.lean
+SHA256 (LF)  3645b143a6f27de20cd4aa4012abe982f89167117736397fd4dc6431eb785acf  SparseWitness.lean
+SHA256 (LF)  13a0e3fd1bc85c75cdc21e11e22b2f432fcc24760f27949592366141c0ef1a95  SparseReduce.lean
++ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j1 -DwarningAsError=true -o DeepShadows.olean DeepShadows.lean
+'Deep.weighted_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.shadow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.exact_shadow_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.explicit_shadow_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.all_extremizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_opt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.price_nonpos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deep.simultaneous_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v DeepShadows
+replaying DeepShadows
++ lean -j1 -DwarningAsError=true -o MixedLift.olean MixedLift.lean
+'Mixed.gamma_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.gamma_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.no_reflected_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.sampled_monInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.gamma_lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.template_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.template_gamma_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.counterexample_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.gamma_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.mixed_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedLift
+replaying MixedLift
++ lean -j1 -DwarningAsError=true -o MixedSplice.olean MixedSplice.lean
+'Mixed.Splice.exchange_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Splice.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Splice.exchange_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Splice.ordered_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Splice.stratum_order' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedSplice
+replaying MixedSplice
++ lean -j1 -DwarningAsError=true -o MixedLow.olean MixedLow.lean
+'Mixed.Low.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Low.initial_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Low.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Low.uniform_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedLow
+replaying MixedLow
++ lean -j1 -DwarningAsError=true -o MixedShift.olean MixedShift.lean
+'Mixed.Compression.meets_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Compression.gamma_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Compression.shift_all' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedShift
+replaying MixedShift
++ lean -j1 -DwarningAsError=true -o MixedReduction.olean MixedReduction.lean
+'Mixed.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.family_iff_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.paper_iff_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v MixedReduction
+replaying MixedReduction
++ lean -j1 -DwarningAsError=true -o SparseMean.olean SparseMean.lean
+'Mixed.Sparse.deck_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.compare_decks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.reflect_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SparseMean
+replaying SparseMean
++ lean -j1 -DwarningAsError=true -o SparsePin.olean SparsePin.lean
+'Mixed.Sparse.pin_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.pin_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.unpinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.reflected_order' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SparsePin
+replaying SparsePin
++ lean -j1 -DwarningAsError=true -o SparseArray.olean SparseArray.lean
+'Mixed.Sparse.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.uniform_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SparseArray
+replaying SparseArray
++ lean -j1 -DwarningAsError=true -o SparseWitness.olean SparseWitness.lean
+'Mixed.Sparse.witness_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.shift_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.lift_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.rule_monInt' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SparseWitness
+replaying SparseWitness
++ lean -j1 -DwarningAsError=true -o SparseReduce.olean SparseReduce.lean
+'Mixed.Sparse.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.family_iff_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Sparse.family_iff_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SparseReduce
+replaying SparseReduce
+PASS: all modules compiled and replayed. All printed axiom lists checked.

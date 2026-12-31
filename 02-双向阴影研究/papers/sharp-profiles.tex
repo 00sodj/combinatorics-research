@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sharp sparse approximation of mixed neighbourhood profiles},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Mixed neighbourhoods}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\wt}{\widetilde w}
+\newcommand{\band}{\mathcal I}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\cst}{\lesssim}
+\newcommand{\iunit}{\mathrm i}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Sharp sparse approximation of mixed\\[3pt]neighbourhood profiles}
+\par\medskip\noindent
+We determine, up to absolute factors, how many block majorities are needed to approximate the full profile of an arbitrary mixture. The upper bound uses a subset of its support and controls absolute error. The lower bound allows arbitrary support and tests only for excess on pure lower and upper shadows.
+
+\head{1}{Statement and application to a set family}
+Let $m\ge1$. For $\G\subseteq\binom{[2m]}m$, $0\le k,l\le m$ and $1\le j\le m$ put
+\[
+\begin{aligned}
+ \Gamma_{k,l}(\G)
+   &=\{B\in\tbinom{[2m]}{m-k+l}:|A\setminus B|\le k
+                                      \text{ for some }A\in\G\},\\
+ \HH_j&=\{A\in\tbinom{[2m]}m:|A\cap[2j-1]|\ge j\},\\
+ p_j(k,l)&=|\Gamma_{k,l}(\HH_j)|\big/\tbinom{2m}{m-k+l}.
+\end{aligned}
+\]
+For a probability vector $w$ on $[m]$ write $p_w=\sum_j w_jp_j$. For $0<\epsilon\le1/2$ set
+\[
+ L=\log(2m),\qquad
+ h=\min\left\{m,\max\left\{1,\log\left(1+\frac{1}{L\epsilon}\right)\right\}\right\},
+ \quad S=\min\{\epsilon^{-1},h\log(2m/h)\}.
+\]
+
+\subhead{Theorem.}
+There are absolute constants $c,C>0$ such that the following hold.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For every $w$ there is a probability vector $\wt$ supported on at most $CS$ of its atoms, with $\max_{k,l}|p_{\wt}(k,l)-p_w(k,l)|\le\epsilon$.
+\item For some $w$ uniform on a subset of $[m]$, every probability vector $\wt$ on $[m]$ satisfying
+\[
+          p_{\wt}(k,l)\le p_w(k,l)+\epsilon
+                       \quad\text{whenever }kl=0                  \tag{1}
+\]
+has at least $cS$ atoms.
+\end{itemize}
+Logs are natural unless indicated. The constants in $\lesssim$ and $\asymp$ are absolute.
+
+\subhead{Keeping a family's size exact.}
+If a law on $\HH_0=\varnothing,\HH_1,\ldots,\HH_m$ matches $|\G|$ in expectation and its expected neighbourhood sizes are bounded by those of $\G$, the probability of a positive index is $\theta=2|\G|/\binom{2m}m$ by complementation. Apply the upper bound to its conditional law $w$ on $[m]$. Keep $1-\theta$ on zero and put $\theta\wt_j$ on positive indices. Size is preserved and
+\[
+ \theta\sum_{j=1}^m\wt_j|\Gamma_{k,l}(\HH_j)|
+ \le |\Gamma_{k,l}(\G)|+\theta\epsilon\binom{2m}{m-k+l}
+                 \qquad\text{for every }k,l.                      \tag{2}
+\]
+The lower bound is for arbitrary target mixtures. A deterministic family can have slack in these inequalities.
+
+
+\page{2}{A single minimum and a quantile construction}
+Write $P_t=2k+2|B\cap[t]|-t$ for uniform $B\in\binom{[2m]}{m-k+l}$. This is a uniform $\pm1$ walk of length $2m$ from $2k$ to $2l$. We have
+\[
+ p_j(k,l)=\Prb_{k,l}(P_{2j-1}>0).
+\]
+Indeed the largest prefix count among $m$-sets $A$ with $|A\setminus B|\le k$ is $\min(t,m,|B\cap[t]|+k)$, attained by adding the first $k$ missing elements and keeping the first $m$ elements. At $t=2j-1$ both caps $t,m$ are at least $j$.
+
+Reversal gives $p_{m+1-j}(k,l)=p_j(l,k)$. Every $p_j$ lies in $[1/2,1]$. At the origin use complementation. To increase $k$ by one, raise the starting point by two and change a uniform up step to a down step. To increase $l$ by one, change a uniform down step to an up step. The output is uniform by symmetry, and both operations weakly raise every height.
+
+\subhead{A difference identity.}
+With $b=m-j$ and $1\le j<m$, the increment has the exact form
+\[
+ D_j=p_{j+1}(k,l)-p_j(k,l)=
+ \frac12\left(\frac l b-\frac k j\right)
+ \frac{\binom{2j}{j-k}\binom{2b}{b+l}}{\binom{2m}{m-k+l}}.         \tag{3}
+\]
+Indeed, a gain requires a transition from $-1$ to $1$ in two steps. The number of walks making it is
+$\binom{2j-1}{j-k-1}\binom{2b-1}{b+l-1}$. A loss uses the opposite transition, with count $\binom{2j-1}{j-k}\binom{2b-1}{b+l}$. Their difference gives (3), with impossible binomial coefficients set to zero.
+
+Thus $p_j$ first decreases weakly and then increases weakly, since the sign of the prefactor changes at most once. Its total variation on $[m]$ is at most one. For $kl=0$ it is monotone with total variation at most $1/2$.
+
+\subhead{Midpoint quantiles.}
+Choose the first index where the cumulative mass of $w$ reaches $(2i-1)/(2n)$ for each $i=1,\ldots,n$, and assign weight $1/n$ per choice. This law $\wt$ has cumulative discrepancy at most $1/(2n)$. Summation by parts gives
+\[
+ |p_{\wt}-p_w|\le
+ \max_{1\le j\le m}\left|\sum_{s=1}^{j}(\wt_s-w_s)\right|
+ \sum_{j=1}^{m-1}|D_j|
+ \le\frac1{2n}.
+\]
+Thus $\lceil 1/(2\epsilon)\rceil$ points suffice for the full profile, and $\lceil 1/(4\epsilon)\rceil$ suffice for the tests $kl=0$ alone.
+
+\subhead{An exact obstruction.}
+At $k=j-1$, $l=m-j$ the only index with positive deficit $1-p_i$ is $i=j$. The only walk negative there takes $2j-1$ down steps followed by all up steps. Thus $1-p_j=1/\binom{2m}{2j-1}$. If $p_{\wt}\le p_w$ everywhere, these $m$ tests give $\wt_j\ge w_j$ for every $j$, forcing equality. Exact compression for a particular $\G$ would have to use slack in its inequalities.
+
+
+\page{3}{An analytic estimate on a dyadic interval}
+By reversal it suffices to study $1\le j\le(m+1)/2$. Fix a power of two $a\ge4$ and the nonempty interval $\band_a=[a,2a)\cap[1,(m+1)/2]\cap\mathbb Z$. Set
+\[
+ u=k/\sqrt a,\qquad v=l\sqrt a/m,\qquad
+ M_a=(u+v)\exp(-(u^2+v^2)/72).
+\]
+We claim that on this interval
+\[
+ \begin{array}{ll}
+ |D_j|\le (8M_a/a)e^{-a/4608}
+              &\text{if } k>a/4\ \text{or }l>m/8,\\[2pt]
+ |D(z)|\le 8M_a/a
+              &\text{if } k\le a/4,\ l\le m/8,\ |z-j|\le a/100,
+ \end{array}                                                      \tag{4}
+\]
+where $D(z)$ in the second line is a holomorphic continuation of (3).
+
+\subhead{Factorization.}
+For $\Re z>0$ put
+\[
+ c(z)=\frac1\pi\int_0^\pi|\cos t|^{2z}\,dt,\qquad
+ R_z(h)=\prod_{s=0}^{h-1}\frac{z-s}{z+s+1}\quad(h\ge0).
+\]
+The integral is holomorphic there by dominated differentiation. At integers $n\ge1$,
+$c(n)=4^{-n}\binom{2n}n$ by integration by parts. The recurrence $c(n+1)/c(n)=(2n+1)/(2n+2)$ gives $1/(2\sqrt n)\le c(n)\le1/\sqrt{n+1}$ by induction. Thus $|c(z)|\le c(\lfloor\Re z\rfloor)\le1/\sqrt{\Re z}$. The desired continuation is
+\[
+ D(z)=\frac12\left(\frac l{m-z}-\frac k z\right)
+ \frac{c(z)c(m-z)}{c(m)}
+ \frac{R_z(k)R_{m-z}(l)}{R_m(|l-k|)}.                            \tag{5}
+\]
+
+\subhead{A ratio bound.}
+For $x=\Re z\ge1$, $m-x\ge1$, $|y|=|\Im z|\le\min(x,m-x)/20$ and $0\le h\le x/2$ we have
+\[
+        \frac{|R_z(h)|}{R_m(h)}
+           \le\exp\left(-\frac{h^2(m-x)}{4mx}\right).              \tag{6}
+\]
+For real $z=x$ the same bound holds up to $h\le x$. For a factor $r_s(z)=(z-s)/(z+s+1)$, $0\le s<h$, integrate
+$(\log r_s(t))'=(2s+1)/((t-s)(t+s+1))\ge(2s+1)/(2t^2)$ from $x$ to $m$. The real log ratio is at most $-(2s+1)(m-x)/(2mx)$. When $s<x/2$, the increase in the log modulus due to $y$ is at most
+\[
+ \frac{y^2}2\big((x-s)^{-2}-(x+s+1)^{-2}\big)
+ \le\frac{6y^2(2s+1)}{x^3}
+ \le\frac{(2s+1)(m-x)}{4mx}.
+\]
+Here the first bound uses $\log(1+A)-\log(1+B)\le A-B$ for $A\ge B\ge0$. Summing $2s+1$ gives (6).
+
+
+\page{4}{Moment matching on short intervals}
+\subhead{Proof of (4).}
+Since $R_m(h)$ decreases on integers $0\le h\le m$, the denominator $R_m(|l-k|)$ in (5) is at least $R_m(k)R_m(l)$. In the disk in (4) we have
+\[
+  a/2\le x\le3a,\qquad m-x\ge m/3,\qquad |y|\le\min(x,m-x)/20.
+\]
+For $k\le a/4$ and $l\le m/8$ apply (6) to both ratios. For the real integer $j$, the same calculation applies to arbitrary $k,l$, since the difference vanishes if $k>j$ or $l>m-j$. We obtain
+\[
+\begin{aligned}
+ |D(z)|
+ &\le\left(\frac{k}{x}+\frac{l}{m-x}\right)
+      \sqrt{\frac m{x(m-x)}}
+       \exp\left(-\frac{k^2(m-x)}{4mx}-\frac{l^2 x}{4m(m-x)}\right)\\
+ &\le \frac{8(u+v)}{a}\exp(-(u^2+v^2)/36).
+\end{aligned}
+\]
+In the first case of (4), $u^2+v^2>a/64$. This proves both estimates.
+
+\subhead{Local quadrature.}
+Fix an integer degree $d\ge1$. Any law on $\band_a$ can be replaced by a law on at most $5000d$ of its own atoms with error at most $32M_a2^{-d}$ in every $p_w(k,l)$. If $a<5000d$ keep every atom, including the small bands $a=1,2$. Otherwise divide $[a,2a)$ into $200$ equal half-open intervals. In each, preserve its mass and its first $d$ moments in $j$ using at most $d+1$ original atoms. Indeed, any larger list of vectors $(1,j,\ldots,j^d)$ is linearly dependent. Move the weights along a dependence until one vanishes, preserving nonnegativity, and repeat.
+
+It remains to justify the error for this \emph{same} quadrature for all $k,l$. In the first case of (4), the oscillation of $p_j$ across the band is at most $8M_a e^{-a/4608}\le8M_a2^{-d}$ by summation. In the second case, centre the degree $d-1$ Taylor polynomial $Q$ of $D(z)$ at the first integer $b$ in any subinterval. Cauchy's coefficient bound on the disk of radius $a/100$ gives
+\[
+        |D_j-Q(j)|\le (16M_a/a)2^{-d}
+\]
+on that subinterval, since $|j-b|\le a/200$. Thus $p_b+\sum_{s=b}^{j-1}Q(s)$ approximates $p_j$ there to within $16M_a2^{-d}$. It is a polynomial of degree at most $d$ in $j$, as follows by expanding $Q(s)$ in the basis $\binom{s}{i}$. Its expectations agree under the old and new laws. Two approximation errors give the claimed bound.
+
+
+\page{5}{Completing the upper bound and setting up the converse}
+Use the dyadic bands on the left half, followed by the corresponding reversed bands on the right half, counting any middle point only once. For right-hand bands interchange $k,l$ when forming $M_a$. For fixed $k,l$,
+\[
+                    \sum_{\text{bands}} M_a\le500.                 \tag{7}
+\]
+Indeed $M_a\le u e^{-u^2/72}+v e^{-v^2/72}$. Each parameter on each half either vanishes or runs through a geometric sequence with ratio $\sqrt2$ in one direction. For $x\le1$ bound $x e^{-x^2/72}$ by $x$, and for $x>1$ by $27/x$. The sum is less than $112$ per sequence, and there are at most four.
+
+If $h=m$, retaining the whole distribution costs $O(h\log(2m/h))$. Otherwise keep all atoms in bands with $a<h$ unchanged, at a cost of $O(h)$. On each remaining band of positive mass $\mu$ use the degree
+\[
+        d=\left\lceil \log_2(1+2^{14}\mu/\epsilon)\right\rceil .
+\]
+The resulting total error is at most $32\sum_{\rm bands}\mu M_a2^{-d}\le\epsilon$ by (7). There are at most $C_0 L_h$ remaining bands, where $L_h=\log(2m/h)$ and $C_0$ is absolute. Concavity of the logarithm and the support bound in Section 4 give a total cost
+\[
+       O\left(h+L_h\left(1+\log(1+1/(L_h\epsilon))\right)\right).
+\]
+Since $L=L_h+\log h$ and $L_h\ge\log 2$,
+\[
+   \log(1+1/(L_h\epsilon))
+    \le \log(1+1/(L\epsilon))+\log(L/L_h)
+    \lesssim h.
+\]
+Together with the quantile estimate this proves the upper bound.\hfill$\square$
+
+\subhead{Why the lower bound uses a logarithmic grid.}
+Assume (1), write $d_i=\wt_i-w_i$, and form the cumulative differences $C_j=\sum_{i=1}^j d_i$. In the remainder take $m\ge2$. For $1\le j<m$ put
+\[
+ x_j=\frac12\log\frac j{m-j},\qquad
+ a_j=\frac{m\,c(j)c(m-j)}{2\sqrt{j(m-j)}},\qquad
+ F(t)=\sum_{j=1}^{m-1}a_j C_j\sech(t-x_j).
+\]
+We will show that (1) forces
+\[
+ |F(t)|\ \lesssim\ \epsilon+\exp(-c_0m e^{-2|t|})
+                           \quad(t\in\mathbb R)                    \tag{8}
+\]
+for an absolute $c_0>0$. Two positive combinations of the original tests, up to an exponentially small error, will give opposite bounds on the same function. This is what allows us to use the one-directional hypothesis (1).
+
+We then recover localized averages of the cumulative differences at resolution $1/B$, at an error cost exponential in $B$. If $w$ places equal masses at separated points and $\wt$ misses many of them, the jumps of $C_j$ force some of these averages to be large. The available central part of the grid has length of order $\log(m/B)$, which yields the second factor in the bound.
+
+
+\page{6}{An exact transform of the two shadow profiles}
+\subhead{A finite sum.}
+With $R_z(k)$ as in Section 3, for each integer $j\ge1$ and each $z$ avoiding the poles,
+\[
+       \sum_{k=1}^j k R_j(k)R_z(k)=\frac{jz}{2(j+z)}.              \tag{9}
+\]
+Indeed, let $T_k=(j+k)(z+k)R_j(k)R_z(k)$. Then
+$T_k-T_{k+1}=2k(j+z)R_j(k)R_z(k)$, with $T_1=jz$ and $T_{j+1}=0$. We will only use $z>0$ or $z<-j-1$.
+
+\subhead{Opposite increments.}
+Take $t<0$, $u=e^{2t}$ and $A=mu/(1-u)$. For $1\le k\le m$ define
+\[
+  \alpha_k=4c(m)u^{-1/2}R_m(k)R_A(k),\qquad
+  \beta_k=4c(m)u^{1/2}R_m(k)R_{-m-A}(k).
+\]
+The functions of $j$ given by
+\[
+    U_j=\sum_{k=1}^m\alpha_k p_j(k,0),\qquad
+    V_j=\sum_{k=1}^m\beta_k p_j(0,k)
+\]
+have opposite increments. Indeed, (3) and (9) give, with $b=m-j$,
+\[
+\begin{aligned}
+ U_{j+1}-U_j
+  &=-\frac{2c(j)c(b)}{j\sqrt u}\sum_{k=1}^j kR_j(k)R_A(k)
+    =-\frac{\sqrt{A(m+A)}\,c(j)c(b)}{j+A},\\
+ V_{j+1}-V_j
+  &=\frac{2\sqrt u\,c(j)c(b)}b\sum_{k=1}^b kR_b(k)R_{-m-A}(k)
+    =\frac{\sqrt{A(m+A)}\,c(j)c(b)}{j+A}.
+\end{aligned}
+\]
+Their common absolute value is
+\[
+ \frac{m\sqrt u\, c(j)c(b)}{j+ub}=a_j\sech(t-x_j).
+\]
+Summation by parts now gives two exact identities
+\[
+\begin{aligned}
+   F(t)&=\sum_{k=1}^m\alpha_k\big(p_{\wt}(k,0)-p_w(k,0)\big),\\
+  -F(t)&=\sum_{k=1}^m\beta_k\big(p_{\wt}(0,k)-p_w(0,k)\big).
+\end{aligned} \tag{10}
+\]
+
+\subhead{Exact rigidity already for pure shadows.}
+For $A>m$ all the displayed weights are strictly positive. If (1) holds at $\epsilon=0$, both right-hand sides of (10) are nonpositive, so both vanish and each pure-shadow test is an equality. This forces $\wt=w$. Indeed for the lower test $(k,0)$, $1-p_j(k,0)$ vanishes for $j\le k$ and is positive for $j=k+1$ when $k<m$. Solving backwards from $k=m-1$ recovers all masses, with the last one fixed by normalization.
+
+
+\page{7}{Uniform bounds for the transform}
+\subhead{A grid estimate.}
+From Section 3,
+\[
+ \frac18\left(\frac1j+\frac1{m-j}\right)
+ \le a_j\le\frac12\left(\frac1j+\frac1{m-j}\right).
+\]
+The grid spacings for $1\le j\le m-2$ satisfy
+\[
+ x_{j+1}-x_j=\frac12\left(\log(1+1/j)+\log(1+1/(m-j-1))\right)
+          \asymp a_j,\qquad x_{j+1}-x_j\le\log 2.                 \tag{11}
+\]
+Thus $\sum_{x_j\in I}a_j\lesssim 1+|I|$ on any interval $I$, including the final point since $a_{m-1}\le1$. Summing on unit intervals and using $|C_j|\le1$ gives $|F(t)|\lesssim1$ uniformly.
+
+\subhead{Weight bounds for $A\ge2$.}
+In (10) we claim
+\[
+     \sum_{k=1}^m(|\alpha_k|+\beta_k)\lesssim1,\qquad
+     \beta_k>0,\qquad
+     \sum_{\alpha_k<0}|\alpha_k|\lesssim e^{-A/6}.                \tag{12}
+\]
+Write $n=\lceil A\rceil$. For $k\le n$,
+\[
+  0\le R_A(k)\le\exp(-k^2/(3A)),
+\]
+by bounding each factor $1-(2s+1)/(A+s+1)$ by the corresponding exponential and using $A+s+1\le3A$. The same estimate holds for $R_m(k)$ when $k\le m$. Their product up to $\min(n,m)$ is bounded by $\exp(-k^2/(3mu))$. Its sum is $O(\sqrt{mu})$, and $4c(m)u^{-1/2}\le4/\sqrt{mu}$.
+
+Beyond $n$, the successive factor moduli for $R_A$ are
+$(s-A)/(s+A+1)\le(s-1)/(s+2)$ for $s\ge n$. Hence for $k\ge n$,
+\[
+  |R_A(k)|\le e^{-A/3}\frac{(n-1)n(n+1)}{(k-1)k(k+1)}.
+\]
+The tail sum is $O(n e^{-A/3})=O(e^{-A/6})$. Since $mu=mA/(m+A)\ge1$, this proves the bounds on $\alpha$ including its negative part.
+
+For $\beta$ the paired factor at $0\le s<m$ is
+\[
+ \frac{(m-s)(m+A+s)}{(m+s+1)(m+A-s-1)}
+ =1-\frac{(2s+1)(A-1)}{(m+s+1)(m+A-s-1)}.
+\]
+It is positive and at most $\exp(-(2s+1)u/(4m))$. The product sums to $O(\sqrt{m/u})$, which cancels the prefactor in $\beta$. This proves (12).
+
+\subhead{Conclusion.}
+Insert (12) into (10) using (1) and the trivial bound one for each absolute probability difference. This proves (8) for $t<0$ and $A\ge2$, since $A\ge me^{2t}$. For $A<2$ use the uniform grid bound. Reversing the two laws sends $C_j$ to $-C_{m-j}$, so reflection covers $t>0$. Continuity covers zero.
+
+
+\page{8}{Recovering local averages}
+For an integer $B\ge1$ introduce the even function
+\[
+ g_B(z)=\left(\frac{\sin(Bz)}{Bz}\right)^4\sech^{2B}(z/2),
+ \qquad
+ \psi_B(t)=\frac{g_B(t+\iunit\pi/2)+g_B(t-\iunit\pi/2)}{2\pi},
+\]
+with the removable singularity filled in. On the real line,
+\[
+ 0\le g_B(x)\lesssim(1+B|x|)^{-4},\qquad
+ g_B(x)\gtrsim1\ \ (|x|\le1/B),\qquad
+ |\psi_B(t)|\le e^{8B-B|t|}.                                    \tag{13}
+\]
+The lower estimate uses $\log\cosh y\le y^2/2$. For the last bound use
+$\sin z/z=\int_0^1\cos(vz)\,dv$ and $|\sech((t\pm\iunit\pi/2)/2)|^2=2/\cosh t$.
+
+\subhead{Exact inversion.}
+For real $x$,
+\[
+              \int_{\mathbb R}\psi_B(t)\sech(x-t)\,dt=g_B(x).     \tag{14}
+\]
+Indeed integrate $g_B(z)/\sinh(z-x)$ around a positively oriented rectangle with horizontal sides at imaginary parts $\pm\pi/2$. Its only pole inside is at $x$, with residue $g_B(x)$. The vertical integrals vanish as the sides tend to infinity. The two horizontal integrals add to $2\pi\iunit$ times the left side of (14), proving the identity.
+
+\subhead{Controlling the edges.}
+Fix a sufficiently large absolute $R>8$ and choose an absolute $K$ so large that $c_0K e^{-2R}\ge2R+1$ and $K\ge10^6$. Let
+\[
+     W=\tfrac12\log(m/(KB)),\qquad \eta_s=W-|s|.
+\]
+We use these parameters only when $W\ge1$. If $|s|\le W$ and $|t-s|\le R+\eta_s/2$, then
+\[
+      c_0 m e^{-2|t|}\ge c_0 KB e^{\eta_s-2R}\ge B(2R+\eta_s).
+\]
+By (14) we have
+\[
+ G_B(s):=\sum_{j=1}^{m-1}a_j C_jg_B(s-x_j)
+      =\int_{\mathbb R}\psi_B(s-t)F(t)\,dt .
+\]
+On the indicated range apply (8) with the preceding exponential estimate. Outside it use the decay of $\psi_B$ from (13) and the uniform bound on $F$. Integrating $e^{-B|s-t|}$ gives
+\[
+       B|G_B(s)|\lesssim e^{8B}\epsilon
+                   + e^{-(R-8)B-B\eta_s/2}\qquad(|s|\le W).        \tag{15}
+\]
+All implicit constants here are independent of $R,K$. The second term is summable over points spaced at least $1/B$ apart, since $\eta_s$ increases linearly from either end of the interval.
+
+
+\page{9}{How a missing atom affects two nearby averages}
+\subhead{Discrete localization.}
+For $|s|\le W$, define $Z_B(s)=\sum_{j<m}a_jg_B(s-x_j)$ and $\mathcal A(s)=G_B(s)/Z_B(s)$. We have
+\[
+ Z_B(s)\gtrsim B^{-1},\qquad
+ \frac{\sum_{|x_j-s|\ge u}a_jg_B(s-x_j)}{Z_B(s)}
+                         \lesssim (1+Bu)^{-3}\quad(u\ge0).         \tag{16}
+\]
+Indeed the grid covers $[-W-1,W+1]$ with gaps at most $1/(100B)$. For $|x_j|\le W+2$ one has $\min(j,m-j)\ge KB/(2e^4)$ from the formula for $x_j$, so this follows from (11) and the endpoint locations $x_1=-x_{m-1}=-\tfrac12\log(m-1)$. By (11) the sum of $a_j$ over $|x_j-s|\le1/B$ is comparable to $1/B$. Use (13) for the lower bound on $Z_B$. Within distance one, sum the upper bound in (13) on successive intervals of length $1/B$, each of mass $O(1/B)$. Beyond distance $\max(u,1)$, unit intervals of mass $O(1)$ give a total of $O(B^{-4}\max(u,1)^{-3})$. Division by $Z_B$ yields (16).
+
+Define the cumulative step function $C(s)=\sum_{x_j\le s}d_j$, with $x_m=+\infty$. Comparing each $C_j=C(x_j)$ to $C(s)$ and charging each intervening jump to its absolute size gives
+\[
+  |\mathcal A(s)-C(s)|\lesssim
+           \sum_{j<m}|d_j|(1+B|x_j-s|)^{-3}.                     \tag{17}
+\]
+Indeed an intervening jump at $x_j$ requires a sampled point at distance at least $|x_j-s|$ from $s$, so (16) applies.
+
+\subhead{A separated target law.}
+Take a large absolute $D\ge1$. For $m/B$ sufficiently large in terms of $D,K$, we can select any number
+\[
+          1\le n\le c_1 B\log(m/B)
+\]
+of grid centres $z_i=x_{j_i}$ in $[-W+2D/B,W-2D/B]$, mutually separated by at least $8D/B$, for some absolute $c_1>0$. This follows by taking points $10D/B$ apart and rounding each to the grid. Put equal masses $1/n$ at the indices $j_i$ to define $w$.
+
+Call a centre missing if the approximating law $\wt$ in (1) has no support point whose grid location lies in $[z_i-2D/B,z_i+2D/B]$. At a missing centre the two sites $s_i^\pm=z_i\pm D/B$ satisfy
+\[
+                       C(s_i^+)-C(s_i^-)=-1/n.
+\]
+Every nonzero jump lies at distance at least $D/B$ from either site. Write $\mathcal S$ for the sites of all missing centres. These sites are at least $D/B$ apart. Summing (17) over them gives
+\[
+ \sum_{s\in\mathcal S}|\mathcal A(s)-C(s)|
+ \lesssim D^{-3}\sum_{j<m}|d_j|\lesssim D^{-3},                  \tag{18}
+\]
+using the convergent sum of inverse cubes on each side of a jump.
+
+
+\page{10}{The lower bound at every tolerance}
+Combining (15), (16), (18) and the jumps at missing centres,
+\[
+ \frac{\#\{\text{missing centres}\}}n
+ \le\sum_{s\in\mathcal S}|C(s)|
+ \ \lesssim\ D^{-3}+n e^{8B}\epsilon+e^{-(R-8)B}.                 \tag{19}
+\]
+Here the last contribution was summed from each end of $[-W,W]$ using the spacing of the sites. First take $D,R$ large enough that their terms together contribute less than $1/4$ after the implicit constant. Fix $K$ as in Section 8 and take $c_1$ as in Section 9. We have proved the following quantitative assertion.
+
+\subhead{Packing bound.}
+There are absolute $C_2>2$ and $c_1,c_2>0$ such that for integers $B,n\ge1$ satisfying
+\[
+       m\ge C_2B,\qquad n\le c_1B\log(m/B),\qquad
+                      n e^{8B}\epsilon\le c_2,                    \tag{20}
+\]
+a uniform law on $n$ indices forces every law satisfying (1) to use at least $n/2$ indices. Indeed (19) makes fewer than half the centres missing, and the windows are disjoint.
+
+\subhead{Choosing the scale.}
+Setting $B=1$ shows a lower bound of order $\min\{L,\epsilon^{-1}\}$ by taking $n$ a sufficiently small constant times this minimum and rounding down. If $m<C_2$ or the rounded value is zero, the trivial bound one suffices up to an absolute factor. This proves the claimed lower bound when $h$ is bounded by any fixed absolute constant.
+
+For large $h$, take a fixed $0<\gamma<\min(1/(2C_2),1/16)$ and set $B=\lfloor\gamma h\rfloor$. Then $m\ge C_2B$ and
+\[
+ B\log(m/B)\asymp h\log(2m/h),\qquad
+                    \epsilon\le 2e^{-h}/L.
+\]
+The last inequality follows from the definition of $h$, including the case where it is capped at $m$. Choose $n=\lfloor c_1B\log(m/B)\rfloor$. Then
+\[
+          n e^{8B}\epsilon\lesssim h\exp(-(1-8\gamma)h).
+\]
+This is at most $c_2$ once $h$ exceeds an absolute threshold. Applying (20) proves the theorem.\hfill$\square$
+
+\subhead{Scope for deterministic families.}
+The companion note \emph{Exact support sizes for mixtures of block majorities} constructs a family with $m=T^3$, $\log m\asymp r\log r$, for which every admissible law needs at least $r$ positive indices. Its interval argument still works in (2) at $\epsilon=2^{-q}/4$ with $q\asymp\log r$. At those parameters the present upper bound is $O(r(\log r)^2)$. The matching lower bound for arbitrary mixtures here leaves that gap for deterministic families.
+
+\smallskip\noindent{\small\color{teal}Status.} {\small This AI-assisted research draft has not been peer reviewed.}
+\end{document}

@@ -1,0 +1,802 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={From one-sided comparisons to mixed neighbourhoods for separated signs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Endpoint lifts and mixed neighbourhoods}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+From one-sided comparisons to mixed\\[3pt]neighbourhoods for separated signs}
+\par\medskip\noindent
+Consider a monotone event tested at finitely many signs of a bridge.
+We compare it to one sign, or a mixture of two neighbouring observations.
+For a Brownian bridge, bounds on the two separate endpoint lifts imply
+the same bound on all simultaneous lifts. We prove an exact discrete
+version for sufficiently long simple random walk bridges with separated
+observation times. The proof treats unbounded lifts as well as the
+diffusive range. Three observations suffice to disprove transfer
+for nonconsecutive comparisons in both models. A four-sign example
+also shows why two nonempty blocks can be necessary on the axes.
+
+\head{1}{Discrete formulation}
+Write \(n=d+2m+e\) for nonnegative integers \(d,e\) and a positive
+integer \(m\). Observe a unit-step walk at times
+\[
+ s_i=d+2u_i-1,\qquad 1\le u_1<\cdots<u_r\le m,
+ \qquad s_0=0,\quad s_{r+1}=n .
+\]
+For \(0\le k\le d+m,\ 0\le l\le e+m\), let \(A_{kl}(f)\) count
+the walks \(P\) from \(2k-d\) to \(2l-e\) in \(n\) steps for which
+\[
+               f\bigl((\ind_{\{P_{s_i}>0\}})_{i=1}^r\bigr)=1.
+\]
+Here \(f:\{0,1\}^r\to\{0,1\}\) is increasing, in the weak sense,
+and \(x_i\) denotes the \(i\)-th coordinate. Include comparison
+points in the list even if \(f\) ignores them. Let \(w_i\ge0\)
+sum to one, with support contained in one index or two consecutive
+indices of this list, and put \(M_{kl}=\sum_i w_i A_{kl}(x_i)\).
+Every \(M_{kl}>0\). Indeed the walk taking all up steps first
+has height \(\min(2k-d+s_i,2l-e+n-s_i)\ge1\) at every observation.
+
+\begin{thm}\label{main}
+Fix \(r\ge1,\ \epsilon>0\) and \(C<\infty\). Suppose
+\(d,e\le C\sqrt n\) and \(s_{i+1}-s_i\ge\epsilon n\) for
+\(0\le i\le r\). There exists \(N(r,\epsilon,C)\) such that, for
+\(n\ge N\), the assumptions
+\[
+   c=\frac{A_{00}(f)}{M_{00}}\le1,\qquad
+   A_{k0}(f)\ge c M_{k0},\qquad A_{0l}(f)\ge cM_{0l}
+\]
+for all \(k,l\) imply \(A_{kl}(f)\ge c M_{kl}\)
+for every pair. The weights may vary with \(n\).
+\end{thm}
+No intersection hypothesis is needed. The comparison weights must
+already work on both axes. The theorem does not establish their
+existence. Its bound on \(n\) is non-effective.
+
+\head{2}{An interpretation for intersecting families}
+Put \(R=d+m\) and \(t=d+1\). Represent \(A\in\binom{[n]}R\)
+by the walk \(P_s=2|A\cap[s]|-s-d\). Let \(\G_f\) consist of
+the sets accepted by \(f\) in this representation. If every two
+accepted sign sets intersect, then \(\G_f\) is \(t\)-intersecting.
+Indeed a common positive sign at time \(d+2u-1\) forces both sets
+to have at least \(d+u\) elements in that prefix. In particular,
+the coordinate block is
+\[
+  \Hh_u=\{A\in\tbinom{[n]}R:|A\cap[d+2u-1]|\ge d+u\}.
+\]
+For any \(R\)-uniform family \(\G\), define
+\[
+ \Gamma_{k,l}(\G)=
+ \{B\in\tbinom{[n]}{R-k+l}: |A\setminus B|\le k
+                              \text{ for some }A\in\G\}.
+\]
+This is the upper \(l\)-shadow of its lower \(k\)-shadow.
+
+For \(B\) on the indicated layer, put
+\(P_s=2k-d+2|B\cap[s]|-s\). This gives exactly the walks
+counted in Section~1. Among the \(R\)-sets \(A\) with
+\(|A\setminus B|\le k\), the pointwise largest walk is
+\(\min\{P_s,s-d,n-s-e\}\). Indeed the three bounds on prefix
+counts are \(|B\cap[s]|+k,s,R\). They are attained in the sense
+of their minimum by adding the first \(k\) missing labels to \(B\)
+and keeping the first \(R\) labels of the result. Both fixed caps
+are positive at every observed time. Monotonicity of \(f\) therefore gives
+\[
+          |\Gamma_{k,l}(\G_f)|=A_{kl}(f),\qquad
+          |\Gamma_{k,l}(\Hh_{u_i})|=A_{kl}(x_i).
+\]
+Thus Theorem~\ref{main} extends the two axis comparisons for
+\(\G_f\) to all mixed neighbourhoods with exactly the same weights
+\(c w_i\) on the indicated blocks and \(1-c\) on the empty family.
+The case \(k=l\) includes closed Johnson neighbourhoods.
+
+\head{3}{Gaussian comparison}
+Let \(0<t_1<\cdots<t_r<1\). Write \(F(a,b)\) for the acceptance
+probability of \(f\) on the signs of a standard Brownian bridge
+from \(a\) to \(b\) in unit time. Its heights divided by their
+standard deviations have the form
+\[
+     Z_i+p_i a+b/p_i,\qquad p_i=\sqrt{(1-t_i)/t_i}.
+\]
+The centered Gaussian vector \(Z\) has nonsingular covariance and
+unit marginal variances. With \(\Phi,\phi\) denoting the standard
+normal distribution and density, put
+\[
+ X_i(a,b)=\Phi(p_i a+b/p_i),\qquad M(a,b)=\sum_i w_i X_i(a,b).
+\]
+
+\begin{thm}\label{continuous}
+Let \(0\le c\le1\) and \(a_0,b_0\in\mathbb R\).
+If \(F\ge cM\) on the two boundary rays of
+\([a_0,\infty)\times[b_0,\infty)\), the same holds on the
+whole quadrant. The support condition on \(w\) is as in Section~1.
+The conclusion also holds with any centered nonsingular Gaussian
+vector \(Z\) of unit marginal variances.
+\end{thm}
+
+\begin{proof}
+For nonconstant \(f\), let \(F_*(z)\) be its sign probability
+for the shifted vector \(Z+z\). This is smooth. Write
+\(Z_i=\langle v_i,G\rangle\) with \(G\) standard Gaussian and
+\(\|v_i\|=1\). Increasing all shifts by \(h\ge0\) enlarges the
+acceptance region in \(G\)-space by at least a Euclidean ball
+of radius \(h\), by monotonicity. Gaussian isoperimetry
+\cite[Theorem~3.1]{borell} gives
+\[
+        F_*(z+h\mathbf 1)\ge
+              \Phi\bigl(\Phi^{-1}(F_*(z))+h\bigr).
+\]
+Define \(I(v)=\phi(\Phi^{-1}v)\) on \((0,1)\).
+It is strictly concave since \(I'(v)=-\Phi^{-1}v\).
+Thus \(I(v)/v\) decreases strictly, using \(I(0)=0\).
+
+Let \(i_-\le i_+\) be the extreme indices of the support of \(w\),
+and define
+\[
+       D=\partial_a+p_{i_-}p_{i_+}\partial_b,\qquad
+       L=p_{i_-}+p_{i_+}.
+\]
+The shift rate at coordinate \(i\) minus \(L\) is
+\[
+   p_i+\frac{p_{i_-}p_{i_+}}{p_i}-L
+       =\frac{(p_i-p_{i_-})(p_i-p_{i_+})}{p_i}\ge0 .
+\]
+Here we use that no observed index lies strictly between the two
+support indices. Differentiating in the indicated direction gives
+\begin{equation}\label{ineq}
+       DF\ge L I(F),\qquad
+       DM=L\sum_i w_i I(X_i)\le L I(M).
+\end{equation}
+Consequently \(D(F/M)>0\) wherever \(F/M<1\).
+Every point in the quadrant can be reached from its boundary
+along \(D\), so a drop below \(c\) is impossible. Constant events
+satisfy the claim immediately.
+\end{proof}
+
+\subhead{Strictness at equality.}
+At \(F=M\), the derivative \(D(F/M)\) remains positive if \(f\)
+depends on any coordinate outside the support of \(w\). Indeed
+the derivative of \(F_*\) at a relevant coordinate is its positive
+marginal density at the switch multiplied by the conditional
+probability that switching that sign changes \(f\). This probability
+is positive by nonsingularity and the presence of a pivotal orthant.
+The corresponding shift rate is strictly larger than \(L\).
+
+\head{4}{The diffusive range}
+Assume for a contradiction that Theorem~\ref{main} fails along
+\(n\to\infty\). We can dismiss constant functions. We may also
+assume \(f\) is not a coordinate in the chosen one- or two-point
+comparison list. To justify the reduction, suppose \(f=x_i\) and
+the comparison is \(w x_i+(1-w)x_j\). If \(w=1\) there is no failure.
+Otherwise the low mass condition is equivalent to
+\(A_{00}(x_i)\le A_{00}(x_j)\). Clearing the low denominator
+cancels the \(w\)-terms in every comparison, leaving the same
+problem with pure comparator \(x_j\).
+
+Pass to a subsequence with \(f\) and the comparison list fixed,
+\(s_i/n\to t_i\), \(d/\sqrt n\to d_*\), \(e/\sqrt n\to e_*\),
+and all weights convergent. In Gaussian expressions from now on,
+use the limiting times and weights. Write \(\alpha\le\beta\) for
+the extreme indices with \emph{positive limiting weight}. Thus
+\(\beta-\alpha\le1\). Lowercase \(a,b\) denote the scaled endpoints
+\[
+          A=2k-d,\quad B=2l-e,\qquad
+          a=A/\sqrt n,\quad b=B/\sqrt n .
+\]
+
+\begin{lem}\label{local}
+Suppose \((a,b)\) tends to a finite point \((a',b')\).
+Then the ratio \(R_{kl}=A_{kl}(f)/M_{kl}\) converges to
+\(F(a',b')/M(a',b')\).
+Its two backward first differences, divided by
+\(\scl=2/\sqrt n\), converge to the respective partial derivatives
+of \(F/M\) there, whenever those differences are defined.
+\end{lem}
+\begin{proof}
+Let
+\[
+        K_s(u)=2^{-s}\binom{s}{(s+u)/2}
+\]
+with value zero outside the lattice support. Set \(z_0=A,\ z_{r+1}=B\).
+The sum below ranges over odd integers \(z_1,\ldots,z_r\).
+The scaled count is
+\[
+ \frac{2^{-n}}{\scl} A_{kl}(f)
+ =\scl^r\sum_{z_1,\ldots,z_r}
+   f\bigl((\ind_{\{z_i>0\}})_{i=1}^r\bigr)
+   \prod_{i=0}^r\frac{K_{s_{i+1}-s_i}(z_{i+1}-z_i)}{\scl}.
+\]
+For \(s/n\to\tau>0,\ u/\sqrt n\to v\) on the appropriate parity
+lattice, Stirling's formula gives
+\(K_s(u)/\scl\to\phi_\tau(v)=\tau^{-1/2}\phi(v/\sqrt\tau)\).
+A backward difference at the left endpoint changes the first
+factor to
+\[
+ \frac{K_s(u)-K_s(u+2)}{\scl^2}
+       =\frac{K_s(u)}{\scl}\,
+          \frac{2(u+1)}{\scl(s+u+2)}
+             \qquad (|u|\le s/2).
+\]
+The extra factor tends to \(v/\tau\), as required for
+differentiating the limiting density. Reflection gives the
+corresponding statement at the right endpoint.
+
+Both the kernels and these difference quotients are bounded on
+their entire lattices by
+\(C_1(1+|u|/\sqrt n)\exp(-c_1u^2/n)\) for
+\(\epsilon n\le s\le n\), with constants \(C_1,c_1>0\).
+On \(|u|\le s/2\) this follows from Stirling's bounds and the
+displayed formula. Outside that range both binomial masses are
+exponentially small, absorbing \(\scl^{-2}\) after decreasing
+\(c_1\). The products admit integrable Gaussian envelopes in the
+rescaled observation heights for bounded endpoints. Riemann sums
+converge since the sign discontinuities lie on finitely many null
+hyperplanes. Thus the scaled count converges to
+\(\phi(b'-a')F(a',b')\), with the indicated first derivatives.
+The same applies to the comparator and its limit is positive.
+Taking quotients proves the lemma.
+\end{proof}
+
+The argument applies also to any segment of length asymptotic to
+\(\tau n>0\), with separated interior observations. Its limiting
+density factor is \(\phi_\tau\) of the endpoint difference.
+Furthermore the scaled count on a segment and its right endpoint
+difference quotient are uniformly bounded even for unbounded
+starting heights. Bound the last kernel or its difference quotient
+by its supremum and sum the preceding walk probabilities.
+
+For every failure choose a global minimum \(R_{kl}<c\).
+The indices are both positive by hypothesis. If
+\((k+l)/\sqrt n\) is bounded on a subsequence, pass to limits of
+\(a,b\). Both backward differences at the minimum are nonpositive.
+By Lemma~\ref{local} both limiting partial derivatives of \(F/M\)
+are nonpositive and \(F/M\le1\). This contradicts
+\eqref{ineq} and its strictness, except possibly if \(F=M\)
+and \(f\) uses only the limiting support. In this case the only
+remaining possibilities are AND and OR of the two support signs.
+Their probabilities lie strictly below both marginals or strictly
+above both, by positive orthant probabilities. Equality is impossible.
+
+\head{5}{Consequences of large lifts}
+We may now assume \((k+l)/\sqrt n\to\infty\). Under a uniform bridge
+the mean height at \(s_i\) is \((1-s_i/n)A+(s_i/n)B\) and the
+variance is at most \(n\), by the hypergeometric sampling formula.
+Each mean divided by \(\sqrt n\) tends to positive infinity.
+Consequently \(R_{kl}\to1\). Since \(R_{kl}<c\le1\), the limiting
+low ratio must be one. By Lemma~\ref{local} at every fixed scaled
+lift on the axes,
+\begin{equation}\label{axis}
+ \begin{aligned}
+  F(-d_*,-e_*)&=M(-d_*,-e_*),\\
+  F(a',-e_*)&\ge M(a',-e_*)\qquad(a'\ge-d_*),\\
+  F(-d_*,b')&\ge M(-d_*,b')\qquad(b'\ge-e_*).
+ \end{aligned}
+\end{equation}
+
+Identify sign vectors with their sets of positive indices.
+We claim that \(f\) accepts all of
+\begin{equation}\label{supports}
+     [\beta],\qquad \{\alpha,\ldots,r\},\qquad
+     [r]\setminus\{i\}\quad
+       \text{for each } i\in\{\alpha,\beta\}.
+\end{equation}
+If \(f\) rejects \([\beta]\) then \(\beta<r\), and it rejects
+whenever all signs after \(\beta\) are negative. On the first
+axis of lifts the probability of this event is at least
+\[
+          c_2\,\Phi(-p_{\beta+1}a'+e_*/p_{\beta+1})
+\]
+for a constant \(c_2>0\). Conditional on a nonpositive height at
+\(t_{\beta+1}\), the remaining bridge is stochastically bounded
+above by the bridge from zero to \(-e_*\) on the remaining interval.
+The latter has all its remaining signs negative with positive
+probability. Since \(p_{\beta+1}<p_\beta\), this lower bound
+eventually exceeds \(1-M(a',-e_*)\) by the elementary Gaussian
+tail asymptotic \(\Phi(-x)\sim\phi(x)/x\). This contradicts
+\eqref{axis}. Time reversal proves the suffix assertion.
+
+If \(f\) rejects \([r]\setminus\{\beta\}\) then \(f\le x_\beta\).
+When \(\alpha<\beta\), the ratio
+\((1-M(a',-e_*))/(1-X_\beta(a',-e_*))\) tends to the limiting
+weight at \(\beta\), strictly less than one. This again contradicts
+\eqref{axis}. When \(\alpha=\beta\), low equality would force
+\(f=x_\beta\), already excluded. Reversal handles \(\alpha\).
+
+\head{6}{Estimates for a negative observation}
+We give the tail details since the large lifts need not stay within
+any fixed multiple of \(\sqrt n\). For an observation time \(S\)
+and an initial height \(A\) of the appropriate parity, put
+\[
+        W_S(A)=\sum_{u\ge1,\ u\ {\rm odd}} K_S(A+u).
+\]
+This is the unconditioned probability of a negative height at \(S\).
+Write \(\cN(E)\) for the sum of masses \(2^{-n}\) of paths from
+\(A\) to \(B\) satisfying \(E\), and \(E_S=\{P_S<0\}\).
+
+\begin{lem}\label{tails}
+For observation times \(U<S\) and \(A/\sqrt n\to+\infty\),
+one has \(W_U(A)=o(W_S(A))\) whenever the denominator is positive.
+If \(A/\sqrt n,B/\sqrt n\to+\infty\) and \(U\le S\le V\)
+are observation times with \(U<V\), then
+\[
+             \cN(E_U\cap E_V)=o(\cN(E_S))
+\]
+whenever the denominator is positive. In both statements if
+the denominator vanishes the numerator also vanishes.
+\end{lem}
+
+\begin{proof}
+First suppose \(A\ge0,\ A+1\le U<S\). For constants depending
+only on the separation parameter,
+\begin{equation}\label{ent}
+    W_U(A)\le C_3\sqrt n\, K_S(A+1)e^{-c_3 A^2/n}.
+\end{equation}
+To prove this, set \(x=A+1\) and
+\(J(v)=\tfrac12((1+v)\log(1+v)+(1-v)\log(1-v))\).
+The Chernoff bound on the walk tail is \(\exp(-U J(x/U))\),
+by minimizing \(e^{-\theta x}(\cosh\theta)^U\).
+As \(x/S\le1-\epsilon\), Stirling's bounds give
+\(K_S(x)\ge c_4 n^{-1/2}\exp(-S J(x/S))\).
+Finally
+\[
+ U J(x/U)-S J(x/S)
+   =\int_U^S-\tfrac12\log(1-x^2/z^2)\,\dd z
+   \ge \frac{\epsilon x^2}{2n}.
+\]
+The case \(x=U\) follows by continuity.
+
+When \(0\le A+1\le S-\epsilon n\), one has
+\begin{equation}\label{pins}
+ K_S(A+u)\ge c_5 K_S(A+1)
+ \quad\text{for odd }1\le u\le1+\frac{\sqrt n}{1+A/\sqrt n}.
+\end{equation}
+Indeed \(K_S(v+2)/K_S(v)=(S-v)/(S+v+2)\), whose logarithm
+is at least \(-C_5(v+1)/n\) throughout this range for large \(n\)
+and \(v\ge0\). Summation costs at most a constant.
+Summing \eqref{pins} and using \eqref{ent} proves the first claim.
+If \(A+1>U\) its numerator is zero.
+
+Suppose next \(U<S<V\), with \(A,B\) positive and
+\(A+1\le U,\ B+1\le n-V\). If the latter bounds fail the
+numerator is zero. Put \(H=(A+B)/\sqrt n\) and
+\(L_0=K_S(A+1)K_{n-S}(B+1)\). Bounding the middle kernel
+between \(U\) and \(V\) by its supremum and summing over the two
+negative heights gives
+\[
+ \cN(E_U\cap E_V)\le
+       \frac{C_6}{\sqrt n}W_U(A)W_{n-V}(B)
+       \le C_7\sqrt n\,L_0 e^{-c_7 H^2},
+\]
+by \eqref{ent} and its reversal. On the other hand,
+\[
+ \cN(E_S)=
+   \sum_{u\ge1,\ u\ {\rm odd}}K_S(A+u)K_{n-S}(B+u)
+        \ge c_8\frac{\sqrt n}{1+H}L_0
+\]
+by using \eqref{pins} on both sides. Their ratio tends to zero.
+
+It remains to consider \(U=S<V\), the other endpoint case
+following by reversal. Conditional on \(E_S\), the positive odd
+integer \(u=-P_S\) satisfies \(u/\sqrt n\to0\) in probability.
+Indeed the ratio of successive weights in the last sum is at
+most \(\exp(-A/n)\) for large \(n\), by the binomial ratio used
+above. Shifting the whole sum by \(2q\) bounds the conditional
+probability of \(u\ge1+2q\) by \(\exp(-q A/n)\).
+For \(u\le\sqrt n\), the right segment from \(-u\) to \(B\)
+has mean at \(V\) divided by \(\sqrt n\) tending uniformly to
+positive infinity, and variance at most \(n\). Thus the conditional
+probability of \(E_V\) tends to zero. Finally, feasibility of
+\(E_U\cap E_V\) entails \(A+1\le U\) and \(B+1\le n-V\),
+so \(E_S\) is feasible for these positive endpoints.
+\end{proof}
+
+\head{7}{Excluding minima at large lifts}
+First suppose both \(A/\sqrt n\) and \(B/\sqrt n\) tend to
+positive infinity. By \eqref{supports}, on any rejected path the
+first and last negative observations have distinct indices
+\(i<q\) with \(i\le\beta,\ q\ge\alpha\). Indeed a sole negative
+would have to belong to \(\{\alpha,\beta\}\), which is impossible.
+The interval \([i,q]\) contains at least one of \(\alpha,\beta\)
+since \(\beta-\alpha\le1\). Apply Lemma~\ref{tails} to each of
+the finitely many pairs with \(S\) at such an index. As the
+corresponding weights are bounded away from zero, the rejection
+mass is smaller than the weighted sum of coordinate rejection
+masses for large \(n\), unless both sides vanish. Either way
+\(A_{kl}(f)\ge M_{kl}\), a contradiction.
+
+After taking a subsequence and reversing if necessary, the
+remaining case is
+\[
+            A/\sqrt n\longrightarrow+\infty,\qquad
+            B/\sqrt n\longrightarrow b'\in\mathbb R .
+\]
+Put \(S=s_\beta\), \(\tau=1-t_\beta\) and \(W=W_S(A)\).
+If \(W=0\) all signs through \(\beta\) are positive and \(f\)
+always accepts. Thus \(W>0\). Consider the scaled rejection masses
+\[
+        D_f=\frac{\cN(f=0)}{\scl W},\qquad
+        D_i=\frac{\cN(E_{s_i})}{\scl W}.
+\]
+Define \(g(b')\) as the rejection probability when the first
+\(\beta-1\) signs are positive, sign \(\beta\) is negative,
+and subsequent signs are those of a Brownian bridge on
+\([t_\beta,1]\) from zero to \(b'\). We claim
+\begin{equation}\label{limits}
+    D_f\to \phi_\tau(b')g(b'),\qquad
+    D_\beta\to\phi_\tau(b'),\qquad
+    D_i\to0\quad(i<\beta),
+\end{equation}
+with convergence also of the backward differences in \(b\)
+divided by \(\scl\) to the derivatives of the right sides.
+
+To see this, the total unconditioned mass of a negative sign
+before \(S\) is at most \(\sum_{i<\beta}W_{s_i}(A)=o(W)\)
+at the level of prefixes through the last observation.
+Summing the last kernel divided by \(\scl\), or its difference
+quotient, against those prefixes contributes \(o(1)\) after
+division by \(W\), by the uniform bounds in Lemma~\ref{local}.
+We may therefore replace all earlier signs by positive signs.
+If the sign at \(S\) is also positive, \(f\) accepts by
+\eqref{supports}. Otherwise average the scaled right segment
+counts over the distribution of \(u=-P_S\) with weights
+\(K_S(A+u)/W\). Here \(u/\sqrt n\to0\) in probability by
+the same geometric ratio bound as in Lemma~\ref{tails}, now
+using only the left kernel. The segment form of
+Lemma~\ref{local}, including its uniform bounds, gives
+\eqref{limits} and the asserted derivative convergence.
+
+Write \(\lambda>0\) for the limiting weight of \(\beta\).
+The rejection function on the remaining signs is not identically
+one, since \([r]\setminus\{\beta\}\) is accepted. Hence
+\(g(b')<1\). If \(\lambda=1\), the limiting ratio of \(D_f\)
+to \(D_\beta\) is strictly less than one, and the \(\beta\)
+term alone bounds rejection for large \(n\). This contradicts
+\(R_{kl}<1\), even if a vanishing extra weight lies to the right.
+
+If \(\lambda<1\), both limiting weights are positive and no
+other point is in the comparison list. Let
+\(T=D_f/\sum_i w_i D_i\), using the actual weights at each \(n\).
+At the minimum \(T>1\), whereas \eqref{limits} gives
+\[
+                 T\to g(b')/\lambda\ge1 .
+\]
+Thus \(0<g(b')<1\). The remaining rejection function is
+nonconstant and decreasing, so \(g'(b')<0\). Indeed increasing
+the right endpoint shifts every remaining coordinate at positive
+speed and each relevant sign has a positive conditional pivotal
+probability. By \eqref{limits} the backward difference quotient
+of \(T\) tends to \(g'(b')/\lambda<0\).
+
+Let \(q\) be the weighted sum of the coordinate rejection
+\emph{probabilities} under the uniform bridge to \(B\).
+Increasing \(B\) by two cannot increase \(q\), since one can
+couple the uniform sets of up steps by taking initial segments of
+a single random permutation. Now
+\[
+               R_{kl}=1-(T-1)\frac{q}{1-q}.
+\]
+At the preceding right endpoint \(B-2\), the ratio \(T\)
+is strictly larger while \(q>0\) is at least as large.
+Thus \(R_{k,l-1}<R_{kl}\), contradicting the minimum and proving
+Theorem~\ref{main}.\hfill\(\square\)
+
+\newpage
+\head{8}{Four observations can require two nonempty blocks}
+In this section the low endpoints are zero. A single nonempty
+block together with the empty family can have the right low
+mass only by giving that block weight \(2p\), where \(p\)
+is the event's low probability. Consider the event
+\begin{equation}\label{event}
+    f(z)=\bigl(z_1\wedge(z_3\vee z_4)\bigr)
+                   \vee (z_2\wedge z_3\wedge z_4).
+\end{equation}
+The minimal positive sets \(\{1,3\},\{1,4\},\{2,3,4\}\)
+intersect pairwise.
+
+\subhead{Brownian example.}
+Choose the four slopes \(p_i=(L^2,L,L^{-1},L^{-2})_i\) for
+\(L>1\), taking times \(t_i=1/(1+p_i^2)\).
+For \(i<j\) the centered standardized heights have correlation
+\(p_j/p_i\), tending to zero. In the limit the four low signs
+are independent fair bits and \(p\to7/16\).
+On the lift \((2,0)\) the first two signs become positive with
+probability tending to one, and the event reduces in the limit
+to \(z_3\vee z_4\). On \((0,2)\) it reduces to \(z_1\vee z_2\).
+Both limiting probabilities are \(3/4\).
+Every single observation at any time in \((0,1)\), with slope
+\(v>0\), has probabilities \(\Phi(2v),\Phi(2/v)\) on these axes.
+At least one is at least \(\Phi(2)>6/7\). As
+\((7/8)\Phi(2)>3/4\), all sufficiently large \(L\) exclude
+every one-point comparison simultaneously.
+
+\subhead{An exact finite example.}
+Take \(d=e=0,\ m=102\), observing the signs at indices
+\(1,3,100,102\), hence times \(1,5,199,203\), and use
+\eqref{event}. We compare \((14,0)\) and \((0,14)\).
+Write \(H(v)=1\) for \(v\ge3\) and \(H(v)=v/5\) otherwise.
+On the low layer, condition on \(u\) up steps among the first
+five and \(v\) down steps among the last five. The first and
+last signs are conditionally independent with success probabilities
+\(u/5,v/5\), and the other two signs are determined. Thus
+\[
+ \begin{aligned}
+ p&=\binom{204}{102}^{-1}
+       \sum_{u,v=0}^5 \binom5u\binom5v\binom{194}{97-u+v}
+       \left[\frac u5H(v)
+         +\left(1-\frac u5\right)
+                \ind_{\{u,v\ge3\}}\frac v5\right]\\
+   &=\frac{5338000425}{13863200078}>0.3850.
+ \end{aligned}
+\]
+On the first lift the first two signs are forced positive, so
+the event is \(z_3\vee z_4\). By reversal its probability equals
+that on the second lift, where the event is \(z_1\vee z_2\).
+Their common probability is
+\[
+ q=\binom{204}{88}^{-1}
+       \sum_{v=0}^5\binom5v\binom{199}{83+v}H(v)
+       =\frac{9084532}{12079095}<0.7521 .
+\]
+Block \(\Hh_{51}\) on the first lift has probability
+\[
+             h=\binom{204}{88}^{-1}
+                 \sum_{u=37}^{88}\binom{101}u\binom{103}{88-u}
+                     >0.9773 .
+\]
+Indeed its time is \(101\) and the walk starts at \(28\).
+The probability of a positive sign on this lift decreases weakly
+with observation time. Conditional on the first zero, every
+earlier sign is positive and every later observed sign is fair
+by reflection. By reversal, every block \(\Hh_j\),
+\(1\le j\le102\), has probability at least \(h\) on at least
+one of the two axes. Since \(2ph>q\), the two axes exclude
+all comparisons with just one nonempty block.
+
+\newpage
+\subhead{Why two suffice here.}
+For completeness we give a projection argument for the event
+\eqref{event} in either example. Let
+\(\gamma_{ij}=\Prb_0(f=1\mid z_1=i,z_3=j)\) under the low law.
+Then \(\gamma_{00}=0,\ \gamma_{11}=1\), and
+\(\gamma_{10}+\gamma_{01}\le1\) by sign reversal and intersection.
+On every lift, for cells of positive probability the conditional
+acceptance probabilities are at least their low values. Writing
+\(\Prb\) for the lifted law,
+\[
+ \Prb(f=1)\ \ge\
+ \gamma_{10}\Prb(z_1=1)+\gamma_{01}\Prb(z_3=1)
+ +(1-\gamma_{10}-\gamma_{01})\Prb(z_1=z_3=1).
+\]
+The last probability is at least
+\(\Prb_0(z_3=1\mid z_1=1)\Prb(z_1=1)\) by the same conditional
+monotonicity. Both inequalities are equalities at the low law.
+The resulting two coefficients sum to \(2p\le1\), so the
+remaining mass can be placed on the empty family.
+
+Here is a proof of the conditional monotonicity just used.
+For lattice bridges with prescribed signs, update a uniformly
+chosen interior height by sampling uniformly among its feasible
+values given its two neighbours. The possible heights form a
+parity interval whose endpoints increase weakly with the neighbours,
+also after imposing a fixed sign restriction. Thus the same random
+update and quantile preserve the order of two bridges. Ordered
+initial paths exist by taking the pointwise maximum of feasible
+paths, which is feasible for the higher endpoints. The uniform law
+is stationary. The chain is irreducible since any two paths can
+be raised to their pointwise maximum by successive valley raises.
+Indeed a lowest differing height below a target path is a valley,
+and raising it by two preserves all sign restrictions.
+The chain is aperiodic by holding. Passing to stationarity proves
+the conditional comparison. For Brownian bridges use lattice
+approximations at the finitely many times as in Lemma~\ref{local},
+since all conditioning sign patterns have positive limiting mass.
+
+\head{9}{Failure across an intervening sign}
+Take \(d=e=0,\ m=9\), and observe signs \(z_1,z_2,z_3\)
+at indices \(1,5,9\), hence times \(1,9,17\).
+Compare the increasing intersecting event and the mixture
+\begin{equation}\label{gap}
+      f=z_2\wedge(z_1\vee z_3),\qquad M=(z_1+z_3)/2 .
+\end{equation}
+Here \(M_{00}=\binom{18}{9}/2=24310\) and
+\[
+     A_{00}(f)=24310-\sum_{u=5}^8\binom8u^2=20325,
+       \qquad c=\frac{4065}{4862}.
+\]
+The subtraction counts walks positive at time \(9\) whose first
+step is down and last step up. For every \(k\ge1\) on the first
+axis, \(z_1=1\) is forced, so that \(f=z_2\). The second axis
+is identical by reversal. For \(k=1,2,3,4\), respectively,
+\[
+\begin{aligned}
+ A_{k0}(f)&=\sum_{u=5-k}^{9-k}\binom9u\binom9{9-k-u}
+             &&=29817,\ 26496,\ 17346,\ 8442,\\
+ M_{k0}&=\tfrac12\left(\binom{18}{9-k}+\binom{17}{9-k}\right)
+             &&=34034,\ 25636,\ 15470,\ 7378 .
+\end{aligned}
+\]
+Thus \(A_{k0}(f)\ge cM_{k0}\), also immediate for \(k\ge5\)
+since every walk is accepted. But on the mixed lift \((1,1)\)
+both outer signs are forced, giving
+\[
+           A_{11}(f)=\sum_{u=4}^9\binom9u^2
+             =40186 <40650=cM_{11}.
+\]
+This disproves transfer for the specified mixture. The central
+comparison alone works for this event, since \(f=z_2\) on every
+nonzero lift and the low mass is at most that of \(z_2\).
+
+\newpage
+\head{10}{Sharpness for Gaussian and separated lattice signs}
+The preceding obstruction persists at fixed positive separations.
+We give a Gaussian construction with unequal first and mixed
+responses at the low point, then pass to long lattice bridges.
+
+\begin{prop}\label{sharp}
+For the event and comparison \eqref{gap} there are three fixed
+interior observation times on a Brownian bridge with low endpoints
+zero such that \(F\ge cM\) on both axes but \(F<cM\) somewhere
+in the positive quadrant, where \(c=F(0,0)/M(0,0)<1\).
+The same failure holds on all sufficiently long even lattice
+bridges with \(d=e=0\) and the observation times rounded to the
+nearest odd integers after scaling by \(n\).
+\end{prop}
+
+\begin{proof}
+Take slopes \(p_1=L,\ p_2=1,\ p_3=1/L\) with \(3\le L\le4\).
+The times are \(t_i=1/(1+p_i^2)\). The standardized Gaussian
+vector has successive correlations \(1/L\) and extreme correlation
+\(1/L^2\). Put \(D(x,y)=F(x,y)-c M(x,y)\). We have
+\begin{equation}\label{constants}
+ \begin{aligned}
+ c&=\frac34+\frac{2\arcsin(1/L)-\arcsin(1/L^2)}{2\pi},\\
+ a&=\frac14-\frac{\arctan(1/L)}{2\pi},\qquad d_0=c/2-a.
+ \end{aligned}
+\end{equation}
+Indeed \(F(0,0)\) is one half minus the probability of
+\((-,+,-)\). Expanding the three sign indicators, the odd
+moments of signs vanish by symmetry, and two centered Gaussian
+signs of correlation \(\rho\) have product expectation
+\(2\arcsin(\rho)/\pi\), by the angle between the corresponding
+half-planes. This proves the first formula.
+
+Write
+\[
+     s=\sqrt{L^2-1},\qquad u=s/L,\qquad v=\sqrt{L^2-L^{-2}},
+\]
+and let \(Y,V\) be standard normal variables of correlation
+\(1/\sqrt{L^2+1}\). Set
+\(q(x)=\Prb(Y+ux>0,\ V+vx<0)\), so \(q(0)=a\) by the
+same angle formula. Direct conditioning at the three switching
+heights gives
+\begin{equation}\label{gradient}
+\begin{aligned}
+ D_x(x,y)={}&\phi(x+y)\bigl[1-\Phi(-sx)\Phi(-sy)\bigr]\\
+ &+L\phi(Lx+y/L)\bigl[q(y)-c/2\bigr]\\
+ &+L^{-1}\phi(x/L+Ly)\bigl[q(x)-c/2\bigr].
+\end{aligned}
+\end{equation}
+In detail, conditional on a zero central height, the extreme
+heights are independent with standardized means \(sx,sy\).
+Conditional on a zero third height, the central and first heights
+have standardized means \(ux,vx\) and correlation
+\(1/\sqrt{L^2+1}\), by Gaussian regression. The third sign
+is pivotal precisely when the central height is positive and
+the first negative. Reversal yields the remaining term.
+
+The normalized first derivative at the origin is
+\[
+      E(L)=\frac{D_x(0,0)}{\phi(0)}
+             =\frac34-(L+L^{-1})d_0.
+\]
+There is a first zero \(L_*\in(3,4)\) of \(E\).
+Indeed \(d_0(3)<0.224\) and \(d_0(4)>0.197\) by
+\eqref{constants}, so \(E(3)>0>E(4)\).
+These estimates follow, for example, from
+\(\arcsin(1/3)<0.34,\ \arcsin(1/16)<0.07\),
+\(\arctan(1/4)>0.24\), and
+\(\arctan z\le z\le\arcsin z\) for \(0\le z\le1\).
+Also \(c\) decreases with \(L\) by differentiation and
+\(c(3)<0.85\).
+
+At \(L_*\), the derivative along the diagonal vanishes by
+symmetry. Since \(q'(0)=(u-v)\phi(0)/2\), equation
+\eqref{gradient} gives
+\[
+ \left.\frac{\dd^2}{\dd t^2}D(t,t)\right|_{t=0}
+     =\phi(0)^2\bigl[2s+(L+L^{-1})(u-v)\bigr]<0.
+\]
+Indeed \(u/s=1/L,\ v/s=\sqrt{1+1/L^2}\), and
+\((L+L^{-1})(1-1/L)>2\) on this range. Hence \(D(t,t)<0\)
+at a fixed small \(t>0\) when \(L=L_*\), and this persists
+for \(L<L_*\) sufficiently close to \(L_*\).
+
+\subhead{Both entire axes.}
+We prove \(D(x,0)>0\) for every \(x>0\) whenever \(E(L)\ge0\)
+in the chosen range. By symmetry this handles both axes.
+Put \(z=s^2x^2/2,\ w=u^2x^2/2,\ P=\Phi(sx)-1/2\).
+By \eqref{gradient},
+\[
+ \frac{D_x(x,0)}{\phi(x)}
+    =\frac34+\frac P2-Ld_0e^{-z}
+           -L^{-1}\bigl(d_0+a-q(x)\bigr)e^w .
+\]
+For \(0<x\le1/2\), we have
+\(a-q(x)\le\Phi(vx)-1/2\le(v/s)P\).
+The first inequality follows by discarding the gain from increasing
+\(Y+ux\), the second by decreasing normal density on the positive
+half-line. Subtracting \(E(L)\) gives the lower bound
+\[
+  P\left(\frac12-\frac{v e^w}{Ls}\right)
+       +d_0\left[L(1-e^{-z})-L^{-1}(e^w-1)\right]>0.
+\]
+Here \(w\le1/8,\ v/s\le\sqrt{10/9}\) and
+\(1-e^{-z}\ge e^{-w}(e^w-1)\).
+For \(1/2\le x\le1.4\), use \(Ld_0\le3/4,\ z\ge1,\ w<1\)
+and \(q(x)\ge0\) to bound the same normalized derivative below by
+\(3/4-3/(4\mathrm e)-0.85\mathrm e/6>0\).
+For \(x\ge1.4\),
+\[
+   F(x,0)\ge \Phi(x)-\Phi(-Lx)
+      \ge \Phi(1.4)-\Phi(-4.2)>0.88>c ,
+\]
+where the numerical bound follows from
+\(\Phi(-z)\le\phi(z)/z\) for \(z>0\).
+This proves the strict axis inequalities.
+
+Choose \(L<L_*\) as above, so \(E(L)>0\), with the strict diagonal
+failure preserved. For the rounded lattice observations let
+\(c_n=A_{00}(f)/M_{00}\to c<1\). The mixed failure persists
+at \(k=l\) with \(2k/\sqrt n\to t\) by Lemma~\ref{local}.
+If an axis failed along a subsequence, choose the first violating
+index on that axis. A scaled lift tending to infinity is impossible
+since the sign probabilities tend to one. A finite positive limit
+is excluded by strict Gaussian comparison on that axis.
+At a scaled lift tending to zero the backward difference quotient
+of the ratio tends to the positive axis derivative of \(F/M\)
+at zero, since \(E(L)>0\). This contradicts the first violation.
+Passing to subsequences exhausts all possibilities.
+\end{proof}
+
+\subhead{Scope.}
+The examples distinguish transferring a prescribed comparison from
+finding some comparison that works. The general existence problem
+for arbitrary intersecting sign events is left open here.
+This AI-assisted draft has not been externally peer reviewed.
+
+\begin{thebibliography}{1}\small
+\bibitem{borell}
+C.~Borell,
+\href{https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/Borell-Subspace-original.pdf}
+{The Brunn--Minkowski inequality in Gauss space},
+\emph{Inventiones Mathematicae} \textbf{30} (1975), 207--216.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1370 @@
+% Self-contained source. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{162937}
+\definecolor{teal}{HTML}{04635E}
+\definecolor{muted}{HTML}{4C6372}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={The two exceptional dimensions in Javaheri's cyclic inequality},
+  pdfsubject={An implicit test for unequal exponents and sharp varentropy inequalities on cycles}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textit{Javaheri's cyclic inequality}}
+\fancyhead[R]{\small\color{muted}The exceptional dimensions}
+\fancyfoot[L]{\footnotesize\color{muted}Research note \enspace\textperiodcentered\enspace 28 December 2026}
+\fancyfoot[R]{\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead[L,R]{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.0pt}
+\linespread{1.055}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Nstar}{N^{*}}
+\newcommand{\sinp}{\sin(\pi/n)}
+\newcommand{\cosp}{\cos(\pi/n)}
+\newcommand{\pheading}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{\(\square\)}
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{opening}
+\noindent{\small\bfseries\color{teal}CLASSICAL INEQUALITIES \hfill RESEARCH NOTE}
+\par\vspace{2pt}\hrule height 0.7pt\relax
+\vspace{12pt}
+{\noindent\color{ink}\bfseries\fontsize{24}{27}\selectfont
+The two exceptional dimensions\\[2pt]in Javaheri's cyclic inequality\par}
+\vspace{9pt}
+\noindent\textbf{Abstract.}
+We give an implicit criterion for the unequal-exponent problem in dimensions
+three and four. At each fixed sum of the exponents the critical difference
+comes from the least of finitely many stationary values. The boundary is
+strictly concave in normalized coordinates. Near the point where one
+exponent tends to one and the other to zero, it is real analytic and its
+first two nonlinear coefficients can be computed from a sharp inequality
+between varentropy and relative entropy on a directed cycle. We determine
+the best constants in that inequality and certify its two exceptional
+extremizers by integer interval arithmetic. For ordered exponents \(a\ge b\),
+the optimal global upper bounds on \(a-3b\) in dimension three and \(a-b\)
+in dimension four are \(4.368582\ldots\) and \(21.982737\ldots\), respectively.
+This is an AI-assisted research
+draft without external peer review or a priority claim.
+
+\sect{The problem and the coordinates}
+Let \(a,b\ge0,\ s=a+b\ne1,\ c=(1+s)/2\). With cyclic indices and \(0^0=1\),
+the problem is to determine the dimensions \(n\) in which
+\begin{equation}\label{orig}
+ \left(\sum_i x_i\right)\left(\sum_i x_i^a x_{i+1}^b\right)
+ \le \left(\sum_i x_i^c\right)^2\qquad (x_i\ge0).
+\end{equation}
+For \(n\ge2\) the necessary test of Javaheri \cite[Theorem 1.2]{J} is
+\begin{equation}\label{test}
+ (s-1)^2\le 8ab\sin^2(\pi/n).
+\end{equation}
+His proposed sufficiency \cite[Conjecture 1.3]{J} has counterexamples
+in dimensions three and four \cite{T3,T4}. Our companion studies
+\cite{gap,sym} treat the other dimensions and the diagonal \(a=b\).
+
+Reversing the cycle if needed, take \(a\ge b\). When \(ab=0\) only
+dimension one works, by strict Cauchy--Schwarz on a positive nonconstant
+input. Henceforth \(ab>0\). Write
+\[
+ u=\frac{1-s}{1+s},\qquad d=\frac{2(a-b)}{1+s},\qquad
+ P_i=\frac{x_i^c}{\sum_j x_j^c}.
+\]
+The zero vector may be omitted. Then \(-1<u<1,\ 0\le d<1-u\), and
+\eqref{orig} is equivalent to
+\begin{equation}\label{F}
+ F(u,d;P):=\left(\sum_i P_i^R\right)
+           \left(\sum_i P_i^T P_{i+1}^V\right)\le 1,
+ \quad P_i\ge0,\quad\sum_i P_i=1,
+\end{equation}
+where
+\[
+ R=1+u,\qquad T=\frac{1-u+d}{2},\qquad V=\frac{1-u-d}{2}.
+\]
+All logarithms below are natural.
+
+\newpage
+\sect{An implicit test with finitely many candidate values}
+Put \(\lambda_n=4\sin^2(\pi/n)\). The spectral condition \eqref{test} becomes
+\begin{equation}\label{ellipse}
+ d^2\le (1-u)^2-\frac{8u^2}{\lambda_n}=:g_n(u)^2 .
+\end{equation}
+We use the nonnegative square root only where the right side is nonnegative.
+For \(n=3,4\) let \(p_n\) denote the equal-exponent threshold of
+\cite[Theorem 1]{sym}, specified by its unique nonconstant tangency. Thus
+\[
+ p_3=2.188686930773\ldots,\qquad p_4=1.997805241333\ldots,\qquad
+ u_n=\frac{p_n-1}{p_n+1}.
+\]
+At \(d=0\), the exponent parameter of \cite{sym} is
+\(p=1/s=(1+u)/(1-u)\). The inequality holds exactly for \(u\le u_n\),
+strictly on nonconstant inputs for \(u<u_n\). At \(u_n\) there is also
+a nonconstant positive equality vector.
+
+\begin{theorem}\label{criterion}
+Let \(n=3,4\).
+\begin{enumerate}
+\item For \(u>u_n\) no \(d\) works. At \(u=u_n\) only \(d=0\) works.
+\item For \(-1<u<u_n,\ u\ne0\), there is a number
+\(0<d_n(u)<g_n(u)\) such that \eqref{F} holds for all \(P\) exactly when
+\(d\le d_n(u)\). If \(d<d_n(u)\), only the uniform probability gives equality.
+\item To specify \(d_n(u)\), seek \(0<d<g_n(u)\) and a positive nonuniform
+probability \(P\). Put
+\[
+ \rho_i=\frac{P_i^R}{\sum_j P_j^R},\qquad
+ \sigma_i=\frac{P_i^T P_{i+1}^V}{\sum_j P_j^T P_{j+1}^V}.
+\]
+Solve the equations
+\begin{equation}\label{contact}
+ F(u,d;P)=1,\qquad R\rho_i+T\sigma_i+V\sigma_{i-1}=2P_i
+ \quad(1\le i\le n).
+\end{equation}
+One of the last \(n\) equations is redundant. The set of candidate
+\emph{values of \(d\)} is nonempty and finite, with cardinality bounded
+uniformly in \(u\). Its least member is \(d_n(u)\).
+\end{enumerate}
+\end{theorem}
+
+\noindent At a threshold in part 3, every solution there gives an equality
+vector and these exhaust the nonconstant equalities after normalization.
+Finiteness refers to the projected parameter values. It does not require
+finiteness of the set of extremizers. Section~\ref{decision} also gives an
+algorithm for rational inputs.
+
+\pheading{Complete dimension rule.}
+Let \(\Nstar\) be the largest \(n\ge2\) passing \eqref{test}, or \(1\) if
+there is none. By \cite[Theorem 1 and Corollary 2]{gap}, the true largest
+dimension \(N\) equals \(\Nstar\) unless \(\Nstar\) is three or four.
+In either exceptional case use Theorem~\ref{criterion} at \(n=\Nstar\).
+A pass gives \(N=n\) and a failure gives \(N=n-1\).
+
+\newpage
+\sect{First contact and the proof of the test}
+For any positive nonuniform \(P\), the function \(F\) is strictly convex in
+the two parameters. Indeed \(F\) is the sum over \(i,j\) of exponentials of
+\[
+ (1+u)\log P_i + T\log P_j + V\log P_{j+1}.
+\]
+A direction annihilating all the linear parts has zero \(u\) component by
+varying \(i\), then zero \(d\) component by choosing unequal neighbors.
+With zero coordinates, convexity persists for \(R,T,V>0\) by continuity.
+Reversing \(P\) changes the sign of \(d\), so validity at \(d\) implies
+validity at \(-d\) and throughout the segment. This proves part 1 of
+Theorem~\ref{criterion} using the symmetric case. At \(u=u_n\), strict
+convexity on its extra equality vector rules out any \(d>0\).
+
+\begin{lemma}\label{compact}
+Suppose \(R,T,V>0\) and \eqref{F} holds for all probabilities.
+Every equality probability has all coordinates positive.
+If \eqref{ellipse} is strict and the uniform vector is the only equality
+probability, then validity persists in a neighborhood of the parameters.
+\end{lemma}
+\begin{proof}
+If an entry is zero, add \(\varepsilon>0\) there before normalization.
+When \(u<0\) the first sum gains \(\varepsilon^R\) with \(R<1\) and the
+second sum cannot decrease. At equality both sums are positive. When
+\(u\ge0\), choose a zero next to a positive entry. The second sum gains
+at least a positive multiple of \(\varepsilon^T\) or \(\varepsilon^V\)
+with both exponents below one. In either case the gain dominates the
+cost of division by \((1+\varepsilon)^2\), since \(F\) has degree two in
+the entries. This contradicts validity.
+
+For the second claim write \(P_i=(1+v_i)/n\), \(\sum_i v_i=0\), with
+\(\E\) denoting the uniform average. Taylor expansion gives
+\begin{equation}\label{local}
+ F=1+u^2\E v_i^2-\frac{TV}{2}\E(v_i-v_{i+1})^2
+        +O(\norm{v}_\infty^3).
+\end{equation}
+The discrete Fourier modes give
+\(\E(v_i-v_{i+1})^2\ge \lambda_n\E v_i^2\). Strictness of
+\eqref{ellipse} is \(TV\lambda_n>2u^2\), so the quadratic form is
+negative definite on centered vectors. The estimate holds uniformly for
+nearby parameters, giving strictness in a punctured neighborhood of the
+uniform vector. On the remainder of the simplex use compactness.
+\end{proof}
+
+For the rest of the proof fix \(-1<u<u_n,\ u\ne0\).
+At \(d=0\) there is strictness on every nonuniform input by \cite{sym}.
+The spectral test must also be strict, since at spectral equality in
+these two dimensions an arbitrarily small perturbation violates
+\eqref{F} by \cite[Appendix B]{gap}. Thus \(g_n(u)>0\).
+By Lemma~\ref{compact}, small positive \(d\) work.
+Since \(u\ne0\), one has \(g_n(u)<1-u\), and at \(d=g_n(u)\)
+the same spectral equality result gives a strict violation.
+
+\newpage
+Consequently, by continuity and convexity, the valid \(d\)'s form a
+closed interval \([0,d_n(u)]\) with \(d_n(u)<g_n(u)\). Below the
+threshold there is strictness on nonuniform inputs by convex interpolation
+with \(d=0\). Lemma~\ref{compact} gives a nonuniform positive equality
+probability at the threshold, since otherwise validity would persist to
+its right.
+
+\pheading{Stationarity.}
+At such an extremizer the gradient of \(F\) in \(P\) has constant entries.
+Euler's identity for degree two and \(F=1\) give \(\partial_iF=2\).
+Multiplication by \(P_i\) yields precisely \eqref{contact}.
+Conversely, at any solution of \eqref{contact} one has \(d\ge d_n(u)\)
+by strictness below threshold. Also,
+\begin{equation}\label{slope}
+ F_d(u,d;P)\ \ge\ \frac{1-F(u,0;P)}{d}>0 .
+\end{equation}
+In particular, the least candidate is the desired threshold.
+
+\pheading{Finiteness.}
+The solution set in \((u,d,P)\) is definable in the real exponential
+field. Indeed positive powers are given by \(x^t=\exp(t\log x)\), and
+the logarithm is the inverse of the exponential. By o-minimality and
+cell decomposition \cite[Sections 4--5]{W}, the fiber at fixed \(u\) is a
+finite union of connected \(C^1\) manifolds with the number of pieces
+bounded independently of \(u\). Along any differentiable curve in a fiber,
+\[
+ 0=\frac{d}{dt}F(u,d(t);P(t))
+   =F_d\,d'(t)+2\sum_i P_i'(t)=F_d\,d'(t).
+\]
+Equation~\eqref{slope} forces \(d\) to be constant on each connected
+manifold. This proves the finiteness assertion and completes
+Theorem~\ref{criterion}. \hfill\(\square\)
+
+\sect{Rational inputs and the shape of the boundary}\label{decision}
+When \(u,d\) are rational, choose a common positive denominator \(M\)
+of \(R,T,V\). Substituting \(P_i=z_i^M\) and using homogeneity gives the
+equivalent test
+\begin{equation}\label{poly}
+ \left(\sum_i z_i^M\right)^2-
+ \left(\sum_i z_i^{MR}\right)
+ \left(\sum_i z_i^{MT}z_{i+1}^{MV}\right)\ge0
+ \qquad \text{for all }z_i\ge0 .
+\end{equation}
+This is decidable by quantifier elimination for real closed fields
+\cite{T}. In particular, for any rational \(u\) one can test \(d=0\)
+first, and if valid approximate the threshold by rational bisection on
+\([0,1-u]\) to arbitrary accuracy. The upper endpoint serves only as an
+initial bound. No oracle for deciding the real exponential field is used.
+The method gives no small complexity bound for large denominators.
+
+\newpage
+\begin{prop}\label{shape}
+Extend the boundary by \(d_n(u_n)=0\) and \(d_n(0)=1\).
+Then \(d_n\) is strictly concave on \((-1,u_n]\), continuous there and,
+for each finite \(r\), of class \(C^r\) away from finitely many points.
+At each differentiability point with \(u\ne0,\ u<u_n\), every nonuniform
+contact satisfies
+\begin{equation}\label{deriv}
+ d_n'(u)=-\frac{F_u(u,d_n(u);P)}{F_d(u,d_n(u);P)} .
+\end{equation}
+\end{prop}
+\begin{proof}
+At \(u=0\), weighted AM--GM gives validity up to \(d=1\), including
+equality on all positive inputs at \(d=1\). Interpolate between two
+different boundary points. The interior of the segment has positive
+exponents and lies strictly inside \eqref{ellipse}, since its left side
+after rearrangement is a positive definite quadratic plus an affine
+function. Convexity gives validity on positive inputs, hence on the
+simplex. For each positive nonuniform input strict convexity gives
+strictness. Lemma~\ref{compact} rules out any boundary-of-simplex equality
+and permits a small increase of \(d\), proving strict concavity.
+
+Continuity in the interior follows from concavity. At \(u_n\), continuity
+of the inequalities on each positive input rules out any positive limiting
+value by Theorem~\ref{criterion}. The graph is definable by the test, so
+piecewise \(C^r\) regularity follows from \cite[Section 4]{W}. Finally,
+hold the contact \(P\) fixed. The function \(F(t,d_n(t);P)\) takes a
+maximum at \(t=u\). Differentiate and apply \eqref{slope}.
+\end{proof}
+
+\sect{Reducing the stationary systems}
+The following reductions preserve at least one minimizing solution of
+\eqref{contact}. Throughout this section \(d>0\), so \(T>V\).
+For a cyclic ordering of positive numbers write \(C\) for
+\(\sum_i P_i^T P_{i+1}^V\). At a first contact this sum must be maximal
+among all permutations of the entries since the first factor of \(F\)
+is unchanged.
+
+\pheading{Three entries.}
+It suffices to solve with \(P_1>P_2>P_3\).
+For \(x>y>z\) write \(U_x=x^T,\ W_x=x^V\) and similarly for the other
+entries. Then
+\[
+ C(x,y,z)-C(x,z,y)=
+ (U_x-U_z)(W_y-W_z)-(U_y-U_z)(W_x-W_z)>0
+\]
+by strict convexity of \(w\mapsto w^{T/V}\).
+Ties cannot occur at a nonuniform stationary point. At \((x,x,y)\)
+with \(t=y/x\ne1\), the derivative difference is
+\[
+ (\partial_1-\partial_2)C
+ =x^{T+V-1}\big[V(t^T-1)-T(t^V-1)\big]>0 .
+\]
+The first factor of \(F\) has zero derivative difference, giving the
+contradiction.
+
+\newpage
+\pheading{Four entries.}
+For \(x\ge y\ge z\ge t\) it suffices to retain
+\[
+ (x,y,z,t),\qquad (x,y,t,z),\qquad (x,z,t,y).
+\]
+Indeed \(C(x,y,z,t)\) dominates its reverse, since the difference is
+\[
+ (U_x-U_z)(W_y-W_t)-(U_y-U_t)(W_x-W_z)\ge0
+\]
+by monotonicity of secant slopes in both endpoints. Similarly \(C(x,z,y,t)\)
+dominates its reverse, by
+\[
+ (U_x-U_y)(W_z-W_t)-(U_z-U_t)(W_x-W_y)\ge0 .
+\]
+These comparisons allow ties by continuity. The remaining comparison is
+\[
+ C(x,y,z,t)-C(x,z,y,t)
+ =(U_x-U_z)(W_y-W_z)+(U_y-U_z)(W_z-W_t)\ge0 .
+\]
+A permutation attaining the same maximum at threshold is itself a contact
+and hence stationary.
+
+\pheading{Optimizing opposite pairs.}
+Fix the internal proportions of \(P_1,P_3\) and of \(P_2,P_4\), with
+positive entries. In terms of the ratio \(z=(P_1+P_3)/(P_2+P_4)\), the
+objective has the form
+\[
+ F=\frac{(A z^R+B)(C z^T+D z^V)}{(1+z)^2},\qquad A,B,C,D>0 .
+\]
+For every parameter in the strict spectral region, there is exactly one
+critical \(z\) and it is the global maximum. To see this, put
+\[
+ q=\frac{A z^R}{A z^R+B},\qquad
+ w=\frac{C z^T}{C z^T+D z^V},\qquad h=\frac{z}{1+z}.
+\]
+Differentiating \(\log F\) in \(\log z\) gives \(Rq+V+dw-2h\).
+Its limiting signs are positive at zero and negative at infinity.
+At any zero of this derivative the second derivative is
+\begin{align*}
+ R^2q(1-q)+d^2w(1-w)-2h(1-h)
+ &=\frac{R^2+d^2-2}{4}\\
+ &\quad-\frac12\left[R(q-\tfrac12)-d(w-\tfrac12)\right]^2<0 .
+\end{align*}
+Indeed \(R^2+d^2<2-2u^2\) by \eqref{ellipse} with \(n=4\).
+Every zero is therefore a strict downward crossing, proving uniqueness.
+In particular, for a fixed \(d\) only two independent proportions
+remain after this one-variable optimization.
+
+\pheading{Two ways to use the reduction.}
+The next section gives explicit sign tests using the ordering and the
+unique optimum above. The subsequent sections determine the critical
+curves near \(u=0\) and \(u=-1\), where the limiting objectives have
+additional equality vectors.
+
+\newpage
+\sect{A one-variable test and a two-variable test}\label{reduced}
+Here are explicit sign conditions for an input pair \((u,d)\).
+They use only positive entries, since a strict violation on the closed
+simplex would persist on nearby positive vectors. We can assume strict
+\eqref{ellipse} by Theorem~\ref{criterion} and \cite[Appendix B]{gap}.
+
+\pheading{Dimension three.}
+For \(0<t<1\) set
+\[
+ G_t(y)=(1+t+y)^2-(1+t^R+y^R)(t^T+y^V+t^V y^T).
+\]
+It suffices to test \(G_t(t),G_t(1)\) and at most two further values
+at each \(t\). In fact, the ordering reduction shows that validity is
+equivalent to \(G_t\ge0\) on \([t,1]\) for every \(t\). For fixed \(t\),
+\[
+ G_t(y)=a_0+a_1y+y^2-\sum_{\alpha\in A}c_\alpha y^\alpha ,
+ \quad c_\alpha>0,\qquad
+ A=\{R,T,V,R+T,R+V\}\setminus\{1\},
+\]
+with repeated exponents combined. All listed powers lie strictly between
+zero and two. There are powers on both sides of one since \(V<1<R+T\).
+In \(y^2G_t'''(y)\) every term with \(\alpha<1\) is a negative multiple
+of \(y^{\alpha-1}\), and every term with \(\alpha>1\) is a positive
+multiple. This function increases strictly from \(-\infty\) to
+\(+\infty\). Its unique zero therefore gives the minimum of \(G_t''\).
+
+If this minimum is nonnegative, \(G_t'\) is strictly increasing.
+Otherwise \(G_t''\) has just two zeros, one on each side of its minimum,
+since its limits at zero and infinity are \(+\infty\) and \(2\).
+Then \(G_t'\) increases on the first and last subintervals and decreases
+in between. Test \(G_t\) at each interior zero of \(G_t'\) on an increasing
+piece. These at most two extra tests cover every interior minimum.
+Each root used here is uniquely specified on a monotone interval. Thus
+only the single parameter \(t\) remains in the sign condition.
+
+\pheading{Dimension four.}
+Use two parameters \(0\le r<1,\ -r\le q\le r\). Put
+\(x_\pm=(1\pm r)/2,\ y_\pm=(1\pm q)/2\), and
+\[
+ \begin{aligned}
+ A&=x_+^R+x_-^R,& B&=y_+^R+y_-^R,\\
+ C&=x_+^T y_+^V+x_-^T y_-^V,& D&=y_+^T x_-^V+y_-^T x_+^V .
+ \end{aligned}
+\]
+For each \((r,q)\) take the unique \(z>0\) solving
+\[
+ R\,\frac{A z^R}{A z^R+B}+V+d\,\frac{C z^T}{C z^T+D z^V}
+   =\frac{2z}{1+z}.
+\]
+Validity is equivalent to the single sign condition
+\[
+ (1+z)^2-(A z^R+B)(C z^T+D z^V)\ge0
+\]
+throughout this triangle. Indeed each positive vector is proportional
+to \((z x_+,y_+,z x_-,y_-)\), up to a cyclic shift. Rotating the entries
+acts on \((r,q)\) by \((q,-r)\), so the indicated triangle suffices.
+The unique maximizing scale \(z\) was proved in the preceding section.
+
+\newpage
+\sect{A sharp inequality for varentropy on a cycle}\label{information}
+For a positive probability vector define
+\[
+ \ell_i=\log P_i,\qquad H_i=\ell_i-\ell_{i+1},\qquad
+ \bar\ell=\sum_i P_i\ell_i .
+\]
+Consider its varentropy \(W\), its relative entropy \(K\) with respect to
+the cyclic shift, and a covariance \(C\) given by
+\[
+ W=\sum_i P_i(\ell_i-\bar\ell)^2,\qquad K=\sum_i P_i H_i,\qquad
+ C=\sum_i P_i(\ell_i-\bar\ell)H_i .
+\]
+We have \(K>0\) unless \(P\) is uniform. Put
+\(\Gamma_n=\sup_{P\ {\rm nonuniform}} W(P)/K(P)\).
+
+\begin{theorem}\label{gamma}
+The sharp constant in \(W\le\Gamma_n K\) is \(2/\lambda_n\) for \(n=2\)
+and every \(n\ge5\). In the two remaining dimensions it satisfies
+\begin{align*}
+ 0.7082965876357849475177134593&<\Gamma_3<
+ 0.7082965876357849475177134594,\\
+ 1.0028809672762913941225344823&<\Gamma_4<
+ 1.0028809672762913941225344824 .
+\end{align*}
+In each exceptional dimension there is exactly one nonuniform maximizing
+probability \(P^*\) up to cyclic shifts. The stationary system for the
+value and maximizer has nonsingular Jacobian there.
+\end{theorem}
+
+\noindent The last two assertions use the integer certificate in
+Section~\ref{interval}. Its proof for \(n=3,4\) is independent of the
+dimension results in \cite{gap,sym}.
+
+\pheading{The local lower bound.}
+For \(P_i=(1+v_i)/n\) near the uniform vector,
+\[
+ W=\E v_i^2+O(\norm v_\infty^3),\qquad
+ K=\tfrac12\E(v_i-v_{i+1})^2+O(\norm v_\infty^3).
+\]
+Consequently the limiting upper ratio at uniformity is \(2/\lambda_n\),
+approached along \(v_i=\varepsilon\cos(2\pi i/n)\).
+For the reverse estimate in dimensions \(2\) and \(n\ge5\), write
+\[
+ w=V,\qquad d=1-u-2w,\qquad
+ \mathcal F(u,w;P)=F(u,1-u-2w;P).
+\]
+For a fixed positive \(P\) the expression
+\begin{equation}\label{pert}
+ \mathcal F(u,w;P)=
+ \left(\sum_i P_i e^{u\ell_i}\right)
+ \left(\sum_i P_i e^{-u\ell_i-wH_i}\right)
+\end{equation}
+is analytic in \(u,w\). Uniformly on compact subsets of the positive
+simplex and bounded sets of \(z\), its expansion is
+\begin{equation}\label{expansion}
+ \mathcal F(u,u^2 z;P)
+ =1+u^2(W-zK)+u^3 z C+O(u^4).
+\end{equation}
+Indeed the product at \(w=0\) is even in \(u\), and
+\(\mathcal F_w(u,0;P)=-K+uC+O(u^2)\).
+
+\newpage
+For small nonzero \(u\) choose the smaller root \(w\) of
+\[
+ w(1-u-w)=2u^2/\lambda_n .
+\]
+This is spectral equality. Thus \(\mathcal F\le1\) by
+\cite[Theorem 1 and Proposition 3]{gap} for \(n=2\) and \(n\ge5\).
+Since \(w/u^2\to 2/\lambda_n\), equation~\eqref{expansion} gives the
+required upper bound in these dimensions.
+
+\pheading{Existence in dimensions three and four.}
+The integer vectors below are normalized to probabilities by their sums.
+Direct bounds on logarithms give
+\begin{equation}\label{witness}
+ \frac{W}{K}(10,6,5)>\frac{7}{10},\qquad
+ \frac{W}{K}(13,10,7,8)>\frac{501}{500}.
+\end{equation}
+For reproducibility, replace each logarithm by that of the entry divided
+by the smallest entry. This changes \(W,K\) by zero. For a ratio \(r\)
+use \(t=(r-1)/(r+1)\le1/3\) and
+\[
+ 0\le\log r-2\sum_{j=0}^{59}\frac{t^{2j+1}}{2j+1}
+ \le\frac{2t^{121}}{121(1-t^2)} .
+\]
+Both comparisons \eqref{witness} are included in the certificate.
+
+These bounds exceed \(2/\lambda_n\), so a maximizing sequence stays away
+from uniformity. Near the boundary \(W\) stays bounded, while \(K\)
+diverges. Indeed some positive limiting entry is followed by a zero,
+and the negative contributions to \(K\) are bounded below by
+\(\sum_i P_i\log P_i\). Compactness now gives a positive nonuniform maximizer.
+
+\pheading{An elementary bound on the search interval.}
+Put \(M=\max_i P_i\). Centering the second moment at \(\log M\) gives
+\begin{align*}
+ W&\le\sum_i P_i(\log P_i-\log M)^2
+ \le 4\sum_i(\sqrt M-\sqrt{P_i})^2 \\
+ &\le 4\lfloor n^2/4\rfloor
+       \sum_i(\sqrt{P_i}-\sqrt{P_{i+1}})^2
+ \le 4\lfloor n^2/4\rfloor K .
+\end{align*}
+The second inequality uses \(t\log(1/t)\le 1-t\) at
+\(t=\sqrt{P_i/M}\). For the third, apply Cauchy--Schwarz along a shortest
+path from an index of the maximum to each index. The sum of the path
+lengths is \(\lfloor n^2/4\rfloor\). The last step follows from
+\(-\log t\ge 2(1-\sqrt t)\) at \(t=P_{i+1}/P_i\).
+Thus the upper search bounds \(8\) and \(16\) are sufficient.
+
+\newpage
+\sect{Equations for the two exceptional constants}
+Write \(Y_i=\ell_i-\bar\ell\) and let \(g=\Gamma_n\).
+The maximum of \(W-gK\) is zero at each maximizing \(P\). On the
+simplex the differences of partial derivatives are the differences of
+\begin{equation}\label{stat}
+ D_i:=Y_i^2+2Y_i-g\left(H_i+1-\frac{P_{i-1}}{P_i}\right).
+\end{equation}
+Indeed, using \(\sum_i P_i\ell_i^2-\bar\ell^2\) for \(W\), the ambient
+derivative differs from \(Y_i^2+2Y_i\) by the common term \(-\bar\ell^2\).
+Since
+\begin{equation}\label{average}
+ \sum_i P_i D_i=W-gK,
+\end{equation}
+stationarity and the zero value give \(D_i=0\) for every \(i\).
+
+Choose a minimal coordinate with at least one larger neighbor. Then
+\(H_i+1-P_{i-1}/P_i<0\), so \(Y_i^2+2Y_i<0\) and \(Y_i>-2\).
+By \(\bar\ell\ge-\log n\), this yields
+\begin{equation}\label{L}
+ P_{\min}>e^{-2}/n,\qquad
+ 0<L:=\log(P_{\max}/P_{\min})<2+\log n<3.4 .
+\end{equation}
+Rotate a maximum to coordinate 1 and choose any minimum at coordinate
+\(m\ne1\). The parametrization
+\[
+ P_i=\frac{e^{-L y_i}}{\sum_j e^{-L y_j}},\qquad
+ y_1=0,\quad y_m=1,\quad 0\le y_i\le1
+\]
+is a smooth coordinate chart for \(L>0\) with these indices fixed.
+It allows ties at both endpoints. Define
+\[
+ \mu=\sum_i P_i y_i,\quad b_i=\mu-y_i,\quad h_i=y_{i+1}-y_i,\qquad
+ E(t)=\int_0^1 e^{rt}\,dr .
+\]
+We have \(Y_i=Lb_i,\ H_i=Lh_i\).
+Dividing \(D_i=0\) by \(L\) gives the \(n\) smooth equations
+\begin{equation}\label{res}
+ f_i=b_i(2+Lb_i)-gB_i=0,\qquad
+ B_i=h_i-h_{i-1}E(Lh_{i-1}) .
+\end{equation}
+The variables are \(L,g\) and the \(n-2\) free coordinates \(y_j\).
+Using the continuous values at \(L=0\) permits closed interval boxes.
+
+\pheading{Numerical location.}
+The certificate leaves only \(m=3\) in either dimension. For orientation,
+the parameter coordinates to six decimal places are
+\[
+\begin{array}{c|ccc|c}
+ n &L& y_2&y_4& g\\\hline
+ 3&0.688193&0.773217&\text{--}&0.708297\\
+ 4&0.604692&0.455074&0.751914&1.002881
+\end{array}
+\]
+In particular the maximizing probabilities have distinct coordinates.
+These approximations do not enter the proof.
+
+\newpage
+\sect{Integer interval certificate}\label{interval}
+This section describes the entire check implemented in
+\texttt{verify\_information.py}, using Python's standard library. It uses
+no floating-point decisions. For each choice of \(n,m\) start with the box
+\[
+ L\in[0,3.4],\quad y_j\in[0,1],\qquad
+ g\in
+ \begin{cases}
+ [0.700,8],& n=3,\\
+ [1.002,16],& n=4.
+ \end{cases}
+\]
+The existence argument places at least one root in this collection for
+each \(n\). We prove that there is at most one and enclose it.
+
+\pheading{Elementary functions.}
+Use the grid of step \(1/S\) for \(S=10^{42}\) and round both endpoints
+outwards after each operation. For \(|t|\le4\), enclose \(e^{t/8}\) by
+Horner evaluation through degree 32 and enlarge both sides by \(1/S\).
+The remainder is bounded by
+\(2/(2^{33}33!)<1/S\). Three squarings enclose \(e^t\).
+Both \(E\) and \(E'\) are increasing, by their integral formulas.
+For nonzero endpoints use
+\[
+ E(t)=\frac{e^t-1}{t},\qquad
+ E'(t)=\frac{(t-1)e^t+1}{t^2}.
+\]
+For \(|t|<10^{-10}\) one may instead bound the integrand between
+\(\min(1,e^t)\) and \(\max(1,e^t)\), using half of these bounds for
+\(E'\). At zero the exact values are \(1,\tfrac12\).
+
+\pheading{Jacobian.}
+Write \(J\) for the Jacobian of \eqref{res} and
+\(k_i=2+2Lb_i,\ t_i=Lh_{i-1}\). The entries used in the certificate are
+\begin{align*}
+ \partial_L f_i &= b_i^2-k_i\sum_j P_j b_j^2
+                    +g h_{i-1}^2 E'(t_i),\qquad \partial_g f_i=-B_i,\\
+ \partial_{y_j} f_i
+   &=k_i\big[P_j(1+Lb_j)-\delta_{ij}\big]\\
+   &\quad -g\big[\delta_{i+1,j}-\delta_{ij}
+            -e^{t_i}(\delta_{ij}-\delta_{i-1,j})\big] .
+\end{align*}
+Here \(\delta\) denotes the cyclic Kronecker delta. These follow from
+\(\partial_L\mu=-\operatorname{Var}_P(y)\) and
+\((t E(t))'=e^t\).
+
+\pheading{Exclusion.}
+For each box \(X\), take its grid midpoint \(c\) rounded down and radii
+\(r_j=\sup_{x\in X}|x_j-c_j|\). Compute enclosures \([f(c)]\)
+and \([J]\) over the box. If for any row
+\[
+ \operatorname{dist}(0,[f_i(c)])>
+     \sum_j \sup|[J_{ij}]|\,r_j ,
+\]
+the mean-value estimate excludes a zero. Otherwise try the following
+contraction before subdivision.
+
+\newpage
+\pheading{Contraction and uniqueness.}
+Take \(A\) to be the rational inverse of the entrywise grid midpoint
+of \([J]\), when invertible. An exact adjugate formula suffices.
+For any root \(x\) in \(X\), integrating the derivative on the segment
+from \(c\) to \(x\) gives
+\begin{equation}\label{contract}
+ x\in c-A[f(c)]+(I-A[J])\prod_j[-r_j,r_j].
+\end{equation}
+Intersect \(X\) with this interval enclosure and discard empty intersections.
+If
+\begin{equation}\label{unique}
+ \max_i\sum_j\sup |(I-A[J])_{ij}|<1,
+\end{equation}
+every Jacobian in the enclosure is nonsingular. Moreover, the box contains
+at most one root. For two roots \(x,x'\), the same integral argument gives
+\(x-x'\in(I-A[J])(x-x')\), which forces \(x=x'\).
+
+\pheading{Subdivision and results.}
+A singular midpoint is handled by subdivision. After contraction, weight
+the radius of \(L\) by \(2\) and each other radius by \(5\). If the largest
+weighted radius shrinks by a factor of at least \(3/2\), retry on the
+smaller box. Otherwise bisect a coordinate of largest weighted radius,
+keeping both closed halves. A box with \eqref{unique} and contracted radii
+below \(10^{-30}\) is set aside. The program fails if any branch reaches
+depth \(85\). It finishes with the following counts.
+\[
+\begin{array}{cc|r|r}
+ n&m&\text{boxes tested}&\text{boxes set aside}\\\hline
+ 3&2&429&0\\
+ 3&3&1\,249&1\\
+ 4&2&1\,445&0\\
+ 4&3&53\,102&1\\
+ 4&4&3\,549&0
+\end{array}
+\]
+The final contraction on each surviving box gives the bounds on
+\(\Gamma_n\) in Theorem~\ref{gamma}. Existence was proved independently,
+so no existence assertion is inferred from a surviving interval alone.
+This proves uniqueness modulo cyclic shifts and nonsingularity. It
+completes Theorem~\ref{gamma}. \hfill\(\square\)
+
+\pheading{A useful equivalent system.}
+At \(L>0\), the variables \(L,y_j\) with \(j\ne1,m\) are analytic local
+coordinates for \(P\), with inverse
+\(L=\log(P_1/P_m)\) and \(y_j=\log(P_1/P_j)/L\).
+The equations \eqref{res} are \(D_i/L=0\).
+By \eqref{average}, taking the \(P\)-weighted mean of \(D_i\) and all
+differences \(D_i-D_n\) for \(i<n\) gives an invertible linear transformation.
+At a root the derivatives of the transformation contribute zero. Hence
+the equations
+\begin{equation}\label{equiv}
+ W-gK=0,\qquad \nabla_{\!\Delta}(W-gK)=0
+\end{equation}
+also have nonsingular Jacobian in \((P,g)\), where the simplex derivatives
+are taken in \(P_1,\ldots,P_{n-1}\) after eliminating \(P_n\).
+
+\newpage
+\sect{A rational upper bound with a fourth-order remainder}
+The argument for the nonexceptional dimensions yields an additional
+estimate that separates \(W\) from \(2K/\lambda_n\) away from uniformity.
+
+\begin{prop}\label{rational}
+Let \(n=2\) or \(n\ge5\). Then every positive probability vector satisfies
+\begin{equation}\label{rationalineq}
+ \lambda_n W\le 3\sum_i\frac{(P_i-P_{i+1})^2}{P_i+2P_{i+1}}
+ \le 2K-\frac1{18}\sum_i
+ \frac{(P_i-P_{i+1})^4}{\max(P_i,P_{i+1})^3}.
+\end{equation}
+In particular only the uniform vector gives equality in \(W\le2K/\lambda_n\).
+The coefficient \(3\) in the first inequality cannot be decreased.
+\end{prop}
+\begin{proof}
+Put \(U_i=nP_i,\ S=\E(U_i-1)^2\) and take the mean-zero solution of
+\(z_{i-1}-z_i=\sqrt{\lambda_n}(U_i-1)\). Write
+\[
+ L=\E\left[\frac{U_i+2U_{i+1}}{3}z_i^2\right].
+\]
+We first show \(WL\le S^2\).
+For \(n=2\) one has \(z_i^2=S\), so \(L=S\) and
+\(W\le\E U_i(\log U_i)^2\le S\), using
+\(x(\log x)^2\le(x-1)^2\) from \(|\sinh t|\ge|t|\).
+
+For \(n\ge5\) use the intermediate bound \(\mu^2 H L_p\le S^2\) of
+\cite[Sections 6, 8 and 11]{gap}. To specify the limit, take \(p>1\)
+tending to one, \(f_i=\sqrt{U_i}\),
+\(\delta=\sqrt{1-2(1-p)^2/\lambda_n}\) and \(\eta=1/2+\delta/6\).
+In both ranges \(n=5\) and \(n\ge6\) the notation there gives
+\[
+ \mu=2,\quad
+ H=\frac{\E f^2-(\E f^{1+p})^2/\E f^{2p}}{(1-p)^2},\quad
+ L_p=\E\big[((1-\eta)U_i+\eta U_{i+1})z_i^2\big].
+\]
+Thus \(L_p\to L\), and Taylor expansion of the power sums gives
+\(4H\to\operatorname{Var}_P(\log U)=W\), proving the bound.
+Summation by parts now gives \(\E(U_{i+1}-U_i)z_i=\sqrt{\lambda_n}S\).
+Weighted Cauchy--Schwarz yields
+\[
+ \lambda_n S^2\le L\cdot 3\sum_i\frac{(P_i-P_{i+1})^2}{P_i+2P_{i+1}} .
+\]
+For nonuniform vectors \(L>0\), proving the first inequality. Sharpness
+follows by the first harmonic perturbation in Section~\ref{information}.
+
+For the second, define \(\phi(t)=2(t-1-\log t)-3(t-1)^2/(1+2t)\).
+Then \(\phi(1)=0\) and \(\phi'(t)=2(t-1)^3/[t(1+2t)^2]\).
+Integration between \(1\) and \(t\), bounding the denominator above by
+\(9\max(1,t)^3\), gives
+\(\phi(t)\ge(t-1)^4/(18\max(1,t)^3)\).
+Multiply by \(P_i\), take \(t=P_{i+1}/P_i\), and sum to finish.
+\end{proof}
+
+\newpage
+\sect{The analytic boundary near a vanishing exponent}
+Write
+\[
+ w_n(u)=\frac{1-u-d_n(u)}{2}.
+\]
+In the original ordered exponents \(a\ge b\), the test
+\(d\le d_n(u)\) says \(2b/(1+s)\ge w_n(u)\).
+The point \(u=0,\ d=1\) corresponds to \((a,b)=(1,0)\).
+
+\begin{theorem}\label{axis}
+For \(n=3,4\), the extended function \(w_n\) is real analytic near zero.
+With the unique nonuniform maximizer \(P^*\) in Theorem~\ref{gamma}, put
+\(\beta_n=\Gamma_n C(P^*)/K(P^*)\). Then
+\begin{equation}\label{axisexp}
+ w_n(u)=\Gamma_n u^2+\beta_n u^3+O(u^4),
+\end{equation}
+where
+\begin{align*}
+ 0.70520868154458676623966295 &<\beta_3<
+ 0.70520868154458676623966296,\\
+ 1.00671502807179344689800815 &<\beta_4<
+ 1.00671502807179344689800816 .
+\end{align*}
+For all sufficiently small \(u\ne0\), the threshold has exactly one
+nonuniform contact up to cyclic shifts. It is analytic in \(u\) after
+a cyclic choice and tends to \(P^*\).
+\end{theorem}
+
+\begin{proof}
+Set \(z_n(u)=w_n(u)/u^2\) for \(u\ne0\).
+For each fixed positive nonuniform \(P\) and \(0<z<W(P)/K(P)\),
+equation~\eqref{expansion} gives \(\mathcal F(u,u^2z;P)>1\) for all
+sufficiently small nonzero \(u\). Such a \(z\) lies below \(z_n(u)\)
+by Theorem~\ref{criterion}. Hence
+\begin{equation}\label{below}
+ \liminf_{u\to0} z_n(u)\ge\Gamma_n .
+\end{equation}
+
+We give the uniformity argument needed for the reverse bound and to
+identify the limiting contact. Take any sequences \(u\to0\) through
+nonzero values, \(z\to z_0>2/\lambda_n\), and positive nonuniform
+probabilities \(P\) satisfying \(\mathcal F(u,u^2 z;P)\ge1\).
+Pass to a subsequence along which \(P\) converges.
+We claim that the limit is positive and nonuniform.
+
+First, the product
+\[
+ \left(\sum_i P_i^{1+u}\right)\left(\sum_i P_i^{1-u}\right)=1+O(u^2)
+\]
+holds uniformly up to the boundary. This follows by evenness and boundedness
+of \(t^{1\pm u}|\log t|^k\) for \(0<t\le1,\ |u|\le1/4,\ k\le2\).
+The first factor tends uniformly to one.
+
+\newpage
+Put \(w=u^2z\). Consider the change in the second factor,
+\[
+ \sum_i P_i^{1-u}\big[(P_{i+1}/P_i)^w-1\big].
+\]
+Its positive terms are bounded in total by a constant times \(w\),
+using \(e^r-1\le r e^r\) for \(r\ge0\) and boundedness of
+\(P_i^{1-u-w}|\log P_i|\). If a limiting positive coordinate is followed
+by a zero, the corresponding term divided by \(w\) tends to \(-\infty\).
+Indeed \(H_i\to+\infty\) and
+\[
+ \frac{1-e^{-wH_i}}{w}\ge\frac{H_i}{1+wH_i}\longrightarrow+\infty .
+\]
+This contradicts \(\mathcal F\ge1\), since \(w/u^2\to z_0>0\).
+Every boundary limit would have such an edge.
+
+Near the uniform probability \(P^\circ\), the remainder in
+\eqref{expansion} is \(O(u^4\norm{P-P^\circ}^2)\). The expansion is
+analytic there with bounded second simplex derivatives on a compact
+neighborhood. Its remainder after division by \(u^4\) and its first
+simplex derivatives vanish at \(P^\circ\), by the constant value and
+cyclic symmetry. The local estimates in Section~\ref{information} now
+exclude convergence to \(P^\circ\), since \(z_0>2/\lambda_n\).
+This proves the claim.
+
+Consequently, for a fixed \(z>\Gamma_n\) there can be no violating
+sequence with \(u\to0\). Any strict violation could be chosen positive
+by continuity, and its limit would have \(W/K\ge z\) by
+\eqref{expansion}. Thus \(z_n(u)\le z\) for all sufficiently small
+nonzero \(u\). With \eqref{below} this proves \(z_n(u)\to\Gamma_n\).
+Apply the same claim at \(z=z_n(u)\) to any sequence of nonuniform contacts.
+Every limit maximizes \(W/K\), so modulo cyclic shifts every limit is \(P^*\).
+
+Finally the function
+\[
+ Q(P,u,z)=\frac{\mathcal F(u,u^2z;P)-1}{u^2}
+\]
+extends real analytically at \(u=0\) for positive \(P\), with
+\(Q(P,0,z)=W-zK\) and \(Q_u(P,0,z)=zC\). Nonuniform contacts satisfy
+\(Q=0,\ \nabla_{\!\Delta} Q=0\). By \eqref{equiv} the Jacobian of this
+system in \((P,z)\) is nonsingular at \((P^*,0,\Gamma_n)\).
+The analytic implicit function theorem gives a unique local branch.
+All contacts for small nonzero \(u\) belong to it up to cyclic shift, by
+the limit argument. Differentiation of \(Q=0\) on this branch gives
+\(z_n'(0)=\Gamma_n C(P^*)/K(P^*)\), proving \eqref{axisexp}.
+The certificate bounds this number by applying interval arithmetic on
+the surviving box to
+\[
+ gL\frac{\sum_i e^{-Ly_i}(\mu-y_i)h_i}{\sum_i e^{-Ly_i}h_i}.
+\]
+\end{proof}
+
+\newpage
+\sect{Consequences in the original exponents}
+For \(s\) near one let \(b_n(s)\) be the least allowed smaller exponent
+at that sum. Write \(t=s-1\). Then
+\[
+ b_n(s)=\frac{1+s}{2} w_n\left(\frac{1-s}{1+s}\right)
+ =\frac{\Gamma_n}{4}t^2-\frac{\Gamma_n+\beta_n}{8}t^3+O(t^4).
+\]
+By contrast, the spectral test \eqref{test} permits the smaller exponent
+to start at
+\[
+ b_n^{\rm spec}(s)=\frac12\left(s-\sqrt{s^2-\frac{2t^2}{\lambda_n}}\right)
+ =\frac{t^2}{2\lambda_n}+O(t^3).
+\]
+It follows that
+\begin{equation}\label{width}
+ b_n(s)-b_n^{\rm spec}(s)=
+ \frac{\Gamma_n-2/\lambda_n}{4}(s-1)^2+O(|s-1|^3)
+ \qquad (n=3,4).
+\end{equation}
+The leading coefficient is strictly positive on both sides of \(s=1\).
+For example, for every sufficiently small nonzero \(t\), choose
+\[
+ (a,b)=(1+t-\alpha t^2,\alpha t^2),\qquad
+ \alpha=
+ \begin{cases}
+  17/100,&n=3,\\
+  1001/4000,&n=4 .
+ \end{cases}
+\]
+Each choice puts the smaller exponent strictly between the two predicted
+cutoffs and below the spectral cutoff for \(n+1\), by the respective
+leading coefficients. It therefore gives \(\Nstar=n\) and \(N=n-1\).
+Formula~\eqref{width} quantifies the full discrepancy at these endpoints.
+
+\pheading{Information-theoretic interpretation.}
+For the rate-one directed walk on a cycle,
+\(\dot P_i=P_{i-1}-P_i\). At a positive law, differentiation gives
+\[
+ -\frac{d}{dt}\sum_i P_i\log(nP_i)
+ =\sum_i P_i\log(P_i/P_{i+1})=K(P).
+\]
+Theorem~\ref{gamma} therefore bounds the varentropy at any time by the
+instantaneous dissipation of relative entropy times the sharp constant
+\(\Gamma_n\). In particular, for positive initial data,
+\[
+ \int_0^\infty W(P(t))\,dt\le
+ \Gamma_n\sum_i P_i(0)\log(nP_i(0)).
+\]
+The integral estimate follows from nonnegativity of relative entropy.
+The comparison between varentropy and dissipation occurs in Salez's
+work on diffusions \cite[Lemma 3]{Sa} and in the framework of Fathi,
+Guillin, Labb\'e and Salez \cite[Section 2, (8)]{FG}.
+Those estimates concern evolving laws. The constant here is optimized
+over all positive input laws for a fixed directed cycle.
+
+\newpage
+\sect{Sharp global bounds on two linear combinations}\label{large}
+We next examine the other end of the parameter interval,
+\(s\to\infty\). With \(a\ge b\), put
+\[
+ m_3=a-3b,\qquad m_4=a-b,\qquad s_n=1/p_n,\qquad
+ \varepsilon=1+u=\frac{2}{1+s}.
+\]
+Thus \(d=1+\varepsilon(m_3-1)/2\) in terms of \(m_3\), and
+\(d=\varepsilon m_4\) in terms of \(m_4\).
+These linear relations make it possible to hold a single combination
+fixed and decide the direction in which validity changes.
+
+\begin{theorem}\label{offset}
+For \(n=3,4\), define on \(s\ge s_n\)
+\[
+ M_3(s)=(1+s)d_3(u)-s,\qquad M_4(s)=\frac{1+s}{2}d_4(u).
+\]
+Each \(M_n\) is strictly increasing and strictly concave. The inequality
+in dimension \(n\) holds exactly for \(s\ge s_n,\ m_n\le M_n(s)\).
+The limits \(M_n^\infty=\lim_{s\to\infty}M_n(s)\) satisfy
+\begin{align*}
+ 4.368582244076731808118638408822 &<M_3^\infty<
+ 4.368582244076731808118638408823,\\
+ 21.982737500093180801549779488955 &<M_4^\infty<
+ 21.982737500093180801549779488956 .
+\end{align*}
+Both \(M_n\) are real analytic in \(1/(1+s)\) near zero, with a unique
+nonuniform contact up to cyclic shifts for all sufficiently large \(s\).
+\end{theorem}
+
+\noindent In particular, \(a-3b<M_3^\infty\) is necessary in dimension
+three and \(a-b<M_4^\infty\) in dimension four. Each bound is optimal.
+For \(M_n(s_n)<m_n<M_n^\infty\) there is a unique sum at which the
+boundary is reached along the line of constant \(m_n\), and all larger
+sums work. Here \(M_3(s_3)=-s_3\) and \(M_4(s_4)=0\).
+At or below the lower endpoint of this interval, \(s\ge s_n\) suffices.
+Since \(M_3(1)=1\), every \(s>1\) with \(a\le3b+1\) works in dimension
+three.
+
+\pheading{Reduction to the two limits.}
+The test follows from Theorem~\ref{criterion}. Strict concavity follows
+from Proposition~\ref{shape} since
+\((1+s)d_n((1-s)/(1+s))\) is strictly concave in \(s\).
+Indeed, at a convex combination of distinct \(s\)'s, the corresponding
+\(u\) is the convex combination of their \(u\)'s with weights proportional
+to the original weights times \(1+s\). Apply strict concavity in \(u\).
+A strictly concave function on a half-line with a finite limit must be
+strictly increasing, by comparison of successive chord slopes.
+It remains to establish the limits and the local analytic assertions.
+
+\newpage
+\sect{The three-variable endpoint}
+At \(u=-1,\ d=1\), for positive probabilities set \(x_i=\sqrt{P_i}\).
+After restoring homogeneity, \eqref{F} becomes
+\begin{equation}\label{quartic}
+ 3\sum_i x_i^3 x_{i+1}\le \left(\sum_i x_i^2\right)^2 .
+\end{equation}
+To analyze this inequality put \(x_i=m+v_i,\ \sum_i v_i=0\) and
+\[
+ S=\sum_i v_i^2,\quad W_3=\sum_i v_i^3,\quad
+ D=\sum_i v_i^2(v_{i+1}-v_{i-1}).
+\]
+The identities \(3W_3^2+D^2=S^3/2\) and
+\(v_i^3=Sv_i/2+W_3/3\) follow by substituting \(v_3=-v_1-v_2\).
+For \(S>0\) expansion yields
+\begin{align*}
+ \left(\sum_i x_i^2\right)^2-3\sum_i x_i^3x_{i+1}
+ &=\tfrac32 Sm^2+\tfrac32m(W_3-3D)+\tfrac74 S^2\\
+ &=\frac32 S\left(m+\frac{W_3-3D}{2S}\right)^2
+   +\frac{(9W_3+D)^2}{8S}.
+\end{align*}
+For a nonconstant nonnegative equality vector normalize \(m=1\).
+Then \(D=-9W_3,\ W_3=-S/14\), so \(S=6/7,\ W_3=-3/49\).
+The entries are the three roots in decreasing order, up to cyclic shift, of
+\begin{equation}\label{cubic3}
+ 49x^3-147x^2+126x-27=0 .
+\end{equation}
+There is a root in each of \((1.6,1.7),(1,1.1),(0.3,0.4)\) by sign
+changes. This order gives \(D>0\), hence equality. Put
+\(P_i^*=7x_i^2/27\) at these roots.
+
+This maximum is nondegenerate on the simplex. At fixed \(m=1\) the
+quantities \(S,W_3\) are local coordinates, since the entries are
+distinct and the Jacobian is a nonzero multiple of their Vandermonde
+determinant. At the root \(\partial_{W_3} D=-3W_3/D=1/3\).
+On \(9W_3+D=0\) the first bracket in the last square identity becomes
+\(1-14\sqrt{S/168}\), with nonzero derivative. The two squared factors
+therefore have independent differentials, giving a definite Hessian.
+
+At \(u=-1,\ d=0\) the same \(P^*\) gives strictness because
+\(3\sum_i P_iP_{i+1}<1\). Thus \(F_d(-1,1;P^*)>0\).
+Convex interpolation between \((-1,1)\) and \((0,1)\) on positive
+inputs gives \(d_3(u)\ge1\) for \(-1<u<0\). For each fixed \(d>1\)
+sufficiently close to \(1\), a strict violation at \(P^*\) persists as
+\(u\downarrow-1\). Consequently \(d_3(u)\to1\).
+
+\newpage
+Any limit of nonuniform contacts as \(u\downarrow-1\) gives equality
+in \eqref{quartic}. Indeed the first factor is at most \(3\) and the
+second converges continuously even at zero coordinates. Equality in
+\eqref{quartic} excludes zero coordinates, and \eqref{local} excludes a
+uniform limit by the strict spectral gap at \((-1,1)\).
+All contacts therefore tend to \(P^*\) up to cyclic shifts.
+The equations \(F=1,\ \nabla_{\!\Delta}F=0\) at this limit have
+invertible Jacobian in \((d,P)\) by nondegeneracy and \(F_d>0\).
+The analytic implicit function theorem gives a unique analytic branch.
+It follows that
+\begin{equation}\label{M3}
+ M_3^\infty=1+2d_3'(-1)=1-2F_u/F_d
+ \quad\text{at }(-1,1;P^*).
+\end{equation}
+The quotient defining \(M_3(s)=1+2(d_3(u)-1)/\varepsilon\) has a
+removable singularity at zero.
+
+\sect{The four-variable endpoint}
+Put \(\alpha=a-b\), so \(d=\varepsilon\alpha\). Write
+\(F_\alpha(\varepsilon;P)=F(-1+\varepsilon,\varepsilon\alpha;P)\).
+For a positive probability its value at zero is
+\[
+ F_\alpha(0;P)=4(P_1+P_3)(P_2+P_4)=1-h^2,\qquad
+ h=P_1+P_3-P_2-P_4 .
+\]
+The endpoint has a two-dimensional set of positive equalities.
+When \(h=0\) write \(4P=(1+r,1+q,1-r,1-q)\), with
+\(0\le r<1,\ |q|\le r\) after rotation. Define
+\[
+ A(x)=\operatorname{arctanh}x,\quad B(x)=-\tfrac12\log(1-x^2),
+ \quad J(x)=xA(x),\quad L(x)=1+B(x)-A(x)/x .
+\]
+Use \(L(0)=0\) and \(L(1)=1-\log2\) by continuity. In particular
+\(L\) is even and strictly increasing on \([0,1]\), since
+\(L'(x)=(A(x)-x)/x^2>0\) for \(0<x<1\).
+
+On \(h=0\) differentiate the objective at \(\varepsilon=0\).
+With \(\ell_i=\log P_i\), this gives
+\begin{align*}
+ G_\alpha(P)&:=\partial_\varepsilon F_\alpha(0;P)\\
+ &=\tfrac14\sum_i\ell_i-\sum_i P_i\ell_i
+    +2\alpha\sum_i P_iP_{i+1}(\ell_i-\ell_{i+1})\\
+ &=-\tfrac12\big[J(r)+J(q)+\alpha rq(L(r)-L(q))\big].
+\end{align*}
+For fixed absolute values, the largest derivative occurs at \(q=-t\)
+with \(0\le t\le r\). Hence the critical parameter is
+\begin{equation}\label{alpha}
+ \alpha_*=\min_{0<t<r<1}
+ \frac{J(r)+J(t)}{rt\,[L(r)-L(t)]}.
+\end{equation}
+
+\newpage
+The minimum is attained in the interior. The ratio diverges at \(r=1\)
+because \(J(r)\to\infty\), and at \(r=0\) or \(t=r\) since
+\(J(r)+J(t)\ge2rt\). At \(t\to0\) with \(r\) bounded away from either
+endpoint the denominator tends to zero. In particular
+\[
+ 6<\frac{2}{1-\log2}\le\alpha_*<22 ,
+\]
+where the last bound follows by taking \(r=0.963,\ t=0.55\).
+For \(\alpha\ge\alpha_*\), choose a minimizing probability.
+As a function of \(\varepsilon\), the objective on it is strictly convex,
+starts at one and has nonnegative derivative. Thus such an \(\alpha\)
+never works for positive \(\varepsilon\) with positive exponents.
+
+\pheading{Compactness at this endpoint.}
+Consider sequences \(\varepsilon\downarrow0,\ \alpha\to\alpha_0\)
+finite, with positive nonuniform probabilities \(P\) satisfying
+\(F_\alpha(\varepsilon;P)\ge1\). Pass to a convergent subsequence of
+the probabilities. The second factor of \eqref{F} is
+\[
+ \sum_i P_i^{1+(\alpha-1)\varepsilon/2}
+ P_{i+1}^{1-(\alpha+1)\varepsilon/2}
+ =\frac{1-h^2}{4}+O(\varepsilon)
+\]
+uniformly on the simplex, by boundedness of positive powers times
+logarithms. The first factor is at most four. Therefore \(h\to0\).
+A coordinate tending to zero would give
+\((1-P_i^\varepsilon)/\varepsilon\to\infty\), as in the proof of
+Theorem~\ref{axis}. This contradicts the preceding estimate, so the
+limit is positive.
+
+Nor can it be uniform. Near uniformity write \(P_i=(1+v_i)/4\).
+Expand \((F_\alpha(\varepsilon;P)-F_\alpha(0;P))/\varepsilon\)
+analytically at zero. By \eqref{local} its quadratic term at zero is
+\[
+ -2\E v_i^2+\tfrac12\E(v_i-v_{i+1})^2.
+\]
+It is negative definite on the centered subspace perpendicular to
+\((1,-1,1,-1)\), and zero along this vector. The remaining terms are
+\(O(\varepsilon\norm v^2+\norm v^3)\) because the value and first
+derivatives on the simplex vanish at uniformity. The missing negative
+quadratic term in the alternating direction is supplied by
+\((F_\alpha(0;P)-1)/\varepsilon=-h^2/\varepsilon\).
+Together these estimates give strictness in a fixed punctured
+neighborhood for small positive \(\varepsilon\).
+
+The limit must now satisfy \(h=0,\ G_{\alpha_0}\ge0\), so
+\(\alpha_0\ge\alpha_*\). In particular each fixed
+\(0\le\alpha<\alpha_*\) works for all sufficiently small
+\(\varepsilon>0\). Thus \(M_4^\infty=\alpha_*\).
+Every nonuniform contact at the threshold tends to the set of
+minimizers of \eqref{alpha} with \(q=-t\), up to rotation.
+\newpage
+\sect{The unique minimizing pair}
+Let \(H_\alpha(r,t)=J(r)+J(t)-\alpha rt(L(r)-L(t))\).
+We prove uniqueness and positive definiteness at the minimizing pair
+by locating it in a rectangle of strict convexity.
+
+\pheading{Excluding \(r\le0.93\).}
+Set \(y=t/r\in(0,1)\). By the series for \(A\) and \(B\),
+\[
+ \frac{H_{22}(r,t)}{r^2}
+ =1+y^2+\sum_{k\ge1}\frac{r^{2k}}{2k+1}
+   \left[1+y^{2k+2}-\frac{11y}{k}(1-y^{2k})\right].
+\]
+The negative coefficients form an initial segment of length at most
+ten. Indeed a coefficient is negative exactly when
+\[
+ 11y>k\frac{1+y^{2k+2}}{1-y^{2k}}
+ =\tfrac12(1+y^2) k\coth(kv)+\tfrac12(1-y^2)k,\qquad v=-\log y .
+\]
+The right side increases in \(k\), since \(z\coth z\) increases for
+\(z>0\) by \(\sinh(2z)>2z\). For \(k\ge11\) the right side is at least
+\(11\). Put \(a_0=93/100\).
+If there are \(m\) negative coefficients and \(r\le a_0\), discard
+all other terms of the series and set \(r=a_0\) in those retained.
+The resulting lower bound \(P_m(y)\), including \(1+y^2\), has
+\(P_m''(y)\ge2\) on \([0,1]\) since only linear monomials can have
+negative coefficients. For \(v_0=11/20\), the ten rational evaluations give
+\[
+ P_m(y)\ge P_m(v_0)-\tfrac14 P_m'(v_0)^2>
+ \frac{13}{1000}\qquad(1\le m\le10).
+\]
+The case \(m=0\) is immediate. Hence \(H_{22}>0\) in this range and
+every minimizing pair of \eqref{alpha} has \(r>a_0\).
+
+\pheading{Bounding \(t\).}
+At a minimizing pair, \(H_{\alpha_*}=0\) and its gradient vanishes.
+The derivatives follow from \((x L(x))'=B(x)\) and
+\(J'(x)=A(x)+x/(1-x^2)\). Specifically
+\begin{equation}\label{partials}
+ \partial_r H_\alpha=J'(r)-\alpha t(B(r)-L(t)),\qquad
+ \partial_t H_\alpha=J'(t)-\alpha r(L(r)-B(t)).
+\end{equation}
+Thus \(L(r)=B(t)+J'(t)/(\alpha_* r)\), increasing on the right in \(t\).
+Using \(6<\alpha_*<22\) and \(a_0<r<1\) gives \(0.35<t<0.61\), since
+\[
+ \begin{aligned}
+ B(0.35)+J'(0.35)/(6a_0)&<0.203<0.217<L(a_0),\\
+ B(0.61)+J'(0.61)/22&>0.309>0.307>L(1).
+ \end{aligned}
+\]
+
+\newpage
+\pheading{Strict convexity on the rectangle.}
+We show that the Hessian of \(H_\alpha\) is bounded below by \(I/40\)
+for \(a_0\le r<1,\ 0.35\le t\le0.61,\ 0\le\alpha\le22\).
+It suffices by affinity to take \(\alpha=0,22\). At zero this is immediate
+from \(J''(x)=2/(1-x^2)^2\). At \(22\), multiply the Hessian on both
+sides by the diagonal matrix with entries \(x=1-r^2\) and \(1\).
+The resulting matrix is
+\[
+ \begin{pmatrix}
+ 2-22rtx&-22x(B(r)-B(t))\\
+ -22x(B(r)-B(t))&2/(1-t^2)^2+22rt/(1-t^2)
+ \end{pmatrix}.
+\]
+Its trace is less than \(29\). Put \(x_0=1-a_0^2\) and let
+\([l,h]\) be a subinterval of the range of \(t\).
+The diagonal entries are bounded below by
+\[
+ U=2-22a_0 h x_0,\qquad V=2/(1-l^2)^2+22a_0 l/(1-l^2).
+\]
+The absolute off-diagonal entry is at most
+\(Z=22x_0(1.001-l^2/2)\).
+Indeed \(1<B(a_0)<1.001,\ B(0.61)<0.24\), and
+\(B(t)\ge t^2/2\). The function
+\(x(-\tfrac12\log x-B(t))\) increases for \(0<x\le x_0\) by these
+bounds. On the six intervals with successive endpoints
+\[
+ 0.35,\quad0.40,\quad0.45,\quad0.50,\quad0.55,\quad0.58,\quad0.61
+\]
+one has \(U>0,\ UV-Z^2>9/10\) by direct rational arithmetic.
+The smaller eigenvalue exceeds \((9/10)/29>1/40\).
+Undoing the diagonal scaling preserves this lower bound.
+Consequently \(H_{\alpha_*}\) has a unique zero in the rectangle,
+since it is nonnegative everywhere and strictly convex there.
+The minimizing pair of \eqref{alpha} is unique and nondegenerate.
+
+\pheading{Analytic continuation.}
+Near this pair write
+\[
+ 4P=\big((1+h)(1+r),(1-h)(1-t),(1+h)(1-r),(1-h)(1+t)\big).
+\]
+At \(\varepsilon=0\) the equation \(\partial_h F_\alpha=0\) has
+the simple root \(h=0\) with second derivative \(-2\). Substitute
+its local analytic solution \(h(\varepsilon,\alpha,r,t)\) into the
+objective. After subtracting one and dividing by \(\varepsilon\) the
+result is analytic, with value \(-H_\alpha(r,t)/2\) at zero.
+Its derivative in \(\alpha\) there is \(rt(L(r)-L(t))/2>0\).
+The two stationarity equations in \(r,t\) together with the zero-value
+equation thus have nonsingular Jacobian in \(r,t,\alpha\).
+By the implicit function theorem and the compactness argument, the
+threshold \(M_4(s)\) and its nonuniform contact form a unique analytic
+branch near \(\varepsilon=0\), up to rotation.
+
+\newpage
+\sect{Certifying the large-exponent limits}
+For precision, the four-variable branch has expansion
+\begin{equation}\label{a4}
+ M_4(s)=\alpha_*+c_4\varepsilon+O(\varepsilon^2),\qquad
+ \varepsilon=\frac{2}{1+s},\qquad c_4=-1583.254151192583\ldots .
+\end{equation}
+To compute the coefficient, use the minimizing probability at \(h=0\)
+and put
+\[
+ D_{ij}=\ell_i+\frac{\alpha_*-1}{2}\ell_j
+                 -\frac{\alpha_*+1}{2}\ell_{j+1},\qquad
+ E_2=\sum_{i,j} P_jP_{j+1}D_{ij}^2 .
+\]
+Then \(\partial_{\varepsilon\varepsilon}F_{\alpha_*}=E_2\) at zero,
+by expanding the product as a sum of exponentials. Also
+\(\partial_{h\varepsilon}F_{\alpha_*}=-\alpha_* rt\). Indeed the edge
+weights \(P_jP_{j+1}\) have zero first derivative at \(h=0\), while
+\(\partial_h\ell_i=(-1)^{i+1}\).
+Optimizing \(h\) adds \((\alpha_* rt)^2/4\) to the coefficient
+\(E_2/2\) of order two. Differentiating the zero-value equation after
+division by \(\varepsilon\) yields
+\[
+ c_4=-\frac{E_2+(\alpha_* rt)^2/2}{rt(L(r)-L(t))}.
+\]
+
+\pheading{Arithmetic details.}
+The short companion program \texttt{verify\_endpoints.py} uses the
+interval class of \texttt{verify\_information.py}.
+It brackets the three roots of \eqref{cubic3} by integer bisection,
+then evaluates \eqref{M3} with outward rounding. For each logarithm,
+scale the argument by a power of two into \([1,2]\), use the logarithm
+series of Section~\ref{information} with \(56\) terms and tail
+\(2t^{113}/(113(1-t^2))\), and restore the multiple of \(\log2\).
+The same bounds check the one-variable estimates, and rational arithmetic
+checks the ten polynomials and six determinants above.
+
+For \(\alpha_*\) let \(a_-,a_+\) be the claimed lower and upper endpoints
+in Theorem~\ref{offset}. At the rational point
+\[
+ v=\begin{pmatrix}
+  0.963002186161579043557764649847673431876\\
+  0.552684915118666271460863927279947327927
+ \end{pmatrix}
+\]
+the program verifies
+\[
+ H_{a_-}(v)-20\norm{\nabla H_{a_-}(v)}^2>0,\qquad H_{a_+}(v)<0 .
+\]
+The first expression is a lower bound on the rectangle by the Hessian
+estimate \(I/40\) and completion of squares. Since a minimizer lies in
+that rectangle, this proves both bounds on \(\alpha_*\). The same
+Hessian estimate bounds the distance from \(v\) to the minimizing pair
+by \(40\norm{\nabla H_{\alpha_*}(v)}<10^{-26}\).
+The resulting box gives
+\[
+ -1583.254151192583076110<c_4<-1583.254151192583076109 .
+\]
+This finishes the proof of Theorem~\ref{offset}. \hfill\(\square\)
+
+\newpage
+\sect{Consequences for fixed differences and ratios}
+For \(a\ge b>0\) with \(a+b\to\infty\), dimensions five and above
+eventually fail by \eqref{test}, since \(8ab\sin^2(\pi/5)\le
+2s^2\sin^2(\pi/5)\) and \(2\sin^2(\pi/5)<1\).
+At fixed difference \(a-b\), dimension three eventually works by
+Theorem~\ref{offset}. Thus the exact eventual dimension is
+\[
+ N=
+ \begin{cases}
+ 4,&0\le a-b<M_4^\infty,\\
+ 3,&a-b\ge M_4^\infty .
+ \end{cases}
+\]
+In particular, for fixed integer difference the transition is between
+\(21\) and \(22\). At fixed ratio \(\rho=a/b\ge1\), one instead obtains
+\[
+ N=
+ \begin{cases}
+ 4,&\rho=1,\\
+ 3,&1<\rho\le3,\\
+ 2,&3<\rho\le3+2\sqrt2,\\
+ 1,&\rho>3+2\sqrt2
+ \end{cases}
+ \qquad\text{for all sufficiently large }s.
+\]
+Indeed \(a-3b\le0\) for \(\rho\le3\), and \(a-3b\) diverges for
+\(\rho>3\). The last transition is exactly the two-variable spectral
+test, with equality in the leading powers still giving validity.
+
+
+\pheading{Scope.}
+Theorem~\ref{criterion} is an exact implicit description for all positive
+exponents in the two exceptional dimensions. The rational decision
+procedure is independent of root enumeration. The uniqueness and
+analyticity assertions of Theorems~\ref{axis} and \ref{offset} are local.
+The two supplements \emph{The analytic three-variable threshold}
+and \emph{The analytic four-variable threshold} use these results
+to continue the nonuniform contact uniquely up to rotation along
+each entire boundary and obtain sharp quadratic tests.
+
+\begin{thebibliography}{9}\small
+\bibitem{J}
+M. Javaheri, \emph{A new arrangement inequality (revised and extended
+version)}, \href{https://arxiv.org/abs/2610.33653v1}{arXiv:2610.33653v1},
+24 October 2026.
+\bibitem{T3}
+trureturing, \emph{Refutation of Javaheri's cyclic arrangement dimension
+conjecture}, \href{https://www.trureturing.org/research/javaheri-2026-cyclic-arrangement-conjecture-refutation/}{public proof record},
+accessed 28 December 2026.
+\bibitem{T4}
+trureturing, \emph{Refutation of the four-variable square-root triangle
+prediction}, \href{https://www.trureturing.org/research/javaheri-2026-four-variable-square-root-triangle-refutation/}{public proof record},
+accessed 28 December 2026.
+\bibitem{gap}
+\emph{The dimension gap in Javaheri's cyclic inequality},
+companion research draft, 28 December 2026.
+\bibitem{sym}
+\emph{Two sharp cyclic thresholds}, companion research draft, 28 December 2026.
+\bibitem{W}
+A.\,J. Wilkie, \href{https://smf.emath.fr/system/files/2017-08/smf_ast_326_131-142.pdf}
+{\emph{O-minimal structures}}, Ast\'erisque \textbf{326} (2009), Exp.~985,
+131--142. See Sections 4.1--4.3 and Theorem 5.2.
+\bibitem{T}
+A. Tarski, \href{https://www.ucpress.edu/books/a-decision-method-for-elementary-algebra-and-geometry/epub-pdf}
+{\emph{A Decision Method for Elementary Algebra and Geometry}},
+University of California Press, 1951.
+\bibitem{Sa}
+J. Salez, \emph{Cutoff for non-negatively curved diffusions},
+\href{https://arxiv.org/abs/2501.01304v2}{arXiv:2501.01304v2}, 2025.
+\bibitem{FG}
+M. Fathi, A. Guillin, C. Labb\'e and J. Salez,
+\emph{Cutoff beyond non-negative curvature},
+\href{https://arxiv.org/abs/2610.26019v2}{arXiv:2610.26019v2}, 2026.
+\end{thebibliography}
+\end{document}
+

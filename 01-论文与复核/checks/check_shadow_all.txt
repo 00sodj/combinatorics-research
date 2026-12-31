@@ -1,0 +1,43 @@
+Direct counts versus last-zero sums, n <= 40: 29470
+Ordered local update pairs: 5058
+Conditional path classes, paths, ordered initializations: 307 2228 17606
+Reachable full simultaneous-chain transitions, n <= 7: 4672
+Signed-bridge injections, including starting heights above 2d:
+  d=1: 2 functions
+  d=2: 4 functions
+  d=3: 12 functions
+  d=4: 81 functions
+  d=5: 2646 functions
+  B to C, A to D, A to C: [22132, 6971, 7719]
+  Strict singleton obstructions: 1105
+Direct family enumeration and all nonnegative weight cones:
+  n= 2 R=1 all     families=       3 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[2, 3]
+  n= 3 R=1 all     families=       4 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[3, 4]
+  n= 4 R=1 all     families=       5 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[4, 5]
+  n= 4 R=2 all     families=      27 profiles=    5 rays=  5 maximizer counts [size,k=1..R]=[8, 5, 8]
+  n= 5 R=1 all     families=       6 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[5, 6]
+  n= 5 R=2 all     families=      76 profiles=    6 rays=  7 maximizer counts [size,k=1..R]=[5, 11, 5]
+  n= 6 R=1 all     families=       7 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[6, 7]
+  n= 6 R=2 all     families=     192 profiles=    7 rays=  7 maximizer counts [size,k=1..R]=[6, 21, 6]
+  n= 6 R=3 all     families=   59049 profiles=   55 rays=  7 maximizer counts [size,k=1..R]=[1024, 7, 6, 1024]
+  n= 7 R=1 all     families=       8 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[7, 8]
+  n= 7 R=2 all     families=     456 profiles=    8 rays=  7 maximizer counts [size,k=1..R]=[7, 36, 7]
+  n= 7 R=3 all     families= 1278686 profiles=  109 rays= 14 maximizer counts [size,k=1..R]=[7, 22, 7, 7]
+  n= 8 R=1 shifted families=       2 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[1, 2]
+  n= 8 R=2 shifted families=       9 profiles=    9 rays=  7 maximizer counts [size,k=1..R]=[1, 2, 1]
+  n= 8 R=3 shifted families=     134 profiles=   93 rays= 14 maximizer counts [size,k=1..R]=[1, 2, 1, 1]
+  n= 8 R=4 shifted families=    3978 profiles=  820 rays=  9 maximizer counts [size,k=1..R]=[72, 2, 1, 1, 72]
+  n= 9 R=1 shifted families=       2 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[1, 2]
+  n= 9 R=2 shifted families=      10 profiles=   10 rays=  7 maximizer counts [size,k=1..R]=[1, 2, 1]
+  n= 9 R=3 shifted families=     240 profiles=  142 rays= 14 maximizer counts [size,k=1..R]=[1, 2, 1, 1]
+  n= 9 R=4 shifted families=   37145 profiles= 2542 rays= 29 maximizer counts [size,k=1..R]=[1, 2, 1, 1, 1]
+  n=10 R=1 shifted families=       2 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[1, 2]
+  n=10 R=2 shifted families=      11 profiles=   11 rays=  7 maximizer counts [size,k=1..R]=[1, 2, 1]
+  n=10 R=3 shifted families=     424 profiles=  206 rays= 14 maximizer counts [size,k=1..R]=[1, 2, 1, 1]
+  n=10 R=4 shifted families=  299819 profiles= 6619 rays= 27 maximizer counts [size,k=1..R]=[1, 2, 1, 1, 1]
+  n=11 R=1 shifted families=       2 profiles=    2 rays=  3 maximizer counts [size,k=1..R]=[1, 2]
+  n=11 R=2 shifted families=      12 profiles=   12 rays=  7 maximizer counts [size,k=1..R]=[1, 2, 1]
+  n=11 R=3 shifted families=     752 profiles=  287 rays= 14 maximizer counts [size,k=1..R]=[1, 2, 1, 1]
+  n=11 R=4 shifted families= 2282791 profiles=15247 rays= 27 maximizer counts [size,k=1..R]=[1, 2, 1, 1, 1]
+Total families: 3963852
+All finite audits passed.

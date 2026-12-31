@@ -1,0 +1,13 @@
+Fair cube r=1: 4 forcing tests
+Fair cube r=2: 16 forcing tests
+Fair cube r=3: 96 forcing tests
+Fair cube r=4: 1296 forcing tests
+Fair cube r=5: 84672 forcing tests
+Bridge n=2: 8 word identities, 0 joint-link bounds, 0 nonempty extreme events
+Bridge n=4: 36 word identities, 1 joint-link bounds, 2 nonempty extreme events
+Bridge n=6: 128 word identities, 6 joint-link bounds, 27 nonempty extreme events
+Bridge n=8: 400 word identities, 25 joint-link bounds, 180 nonempty extreme events
+Bridge n=10: 1152 word identities, 90 joint-link bounds, 881 nonempty extreme events
+Bridge n=12: 3136 word identities, 301 joint-link bounds, 3626 nonempty extreme events
+Bridge n=14: 8192 word identities, 966 joint-link bounds, 13345 nonempty extreme events
+PASS: selected spectral and bridge checks with exact arithmetic.

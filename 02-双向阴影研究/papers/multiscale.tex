@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact support sizes for mixtures of block majorities},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Mixed neighbourhoods}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Exact support sizes for mixtures\\[3pt]of block majorities}
+\par\medskip
+\noindent
+We construct an intersecting family on the middle layer for which exactly $r$ nonempty block majorities are needed to bound every mixed neighbourhood at once, with the original size matched in expectation. This works for every $r$ and all sufficiently large $m$. A single increasing Boolean rule gives the family, and the number of necessary indices can grow as $\Omega(\log m/\log\log m)$.
+
+\head{1}{Definitions and result}
+For $\G\subseteq\binom{[2m]}m$ and $0\le k,l\le m$ put
+\[
+ \Gamma_{k,l}(\G)=
+ \{B\in\tbinom{[2m]}{m-k+l}:|A\setminus B|\le k
+                                      \text{ for some }A\in\G\}.
+\]
+These include lower shadows ($l=0$), upper shadows ($k=0$) and closed Johnson neighbourhoods ($k=l$). Consider the candidates
+\[
+ \HH_j=\{A\in\tbinom{[2m]}m: |A\cap[2j-1]|\ge j\},
+ \qquad 1\le j\le m,\qquad \HH_0=\varnothing.
+\]
+A random index $J\in\{0,\ldots,m\}$ is \emph{admissible} if
+\[
+ |\G|=\E|\HH_J|,\qquad
+ |\Gamma_{k,l}(\G)|\ge\E|\Gamma_{k,l}(\HH_J)|
+                      \quad\text{for every }k,l.                    \tag{1}
+\]
+By complementation the nonempty candidates all have size $\binom{2m}m/2$. Thus
+$\Prb(J>0)=\theta=2|\G|/\binom{2m}m$. Write $w$ for the law of $J$ given $J>0$.
+
+\subhead{Theorem.}
+There is an absolute $C$ such that for every $r\ge1$ and every
+$m\ge (r+1)^{Cr}$ there is an intersecting family $\G$ with $0<\theta<1$ satisfying the following properties.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item Membership is an increasing function of the marks $\ind_{A\in\HH_j}$.
+\item A uniform conditional law $w$ on $r$ indices satisfies (1), strictly in the neighbourhood inequalities away from $(0,0)$.
+\item There are $r$ pairwise disjoint index intervals on each of which \emph{every} admissible conditional law puts mass at least $(r+1)^{-C}$.
+\end{itemize}
+Consequently the minimum support size of $w$ is exactly $r$. Counting the forced mass at zero, the minimum support size of $J$ is $r+1$.
+
+
+\page{2}{Walk representation and construction}
+Uniform $B\in\binom{[2m]}{m-k+l}$ corresponds to a uniform walk
+\[
+ P_t=2k+2|B\cap[t]|-t,\qquad 0\le t\le 2m,
+\]
+from $2k$ to $2l$ with steps $\pm1$. Write $\Prb_{k,l},\E_{k,l}$ for its law and expectation and put $X_t=\ind_{\{P_t>0\}}$ at odd $t$. For $k=l=0$ the mark for $j$ is $X_{2j-1}$.
+
+Suppose $\G$ is defined by an increasing Boolean rule $f$ on these marks. Then membership of $B$ in $\Gamma_{k,l}(\G)$ is exactly $f(X)=1$. Indeed, among $m$-sets $A$ with $|A\setminus B|\le k$, the largest possible prefix counts are
+\[
+                 \min\{t,m, |B\cap[t]|+k\}.
+\]
+Add the first $k$ missing elements to $B$ and retain the first $m$ elements of the result to attain all these bounds at once. At $t=2j-1$ the caps $t,m$ are at least $j$, so the resulting mark is $X_t$. In particular (1) becomes
+\[
+ \theta=2\E_{0,0} f,\qquad
+ \E_{k,l} f\ \ge\ \theta\sum_{j=1}^m w_j\E_{k,l}X_{2j-1}.           \tag{2}
+\]
+
+\subhead{The observation times.}
+Take $r\ge3$. Let $e=2$ for odd $r$ and $e=3$ for even $r$. Choose the least odd $q\ge3$ with $(3/4)^q\le 1/(10^6r^3)$. Set
+\[
+ d=r+e,\quad N=rq+e,\quad B_0=1001,\quad
+ U=10^6(N+1)^2 4^q+1 .
+\]
+Use $N$ odd times in $d$ consecutive groups. Begin with one singleton, then $r$ blocks $\block_1,\ldots,\block_r$ of $q$ times each, then $e-1$ singletons. The first time is $a=U^{64}$. Multiply each time by $B_0^2$ to move within a block, and by $U^{64}$ to move between groups. The last time and the required size satisfy
+\[
+                 T=U^{64d}B_0^{2r(q-1)},\qquad m\ge T^3.             \tag{3}
+\]
+Every observation lies in $[2m-1]$. Let $c_i$ be the middle time in $\block_i$.
+
+\subhead{The rule and the proposed mixture.}
+A block is \emph{empty} if all its marks are zero and \emph{full} if all are one. The $d$ votes are the signs at $c_1,\ldots,c_r$ and at all singletons. Write $\Maj$ for their strict majority. Set
+\[
+ f=\ind_{\{\text{no block empty}\}}\,
+   \ind_{\{\text{some block full or }\Maj=1\}},
+ \qquad g=\frac1r\sum_{i=1}^{r}X_{c_i}.
+\]
+Two accepted strings share a positive mark. If one has a full block the other meets it, and otherwise their majorities intersect. Each $\HH_j$ is intersecting, so $\G$ is intersecting. We will show that $\E_{k,l}(f-\theta g)>0$ off the origin. This gives $w_{(c_i+1)/2}=1/r$ for $1\le i\le r$.
+
+
+\page{3}{Approximating the walk by independent groups}
+Here and below a sign of a proxy variable at zero is decided by a fair independent coin. Use a separate coin at each time, shared across all shifts of that variable. This makes the signs increase when the shifts increase.
+
+\subhead{Elementary atom bounds.}
+For a sum $S_b$ of $b\ge4$ independent fair steps, every atom has probability at most $2/\sqrt b$. Every attainable $y$ with $|y|\le\sqrt b/2$ has probability at least $1/(8\sqrt b)$. Indeed the central atom at $2j$ steps is at most $1/\sqrt{j+1}$ by induction using the ratio $(2j+1)/(2j+2)$, and the modal probabilities at $2j+1,2j+2$ coincide. Chebyshev's inequality puts at least $3/4$ of the mass in $[-2\sqrt b,2\sqrt b]$ on at most $3\sqrt b$ atoms. Moving from the centre to $|y|$ takes at most $\sqrt b/4$ ratios of the form $(b-z)/(b+z+2)\ge1-2/\sqrt b$, so retains at least half the modal probability.
+
+\subhead{Coupling lemma.}
+Let $P$ now be a uniform bridge of $n$ steps from $\alpha$ to $\beta$. Its mean at time $t$ is $D_t=\alpha+(\beta-\alpha)t/n$, and $\operatorname{Var}(P_t)\le t$ by sampling without replacement. Take up to $N$ observation times, partitioned into consecutive groups. Write $b(t)$ for the last observation of the preceding group, or zero for the first group. Suppose that
+\[
+ n\ge U^{64},\quad |\beta-\alpha|/n\le4U^{-28},\quad
+ t\ge U^{32},\quad t/n\le U^{-32},\quad b(t)/t\le U^{-32}.       \tag{4}
+\]
+For an independent-step fair walk $S$ starting at zero set
+\[
+       R_t=S_t-S_{b(t)},\qquad \xx_t(D)=\ind_{\{R_t+D_t>0\}}
+\]
+with the tie convention above. The group vectors are independent. The joint sign laws for $P$ and $\xx(D)$ have total variation distance at most $20NU^{-6}$. If $|D_t|/\sqrt t\le3/U^j$ throughout, $j=1$ or $2$, the distance to $\xx(0)$ is at most $50N/U^j$.
+
+\subhead{Proof.}
+Let $Z$ be the number of up steps of $S$ in $n$ steps and $V=(n+\beta-\alpha)/2$. Flip $|V-Z|$ uniformly chosen excess steps to attain the target count, starting the resulting path at $\alpha$. Symmetry gives the uniform bridge. Given $Z$, the flipped positions form a uniform subset, so their number up to time $t$ has mean $t|V-Z|/n$ and variance at most this mean. Using $\E|Z-n/2|\le\sqrt n/2$ gives
+\[
+ \frac{\E|P_t-D_t-R_t|}{\sqrt t}
+ \le 2\sqrt{\frac{|\beta-\alpha|}{2n}+\frac1{2\sqrt n}}
+          +\sqrt{t/n}+\sqrt{b(t)/t}\le6U^{-14}.
+\]
+The second term accounts for replacing $Z$ by $n/2$ in the signed conditional mean, and the third for dropping $S_{b(t)}$. By Markov's inequality the error exceeds $U^{-6}\sqrt t$ with probability at most $6U^{-8}$. Each atom of $R_t$ has mass at most $3/\sqrt t$, so the chance of lying within that distance of $-D_t$ is at most $7U^{-6}$. A shift of size $3\sqrt t/U^j$ changes a sign with probability at most $10/U^j$ by the same bound. Summing proves both claims.\hfill$\square$
+
+
+\page{4}{Calibration and a majority estimate}
+Use the groups from Section 2 and write $\E_*$ for expectation on the proxy $\xx(0)$. The $d$ votes are independent fair bits, and the signs within a block may be dependent. Define $\delta=2^{-q}$ and $\Delta=(3/5)^q$.
+
+\subhead{Empty blocks.}
+For each block, the proxy probabilities of being empty and full coincide by symmetry and lie in $[\delta,\Delta]$. The lower bound follows by revealing one sign at a time. After a nonpositive value, the next value is nonpositive with negative sign after tie breaking with probability at least $1/2$.
+
+For the upper bound put $Y=R_t/\sqrt t$ and condition on the preceding normalized value $z$ in the same block. Then $Y=z/B_0+\xi$, with $\xi$ symmetric of variance at most one. At the first observation take $z=0$. The unscaled fresh sum has length at least $t/2$, so the atom bound gives
+\[
+ \Prb(\xx_t(0)=0\mid z)
+       \le \tfrac12+4|z|/B_0+4/\sqrt t.
+\]
+Since $\E(|Y|\mid z)\le1+|z|/B_0$, this implies
+\[
+ \E\big[(1+|Y|/20)\ind_{\{\xx_t(0)=0\}}\mid z\big]
+                 \le \tfrac35(1+|z|/20).
+\]
+Iteration from $z=0$ and omission of the final weight prove the bound.
+
+\subhead{Normalization.}
+A string and its complement give exactly one acceptance unless some block is empty and some other block full, in which case both fail. Thus for $\theta_*=2\E_* f$, independence across groups gives
+\[
+ \delta^2\le 1-\theta_*\le r(r-1)\Delta^2\le\delta/8.               \tag{5}
+\]
+Here $\Delta^2/\delta=(18/25)^q\le(3/4)^q$. At $(0,0)$ the coupling lemma applies with $D=0$, so
+\[
+             |\theta-\theta_*|\le 40NU^{-6},\qquad 0<\theta<1.       \tag{6}
+\]
+
+\subhead{Forcing votes.}
+In the independent fair vote law force $s$ of the $d$ votes to one, including $h$ of the $r$ block votes. Let $A_s$ be the gain in the expectation of $\Maj$. We claim
+\[
+ A_s-h/(2r)\ge0,\qquad
+ A_s-h/(2r)\ge1/(100r)\quad\text{if }s\ge1,\ h<r.                 \tag{7}
+\]
+Indeed $A_s$ saturates at $1/2$ for $s\ge L=(d+1)/2\le r$. Up to $L$ its increments are $2^{-(d-s)}\binom{d-s-1}{L-1-s}$ from $s$ to $s+1$, weakly decreasing by the ratio $(d-1-2s)/(d-1-s)$ between consecutive increments. Thus $A_s\ge s/(d+1)$ for $s\le L$. For $r\ge5$ and $1\le s<L$ this gives a gap at least $1/(r+4)-1/(2r)\ge1/(18r)$. For $r=3,4$, $L=r$ and $A_1$ equals $3/16,5/32$ respectively. Concavity of $A_s-s/(2r)$ on $[1,r]$ gives a gap at least $1/96$ at every integer $1\le s<r$. Saturation handles the remaining cases.
+
+
+\page{5}{Comparing the shifted proxy to the proposed mixture}
+For a bridge from $2k$ to $2l$ put
+\[
+ D_t=2k(1-t/(2m))+lt/m,\quad z_t=D_t/\sqrt t,\quad
+ \rho=2k/\sqrt a+l\sqrt T/m .
+\]
+In this section suppose $\rho\ge1/U$. On our observations $\rho/3\le\max(z_a,z_T)\le\max_t z_t\le\rho$, using $T\le m$. If every $z_t\ge U^4$, the variance bound gives $\E_{k,l}f\ge1-NU^{-8}>\theta$. Otherwise $k\le U^4\sqrt T$ and $l\le mU^4/\sqrt a$, hence $|l-k|/m\le2U^{-28}$. The coupling lemma applies.
+
+Use the monotone coupling $\xx(0)\le\xx(D)$, writing $f_0,f_D$ for evaluation on these vectors and likewise for $g,\Maj$. For each vote $v$ set $\lambda_v=2\Prb(\xx_v(D)=1)-1$ and let $H=\sum_v\lambda_v$. The shifted votes are independent, so their law comes from independently forcing fair votes with probabilities $\lambda_v$. This description concerns only their marginal joint law. In the monotone coupling the probability that vote $v$ changes is $\lambda_v/2$.
+
+Both $a,T$ are votes, so $H\ge1/(100U)$. Indeed at a vote $v$ with $z_v\ge1/(3U)$ there are at least $\sqrt v/(10U)$ attainable atoms of $R_v$ strictly between $-\sqrt v/(4U)$ and zero. Each has mass at least $1/(8\sqrt v)$ by Section 3, and all become positive.
+
+\subhead{Some block vote has $\lambda_v\le1/2$.}
+The probability of forcing at least one vote is at least $\max_v\lambda_v\ge H/d$. The probability of forcing all block votes is at most $\tfrac12\max_v\lambda_v$, using the weak vote and another block vote. Thus (7) gives
+\[
+ \E(\Maj_D-g_D)\ge H/(200rd)\ge H/(400r^2).
+\]
+If the majority changes but $f$ does not, either a block was full initially or a block is empty finally. For any changed vote these obstructions can only occur in other groups. They have combined probability at most $2r\Delta$, independently of that vote's change, since a finally empty block was initially empty. A union bound therefore gives
+\[
+ \E(f_D-f_0)\ge \E(\Maj_D-\Maj_0)-r\Delta H.
+\]
+Using $\E f_0=\theta_*/2$, $\E g_0=\E\Maj_0=1/2$ and $\E g_D\ge1/2$ yields
+\[
+ \E(f_D-\theta_*g_D)\ge H/(400r^2)-r\Delta H\ge H/(800r^2).       \tag{8}
+\]
+
+\subhead{All block votes have $\lambda_v>1/2$.}
+Then $z_{c_i}\ge1/100$ for every $i$, since a smaller shift changes a sign with probability at most $3/100+3/\sqrt{c_i}$. At $c_i$ one of the two terms in $z_{c_i}$ is at least $1/200$. The first grows towards the left edge of the block and the second towards the right edge, by a factor at least $B_0^{(q-1)/2}$. Thus each block is empty with probability at most $200^2/B_0^{q-1}$ by Chebyshev's inequality.
+
+
+By (7), $\E\Maj_D\ge\E g_D$. Consequently
+\[
+ \E(f_D-\theta_*g_D)
+ \ge \delta^2/2-r\,200^2/B_0^{q-1}\ge\delta^2/4.                \tag{9}
+\]
+Both (8) and (9) exceed $80NU^{-6}$, which covers the error in the two expectations and (6). This proves strictness in (2) when $\rho\ge1/U$.
+
+\page{6}{Small shifts and individual endpoint increments}
+Suppose $0<\rho<1/U$. A fixed approximation error may exceed the desired gap. We instead increase $k$ and $l$ one unit at a time, always keeping the intermediate endpoints $2u,2v$ within $0\le u\le k$ and $0\le v\le l$. Throughout,
+\[
+ 2u\le\sqrt a/U,\qquad v\le m/(U\sqrt T),\qquad
+ |\xi|:=|v-u|/m\le2/(U\sqrt T).
+\]
+
+\subhead{A local mass estimate.}
+At every observation time $t$,
+\[
+ \frac1{16\sqrt t}\le\Prb_{u,v}(P_t=-1)\le\frac4{\sqrt t}.         \tag{10}
+\]
+To see this, write $n=2m$, $\xi=(v-u)/m$, $p=(1+\xi)/2$ and $b=(t-2u-1)/2$. A specified prefix with $b$ up steps has likelihood relative to independent steps of up probability $p$ equal to
+\[
+ \frac{\prod_{j=0}^{b-1}(1-j/(np))\,
+       \prod_{j=0}^{t-b-1}(1-j/(n(1-p)))}
+      {\prod_{j=0}^{t-1}(1-j/n)}.
+\]
+Since $.49\le p\le.51$ and $t\le T\le m^{1/3}$, the absolute log is at most $4t^2/n\le2/T$, using $|\log(1-x)|\le2x$ for $0\le x\le1/2$. The independent likelihood relative to fair steps is $(1+\xi)^b(1-\xi)^{t-b}$, with absolute log at most $(2u+1)|\xi|+2t\xi^2\le12/U^2$. The total likelihood ratio lies in $[1/2,2]$. Since $2u+1\le2\sqrt t/U$, the atom bounds of Section 3 prove (10).
+
+\subhead{Conditional pivotality.}
+A singleton vote is pivotal when switching that vote alone from zero to one switches $f$ from zero to one. Under $\xx(0)$ the other $d-1$ votes tie with probability at least $1/d$, by the central binomial mode. Unless a block is empty or full, a tie makes the singleton pivotal. Thus the probability of pivotality is at least $1/d-2r\Delta$.
+
+The same lower bound, less $50N/U$, holds under $\Prb_{u,v}$ for the vote at $a$ conditional on $P_a=-1$, and for the vote at $T$ conditional on $P_T=-1$. In the first case the remaining observations lie on a bridge from $-1$ to $2v$ of length $2m-a$ at times $s=t-a$. Their normalized means have absolute value at most
+\[
+             1/\sqrt s+2v\sqrt s/(2m-a)\le3/U.
+\]
+In the second case the preceding observations lie on a bridge from $2u$ to $-1$ of length $T$, with normalized means bounded by $2u/\sqrt t+\sqrt t/T\le2/U$. In both cases (4) holds because the deleted group is a singleton separated from the others by the factor $U^{64}$. The remaining group increments have exactly their former lengths. The coupling lemma therefore applies with the same zero-shift law on those groups. Both conditional pivotal probabilities are at least
+\[
+                         \pi=1/(4r).                               \tag{11}
+\]
+
+
+\page{7}{Completing admissibility and forcing the support}
+\subhead{Incrementing the start.}
+To pass from $(u,v)$ to $(u+1,v)$, raise the start by two and turn a uniformly chosen up step into a down step. This gives the required uniform law, and a sign at $t$ can change only from zero to one, exactly when $P_t=-1$ and the chosen step comes after $t$. On $P_a=-1$ at least a quarter of all up steps occur after $a$, since their number there is $(2m-a+2v+1)/2$ and the total is at most $2m$. On the pivotal event this change suffices by monotonicity. From (10)--(11),
+\[
+   \text{gain in }\E f\ \ge\frac{\pi}{64\sqrt a},\qquad
+   \text{gain in }\E g\ \le\frac4{\sqrt{c_1}}\le\frac{4U^{-32}}{\sqrt a}.
+\]
+
+\subhead{Incrementing the end.}
+For $(u,v+1)$ turn a uniformly chosen down step into an up step. A sign switches exactly when $P_t=-1$ and the chosen step is among the first $t$ steps. On $P_T=-1$ the first $T$ steps include $(T+2u+1)/2$ down steps, at least a $T/(4m)$ fraction of all down steps. For any $t$ the fraction is at most $2t/m$, since $m+u-v\ge m/2$. Thus
+\[
+   \text{gain in }\E f\ \ge\frac{\pi\sqrt T}{64m},\qquad
+   \text{gain in }\E g\ \le\frac{8\sqrt{c_r}}m\le\frac{8U^{-32}\sqrt T}m.
+\]
+Each step strictly increases $\E(f-\theta g)$. The starting value is zero. This completes the upper bound on the support size.
+
+\subhead{One interval for each block.}
+For a block $\block_i$ let $A,B$ be its first and last times. The intervals
+\[
+        I_i=\{j\in[m]: A/U^8\le2j-1\le BU^8\}
+\]
+are disjoint by the between-group spacing. Test (2) with
+\[
+                k=\sqrt A/U^2,\qquad l=\lfloor m/(U^2\sqrt B)\rfloor .
+\]
+The first number is integral, and $l\ge m/(2U^2\sqrt B)$. On the block $z_t\le3/U^2$. Condition (4) holds, in particular $|l-k|/m\le2U^{-28}$. Comparing to $\xx(0)$ on that block as in Section 3, its empty probability is at least $\delta-50N/U^2$. Hence $\E_{k,l} f\le1-3\delta/4$.
+
+For $t=2j-1<A/U^8$ we have $D_t\ge k$, and for $t>BU^8$ we have $D_t\ge lt/m$. Using $\operatorname{Var}(P_t)\le t$ gives $\E_{k,l}X_t\ge1-4/U^4$ in either case, including times beyond $T$. Since $\theta(1-4/U^4)\ge1-\delta/4$ by (5)--(6), any admissible $w$ must satisfy
+\[
+       (1-\delta/4)(1-w(I_i))\le1-3\delta/4,\qquad w(I_i)\ge\delta/2.
+\]
+Finally $q=O(\log r)$, $\log U=O(\log r)$ and $\log(T^3)=O(r\log r)$. This proves the theorem for $r\ge3$. Choosing $r$ of order $\log m/\log\log m$ with a small enough constant gives the claimed growth.
+
+
+\page{8}{The two small support sizes}
+\subhead{One index.}
+For $m\ge2$ take $f=X_1X_3$ and $g=X_1$. At $(0,l)$, conditioning on the first step being up gives
+\[
+ \frac{\E_{0,l}f}{\E_{0,l}g}
+   =1-\frac{(m-l)(m-l-1)}{(2m-1)(2m-2)}.
+\]
+This equals $\theta=1-m/(2(2m-1))$ at $l=0$ and is larger for $l>0$. For $k\ge1$, $g=1$ and failure of $f$ requires $k=1$ with the first three steps down. Its probability is at most $(m+1)/(4(2m-1))<1-\theta$. The full interval $[m]$ has conditional mass one.
+
+\subhead{Two indices.}
+Take $m\ge1600$. Use the two pairs of times $\{1,3\}$ and $\{2m-3,2m-1\}$ as blocks. Require that both are nonempty and either one is full or the sign at $2\lceil m/2\rceil-1$ is positive. This gives an increasing intersecting rule by the argument of Section 2. Put $g=(X_1+X_{2m-1})/2$.
+
+At the origin the complementary strings both fail exactly when one pair is full and the other empty. In one prescribed orientation this occurs with probability
+\[
+ D=\frac{4\binom{2m-6}{m-4}+4\binom{2m-6}{m-5}+\binom{2m-6}{m-6}}
+           {\binom{2m}m}
+   =\frac{(m-3)(m-1)(9m-20)}{8(2m-1)(2m-3)(2m-5)}.
+\]
+Indeed, in that orientation each end allows two triples with two up steps and one with three, read from left to right. Direct expansion gives $23/32<\theta=1-2D<3/4$.
+
+At $(k,0)$ with $k\ge1$ put $x=k/m$. Then $\E g=(3+x)/4$, the first sign is positive and the probability that the right pair is nonempty is
+\[
+ u_k=1-\frac{m-k}{2m}
+       \left(1-\frac{(m+k)(m+k-1)}{(2m-1)(2m-2)}\right).
+\]
+If the last step is up, both preceding steps must be down to hit this pair. Thus $u_k\ge u_0>5/8$ and $u_k\ge(1+x)/2$. For $k\ge2$, $\E f=u_k$, which exceeds $\theta(3+x)/4$ by the first bound for $x\le1/3$ and the second for $x>1/3$.
+
+For $k=1$ the only additional loss requires both pairs mixed. This forces three initial down steps and one of two final triples, with one or two up steps. The probability is
+\[
+ \frac{\binom{2m-5}{m-2}}{\binom{2m}{m-1}}
+    =\frac{m^2-1}{8(2m-1)(2m-3)}<1/20 .
+\]
+So $\E f>5/8-1/20>(3/16)(3+1/m)$. Reversal proves the other one-sided inequalities since the estimates ignore the middle sign. For $k,l\ge1$ both pairs are hit, and one is full unless $k=l=1$. Even then rejection needs three initial down steps, of probability less than $1/8$. This proves strict admissibility away from the origin.
+
+
+For necessity take $k=\lfloor m/10\rfloor$. Then $u_k<1-(9/20)(69/100)=1379/2000$, since the ratio in parentheses subtracted from one is less than $31/100$. At every odd $t\le m$, the mean height at $(k,0)$ is at least $k\ge m/11$ and the variance is at most $m^2/(2m-1)$ by sampling without replacement. Hence $\Prb_{k,0}(P_t>0)>24/25$. Multiplication by $\theta$ gives more than $69/100$. Therefore $w$ must put at least $1/1380$ on $\{j:2j-1>m\}$. Reversing the test forces the same lower bound on its complement. This finishes the proof.\hfill$\square$
+
+\smallskip\noindent{\small\color{teal}Scope.} {\small The theorem concerns the minimum support of admissible laws for the displayed families. General existence for all increasing intersecting sign rules remains a separate question. This AI-assisted research draft has not been peer reviewed.}
+\end{document}

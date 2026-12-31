@@ -1,0 +1,37 @@
+\beginpart{notes}{文献与复核}
+\sect{notes}{文献与复核}{哪些结论已有先行工作}{链接指向原文、公开证明或元数据记录。以下区分文献能确认的内容与本次推导的内容。}
+\sub{树的距离谱}
+\href{https://arxiv.org/pdf/1507.01733v2}{Goubko（2015）}的原文第 5 页列出极小性猜想，第 12 页提出猜想 3，第 14 页讨论普通距离误差。
+\href{https://api.datacite.org/dois/10.5281/zenodo.24871085}{He 的第一份摘要}和\href{https://api.datacite.org/dois/10.5281/zenodo.24958900}{第二份摘要}已报告极小性、叶距离的最优常数以及一个 201 个顶点的普通距离反例。查阅时原存档已撤下，只能核对摘要，不能据此比较全文证明。
+\par
+\href{https://doi.org/10.5281/zenodo.25550378}{Chen 的预印本}证明了叶距离极小性和一类权重，势函数与分支平移方法和本稿相应特例相同。
+\href{https://airr.science/papers/ARR-2026-619V9J7XY08HA9NP/versions/v1/}{Eriksson 的预印本}处理普通距离及其幂范数推广。本次另给出固定叶数的极值、普通距离的上确界与各阶极值树的形状、权重条件和形式证明。
+\sub{循环排列不等式}
+\href{https://arxiv.org/pdf/2610.33653v1}{Javaheri 的原文}给出二阶必要条件和猜想 1.3。
+trureturing 的\href{https://www.trureturing.org/research/javaheri-2026-cyclic-arrangement-conjecture-refutation/}{三维证明记录}已用 $(a,b)=(6,1)$、$x=(6,5,5)$ 否定了猜想，另有\href{https://www.trureturing.org/research/javaheri-2026-four-variable-square-root-triangle-refutation/}{四维记录}。本次核对了不同的严格内点例子，并研究了预测误差、足够高维的充要性和低维的真正临界值。
+\sub{交族与下影子}
+\href{https://arxiv.org/pdf/2209.01656}{Balogh、Linz、Patkós 的原猜想}已有\href{https://arxiv.org/pdf/2607.03026}{Yang 和 Zhang 的反例}。
+\href{https://arxiv.org/pdf/2612.34910}{Li 和 Wu}在第 5 页提出一般的下影子极值问题。
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/1bb01276f6adcc757aa53ff801883af3b0a54c46/results/deep-intersecting-shadows/PROOF.md}{OpenAI Codex 和 Cinna Davis 的公开证明}已解决固定深度、固定参数、充分大规模的情形，还给出若干有限范围。本册介绍混合深度的渐近选择。另册给出全参数公式、等号分类及任意交数的推广，也列出 \href{https://airr.science/papers/ARR-2026-2ZPF8A4YW99NZRJP/}{Eriksson 的候选比较}。
+\sub{排列统计量}
+\href{https://arxiv.org/pdf/2612.29788}{Dugan、Park、Selover 的猜想 5.11}已有\href{https://github.com/the-omega-institute/trureturing/issues/46265\#issuecomment-7905491541}{ElonSG 的公开证明报告}和\href{https://github.com/the-omega-institute/trureturing/issues/46265\#issuecomment-7906982574}{形式验证报告}。本次没有重跑该外部形式化。这里给出确切的分子次数、极点阶数和公式生效起点。
+\evidence{“本次给出”指本研究稿内含相应推导。文献检索可能漏掉更早或更强的结果，故不能由此断言原创性。完整的参考书目和方法归属见各英文稿。}
+
+\sect{check}{文献与复核}{如何从源码重新核对}{全部本地文件都在随附的证明包中。四个 Lean 源文件相互独立，可以单独检查。}
+\sub{第一层　由 Lean 内核检查的定理}
+使用 Lean \tfile{v4.36.0} 和固定提交的 mathlib。进入证明包的 \tfile{lean} 目录，首次准备依赖后按需运行一个或多个文件。依赖需要联网下载。脚本用 \tfile{lake env lean} 编译并把结果放入 Lake 的标准目录，再用 \tfile{lake env leanchecker} 逐个重放。
+\begin{quote}
+\ttfamily\small
+lake update\\
+lake exe cache get\\
+python check.py --only Cyclic Terminal Distance\\
+python check.py --only DeepShadows
+\end{quote}
+\tfile{Cyclic.lean} 定义实指数原不等式和最大元，证明 $N(2,9)=2$、$N^*(2,9)=3$，最后否定全称命题。\tfile{Terminal.lean} 从按广度优先排列的父节点函数出发，以路径指示量之差的平方和定义距离，并以 Rayleigh 商上确界定义谱半径。对有内部根的树和单边树分别证明显式比较。
+\par
+\tfile{Distance.lean} 验证 125 个顶点的具体矩阵和试验向量，证明每个正的 Rayleigh 商上界都导致超过 $6\%$ 的误差。\tfile{DeepShadows.lean} 验证另册的全参数定理和任意非负影子权重推广。四个模块均通过 \tfile{leanchecker} 内核重放。各主定理已用 \tfile{\#print axioms} 检查，只涉及 \tfile{propext}、\tfile{Classical.choice} 和 \tfile{Quot.sound}，没有跳过证明的占位符。
+\sub{第二层　解析归约与精确算术}
+英文论证应与程序配套阅读。复核包根目录的 \tfile{python verify.py --full} 逐项重算 Python 证书。四维临界值还需单独编译运行 \tfile{cyclic/verify\_four.cpp}，使用 C++20 和 128 位整数。符号推导、维数归约和证书覆盖范围仍需读者核对。
+\sub{第三层　独立枚举}
+例如，树的验证覆盖 2 至 18 个顶点的 205,003 棵无标号树，以及 $3\le m\le1024$ 的最优臂数。普通行和验证覆盖至 45 阶的 376,326 个度序列。排列验证遍历长度 1 至 9 的 409,113 个排列，并和另一种动态规划对照。它们用于暴露推导或实现中的错误。
+\evidence{证明包的 \tfile{README.md} 有按主题排列的文件索引、逐项命令和复核范围。英文稿为未发表的研究草稿。能直接由内核验证的结论限于明列的形式化定理。}

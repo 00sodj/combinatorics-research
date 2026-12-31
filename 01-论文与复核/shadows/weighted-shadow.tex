@@ -1,0 +1,587 @@
+% Self-contained source. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{162937}
+\definecolor{teal}{HTML}{04635E}
+\definecolor{muted}{HTML}{4C6372}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Weighted shadows of intersecting families},
+  pdfsubject={Size-preserving mixtures of block majorities}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textit{Weighted shadows of intersecting families}}
+\fancyhead[R]{\small\color{muted}Size-preserving mixtures}
+\fancyfoot[L]{\footnotesize\color{muted}Research note \enspace\textperiodcentered\enspace 28 December 2026}
+\fancyfoot[R]{\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead[L,R]{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.0pt}
+\linespread{1.12}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Nstar}{N^{*}}
+\newcommand{\sinp}{\sin(\pi/n)}
+\newcommand{\cosp}{\cos(\pi/n)}
+\newcommand{\pheading}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{\(\square\)}
+\allowdisplaybreaks[1]
+\newcommand{\G}{\mathcal G}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Om}{\Omega}
+\newcommand{\ee}{\mathbf e}
+\begin{document}
+
+
+\thispagestyle{opening}
+\noindent\textcolor{teal}{\small\textsc{Extremal set theory}\hfill Research draft}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.65pt}}\par\bigskip
+\noindent{\LARGE\color{ink}\bfseries Weighted shadows of intersecting families}\par
+\medskip\noindent{\large\color{muted}A size-preserving mixture of block majorities}\par
+\bigskip
+\noindent
+Fix integers \(R\ge1\) and \(n\ge2R\). For any intersecting family of \(R\)-sets we
+construct a random majority family, possibly empty, whose expected size is
+exactly the size of the given family. At every depth its expected lower
+shadow is at most the corresponding shadow of the given family. This
+yields the maximum of any nonnegative reward for size minus arbitrary
+nonnegative penalties for the shadows. We determine all equality cases,
+including the transition at which the empty family becomes optimal.
+
+\sect{The simultaneous bound}
+Write \([m]=\{1,\ldots,m\}\), with \([0]=\varnothing\). For
+\(\G\subseteq\binom{[n]}R\) and \(0\le k\le R\) put
+\[
+ \partial^k\G=\left\{B\in\binom{[n]}{R-k}:\ B\subseteq G
+       \text{ for some } G\in\G\right\}.
+\]
+Thus \(\partial^0\G=\G\). A family is intersecting if each pair of
+its members has nonempty intersection. For \(1\le j\le R\), put
+\[
+ \Hh_j=\left\{G\in\binom{[n]}R: |G\cap[2j-1]|\ge j\right\},\qquad
+ C_k(j)=|\partial^k\Hh_j|.
+\]
+These are intersecting families. A lower set extends to a member
+exactly when it contains at least \(j-k\) points in the block. Hence
+\begin{equation}\label{counts}
+ C_k(j)=\sum_{q=\max(0,j-k)}^{R-k}\binom{2j-1}{q}\binom{n-2j+1}{R-k-q},
+\end{equation}
+using zero for an out-of-range binomial coefficient. Put \(\Hh_0=\varnothing\)
+and \(C_k(0)=0\).
+\begin{theorem}\label{main}
+For every intersecting \(\G\subseteq\binom{[n]}R\), there is a random index
+\(J\in\{0,\ldots,R\}\) such that
+\[
+ \boxed{\quad |\G|=\E C_0(J),\qquad
+       |\partial^k\G|\ge\E C_k(J)\quad (1\le k\le R).\quad}
+\]
+The same distribution works for all depths.
+\end{theorem}
+
+\noindent
+In particular, for a prescribed feasible size \(m\), a lower bound on any
+nonnegative weighted sum of the shadows is the lower convex envelope of
+the \(R+1\) candidate points at abscissa \(m\). It can be evaluated by
+interpolating between two candidates. Theorem~\ref{main} makes no
+integrality assertion about attaining this envelope at intermediate sizes.
+For the simultaneous comparison, two candidates need not suffice.
+The companion note~\cite{pareto} gives an example at \(n=27,\ R=13\)
+that requires three.
+
+\newpage
+\sect{Optimization and equality}
+For arbitrary real numbers \(a,b_1,\ldots,b_R\ge0\), define
+\[
+ V(\G)=a|\G|-\sum_{k=1}^R b_k|\partial^k\G|,\qquad
+ M_*=\max_{1\le j\le R}V(\Hh_j),\qquad M=\max\{0,M_*\}.
+\]
+\begin{theorem}\label{rigid}
+The maximum of \(V\) over all intersecting families equals \(M\).
+The empty family attains it exactly when \(M_*\le0\).
+If \(M_*<0\) there is no nonempty maximizer.
+If \(a>0\) and \(M_*\ge0\), all nonempty maximizers are the permutations
+of the \(\Hh_j\) with \(V(\Hh_j)=M_*\), with one exception.
+When \(n=2R\) and \(b_k=0\) for all \(k<R\), the nonempty maximizers
+in this case are all choices of one set from each complementary pair.
+\end{theorem}
+\noindent
+If all weights vanish, all families qualify. If \(a=0\) and some \(b_k>0\),
+then \(M_*<0\). These observations cover the degenerate weights.
+
+\begin{cor}\label{ratio}
+For \(b_k\ge0\) with at least one positive entry, we have
+\[
+ \min_{\substack{\G\ne\varnothing\\ \G\ \rm intersecting}}
+       \frac{\sum_{k=1}^R b_k |\partial^k\G|}{|\G|}
+  =\min_{1\le j\le R}\frac{\sum_{k=1}^R b_k C_k(j)}{C_0(j)}.
+\]
+The equality classes are given by Theorem~\ref{rigid} with \(a\) equal
+to the right side.
+\end{cor}
+\noindent
+Indeed this \(a\) is positive and makes \(M_*=0\).
+The value in Theorem~\ref{rigid} follows at once from
+Theorem~\ref{main}, since \(V(\G)\le \E V(\Hh_J)\le M\) and
+each candidate is admissible. If \(M_*<0\), any nonempty \(\G\) has
+\(\Pr(J>0)>0\) and thus has strictly negative score.
+
+\pheading{Relation to the finite shadow problem.}
+The question after Theorem~1.10 of Li and Wu~\cite{LW} is the
+single-depth case \(a=b_k=1\), all other penalties zero, with
+\(R=r+1,\ n=2r+t+1,\ t\ge2,\ 2\le k<r\). Here
+\(V(\Hh_R)=\binom{2R-1}R-\binom{2R-1}{R-k}>0\).
+For background on partial ranges and comparison of candidates
+see~\cite{CD,Eriksson}. The companion proof~\cite{finite} uses a
+coupling and two reflections to treat \(a\ge\sum_k b_k\).
+We give the coupling argument for completeness.
+The new step is a comparison of prefix counts at the last zero before
+a specified odd time. It retains the exact size in Theorem~\ref{main}
+and removes the restriction on the weights. We include the equality
+argument, in particular a proof that an optimal nonempty family cannot
+mix with the zero function even at \(M_*=0\).
+This AI-assisted draft has not been externally peer reviewed.
+
+
+\newpage
+\sect{Shifting and the path order}
+For labels \(x<y\), a left shift \(L\) moves a set containing \(y\) but
+missing \(x\) to its mate with \(x\) in place of \(y\), provided that
+mate is absent. All such moves take place simultaneously.
+The size is unchanged. A new disjoint pair would require a moved
+member and a stationary member containing \(y\) but missing \(x\).
+The mate of the stationary member must have been present and disjoint
+from the preimage of the moved member. Hence intersection is preserved.
+
+For every \(k\),
+\begin{equation}\label{shift}
+ \partial^k(L\G)\subseteq L(\partial^k\G).
+\end{equation}
+Indeed, a subset of a moved member missing \(x\) is fixed in the old
+shadow. One containing \(x\) has its mate in the old shadow and belongs
+to the shifted shadow. For a subset of a stationary member the only
+risk of removal is when the subset contains \(y\) and misses \(x\).
+Its mate then also belongs to the old shadow, using the same member if
+that member contains \(x\) and its mate otherwise.
+Every nontrivial shift reduces the sum of all labels in the family.
+Iteration therefore yields a left-shifted family of the same size,
+with every shadow weakly smaller. It suffices to prove the simultaneous
+bound for this shifted family, still written \(\G\).
+
+Set \(T=n-2R\). For \(B\in\binom{[n]}{R-k}\) write
+\[
+  Q_s=2k+2|B\cap[s]|-s\qquad(0\le s\le n).
+\]
+These are precisely the paths with steps \(\pm1\) from \(2k\) to
+\(-T\). We use pointwise order. Define \(\chi(Q)=1\) if \(Q\) dominates
+a path from zero belonging to \(\G\), and \(0\) otherwise. This
+function is increasing. On paths from zero it equals the indicator of
+\(\G\), since the ordered elements of a dominating set occur no later
+than the corresponding elements of the other set. Successive left
+replacements thus realize domination.
+
+Among paths from zero extending \(B\), the largest is obtained by adding
+the first \(k\) missing labels. Its height at \(s\) is
+\(\min\{s,Q_s\}\). Every path from zero has height at most \(s\), so
+\begin{equation}\label{ext}
+ \chi(Q)=1\quad\Longleftrightarrow\quad B\in\partial^k\G .
+\end{equation}
+For paths \(P,P'\) from zero to \(-T\), intersection implies
+\begin{equation}\label{opp}
+ P\le -P'\quad\Longrightarrow\quad \chi(P)+\chi(P')\le1 .
+\end{equation}
+In fact the first \(R\) elements of the complement of the set for
+\(P'\) would give a set dominating the set for \(P\), disjoint from
+that for \(P'\). The complement has at least \(R\) elements.
+
+\pheading{Odd signs.}
+Write \(S(P)=\{i\in[R]:P_{2i-1}>0\}\).
+All odd heights are nonzero, and odd heights after \(2R\) are
+negative, by \(P_s\le 2R-s\). Let \(\Om_a(S)\) be the set of paths
+from \(a\) to \(-T\) in \(n\) steps with sign set \(S\), for
+\(a=0,2,\ldots,2R\).
+
+\newpage
+\sect{Reduction to Boolean functions}
+\begin{lemma}\label{coupling}
+There is a joint sample \(P^S\) uniform in each \(\Om_0(S)\) such that
+\begin{equation}\label{orders}
+ P^S\le P^U\ \ (S\subseteq U),\qquad
+ P^S\le -P^{[R]\setminus S}\quad(S\subseteq[R]).
+\end{equation}
+For any nonempty \(\Om_{2k}(S)\), its uniform law can also be coupled
+above the uniform law on \(\Om_0(S)\).
+\end{lemma}
+\begin{proof}
+Start each \(P^S\) at the path with odd heights \(\pm1\) prescribed by
+\(S\) through \(2R-1\), even heights zero through \(2R\), and only
+down steps thereafter. Both orders hold.
+
+Choose a uniform internal time \(s\) and an independent fair bit,
+using both choices simultaneously for all paths. Resample the height
+at \(s\) uniformly given its neighbours and all prescribed odd signs.
+The unconstrained extremes are
+\[
+ \max(P_{s-1},P_{s+1})-1,\qquad \min(P_{s-1},P_{s+1})+1 .
+\]
+At odd times with positive sign, bit one selects the larger admissible
+choice, bit zero the smaller. Reverse this convention at negative
+signs. At even times use the positive convention for two positive
+neighbours and the negative convention for two negative neighbours.
+Mixed neighbours force height zero.
+
+The extremes are increasing in both neighbours. At odd times a common
+sign restriction preserves this property, and strictly ordered signs
+already give ordered heights. At even times the three sign classes in
+order allow nonpositive heights, zero, and nonnegative heights.
+Consequently the update preserves pointwise order. It commutes with
+negation, which interchanges the two conventions and reverses the
+choices. For the negated path in~\eqref{orders}, reverse all odd signs
+including those beyond \(2R\). Both orders persist.
+
+On any one path space these updates give a symmetric transition matrix,
+since every change has the reverse change at equal probability. The
+space is connected. Indeed the pointwise minimum of two paths with the
+same signs and endpoints is a path by parity and the unit step bound.
+For two ordered paths differing on a maximal interval, the lower path
+enters that interval by a down step and leaves by an up step. Raising
+a valley there by two keeps it below the upper path and preserves its
+sign if prescribed. Iteration joins them. Hence any stationary
+probability vector is uniform, since a largest entry is the average of
+its neighbours, forcing them to be equal. A subsequential limit of
+Ces\`aro averages of the joint laws exists by finiteness and is
+stationary by telescoping. Its marginals are uniform.
+
+For the last assertion start with any path from each of the two spaces
+and take their minimum and maximum. These are ordered paths with the
+required endpoints and signs. The same updates and averaging apply.
+\end{proof}
+
+\newpage
+For a Boolean function \(f\) on \(2^{[R]}\) let
+\[
+ A_k(f)=\sum_{S\subseteq[R]}|\Om_{2k}(S)|f(S),\qquad
+ e_j(S)=\one_{\{j\in S\}}.
+\]
+Positivity at time \(2j-1\) is the threshold \(j-k\) on the number
+of block elements. In particular \(A_k(e_j)=C_k(j)\).
+
+Apply Lemma~\ref{coupling} to sample \(f(S)=\chi(P^S)\).
+It is increasing, with \(f(S)+f([R]\setminus S)\le1\) by
+\eqref{opp} and~\eqref{orders}. Hence any two accepted sets intersect,
+since a set disjoint from \(S\) lies inside its complement.
+The uniform average of \(\chi\) on any nonempty \(\Om_{2k}(S)\) is at
+least \(\E f(S)\) by the second coupling. Summing and using~\eqref{ext}
+gives
+\begin{equation}\label{averaging}
+ |\G|=\E A_0(f),\qquad |\partial^k\G|\ge\E A_k(f)
+                       \quad (1\le k\le R).
+\end{equation}
+
+\sect{A comparison at the last preceding zero}
+For integers \(h\ge0\) and \(k\ge1\), define
+\[
+ r_{h,k}=\frac{\binom{2h}{h-k}}{\binom{2h}{h}}
+        =\begin{cases}
+         \displaystyle\prod_{i=0}^{k-1}\frac{h-i}{h+1+i} & (h\ge k),\\[4pt]
+         0 &(h<k).
+         \end{cases}
+\]
+This is nondecreasing in \(h\). In particular \(r_{0,k}=0\).
+\begin{lemma}\label{deficit}
+Let \(f\ne0\) be increasing with intersecting accepted sets. Put
+\(j=\min\{i\in[R]:f([i])=1\}\) and \(\Delta=C_0(j)-A_0(f)\).
+Then
+\begin{equation}\label{dineq}
+ \Delta\ge0,\qquad C_k(j)-A_k(f)\le r_{j-1,k}\Delta
+                       \qquad(1\le k\le R).
+\end{equation}
+If \(n>2R\) or \(j=R\), then \(\Delta=0\) forces \(f=e_j\).
+\end{lemma}
+\begin{proof}
+Set \(u=2j-1\). At either start \(0\) or \(2k\), the difference of
+interest counts two types of path with opposite signs. Write \(D\)
+for a path positive at \(u\) but rejected by \(f\), and \(B\) for a path
+negative at \(u\) but accepted. Each difference is the number of
+\(D\)'s minus the number of \(B\)'s.
+
+Every such path visits zero strictly before \(u\). For \(B\) this
+follows from the nonnegative start. For \(D\) some earlier odd height
+must be negative since \(f([j])=1\). There is also a zero strictly
+after \(u\). For \(D\) use the nonpositive endpoint. For \(B\) some later
+odd height is positive, since \(f([j-1])=0\), including
+\(f(\varnothing)=0\) when \(j=1\).
+
+
+\newpage
+\pheading{Grouping.}
+Let \(2h\) be the last zero before \(u\) and \(2d\) the last zero in
+the entire path. Thus \(0\le h<j\le d\le R\).
+Fix \(h,d\), the suffix after \(2d\) (strictly negative, or empty), and
+a segment \(M\) from zero at \(2h\) to zero at \(2d\) which is
+strictly positive on \(2h<s\le u\). Later returns to zero in \(M\)
+are allowed. Use \(M\) for \(D\) and \(-M\) for \(B\).
+By definition of \(2h\) every deviation occurs in exactly one such
+group. Conversely, any prefix to zero at \(2h\) can be used with either
+segment. No choice of prefix can change the last zero before \(u\),
+since the segment has a fixed nonzero sign from \(2h+1\) through \(u\).
+The last zero overall is fixed by the suffix.
+
+Let \(D_\ell,B_\ell\) count the two types in this group starting at
+\(2\ell\), for \(\ell=0,k\). Negating the prefix of a \(B_0\) path
+and replacing \(-M\) by \(M\) complements all signs in \([d]\).
+Both paths have only negative odd heights after \(2d\). Intersection
+therefore forces the new path to be rejected. This injects the
+\(B_0\) paths into the \(D_0\) paths, proving \(D_0-B_0\ge0\).
+
+\pheading{Changing the start.}
+With the two segments fixed as above, membership in \(D\) is decreasing
+in the prefix, while membership in \(B\) is increasing. There are
+\(\binom{2h}{h-\ell}\) possible prefixes at start \(2\ell\).
+If \(h\ge k\), choose uniformly among the prefixes from zero, then
+change \(k\) uniformly chosen up steps to down steps and raise the start
+to \(2k\). The remaining \(h-k\) up positions are a uniform subset, so
+the result is uniform among prefixes from \(2k\). At time \(s\) the
+height difference is twice the number of changed steps still to come,
+which is nonnegative. Comparing probabilities gives
+\[
+ D_k\le r_{h,k}D_0,\qquad B_k\ge r_{h,k}B_0.
+\]
+When \(h<k\) both sides of each comparison vanish. In particular, at
+\(h=0\) the low start has one empty prefix and the high start has none.
+It follows that
+\[
+ D_k-B_k\le r_{h,k}(D_0-B_0)\le r_{j-1,k}(D_0-B_0).
+\]
+Summing proves~\eqref{dineq}.
+
+\pheading{Strictness.}
+Suppose \(f\ne e_j\). Then \(f(\{j\})=0\), since accepting a singleton
+forces precisely its coordinate by monotonicity and intersection.
+At \(d=j\) there are no \(B_0\)'s, by \(f([j-1])=0\).
+If \(n>2R\) there is a strictly negative suffix after \(2j\), obtained
+by using the remaining downs before the remaining ups. If \(n=2R\)
+and \(j=R\) the empty suffix works. Take a nonpositive bridge of
+length \(2j-2\) from zero to zero, then one up and one down, then this
+suffix. Its only positive sign is \(j\), giving a \(D_0\) path and
+proving \(\Delta>0\).
+
+More explicitly, let \(m_j\) count the admissible suffixes after
+\(2j\). The same argument, counting every such prefix and suffix, gives
+\[
+ \Delta\ge\left[\binom{2j-2}{j-1}-\binom{2j-2}{j}\right]m_j
+          =\frac1j\binom{2j-2}{j-1}m_j .
+\]
+The subtracted term counts the bridges reaching height one, by
+reflecting the segment after their first visit to one to obtain
+paths ending at two.
+\end{proof}
+
+\newpage
+\sect{Matching the size}
+\begin{prop}\label{quant}
+In the notation of Lemma~\ref{deficit}, set \(\theta=A_0(f)/C_0(j)\).
+Then \(0<\theta\le1\) and
+\begin{equation}\label{quantitative}
+ A_k(f)\ \ge\ C_k(j)
+       \left[\theta+\min\{k/j,1\}(1-\theta)\right]
+                    \quad(1\le k\le R).
+\end{equation}
+In particular, if \(\theta<1\) then \(A_k(f)>\theta C_k(j)\)
+at every positive depth.
+\end{prop}
+\begin{proof}
+Every sign set occurs at start zero, giving \(\theta>0\), and
+Lemma~\ref{deficit} gives \(\theta\le1\).
+If \(k\ge j\), all paths starting at \(2k\) are positive at the first
+\(j\) odd times. Hence \(A_k(f)=C_k(j)=\binom n{R-k}\). The low-start
+deficit \(\Delta\) can still be positive.
+
+Suppose \(k<j\). Count paths contributing to \(C_0(j)\) by their
+height \(v>0\) at \(u=2j-1\). A prefix from zero to \(v\) requires
+\(q=(u+v)/2\ge j\) up steps, and a prefix from \(2k\) to \(v\)
+requires \(q-k\). Their suffix counts coincide. The prefix ratio is
+\[
+ \frac{\binom u{q-k}}{\binom u q}
+ =\prod_{i=0}^{k-1}\frac{q-i}{u-q+1+i},
+\]
+which increases with \(q\). Heights reachable only from the higher
+start add nonnegative terms. Therefore
+\[
+ \frac{C_k(j)}{C_0(j)}
+       \ge\frac{\binom{2j-1}{j-k}}{\binom{2j-1}j}
+       =\frac{j}{j-k}r_{j-1,k}.
+\]
+Insert this in~\eqref{dineq} and use \(\Delta=(1-\theta)C_0(j)\).
+All \(C_k(j)>0\) because \(\Hh_j\) is nonempty.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the random \(f\) in~\eqref{averaging} take \(J=0\) when \(f=0\).
+For nonzero \(f\), conditionally choose \(J=j(f)\) with probability
+\(\theta(f)\), and \(J=0\) otherwise. Then
+\[
+ \E[C_0(J)\mid f]=A_0(f),\qquad
+ \E[C_k(J)\mid f]\le A_k(f)
+\]
+by Proposition~\ref{quant}. Average and use~\eqref{averaging}.
+Undoing the shifts preserves the size and can only increase the
+shadow counts.
+\end{proof}
+
+\pheading{An explicit threshold.}
+Take \(R=3\), \(n=8\) and a single penalty of unit weight at depth two.
+The three pairs \((C_0(j),C_2(j))\) are \((21,8)\), \((16,8)\)
+and \((10,5)\). Thus \(a|\G|-|\partial^2\G|\) first has a nonempty
+maximizer at \(a=8/21\). For \(8/21<a<1\), a full star gives a strictly
+positive optimum, outside the range \(a\ge\sum_k b_k\).
+
+\newpage
+\sect{Optimal families after shifting}
+Assume \(a>0\) and \(M_*\ge0\). We establish the equality assertion
+in Theorem~\ref{rigid}.
+
+\pheading{The balanced ground set.}
+If \(n=2R\), two \(R\)-sets are disjoint precisely when complementary.
+When all \(b_k\) with \(k<R\) vanish, the score on nonempty families is
+\(a|\G|-b_R\). This proves the stated exception. Otherwise, each
+\(\Hh_j\) has size \(\tfrac12\binom{2R}R\), and for \(1\le j<R\)
+\begin{equation}\label{adj}
+ C_k(j)-C_k(j+1)=
+ \left[\binom{2j-1}{j-k}-\binom{2j-1}{j-k-1}\right]
+ \binom{2(R-j)-1}{R-j}.
+\end{equation}
+Indeed a loss of positivity between the two successive odd times
+requires height \(1\) followed by two down steps. A gain requires
+height \(-1\) followed by two up steps. The numbers of remaining
+steps to zero give equal suffix counts by symmetry. The right side
+is nonnegative and is positive for \(1\le k\le j\).
+The last increment is therefore strict for some positive penalty,
+so \(R\) is the only maximizing index. In the remaining proof every
+maximizing index thus satisfies \(n>2R\) or \(j=R\).
+
+\pheading{Equality in the mixture.}
+Let \(\G\) be a nonempty optimal shifted family. All samples of positive
+probability must give equality in
+\[
+ a A_0(f)-\sum_{k=1}^R b_k A_k(f)
+       \ \le\ \E[V(\Hh_J)\mid f]\ \le\ M ,
+\]
+since~\eqref{averaging} bounds \(V(\G)=M\) by the average of the left side.
+For nonzero \(f\), \(\theta>0\) implies \(j\) is a maximizing index.
+If any penalty is positive, Proposition~\ref{quant} forces \(\theta=1\).
+If all penalties vanish, then \(M>0\), so a mixture with positive mass
+on zero is again impossible. Lemma~\ref{deficit} now gives \(f=e_j\).
+At least one nonzero sample occurs by \(|\G|=\E A_0(f)>0\).
+
+\pheading{Excluding the zero sample even at a tie.}
+A nonzero sample with \(f=e_j\) supplies an accepted path \(P\) with sign
+set \(\{j\}\). Such a path never reaches height two, since that would
+force two adjacent positive odd signs. It is therefore nonpositive at
+even times and at most one at odd times. Every path \(Q\) with sign set
+\([R]\) has at least these bounds in the opposite direction through
+time \(2R\). Indeed the odd heights are at least one, forcing intervening
+even heights to be nonnegative. At \(2R-1\) the endpoint bound forces
+height one, and all subsequent steps must go down. Thus
+\(Q_s=2R-s\ge P_s\) thereafter. We have \(P\le Q\) and
+\(\chi(Q)=1\) for every such \(Q\). Consequently every sample accepts
+\([R]\), even when \(M=0\).
+
+
+\pheading{A single coordinate.}
+If \(e_i,e_j\) both occur with \(i\ne j\), take accepted paths with
+singleton signs \(\{i\}\) and \(\{j\}\).
+By the same height bounds their pointwise sum is at most zero,
+contradicting~\eqref{opp}. Every sample therefore gives the same \(e_j\).
+The uniform marginals have full support, so
+\(\chi(P)=e_j(S(P))\) for every path from zero. This gives \(\G=\Hh_j\).
+
+\newpage
+\sect{Undoing a shift}
+Suppose an optimal family is taken by a shift \(y\mapsto x\) to a
+majority on a block \(K\) of size \(2j-1\). Since the size is preserved
+and the shadows cannot increase,~\eqref{shift} is an equality at each
+depth \(k\) with \(b_k>0\). If \(x,y\) have the same membership in \(K\),
+then both members of every shift pair have equal status in the output,
+hence in the input as well. The case \(y\in K,\ x\notin K\) is impossible.
+A set containing \(y\), exactly \(j-1\) other block elements and \(R-j\)
+elements outside \(K\cup\{x\}\) would be present without its mate.
+
+Thus let \(x\in K,\ y\notin K\). Put
+\(D=K\setminus\{x\}\) and \(E=[n]\setminus(K\cup\{y\})\).
+The only undetermined pairs in the input are
+\[
+ A\cup U\cup\{x\},\qquad A\cup U\cup\{y\},\qquad
+ A\in\binom D{j-1},\quad U\in\binom E{R-j}.
+\]
+Exactly one is present in each pair. Call its choice of \(x\) or \(y\)
+the orientation.
+
+For fixed \(A\) the orientation does not depend on \(U\).
+If \(j=R\) there is only one \(U\). Otherwise \(n>2R\), so
+\(|E|=n-2j\ge2(R-j)+1\). Two \(U\)'s differing by one exchange have a
+common disjoint \((R-j)\)-set \(U'\) in \(E\).
+Both orientations must agree with that at \((D\setminus A,U')\),
+since a disagreement produces disjoint input members. All \(U\)'s are
+connected by exchanges.
+
+If \(j=1\) there is only one \(A\). For \(j>1\) there must be a
+\(k<j\) with \(b_k>0\). This was shown for \(n=2R\) above. For
+\(n>2R\), otherwise all charged shadows are full for both \(\Hh_1\)
+and \(\Hh_j\), whereas \(|\Hh_1|>|\Hh_j|\). To see the strict size
+comparison, group paths from zero by the last zero \(2d\) and fix
+the suffix. Negation of the first \(2d\) steps shows that half the
+paths qualify for \(\Hh_i\) when \(i\le d\), and none qualify when
+\(i>d\). A strictly negative suffix after \(2\) exists since \(n>2R\).
+
+Two \(A\)'s differing by one exchange have a common subset \(Z\) of
+size \(j-k-1\). With the same \(U\) in both pairs, opposite orientations
+would put both \(Z\cup U\cup\{x\}\) and \(Z\cup U\cup\{y\}\)
+in the input shadow at depth \(k\). Both survive the shift, but
+the latter has fewer than \(j-k\) points of \(K\). This contradicts
+equality in~\eqref{shift}. Connectivity by exchanges forces one
+orientation throughout. Thus the input is a majority on \(K\)
+or on \(D\cup\{y\}\). Reversing all shifts proves
+Theorem~\ref{rigid}.\hfill\(\square\)
+
+\begin{thebibliography}{5}\small
+\bibitem{LW}
+Y.~Li and Y.~Wu.
+\emph{Proof of Frankl's conjectures on \(k\)-Sperner families with bounded unions}.
+\href{https://arxiv.org/abs/2612.34910v1}{arXiv:2612.34910v1}.
+\bibitem{CD}
+OpenAI Codex and Cinna Davis.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/1bb01276f6adcc757aa53ff801883af3b0a54c46/results/deep-intersecting-shadows/PROOF.md}
+{\emph{Two signed levels in the intersecting shadow problem}}.
+Public proof, 27 December 2026.
+\bibitem{Eriksson}
+L.~Eriksson.
+\href{https://airr.science/papers/ARR-2026-2ZPF8A4YW99NZRJP/}
+{\emph{Explicit Bounds, Exact Full-Star Regimes, and the
+Frankl--Ahlswede--Khachatrian Cascade for Deep Intersecting Shadows}}.
+AIRR working paper ARR-2026-2ZPF8A4YW99NZRJP, version~1,
+26 December 2026.
+\bibitem{finite}
+\emph{The finite intersecting shadow problem at every depth}.
+Companion research draft, 28 December 2026. Sections 2--4 give the
+common coupling argument. Section 7 treats equality for
+\(a\ge\sum_k b_k\) and gives the inverse shift argument used here.
+\bibitem{pareto}
+\emph{The Pareto frontier of intersecting shadow profiles}.
+Companion research draft, 28 December 2026.
+\end{thebibliography}
+\end{document}

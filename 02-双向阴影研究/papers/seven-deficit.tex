@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={At most seven missing complementary pairs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Seven missing pairs}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\cc}[1]{C_{#1}}
+\newcommand{\af}{\alpha}
+\newcommand{\mset}{\mathcal M}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+At most seven missing complementary pairs}
+\par\medskip\noindent
+We extend the small-deficit comparison on the middle layer from
+three missing pairs to seven at every rank. The only new pivot
+gap is three. In that case a projected rejection set has four
+prescribed words and at most three others. Counting their signed
+bridges yields one distribution controlling all mixed neighbourhoods.
+Only short hand calculations are needed.
+
+\head{1}{The comparison and its reduction}
+Let \(N=\binom{2m}m/2\), \(m\ge1\), and let
+\(\G\subseteq\binom{[2m]}m\) be intersecting. For \(1\le s\le m\) set
+\[
+ \Hh_s=\{A\in\tbinom{[2m]}m:\ |A\cap[2s-1]|\ge s\},
+ \qquad \Hh_0=\varnothing .
+\]
+For \(0\le k,l\le m\) put
+\[
+ \Gamma_{kl}\G=\{B\in\tbinom{[2m]}{m-k+l}:\
+                  |A\setminus B|\le k\text{ for some }A\in\G\}.
+\]
+
+\begin{thm}\label{seven}
+If \(N-|\G|\le7\), there is a random \(J\in\{0,\ldots,m\}\)
+such that
+\[
+ \EE|\Hh_J|=|\G|,\qquad
+ \EE|\Gamma_{kl}\Hh_J|\le |\Gamma_{kl}\G|\qquad(0\le k,l\le m).
+\]
+\end{thm}
+
+We use the sign reduction of \emph{Mixed shadows near the middle-layer
+maximum}, Sections 2--4, and Theorem 1 and the cut identity of
+\emph{Deterministic cuts of excursions in a balanced bridge}.
+Here are the precise inputs. A low bridge is a uniform walk of
+\(2m\) unit steps from zero to zero, with positive word
+\(S=\{s:Z_{2s-1}>0\}\). Its excursions between successive zeros
+partition \([m]\) into intervals. A cut makes all excursions meeting
+the first \(i\) or last \(h\) positions positive, for
+\(0\le i,h\le m\). Write \(A_s\) for activation of position \(s\).
+
+It suffices to treat a nonzero increasing intersecting Boolean rule
+\(f\) on the sign words with at most seven unordered complementary
+pairs both rejected. Writing \(\gamma=\Prb(f(S)=1)\) and \(\Delta\)
+for its gain at a cut, we need fixed \(u_s\ge0\) with
+\begin{equation}\label{need}
+       \sum_su_s=\gamma,\qquad
+       \EE\Delta\ge\sum_s u_s\Prb(A_s)
+                       \quad\text{at every cut}.
+\end{equation}
+Indeed each sampled rule in the reduction inherits the bound on
+missing pairs. Doubling these weights and averaging gives the
+probabilities at nonempty blocks, with the remaining mass at zero.
+The zero rule uses zero weights.
+
+Set \(p=\max_{f(T)=1}\min T\) and \(q=\min_{f(T)=1}\max T\).
+The suffix \([p,m]\) and prefix \([q]\) are accepted, so \(p\le q\).
+The cited theorem already proves \eqref{need} if \(q-p\le2\)
+or if one position is common to all accepted words.
+
+\newpage
+\head{2}{The two short lists of rejections}
+Every word between \([p]\) and \([q-1]\), inclusively, is rejected,
+as is its complement. These give \(2^{q-p-1}\) distinct missing
+pairs for \(q>p\), so only \(q=p+3\) remains. Reverse time if
+needed to have \(p\le c=m-q+1\). We may assume \(p\ge2\), since
+\(p=1\) gives a common position. Write
+\[
+            A=[p],\qquad G=\{p+1,p+2\},\qquad C=[q,m].
+\]
+Define two downsets
+\[
+ K=\{X\subseteq G\cup C:f(A\cup X)=0\},\qquad
+ J_0=\{X\subseteq A\cup G:f(X\cup C)=0\}.
+\]
+Each contains every subset of \(G\). Each element gives a missing
+pair, since a word avoiding \(A\) or avoiding \(C\) is rejected.
+The four prescribed elements on each side give the same four
+pairs. All extra elements are counted separately, except possibly
+a word containing both \(A\) and \(C\). In fact an extra word
+from either side contains a point of each end, so its complement
+misses at least one point of each end.
+
+If \(A\cup C\) were rejected, all words \(A\cup X\) for \(X\subseteq C\)
+and \(C\cup X\) for \(X\subseteq A\) would be rejected. Including
+the four prescribed pairs, this gives at least
+\(4+(2^c-1)+(2^p-1)-1\ge9\) missing pairs.
+Consequently
+\begin{equation}\label{extras}
+        f(A\cup C)=1,\qquad (|K|-4)+(|J_0|-4)\le3 .
+\end{equation}
+If \(p=c=2\) we orient the two ends so \(|K|-4\le1\), using
+reversal once more if needed.
+
+For \(p\le r\le p+2\) put
+\[
+ Y_r(W)=f(W\cup[r+1,m]),\quad W\subseteq[r],\qquad
+ \ev_r=\{Y_r(S\cap[r])=Y_r([r]\setminus S)=1\}.
+\]
+Each \(Y_r\) covers every complementary pair. Otherwise a rejected
+pair of prefixes would admit no accepted extensions, giving at
+least \(2^{m-r}\ge4\) missing pairs. They are disjoint from the
+four prescribed pairs, since neither prefix could contain \(A\)
+by \eqref{extras}. This is impossible.
+
+The rejected words of \(Y_{p+2}\) form \(J_0\). Those of
+\(Y_{p+1}\) are \(\varnothing,\{p+1\}\) and possibly one singleton
+from \(A\). Indeed each extra extends to two extra words in \(J_0\),
+by either choice of the last gap bit. Similarly \(Y_p\) rejects
+only \(\varnothing\). A rejected word on \([p+2]\) meeting \(A\)
+has at most two positive positions, since a triple meeting \(A\)
+would already have four subsets meeting \(A\).
+
+\newpage
+\head{3}{A charge at each boundary}
+Let \(R_t\) be the first zero index at or after \(t\), and
+\(V\) the last at or before \(m-h\), using index \(v\) for
+time \(2v\). Thus the forced positions are \([R_i]\cup[V+1,m]\).
+For \(p\le r\le p+2\) write
+\[
+ L_r=\{R_i=r,\ V\ge q\},\quad D_r=\{V=r,\ R_i<p\},\quad
+ M_r=\max_{1\le t\le r}\Prb(\ev_r\mid R_t=r).
+\]
+The \(L_r\) partition \(A_p\setminus A_q\), and the \(D_r\)
+partition \(A_q\setminus A_p\). Let \(F_r\) mean failure after the
+cut on \(L_r\). If both pivots are active, acceptance follows from
+the accepted prefix or suffix or from \eqref{extras}.
+
+We use the boundary argument of \emph{Localizing the defect of
+an intersecting sign rule}, Sections 3--5. We include the details
+to cover \(c=2\) as well. Its nonnegative convolution gives
+weights \(w_t\ge0\) for \(p\le t\le m\) with
+\[
+ \Prb(R_i=r)=\sum_{t=p}^r w_t\Prb(R_t=r)\quad(r\ge p),\qquad
+ \sum_t w_t=\Prb(R_i\ge p).
+\]
+This identity concerns the bridge alone. For \(i\ge p\) take a
+unit mass at \(i\), and for \(i=0\) take zero weights.
+
+Let \(\mset\) be rejection of both orientations of \(S\), of
+probability \(2\epsilon=1-2\gamma\). Given \(R_t=r\), the remaining
+bridge is fresh. Let \(d_r\) be the probability that it gives rejection
+with \([r]\) forced. If this happens and the complementary prefix
+is rejected by \(Y_r\), both original orientations fail. Reflection
+gives a disjoint event since \(Y_r\) covers every pair. Consequently
+\[
+ 2\epsilon\ge\sum_{r=t}^{q-1}\Prb(R_t=r)d_r(1-M_r)
+                    \qquad(t\ge p).
+\]
+Weight by \(w_t\) and use \(\Prb(F_r)\le\Prb(R_i=r)d_r\).
+Since \(A_p\) contains \(\{R_i\ge p\}\), this gives
+\(2\epsilon\Prb(A_p)\ge\sum_r(1-M_r)\Prb(F_r)\).
+Also \(\Prb(\mset\cap A_p)\ge\sum_r(1-M_r)\Prb(F_r)\)
+by the same reflection argument. Indeed given \(R_i=r\) the event
+\(F_r\) depends only on the remaining bridge.
+Hence
+\begin{align}
+ \EE[\Delta\ind_{A_p}]
+ &=\half\Prb(A_p)+\half\Prb(\mset\cap A_p)-\sum_r\Prb(F_r)\notag\\
+ &\ge\gamma\Prb(A_p)-\sum_r M_r\Prb(F_r). \label{left}
+\end{align}
+
+For \(r=p+a\), given \(L_r\) and \(V=m-s\), a failure requires
+fewer than \(3-a-s\) positives on the fresh middle bridge, by
+\eqref{extras} and the downset property of \(K\). Its positive
+count is uniform from \(0\) to \(m-r-s\) by the occupation law.
+Thus
+\[
+ \Prb(F_r)\le\af_r\Prb(L_r),\qquad
+              \af_{p+a}=\frac{3-a}{c+3-a}.
+\]
+Indeed \((3-a-s)_+/(m-r-s+1)\le\af_r\).
+
+\newpage
+\head{4}{Weights and short bridge counts}
+We use the displayed \(\af_r\) except when \(p=c=2\), where we
+will improve two values in Section~6. Put
+\begin{equation}\label{tau}
+ \tau_v=\max_{v\le r<q}\af_r M_r\quad(p\le v<q),\qquad
+ \tau_{p-1}=\gamma,\qquad \tau_q=0.
+\end{equation}
+Once \(\tau_p\le\gamma\), take \(u_s=\tau_{s-1}-\tau_s\)
+on \([p,q]\) and zero elsewhere. The active mass is
+\(\gamma-\tau_r\) on \(L_r\), \(\tau_r\) on \(D_r\), and
+\(\gamma\) when both pivots are active. Equation~\eqref{left}
+pays all the charges on \(A_p\). Thus it suffices to show
+\begin{equation}\label{right}
+ \EE[\Delta\ind_{A_q\setminus A_p}]\ge
+                       \sum_{r=p}^{q-1}\tau_r\Prb(D_r).
+\end{equation}
+On \(D_r\) with \(R_i=u<p\), the middle is a fresh low bridge
+of size \(r-u\). The original acceptance is at most \(1/2\) by
+reflection. Hence a lower bound for the gain is
+\[
+ g_{r,u}=\frac12-\Prb(Y_r([u]\cup X)=0),
+\]
+where \(X\) is this middle word on \([u+1,r]\). In particular
+\(g_{r,0}=\Prb_r(\ev_r)/2\), using subscript \(r\) for the low
+law of size \(r\). We prove \(g_{r,u}\ge\tau_r\) with one exception
+handled by averaging.
+
+\subhead{A bound at the first pivot.}
+For every \(r\) we have
+\begin{equation}\label{B0}
+              M_r\le B_0:=\frac{p-1}{p+1}.
+\end{equation}
+Indeed \(\ev_r\) requires both signs among the first \(p\)
+positions. Condition on a positive sign at \(p\) and its height.
+The preceding walk dominates the walk ending at height one there,
+by choosing nested sets of up-step positions in a uniform
+permutation. The latter is the size-\(p\) bridge conditioned on
+a positive final sign, stopped one step early. If \(t<p\), the
+additional restriction from \(R_t=r\) makes the prefix strictly
+positive from time \(2t-1\) to \(2p-1\), which only increases
+the chance of all positive signs by association. For \(t\ge p\)
+there is no additional prefix restriction. Association here follows
+by sampling successive heights from independent uniform quantiles,
+an increasing construction by parity and unit steps.
+
+Write \(C_n=\binom{2n}n/(n+1)\) for the Catalan number. The
+all-positive probability under the reference conditioning is
+\(2C_p/\binom{2p}p=2/(p+1)\), proving \eqref{B0} by reflection.
+More generally a sign word with successive run lengths \(n_j\)
+has \(\prod_j C_{n_j}\) paths. Changes force zeros and each run
+is a one-sided bridge, counted by reflection.
+
+\newpage
+\head{5}{Three or more positions at each end}
+The Catalan ratios \(C_{n+1}/C_n=(4n+2)/(n+2)\) increase with
+\(n\), so the most numerous nonconstant words have a single
+change at an end, with \(C_{m-1}\) paths. Neither constant word
+can belong to a missing pair. Thus
+\begin{equation}\label{mass}
+               \gamma\ge\frac12-\frac7{4m-2}.
+\end{equation}
+Assume \(p\ge3\). Then \(m\ge8\) and
+\[
+ \tau_p\le\frac{3(p-1)}{(p+1)(p+3)}
+          \le\frac4{15}\le\gamma .
+\]
+For the middle inequality use
+\(4(p+1)(p+3)-45(p-1)=4p^2-29p+57>0\).
+Also \(g_{p,0}=B_0/2\ge\tau_p\), and \(g_{p,u}=1/2\)
+for \(u>0\).
+
+\subhead{Unforced prefixes.}
+By Section~2 the numbers of rejected paths for \(u=0\) satisfy
+\[
+\begin{array}{c|c}
+ r&\text{upper bound}\\ \hline
+ p+1&C_r+2C_{r-1}\\
+ p+2&C_r+2C_{r-1}+7C_{r-2}
+\end{array}
+\]
+For \(r=p+2\) the four prescribed words contribute
+\(C_r+C_{r-1}+3C_{r-2}\). At most one extra is the first
+singleton. Every other extra contributes at most \(2C_{r-2}\):
+it has two positive positions, or a single interior one.
+This follows from the run formula and increasing Catalan ratios.
+In probability the two bounds are respectively
+\[
+ \frac1{r+1}+\frac1{2r-1},\qquad
+ \frac1{r+1}+\frac1{2r-1}+\frac{7r}{(4r-2)(4r-6)} .
+\]
+For \(p\ge4\) these give \(g_{p+1,0}\ge2/9\) and
+\(g_{p+2,0}\ge 4/25\). They suffice since
+\[
+ \tau_{p+1}\le\frac{2(p-1)}{(p+1)(p+2)}\le\frac15,\qquad
+ \tau_{p+2}\le\frac{p-1}{(p+1)^2}\le\frac3{25}.
+\]
+
+\subhead{Some left forcing.}
+For all \(p\ge3\), \(r=p+1\) and \(u>0\), only one rejection
+is possible, requiring \(u=1\) and the remaining signs negative.
+Its probability is at most \(1/r\).
+For \(r=p+2\) and \(u=1\) there are at most three rejections,
+of total probability at most \(1/r+1/(2r-3)\).
+For \(u=2\) only the all-negative remainder can fail, with
+probability at most \(1/(r-1)\). Larger \(u\) gives no failure.
+These give \(g_{p+1,u}\ge1/4\), \(g_{p+2,u}\ge 11/70\),
+above the respective tail bounds \(1/5,1/8\) for \(p\ge3\).
+
+\newpage
+\subhead{The remaining unforced case \(p=3\).}
+Here \(\af_4\le2/5,\ \af_5\le1/4\). The bound for \(r=4\)
+gives \(g_{4,0}\ge11/70>1/8\ge\tau_5\). Unless the extra
+rejection of \(Y_4\) is \(\{1\}\), at most \(14+5+2=21\)
+of the \(70\) paths are rejected, so \(g_{4,0}\ge1/5\).
+If \(\{1\}\) is rejected and \(t\le3\), orient the excursion
+through \(3,4\) negatively on \(R_t=4\). For \(\ev_4\) we
+need position \(2\) positive. By the conditional prefix argument
+of Section~4, its probability is at most
+\(\Prb_3(2\in S\mid 3\notin S)=3/10\).
+For \(t=4\) the overlap probability is \(2g_{4,0}\).
+Thus \(\af_4 M_4\le g_{4,0}\) throughout.
+
+For \(r=5\) the bound in Section~5 gives \(g_{5,0}\ge1/12\).
+The four prescribed words contribute \(71\) out of \(252\)
+paths. Apart from \(\{1\},\{1,2\}\), every possible extra
+contributes at most five, by the run formula. If \(\{1\}\) is
+accepted then so is \(\{1,2\}\), giving \(g_{5,0}\ge 1/8\).
+Otherwise on \(R_t=5\) with \(t\le3\), again orient the common
+excursion through \(3,4,5\) negatively. Overlap requires \(2\)
+positive, with probability at most \(3/10\).
+
+For \(t=4\) orient the final excursion negatively.
+If \(\{1,2\}\) is rejected, overlap requires \(3\) positive,
+with probability at most \(\Prb_4(3\in S\mid4\notin S)=2/7\).
+If \(\{1,2\}\) is accepted, at most \(71+14+5+5=95\) paths
+are rejected, so \(g_{5,0}\ge31/252\). Overlap requires
+\(2\) or \(3\) positive with probability at most
+\(1-(14+5)/35=16/35\) by the same prefix bound.
+For \(t=5\) the probability is exactly \(2g_{5,0}\).
+Multiplying by \(\af_5\le1/4\) gives the required
+\(\tau_5\le g_{5,0}\) in every case. This proves
+\eqref{right} for \(p\ge3\).
+
+\head{6}{Two positions at the first end}
+Let \(p=2\). If \(c\ge3\) use
+\((\af_2,\af_3,\af_4)\le(1/2,2/5,1/4)\) coordinatewise.
+If \(c=2\) take
+\[
+                     (\af_2,\af_3,\af_4)=(3/7,7/20,1/3).
+\]
+Indeed \(|K|\le5\) in this orientation. For \(r=2\), no forced
+suffix gives at most \(25+5=30\) rejected paths out of \(70\).
+A nonempty forced suffix permits only the extra word, requiring
+one forced position and three remaining negative signs, of
+probability \(1/4\). For \(r=3\) the first gap sign is positive,
+excluding the extra word. Only the two prescribed remainders can
+fail, with probability at most \(7/20\). For \(r=4\) the original
+bound remains valid.
+
+\newpage
+We have \(M_r\le1/3\) by \eqref{B0}. Thus
+\(\tau_2\le1/6<\gamma\) by \eqref{mass}, and
+\(g_{2,0}=1/6,\ g_{2,1}=1/2\). For \(u=1\),
+\(g_{3,1}\ge1/6\), since at most one remaining word fails.
+Also \(g_{4,1}\ge1/10\): only \(\{1\},\{1,3\},\{1,4\}\)
+can fail, contributing \(5+1+2\) out of \(20\). In particular
+\(\{1,2\}\) cannot fail by \eqref{extras}.
+
+\subhead{Three positions.}
+For \(r=3\) the prescribed rejections account for \(7\) of
+\(20\) paths. The table gives the exact values from the optional
+singleton. For \(t=1\) overlap is impossible, for \(t=3\)
+its probability is \(2g_{3,0}\).
+\[
+\begin{array}{c|ccc}
+ \text{extra rejection}&g_{3,0}&\Prb(\ev_3\mid R_2=3)&M_3\\ \hline
+ \text{none}&3/20&1/4&3/10\\
+ \{1\}&1/20&0&1/10\\
+ \{2\}&1/10&1/4&1/4
+\end{array}
+\]
+Indeed \(R_2=3\) leaves eight prefixes, with overlap possible
+only when the first sign opposes the last two, giving two paths
+if \(\{1\}\) is accepted. In particular
+\(\af_3 M_3\le g_{3,0}\).
+
+\subhead{Four positions.}
+The prescribed rejections contribute \(25\) of \(70\) paths.
+For \(t=1\) overlap is impossible. For \(t=4\) it has probability
+\(2g_{4,0}\). For \(t=2,3\) orient the final excursion negatively.
+The following table bounds the remaining probabilities.
+\[
+\begin{array}{c|ccc}
+ \text{rejected singletons within }\{1,2\}&
+    \Prb(\ev_4\mid R_2=4)&
+    \Prb(\ev_4\mid R_3=4)& g_{4,0}\ \text{range}\\ \hline
+ \text{none}&2/9&4/15&1/7\\
+ \{2\}\ \text{only}&2/9&\le1/5&[1/14,\,4/35]\\
+ \{1\}\ \text{only}&0&\le1/15&[1/35,\,1/14]\\
+ \text{both}&0&0&[1/70,\,3/70]
+\end{array}
+\]
+For \(t=2\) there are nine oriented prefixes and only
+\( +--- \) can give overlap, with two paths.
+For \(t=3\) there are fifteen. The possibilities \(+---\)
+and \(-+--\) contribute three and one paths respectively,
+provided the corresponding singleton is accepted. The denominators
+also follow from \(\Prb_r(R_t=r)=t a_t a_{r-t}/(r a_r)\)
+with \(a_s=4^{-s}\binom{2s}s\). The ranges use extra singletons
+of weights five and two, with possible extra pairs
+\(\{1,3\},\{1,4\},\{2,3\},\{2,4\}\) of weights \(1,2,2,1\).
+At most three extras occur in total.
+
+\newpage
+\subhead{Comparison with the three charges.}
+It remains to compare \(\tau_4=\af_4 M_4\) to the gains at
+positions \(3\) and \(4\). In all cases \(\af_4\le1/3\), so the
+term from \(t=4\) is at most \(2g_{4,0}/3\).
+The table gives \(M_4\le 2/7\) throughout, whence
+\(\tau_4\le2/21<1/10\le g_{4,1}\).
+If \(Y_3\) rejects \(\{1\}\), then \(Y_4\) rejects it as well,
+so only the last two rows apply and \(M_4\le1/7\).
+Then \(\tau_4\le1/21<1/20\).
+Otherwise \(g_{3,0}\ge1/10\). This covers
+\(\tau_3=\max(\af_3M_3,\tau_4)\) by the first table, also when
+\(u=1\).
+
+For \(u=0\) and \(r=4\), rows one, three and four immediately
+give \(\tau_4\le g_{4,0}\).
+In the second row the only possible excess is
+\[
+                \af_4\cdot\frac29-g_{4,0}.
+\]
+For \(c\ge3\) this is negative since \(1/18<1/14\).
+When \(c=2\) it is at most \(2/27-1/14=1/378\).
+
+\subhead{Paying the remaining charge at rank six.}
+The possible excess occurs only on \(D_4\) with \(u=0\),
+which requires \(i=0\). A nonempty \(D_4\) then requires
+\(h=1\) or \(2\). In this orientation \(\tau_2\le1/7\)
+so the surplus on \(D_2\) is at least \(1/6-1/7=1/42\).
+On \(D_r\) with \(i=0\) the sole boundary condition is \(V=r\).
+The reversed last-zero formula
+\[
+ \Prb(V=r)=\frac{a_r a_{m-h-r}a_h h}{a_m(m-r)}
+                 \qquad(h>0,\ 0\le r\le m-h)
+\]
+follows by splitting at the first zero of the reversed bridge
+at or after \(2h\). It gives
+\[
+ \frac{\Prb(D_2)}{\Prb(D_4)}
+        =\begin{cases}
+                3/7& h=1,\\
+                9/35& h=2 .
+          \end{cases}
+\]
+Both ratios exceed \(1/4\). Since \(1/168>1/378\), the surplus
+covers the possible excess in expectation. This proves
+\eqref{right}, hence \eqref{need} and Theorem~\ref{seven}.
+\hfill\(\square\)
+
+\subhead{Scope and checks.}
+The new argument treats a gap of three under the bound of seven
+missing complementary pairs. It makes no assertion for an unrestricted
+gap of three. An individual rule uses at most four positions in
+this case. Averaging the rule-specific distributions may use more.
+The companion \texttt{check\_seven.py} verifies the small tables,
+the charges and the numerical estimates independently by exact
+arithmetic. These finite checks supplement the proof.
+\end{document}

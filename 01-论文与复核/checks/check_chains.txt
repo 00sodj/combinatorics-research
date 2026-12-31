@@ -1,0 +1,6 @@
+Candidate counts compared directly: 855624
+Adjacent-rank probability laws: 35651
+Ties, labelled counts, unequal prices and sample nonuniform sizes passed.
+n=6, R=3, k=2. Maximal domains 2,646, width 26, labelled optima 6, forced exclusions 72.
+n=7, R=3, k=2. Maximal domains 12,784, width 36, labelled optima 7, forced exclusions 112.
+All exact checks passed.

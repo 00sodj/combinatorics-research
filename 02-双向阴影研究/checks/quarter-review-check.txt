@@ -1,0 +1,3 @@
+forward vs reversed path counts: 431 cases
+polynomial specialization: six windows at m=340
+PASS: independent quarter-band count audit.

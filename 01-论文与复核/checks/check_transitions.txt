@@ -1,0 +1,7 @@
+The filtered quotient agrees through degree two in s,t.
+P = 1/10 + (37/60)c, Q = -73/1050 + (19/225)c
+n=879, arms=21, 10^14 E in [6673405254905, 6673405254906]
+n=880, arms=19, 10^14 E in [6673351866659, 6673351866660]
+n=899, arms=21, 10^14 E in [6679092796453, 6679092796454]
+n=900, arms=21, 10^14 E in [6679082612094, 6679082612095]
+All exact checks passed.

@@ -1,0 +1,1 @@
+slices=7581 total=7828354 direct=6811004 adjusted=1017350 missing=0 spectral=7828354 flows=16876539 time=00:01:08.0812773

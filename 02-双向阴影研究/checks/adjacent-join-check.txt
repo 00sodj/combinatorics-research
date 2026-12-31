@@ -1,0 +1,8 @@
+m 2 families by adjacent pair 4
+m 3 families by adjacent pair 25 25
+m 4 families by adjacent pair 985 1783 985
+m 5 families by adjacent pair 6196630 47450017 47450017 6196630
+literal rows at both weight endpoints 189322
+labelled families 107297101 states 204672
+conditional and budget rows 12297217044
+PASS

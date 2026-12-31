@@ -1,0 +1,16 @@
+m 2 j 1 rules 3 states 3
+m 3 j 1 rules 6 states 6
+m 3 j 2 rules 6 states 6
+m 4 j 1 rules 20 states 16
+m 4 j 2 rules 47 states 26
+m 4 j 3 rules 20 states 17
+m 5 j 1 rules 168 states 74
+m 5 j 2 rules 1239 states 251
+m 5 j 3 rules 1239 states 222
+m 5 j 4 rules 168 states 81
+m 6 j 1 rules 7581 states 877
+m 6 j 2 rules 317183 states 7987
+m 6 j 3 rules 848170 states 13541
+m 6 j 4 rules 317183 states 7063
+m 6 j 5 rules 7581 states 952
+PASS through m=6, 1500614 rule/mark pairs, 31122 states, 146981800 comparisons.

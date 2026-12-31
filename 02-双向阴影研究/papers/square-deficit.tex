@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A square-root exponent for the missing-pair bound},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Missing complementary pairs}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sign}{\mathcal S}
+\newcommand{\markproof}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Neg}{\mathcal N}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\cat}{\operatorname{Cat}}
+\newcommand{\Rhs}{\mathcal R}
+\newcommand{\Lhs}{\mathcal L}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A square-root exponent for the\\[3pt]missing-pair bound}
+\par\medskip\noindent
+A simultaneous comparison of all lower, upper and mixed neighbourhoods holds near the maximum in the middle layer. We improve the sufficient rank from cubic to quadratic in the logarithm of the number of missing complementary pairs. The key is to charge the loss from a forced prefix only on those prefixes for which \emph{both} orientations admit a completion.
+
+\head{1}{Statement}
+For $m\ge1$ let $\G\subseteq\binom{[2m]}m$ be intersecting. It misses $D=N-|\G|$ complementary pairs, where $N=\binom{2m}m/2$. For $1\le j\le m$ and $0\le k,l\le m$ use
+\[
+  \HH_j=\{A\in\tbinom{[2m]}m:|A\cap[2j-1]|\ge j\},
+\]
+\[
+  \Gamma_{kl}\G=\{B\in\tbinom{[2m]}{m-k+l}:|A\setminus B|\le k
+                                          \text{ for some }A\in\G\}.
+\]
+
+\subhead{Theorem.}
+If $D\le3$, or if $D\ge1$ and $m\ge4(1+\lfloor\log_2D\rfloor)^2$, there are nonnegative coefficients of sum $|\G|/N$ such that
+\[
+                    |\Gamma_{kl}\G|\ge
+                      \sum_{j=1}^m\lambda_j|\Gamma_{kl}\HH_j|
+                          \qquad(0\le k,l\le m).                    \tag{1}
+\]
+Thus $D<2^{\lfloor\sqrt{m/4}\rfloor}$ is sufficient. The unused probability $D/N$ may be placed on the empty family.
+
+\subhead{Prerequisites.}
+We use the sign reduction, occupation law and last-zero formula of \emph{Mixed shadows near the middle-layer maximum}, hereafter [M], and the deterministic cut identity of \emph{Deterministic cuts of excursions in a balanced bridge}, hereafter [C]. The comparison for $D\le3$ is already proved in [M]. No additional hypothesis on $\G$ is imposed. The exponent describes a sufficient range, with no optimality claim.
+
+\page{2}{Notation and the reduction}
+A low walk is a uniform $2m$-step bridge from zero to zero, with unit steps. Write $S=\{s\in[m]:Z_{2s-1}>0\}$ and $x_s=\ind_{\{s\in S\}}$. Its excursions partition $[m]$, a block $[a+1,b]$ lying between zeros $2a,2b$. Given the partition, the signs of the blocks are independent and fair. A cut forces every block meeting the first $i$ or last $h$ positions positive. Write $T_s$ and $U_s$ for activation through the left and right cuts, respectively, and $A_s=T_s\cup U_s$. Cuts of length zero activate nothing.
+
+By [M, Sections 2--4], it suffices to consider any nonzero increasing intersecting Boolean rule $f$ on sign sets, with fewer than $2^\ell$ unordered pairs of complementary words both rejected. Here $\ell=1+\lfloor\log_2D\rfloor$, and we may assume $\ell\ge3$, $m\ge4\ell^2$. Put
+\[
+ \gamma=\Prb(f=1),\quad \epsilon=\tfrac12-\gamma,\quad
+ p=\max_{f(S)=1}\min S,\quad q=\min_{f(S)=1}\max S,\quad g=q-p.
+\]
+Thus $[q]$ and $[p,m]$ are accepted. The gap satisfies $0\le g\le\ell$. If $f$ rejects a word containing $[p]$, that word has fewer than $\ell$ additional positive positions: every subset still containing $[p]$ would otherwise give a distinct omitted complementary pair. We seek numbers $u_s\ge0$ of sum $\gamma$, independent of the cut, such that the gain $\Delta$ in $f$ satisfies
+\[
+                         \E\Delta\ge\sum_s u_s\Prb(A_s).             \tag{2}
+\]
+Twice these coefficients, averaged over the sign rules of the reduction, give (1).
+
+Reverse time if necessary so $p+q\le m+1$. We may assume $g\ge1$, since activation suffices at coinciding pivots. If $q\ge2\ell+2$, the conditional bounds in [M, Section 5] give (2) because
+\[
+                     \frac\ell{m-p+1}+\frac\ell q\le\frac12.
+\]
+Indeed for $q\ge4\ell$ both terms are at most $1/4$. For $2\ell+2\le q<4\ell$ we have $m-p+1\ge 4\ell^2-4\ell+1\ge2\ell(\ell+1)$, as needed. It remains to consider
+\[
+                         1\le p<q\le 2\ell+1 .                       \tag{3}
+\]
+
+\subhead{Association.}
+As in [C, Section 4], a uniform bridge subject to pointwise height constraints is positively associated. Draw successive heights by independent uniform quantiles conditional on the present height and remaining constraints. At two distinct feasible heights the lower one's next maximum is at most the higher one's next minimum, by parity. The path thus increases with the independent draws. Conditioning on one sign or a height restriction is permitted.
+
+\page{3}{Projection at the first pivot}
+Evaluate a prefix rule on $p$ positions by
+\[
+                 Y(W)=f(W\cup[p+1,m]).
+\]
+It accepts every $W$ containing $p$. Under a uniform bridge of length $2p$ define
+\[
+                  b=\Prb(x_p=0,\ Y(W)=1).
+\]
+Thus $0\le b\le1/2$. Our aim is to retain this same factor $b$ in the bounds for the gain and for the loss. The map $W\mapsto\bar W$ denotes complementation in $[p]$.
+
+\subhead{A conditional prefix bound.}
+In the original bridge, impose $x_p=1$ and fix the height $z$ at time $2p-1$. Then
+\[
+                      \Prb(Y(\bar W)=1\mid z)\le 2b.              \tag{4}
+\]
+Here $W$ is the word on $[p]$. Indeed the prefix ending at height $z\ge1$ stochastically dominates that ending at $1$, by choosing all up-step locations as initial segments of one uniform permutation. The latter law is the length-$2p$ bridge conditioned on $x_p=1$, stopped one step early. The event in (4) is decreasing, giving the bound by reflection. Given $z$, the part after this time is independent of the prefix.
+
+This comparison survives the additional conditioning needed below. Suppose $T_p$ holds and fix the whole walk from time $2p-1$ onward. If $i\ge p$, the event $T_p$ is automatic. If $0<i<p$, the prefix must remain strictly positive from the observation at $i$ through the one at $p$. This is an increasing restriction. Association at the fixed final height can only reduce the probability in (4). All conditional statements are on events of positive probability.
+
+\subhead{A lower bound on the original defect.}
+Let $d=\Prb(f(S\cup[p])=0\mid x_p=1)$. Whenever this failure occurs, the original word is rejected. If $Y(\bar W)=0$, its complement is also rejected. By (4) and conditional independence at the fixed height, the latter additional event occurs with probability at least $1-2b$ given the failure and $x_p=1$. The dual-rejection event is invariant by sign reversal and has probability $2\epsilon$. Its part on $x_p=1$ therefore has probability $\epsilon$, and
+\[
+                             \epsilon\ge(1/2-b)d .                \tag{5}
+\]
+
+\subhead{When a forced pivot can fail.}
+Write $F$ for the event that $A_p$ occurs but the word after both cuts is rejected. It requires $T_p$, since $U_p$ would force the accepted suffix $[p,m]$. Moreover $F\subseteq A_p\setminus A_q$. If both pivots are active, either a single cut suffices or the forced positions include $[p]\cup[q,m]$. Since $m-q+1\ge\ell$, the latter condition forces acceptance, too.
+
+\page{4}{The actual loss at a cut}
+Conditional on $A_p$, the failure event $F$ is independent of the original sign at $p$. Indeed, given the partition, the activated signs are overwritten and independent of all untouched signs. Thus
+\[
+ \Prb(F\mid A_p)
+   =\Prb(F\mid A_p,x_p=1)
+   \le\Prb(f(S\cup[p])=0\mid A_p,x_p=1)\le d .                     \tag{6}
+\]
+The first inequality follows since failure requires $T_p$ and therefore a forced prefix through $p$. Given $x_p=1$, activation is an increasing condition. It requires a strictly positive path to at least one of the cuts, or is automatic. The failure in the middle is decreasing, giving the last inequality by association.
+
+Given $x_p=1$ and $F$, the comparison (4) still holds. To see this, fix the entire path from time $2p-1$ onward. On $F$ the left cut must reach $p$. Once it does, all signs through $p$ are overwritten, and the forced word beyond $p$ is determined by the fixed part of the path and the cut indices. Thus for each such fixed future the only possible additional condition on the prefix is the increasing restriction for $T_p$ described in Section 3.
+
+The original word on $F$ is rejected. Whenever $Y(\bar W)=0$ its complement is also rejected. By (4) the mass of such dual rejections on $F$ with $x_p=1$ is at least $(1/2-b)\Prb(F)$. The event of dual rejection on $A_p$ is invariant by sign reversal. Consequently
+\[
+ \Prb(f=1,A_p)\le\tfrac12\Prb(A_p)-(1/2-b)\Prb(F).
+\]
+After forcing, the corresponding mass is $\Prb(A_p)-\Prb(F)$. Subtract and apply (5)--(6) to obtain
+\[
+ \E[\Delta\ind_{A_p}]\ge\tfrac12\Prb(A_p)-(1/2+b)\Prb(F)
+                 \ge\gamma\Prb(A_p)-2b\Prb(F).                    \tag{7}
+\]
+The factor $b$ is the improvement over charging the full failure probability.
+
+\subhead{A second bound on $F$.}
+Given $A_p\setminus A_q$, the left forced prefix has length $p\le r<q$ and the forced suffix length $s\le m-q$. Conditional on the actual lengths $r,s$, the middle bridge is uniform. Its zero endpoints separate the restrictions on the outer pieces. With $t=r-p+s$, failure requires fewer than $\ell-t$ positive middle positions, whose count is uniform by [M, Section 4]. Hence
+\[
+  \Prb(F)\le \alpha\,\Prb(A_p\setminus A_q),\qquad
+   \alpha=\frac\ell{m-p+1}\ \ge\ \frac{(\ell-t)_+}{m-p+1-t}.       \tag{8}
+\]
+
+\page{5}{Gain on the other side}
+Consider $A_q\setminus A_p$. It is empty unless the right cut is present and $i<p<j\le m$, where $j=m-h+1$. In that case let $2V$ be the last zero at or before $2j-2$. Then $U_s$ means $V<s$. With $a_v=4^{-v}\binom{2v}v$, formula (10) of [M] reads
+\[
+           \Prb(V=v)=\frac{a_v a_{m-h-v}a_h h}{a_m(m-v)}
+                                \qquad(0\le v\le m-h).             \tag{9}
+\]
+
+At $V=p$, the right cut forces all positions after $p$. On the conditional left bridge of length $2p$ restrict to $T_p^c$. Given the negative sign at $p$, this restriction is increasing: a zero must intervene between the left cut and the observation at $p$, unless $i=0$. Thus the acceptance probability of $Y$ conditional on that negative sign can only increase. The sign remains fair, and $Y$ always accepts for the positive sign. The conditional gain on $\{V=p\}\cap T_p^c$ is consequently at least $b$.
+
+\subhead{Charging the loss to the second pivot.}
+For $v\ge p$ let $H_v$ be the probability of $T_p^c$ on an ordinary low bridge of length $2v$. These probabilities are nonincreasing in $v$. Indeed let $c_u$ be the free-walk probability that the first zero at or after $2i$ is at $2u$. Then
+\[
+             H_v=\sum_{u=i}^{p-1} c_u\,\frac{a_{v-u}}{a_v}.
+\]
+Each ratio is nonincreasing by $a_{s+1}/a_s=(2s+1)/(2s+2)$. Since $A_q\setminus A_p$ means $p\le V<q$ and $T_p^c$, these estimates give
+\begin{align*}
+ \E[\Delta\ind_{A_q\setminus A_p}]&\ge b\,H_p\Prb(V=p),\\
+ \Prb(A_q\setminus A_p)&\le H_p\sum_{v=p}^{\min(j,q)-1}\Prb(V=v).
+\end{align*}
+By (9), the sum divided by $\Prb(V=p)$ is at most
+\[
+  \frac{m-p}{m-q+1}\sum_{s=0}^{\min(j-p,g)-1}
+                \frac{a_{j-p-1-s}}{a_{j-p-1}}
+         \ \le\ \frac{m-p}{m-q+1}(2g-1).
+\]
+For the last inequality the sum is maximal at $j-p=g$, since each fixed-offset ratio is nonincreasing in its denominator index, and $\sum_{s=0}^{u}a_s=(2u+1)a_u$. This proves
+\[
+ \E[\Delta\ind_{A_q\setminus A_p}]
+ \ \ge\ b\,\frac{m-q+1}{(2g-1)(m-p)}\Prb(A_q\setminus A_p).         \tag{10}
+\]
+
+
+\page{6}{Choice of weights and a local test}
+The loss coefficient $2b\alpha$ in (7)--(8) is at most the coefficient in (10). Indeed
+\[
+             m-q+1\ge4\ell^2-2\ell\ge2\ell(2g-1).
+\]
+Set
+\[
+                 u_q=\min\{\gamma,2b\alpha\},\qquad u_p=\gamma-u_q.
+\]
+If $u_q=2b\alpha$, adding (7)--(8) and (10), with the gain nonnegative on the remaining event, proves (2). If $u_q=\gamma$, use (10) on $A_q\setminus A_p$. On $A_p\cap A_q$ the forced word is always accepted while the original conditional probability of acceptance is at most $1/2$ by symmetry. Thus (2) follows in this case as well. This proves the theorem.\markproof
+
+\subhead{A rule-specific variant.}
+One may take any $\ell\ge1$ exceeding the binary logarithm of the number of omitted word pairs. The same proof at positive gap applies with $p+q\le m+1$ if
+\[
+  m-q+1\ge\ell,\qquad
+  2\ell(2g-1)(m-p)\le(m-p+1)(m-q+1).                             \tag{11}
+\]
+It uses neither (3) nor the asymptotic rank condition after these two inequalities have been verified. There is no need for an end reversal if (11) holds in the original orientation. This test complements the two-sided occupation estimate $\ell/(m-p+1)+\ell/q\le1/2$. The latter estimate has no factor proportional to the gap.
+
+\subhead{Checks and interpretation.}
+The companion \texttt{check\_square.py} tests the projection, activation and defect inequalities, the choice of weights and the numerical simplification using exact arithmetic. The finite checks are supplemental. The proof of (1) does not rely on their outcome.
+
+The two pivots are chosen for each sign rule before averaging. Thus this proof allows more than two nonzero coefficients for an arbitrary intersecting family. The exponent in the theorem concerns the number of missing complementary pairs of actual sets. It is a sufficient bound and does not give a counterexample at larger deficits.
+
+\smallskip\noindent{\small\color{teal}Status.} {\small AI-assisted research draft. No external peer review is claimed.}
+\end{document}

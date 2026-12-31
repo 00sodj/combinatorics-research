@@ -1,0 +1,352 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact comparisons on the sign cube},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Feasible flows on the sign cube}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\linespread{1.07}
+\setlength{\parskip}{5pt}
+\newcommand{\mU}{U}
+\newcommand{\sg}{\sigma}
+\newcommand{\asin}{\arcsin}
+\newcommand{\Del}{\Delta}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\wh}{\widehat}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\Ga}{\Gamma_{kl}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\subt}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\signs}{\{0,1\}}
+\newcommand{\row}{(k,l)}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Exact comparisons on the sign cube\\[3pt]through rank 22}
+\par\medskip\noindent
+An increasing intersecting rule on the odd signs of a bridge of rank
+at most 22 admits one
+majority position for all mixed shadows. For arbitrary intersecting
+families the same calculation gives a distribution of positions.
+Combining the result with a bound for larger ranks gives a uniform
+guarantee when at most 636 members are missing from maximum size.
+
+\head{1}{What the computation proves}
+For a family $\G$ of $m$-sets of $[2m]$, set $M=\binom{2m}{m}/2$ and
+\[
+ \Gamma_{kl}\G=\{B\in\tbinom{[2m]}{m-k+l}:
+        |A\setminus B|\le k\text{ for some }A\in\G\}.
+\]
+Write $w_s(A)=\ind_{\{|A\cap[2s-1]|\ge s\}}$ for $s\in[m]$.
+Let $\HH_0=\varnothing$ and $\HH_s=\{A:w_s(A)=1\}$ in the middle
+layer. Every $\HH_s$ for $s>0$ has size $M$.
+
+\subhead{Finite theorem.}
+Suppose $1\le m\le 22$. Let $f$ be an increasing Boolean rule on
+$m$ bits excluding simultaneous acceptance of complementary words.
+Put $\G_f=\{A:f(w(A))=1\}$. Some $s\in[m]$ satisfies
+\begin{equation}
+       M|\Gamma_{kl}\G_f|\ge |\G_f|\,|\Gamma_{kl}\HH_s|
+                          \qquad(0\le k,l\le m).               \tag{1}
+\end{equation}
+For every intersecting $\G$ of $m$-sets, a single random index $I$
+on $\{0,\ldots,m\}$ satisfies
+\begin{equation}
+ \E|\HH_I|=|\G|,\quad
+ \E|\Gamma_{kl}\HH_I|\le|\Gamma_{kl}\G|\quad(0\le k,l\le m).   \tag{2}
+\end{equation}
+
+\subhead{Dependencies.}
+This paper extends \emph{Integer flows for mixed shadows through
+rank sixteen} [F]. We use its reductions, explain the certificate
+again, and give a second implementation with independent path
+counts and an implicit network. A successful run verifies all ranks
+in the theorem. The code does not enumerate the families.
+
+\page{2}{A finite list of sign problems}
+A walk with up-step set $B$ starts at $2k$ and ends at $2l$ after
+$2m$ steps of size one. Its signs record positivity at times $2s-1$.
+The greatest achievable prefix count at time $t$ among all witnesses
+$A$ for $B$ is
+\[
+               \min(t,m,|B\cap[t]|+k).
+\]
+Indeed add the first $k$ missing labels to $B$ and retain the first
+$m$ labels of the result. The same witness attains the bound for
+every $t$, and the two caps preserve its odd signs. Thus
+$|\Gamma_{kl}\G_f|$ counts the walks accepted by $f$.
+
+Identify words with their supports. If $f$ is nonzero, put
+\[
+        p=\max_{f(w)=1}\min w,\qquad q=\min_{f(w)=1}\max w.
+\]
+The empty support is rejected. Any two accepted words meet, since
+otherwise one could enlarge the first to the complement of the
+second. Both $[q]$ and $[p,m]$ are accepted, so $p\le q$.
+Assign status $+1$ to a word containing either of these intervals
+and $-1$ to one missing all of $[p]$ or all of $[q,m]$. The former
+are accepted and the latter rejected. All other statuses are zero.
+
+\subhead{Cases handled without a search.}
+For the zero rule all inequalities hold. If $p=1$ or $q=m$ every
+accepted word contains the corresponding endpoint. Conditional
+walk order gives (1) there [F, Section 3]. If $p=q$, forcing the
+excursion of that mark from either end forces acceptance. The cut
+identity in [F, Section 4] gives (1) for that mark. Reversal exchanges
+$k,l$ and replaces $(p,q)$ by $(m+1-q,m+1-p)$.
+
+There remain exactly $\lfloor(m-2)^2/4\rfloor$ pairs for $m\ge3$,
+given by $2\le p<q$ and $p+q\le m+1$. For each pair, row $(0,0)$
+is equality. The first $k$ and last $l$ signs of a lifted walk
+are positive. Hence $k+l\ge m$, $k\ge q$ or $l\ge m+1-p$ gives
+automatic acceptance, enough since $|\G_f|\le M$. All other rows
+are tested. An unsuccessful sufficient test only defers the row.
+
+\page{3}{Counting walks and projecting the base layer}
+Write $d=m-k-l>0$ and $e(z)=1^k z1^l$ for $z\in\signs^d$. Let
+$T_{kl}(z)$ count walks with this word. In \texttt{distribute},
+let $h$ be half the even-time height. After the first $2k$ steps
+the array is $\binom{2k}h$, $0\le h\le2k$. On each new pair of
+steps, branch by the first step, recording whether $2h\pm1>0$.
+The minus branch sends its count to $h-1,h$, and the plus branch
+to $h,h+1$. The final $2l$ steps have $\binom{2l}h$ completions
+from $h$ with the usual zero convention. This proves the recursion.
+With $j$ pairs remaining before the final part, only
+$-j\le h\le 2l+j$ can contribute. Heights above $2m$ in these
+half-height units are unreachable.
+
+\subhead{Two independent checks.}
+The sum of the array is $\binom{2m}{m-k+l}$. For each mark $s$ the
+sum over $e(z)_s=1$ equals the hypergeometric count
+\[
+ b_s(k,l)=\sum_{i\ge s-k}\binom{2s-1}i
+               \binom{2m-2s+1}{m-k+l-i}=|\Gamma_{kl}\HH_s|.
+\]
+The base array $\mu=T_{00}$ is also checked under complementation.
+
+Let $\pi$ retain the middle $d$ bits, $g(w)$ indicate nonnegative
+status, and $x_z=f(e(z))$. Put
+\[
+ a_z=\sum_{\pi w=z}\mu(w)g(w),\qquad
+ b_z'=\sum_{\pi w=z}\mu(w)g(w)g(\bar w)=b_{\bar z}'.
+\]
+An accepted $w$ requires $g(w)x_{\pi w}=1$. For each complementary
+pair, the \emph{union} of the two eligibility events upper bounds
+the number of accepted orientations. They have equal base weights.
+Expansion gives
+\[
+ |\G_f|\le\sum_z a_z x_z-\sum_{\{z,\bar z\}}b_z'x_zx_{\bar z}.
+\]
+The latter sum uses unordered pairs. The routine \texttt{get}
+forms both arrays by adding two adjacent fibres for each discarded
+bit. The status of $e(z)$ is inherited from the fibre with that bit
+set to one.
+
+\page{4}{Why an integer flow is a certificate}
+For one mark $s$ and row put $b=b_s(k,l)$. The difference in (1)
+is bounded below by
+\[
+ L(x)=\sum_z c_zx_z+\sum_{\{z,\bar z\}}P_z x_zx_{\bar z},
+ \quad c_z=MT_{kl}(z)-ba_z,\quad P_z=bb_z'.
+\]
+Substitute each fixed status, placing constant terms in $C$ and
+updating the linear coefficient of a free partner when necessary.
+Only free variables occur below. The independent minimum over each
+pair takes the least of $0,c_z,c_{\bar z},c_z+c_{\bar z}+P_z$,
+or $\min(0,c_z)$ on a singleton. If the total including $C$ is
+nonnegative the row passes directly.
+
+\subhead{The network.}
+Otherwise write $v_z=x_z$, $u_z=1-x_{\bar z}$, both increasing.
+In each copy place upward edges of the Boolean lattice between free
+vertices. Between copies put $v_z\to u_z$ of capacity $P_z$ whenever
+both endpoints are free. For an assignment, take each vertex with
+value one to be on the source side. The crossing cost of the latter
+edges is twice the quadratic part. The linear part doubles via
+\[
+                  2c_z x_z=c_z(1+v_z-u_{\bar z}).
+\]
+Thus supply $-c_z$ at $v_z$ and $c_z$ at $u_{\bar z}$ suffices.
+Positive supplies are source capacities, and negative ones are
+negated to give sink capacities. Their crossing costs total
+$2\sum_z(c_z x_z-\min(0,c_z))$. Set
+\[
+             Q=-2\left(C+\sum_z\min(0,c_z)\right)>0.
+\]
+The within-copy edges can be capped at $Q$ since none crosses for a
+valid assignment. Every such cut has cost $2L(x)+Q$. Consequently
+any feasible flow of value $Q$ proves the row.
+
+\subhead{Checking feasibility.}
+Store the copies as bit $d$ of a $(d+1)$-cube. The arc along bit $i$
+is indexed by deleting that bit. After the search, \texttt{validate}
+reconstructs endpoints by inserting a zero, checks all nonzero arcs
+against their capacities and recomputes net outflow at every vertex.
+The net must fit its signed supply, both terminal totals must be
+$Q$, and fixed vertices must be unused. This needs no claim that
+the search is optimal.
+
+\page{5}{Combining two incomplete tests}
+For a fixed pivot pair write
+$D_s(k,l)=M|\Gamma_{kl}\G_f|-b_s(k,l)|\G_f|$. If a tested mark has
+no deferred rows, it works for all rules with the current pivots.
+Otherwise denote the deferred rows by $R_s$. For two marks $s,t$
+the verifier seeks, for each $(v,w)\in R_s\times R_t$, positive
+integers $a,b$ such that
+\[
+                         aD_s(v)+bD_t(w)\ge0.                   \tag{3}
+\]
+The integers may depend on the ordered row pair. If both $s,t$
+failed on one rule, a strict violation for each would contradict
+(3) for those two rows. Thus one mark works for that rule.
+Different rules are free to use different marks.
+
+\subhead{Testing (3).}
+Use the full $m$-cube with variable $f(y)$ at each word.
+Writing $\widetilde T_v$ for $T_v$ extended by zero outside the
+forced end bits, the linear coefficients are exactly
+\[
+      M\big(a\widetilde T_v(y)+b\widetilde T_w(y)\big)
+         -\big(ab_s(v)+bb_t(w)\big)\mu(y).
+\]
+Here a pair of complementary ones is forbidden. Omit this option
+in the independent minimum, and cap each between-copy edge at $Q$.
+It never crosses for a valid rule. The certificate of Section 4
+therefore applies verbatim. The program prints the successful
+multipliers. A partial attempt can be discarded before a different
+pair of marks is tested.
+
+\subhead{Returning to arbitrary families.}
+By [F, Sections 9--10], shifting and the ordered sampling of bridges
+give random increasing intersecting rules $f$ with
+\[
+          \E|\G_f|=|\G|,\qquad
+          \E|\Gamma_{kl}\G_f|\le|\Gamma_{kl}\G|.
+\]
+For each realization use a successful mark $s(f)$. Give mark $i>0$
+mass $\E[|\G_f|\ind_{\{s(f)=i\}}]/M$, and give unused mass to zero.
+Then (1) implies (2) simultaneously for all rows. The argument only
+uses the existence of an admissible mark for each realization.
+
+\subhead{Scope.}
+At rank four a general family can already need two nonempty blocks
+in (2). At rank 110 a sign rule itself can require mixing, as shown
+in \emph{Four signs can force mixing}. No conclusion for all ranks
+follows from (1) alone.
+
+\page{6}{Reproduction and numerical bounds}
+Use a 64-bit compiler supporting signed \texttt{\_\_int128}. From the
+distributed \texttt{checks} directory, one standard build and run is
+\begin{center}
+\texttt{clang -O3 -std=c11 cut.c -o cut}\\
+\texttt{./cut 1 21}\\
+\texttt{clang -O3 -std=c11 compact.c -o compact}\\
+\texttt{./compact 22 22}
+\end{center}
+On Windows we used the Lean toolchain, for instance
+\texttt{leanc -O3 -std=c11 -DLEAN\_CRT cut.c -o cut.exe}.
+Use the same options for the compact source.
+The endpoints of the range are inclusive. A further $p,q$ restricts
+the run to one pivot pair and prints \texttt{LOCAL}. A rank counts
+only with \texttt{PASS}, the expected number of pairs and no
+uncertified pair. Nonzero exit means the requested run is incomplete.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Rank & Pivots & Two choices & Direct & Attempts & Verified flows\\
+\midrule
+1--13 & 125 & 2 & 5964 & 265 & 252\\
+14 & 36 & 1 & 2716 & 171 & 164\\
+15 & 42 & 1 & 3806 & 257 & 246\\
+16 & 49 & 2 & 4853 & 371 & 357\\
+17 & 56 & 2 & 6469 & 519 & 497\\
+18 & 64 & 4 & 8337 & 737 & 694\\
+19 & 72 & 4 & 10470 & 918 & 875\\
+20 & 81 & 7 & 13460 & 1222 & 1136\\
+21 & 90 & 9 & 16773 & 1501 & 1401\\
+22 & 100 & 20 & 18461 & 1839 & 1702\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final three counts include intermediate searches. The log
+\texttt{native-check.txt} gives individual decisions. Ranks 1--16
+also pass the Python implementation of [F]. The path recurrence
+and the flow representation differ between the two programs.
+
+\page{7}{Keeping large flows in memory}
+For the last part of the computation the program
+\texttt{compact.c} uses a block count already certified for the
+same row at the current pivot pair. A result proved for $b$ in
+Section 4 applies without change for any smaller block count,
+since $|\G_f|\ge0$. A deferred test may be deferred again at
+larger cost. The latter operation never certifies a row.
+Only adjacent candidate marks with conflicts on opposite pure
+directions are tried jointly. Each deferred row still requires
+the full cross-product check of Section 5 if a pair is used.
+
+\subhead{Exact rescaling.}
+Keep all objectives, constant terms and the original requirement
+$Q$ in signed 128-bit arithmetic. For each flow choose a power of
+two $U$ so that $Q'=\lceil Q/U\rceil\le 2^{57}$.
+For each finite capacity $c$ use
+$\min(Q',\lfloor c/U\rfloor)$ and for a noncrossing constraint
+use $Q'$. An integer flow of value $Q'$ yields a flow in original
+units of value $UQ'\ge Q$. On constraints never crossed by a valid
+assignment, the bound $UQ'$ is legitimate in place of $Q$.
+In the independent verification, finite between-copy capacities
+and all terminal balances are compared again in original units.
+Thus rounding can make a sufficient test inconclusive, but cannot
+produce a false positive. In storage units any intermediate
+vertex balance is bounded by $24\cdot 2^{57}<2^{63}$. All stored
+interior flows use signed 64-bit slots.
+
+\subhead{Arithmetic.}
+The supplied code limits $m$ to 23. All Pascal entries through row
+49 fit in signed 64 bits. Write $W=2^{2m}$. Each path count is at
+most $W$, and the combined block count is at most $7W$.
+For a single row, summing absolute coefficients including pair
+terms gives at most $2W^2$. For a joint row the bound is
+$3(a+b)W^2/2\le 10.5W^2$. Substitution cannot increase this sum.
+Thus $Q\le21W^2$. Even a full sum at a vertex of degree 24 is
+below $2^{103}$ even if a noncrossing capacity
+is raised to at most twice the target. Validated terminal totals are bounded by the
+sums of supplies. Time measurements play no role.
+
+\subhead{All ranks.}
+For $m\ge 23$ write $m=3z+e$ with $0\le e\le2$.
+\emph{Counting missing pairs at two cut boundaries}, Section 1,
+gives (2) for $M-|\G|\le\min(4095,(3+e)2^z-4)$. This is
+nondecreasing and starts at 636. The finite theorem handles all
+smaller ranks, proving the uniform bound in the introduction.
+\end{document}

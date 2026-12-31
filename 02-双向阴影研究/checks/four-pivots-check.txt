@@ -1,0 +1,5 @@
+Fixed constants and positive-word counts pass.
+Ordered bridge comparisons: 378; individual words: 43008.
+Largest observed density ratio: 21/4 at (7, 9, 9, 7, 6, 0).
+Cell independence and common-excursion activity comparisons: 1944.
+PASS

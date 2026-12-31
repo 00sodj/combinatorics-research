@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A tail envelope for the left boundary}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A tail envelope for the left boundary}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A tail envelope for the left boundary}
+\par\medskip\noindent
+The left-boundary estimate can use successive differences of
+a monotone sequence of coefficients. The resulting total mass
+has no factor for the number of dyadic intervals. The same
+construction allows a second cut at the right end.
+
+\head{1}{Setup and estimate}
+Use the notation of \emph{Both shadow directions near the
+middle-layer maximum} [A, Sections 3--4]. Let \(1\le p<q\le3\ell\)
+and \(m\ge40\ell\). In a uniform walk of \(2m\) unit steps
+from zero to zero put
+\[
+ R_t=\min\{r\ge t:Z_{2r}=0\},\qquad
+ V=\max\{v\le m-h:Z_{2v}=0\},\qquad \nu_t(r)=\Prb(R_t=r).
+\]
+Here \(0\le h\le m\) is an arbitrary right cut.
+For \(p\le r<q\) let \(\ev_r\) be an event determined by the
+signs at times \(1,3,\ldots,2r-1\), with \(\ev_{r+1}\subseteq\ev_r\).
+For example, as in [A], take the event that both orientations
+of the prefix are accepted by an increasing rule when all later
+positions are positive. Set
+\(B_{r,t}=\Prb(\ev_r\mid R_t=r)\), putting zero at impossible
+conditionings.
+
+For the powers of two \(d\le q-p\), let
+\[
+ n_d=\min(q-1,p+2d-2),\quad I_d=[p+d-1,n_d],\qquad
+ \Lambda_t(d)=\sum_{r=p}^{n_d}\nu_t(r).
+\]
+Use exactly the coefficients from [A] and their tail maxima
+\[
+   C_d=\max_{1\le t\le n_d}
+        \frac{\sum_{r\in I_d}\nu_t(r)B_{r,t}}{\Lambda_t(d)},
+             \qquad T_d=\max_{x\ge d} C_x ,
+\]
+where the maximum over \(x\) runs over the same powers of two.
+Write \(T(r)=T_d\) on \(I_d\), with \(T_{2d}=0\) beyond the
+last interval. Then
+\(T(r)=\sum_{d:n_d\ge r}(T_d-T_{2d})\).
+
+\begin{thm}\label{main}
+For each \(0\le t\le m\), summing over \(p\le r<q\),
+\begin{align}
+ \sum_r\nu_t(r)B_{r,t}
+ &\le16\sum_r\nu_t(r)T(r),\label{single}\\
+ \sum_r\Prb(R_t=r,V\ge q)B_{r,t}
+ &\le32\sum_r\Prb(R_t=r,V\ge q)T(r).\label{mixed}
+\end{align}
+\end{thm}
+We retain one fixed \(t\) across the intervals until the last
+step of the estimate. The maximizing index in \(C_d\) is allowed
+to change with \(d\).
+
+\newpage
+\head{2}{The single-cut estimate}
+Fix \(1\le t<q\), since all other cases vanish. Put
+\(a=\max(p,t)\), \(a_s=4^{-s}\binom{2s}s\), and
+\(e_s=a_{s-1}/(2s)\) for \(s\ge1\). As in [A, Section 5],
+\[
+ \nu_t(r)=\frac{t a_t a_{r-t}}r\frac{a_{m-r}}{a_m}.
+\]
+Given \(R_t=r\), the last excursion of the prefix begins at
+a zero \(2u\) with \(0\le u<t\). Splitting at this zero gives
+\[
+ \phi_t(r):=\nu_t(r) B_{r,t}
+  =\frac{a_{m-r}}{a_m}\sum_{u<t}a_u e_{r-u}K_{u,r}.
+\]
+Here \(K_{u,r}\) is the probability of \(\ev_r\) on an ordinary
+bridge of size \(u\) followed by one fair sign repeated through
+position \(r\). For fixed \(u\) it is nonincreasing in \(r\)
+by nesting. For \(a\le s\le r<q\), therefore,
+\begin{equation}\label{decay}
+ \phi_t(r)\le\sqrt{\frac{m-s}{m-r}}\,(s/r)^{3/2}\phi_t(s)
+       \le(s/r)\phi_t(s).
+\end{equation}
+Indeed \(a_{j+1}/a_j\ge\sqrt{j/(j+1)}\) and
+\(e_{j+1}/e_j\le(j/(j+1))^{3/2}\) by the binomial ratios.
+Use \((s-u)/(r-u)\le s/r\), and \(r+s\le m\).
+
+\subhead{Intervals with \(d<a\).}
+First take a full interval, so \(n_d=p+2d-2\).
+If \(a\ge p+d-1\), then \(\Lambda_t(d)=\nu_t(I_d)\).
+Otherwise the earlier part \([a,p+d-2]\) has fewer than \(d\)
+terms. As \(a_{m-r}\) increases and \(n_d/a\le3\),
+\[
+ \frac{\Lambda_t(d)-\nu_t(I_d)}{\nu_t(I_d)}
+ \le3\,\frac{\sum_{j=0}^{d-1}a_j}{\sum_{j=d}^{2d-1}a_j}
+ \le 3(1+\sqrt2).
+\]
+For the first bound, in the sums of \(a_{r-t}\) pad the earlier
+interval to length \(d\) and shift the later one to follow it.
+Shifting both back to start at zero increases the ratio since
+\(a_{j+1}/a_j\) increases. For the second, use
+\(\sum_{j<d}a_j=2d a_d\) and \(a_{2d}\ge a_d/\sqrt2\).
+Thus the charge of each such interval is at most
+\((1+3(1+\sqrt2))T_d\nu_t(I_d)\).
+
+\subhead{The first larger interval and its tail.}
+Let \(d_0\) be the first power of two at least \(a\).
+If this interval exists and is full, put \(n=n_{d_0}\le3d_0\).
+For every \(s\in I_{d_0}\), \eqref{decay} gives
+\[
+ \sum_{r=n+1}^{q-1}\phi_t(r)
+ \le\sqrt{40/37}\,\phi_t(s)\sum_{r>n}(n/r)^{3/2}
+ \le 2n\sqrt{40/37}\,\phi_t(s).
+\]
+Average over \(s\). Including \(I_{d_0}\), the cost is at most
+\((1+6\sqrt{40/37})C_{d_0}\Lambda_t(d_0)\).
+
+\newpage
+For any \(d\), \(C_d\Lambda_t(d)\le\sum_r \nu_t(r)T(r)\)
+because \(T(r)\ge C_d\) throughout \([p,n_d]\).
+This also pays for the final shortened interval if it was not
+covered above. These two uses are alternatives, as the first
+larger full interval already covers everything after it.
+Adding the estimates proves \eqref{single}, since
+\[
+       1+3(1+\sqrt2)+1+6\sqrt{40/37}<16 .
+\]
+
+\head{3}{The right cut and the convolution}
+Fix a feasible \(v\ge q\). Given \(V=v\), the prefix is an
+ordinary bridge of size \(v\). This multiplies \(\nu_t(r)\),
+for \(a\le r<q\), by the nondecreasing factor
+\[
+                 \omega_r=\frac{a_m a_{v-r}}{a_v a_{m-r}} .
+\]
+The monotonicity follows from the successive ratios of \(a_s\).
+Conditional on \(R_t=r\), the event \(V=v\) imposes no further
+restriction through \(r\). The average of \(\omega_r\) over
+\([a,q-1]\) is at most \(2\omega_a\). Indeed
+\(\omega_r/\omega_a\le a_{v-r}/a_{v-a}\). The average of
+\(a_j\) on the terminal interval \([v-q+1,v-a]\) is at most its
+average on \([0,v-a]\), which is at most \(2a_{v-a}\) by the
+partial-sum identity.
+
+Since \(\phi_t\) decreases by \eqref{decay}, cross multiplication
+gives \(\sum\omega_r\phi_t(r)\le2\omega_a\sum\phi_t(r)\).
+Apply \eqref{single} and \(\omega_a\le\omega_r\) on the support.
+Averaging over \(v\ge q\) proves \eqref{mixed}.\hfill\(\square\)
+
+\subhead{Application to both terms in the left charge.}
+Use \emph{Localizing the defect of an intersecting sign rule}
+[L, Sections 3--6] with the hypotheses there. For the actual
+left cut \(i\) put \(L_r=\{R_i=r,V\ge q\}\) and let \(F_r\)
+mean rejection after both cuts on \(L_r\). Write
+\(\alpha=\ell/(m-p+1)\), so \(\Prb(F_r)\le\alpha\Prb(L_r)\).
+By [L, (6)], for \(r\ge p\),
+\[
+ \nu_i(r)=\sum_{t=p}^r w_t\nu_t(r),\qquad
+ \nu_i(r)\widehat B_{r,i}=\sum_{t=p}^r w_t\nu_t(r)B_{r,t},
+ \qquad w_t\ge0.
+\]
+The conditional factor \(\Prb(V\ge q\mid R_t=r)\) depends only
+on \(r\), since the remaining bridge is fresh. Thus \eqref{mixed}
+applies to \(B_{r,i}\) directly and to \(\widehat B_{r,i}\) by
+multiplication by \(w_t\) and summation over all \(t\). In [L, (9)]
+the combined charge is at most
+\[
+ \half\sum_r (B_{r,i}+\widehat B_{r,i})\Prb(F_r)
+ \le32\alpha\sum_d(T_d-T_{2d})\Prb(p\le R_i\le n_d,\ V\ge q).
+\]
+The differences sum to \(T_1\le1\).
+The right-hand cost of assigning these weights is a separate
+question. The companion \texttt{check\_envelope.py} gives exact
+finite checks of the estimates.
+\end{document}

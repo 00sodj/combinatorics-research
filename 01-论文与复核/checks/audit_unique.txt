@@ -1,0 +1,5 @@
+Lagrange interpolation: lower 0 420
+Lagrange interpolation: lower 1 420
+Lagrange interpolation: upper 0 666
+Lagrange interpolation: upper 1 666
+Independent Collatz checks: 31799 601

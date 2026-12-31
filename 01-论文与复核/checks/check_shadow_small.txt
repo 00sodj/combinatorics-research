@@ -1,0 +1,8 @@
+r=3: 1 families, 0 exceptions
+r=4: 16 families, 0 exceptions
+r=5: 1450 families, 12 exceptions
+m=5, r=5: projection counts {2: 12}
+m=6, r=5: projection counts {2: 72}
+r=6: 1317870 families, 522 exceptions
+m=6, r=6: projection counts {3: 514, 2: 8}
+All sign families certified.

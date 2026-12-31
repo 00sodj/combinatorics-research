@@ -1,0 +1,510 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two adjacent marks}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Two adjacent marks}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\newcommand{\om}{\omega}
+\newcommand{\Ga}{\overline\Phi}
+\newcommand{\Win}{\mathcal I}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\err}{\varepsilon}
+\newcommand{\Mass}{\mathcal M}
+\newcommand{\size}{\mathcal D}
+\newcommand{\asym}{\mathrel{\sim}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Two adjacent marks}
+\par\medskip\noindent
+A pair of adjacent blocks suffices if the two projections that
+exclude opposite paths overlap across a single even time.
+At nonzero heights the two blocks agree. At zero, a comparison
+on two independent bridges gives a common weight for every
+depth.
+
+\head{1}{Statement}
+For an \(m\)-set \(A\subseteq[2m]\) use the bridge
+\(Z_i=2|A\cap[i]|-i\), \(0\le i\le2m\).
+Let \(\G\) be defined by an increasing Boolean function \(f\)
+in the pointwise path order, and write
+\[
+ \Hh_j=\{A:Z_{2j-1}>0\},\quad
+ \Gamma_{kl}\G=\left\{B\in\binom{[2m]}{m-k+l}:
+       |A\setminus B|\le k\text{ for some } A\in\G\right\}.
+\]
+Fix \(1\le j<m\), put \(r=m-j,\ t=2j\),
+\(N=\binom{2m}m,\ \theta=2|\G|/N\).
+
+\begin{thm}\label{main}
+Suppose every pair \(Z,Y\) accepted by \(f\) satisfies
+\[
+   Z_{0:t+1}\ne-Y_{0:t+1},\qquad
+   Z_{t-1:2m}\ne-Y_{t-1:2m}.                          \tag{A}
+\]
+There is a single \(w\in[0,1]\) such that for all
+\(0\le k,l\le m\),
+\[
+  |\Gamma_{kl}\G|
+   \ \ge\ \theta
+    \big(w|\Gamma_{kl}\Hh_j|+(1-w)|\Gamma_{kl}\Hh_{j+1}|\big).
+\]
+\end{thm}
+
+In terms of sets, each pair must have an agreement of membership
+bits among the first \(t+1\) labels and also among the last
+\(2r+1\) labels. Either equal bit value counts. This precludes
+complements, so \(\theta\le1\). An explicit interval of valid
+weights appears in Section~5. The proof uses the half-walk
+couplings in \emph{Two projections of a bridge} [P].
+\newpage
+\head{2}{Two independent bridges at zero}
+Condition the uniform base bridge on \(Z_t=0\).
+Read both halves from the outside towards the mark.
+They are independent uniform bridges of lengths \(2j,2r\).
+Write \(f(L,R)\) for their joined value. Each half has a
+last sign, the sign at its penultimate step. On either side
+a superscript \(+\) denotes a sample conditional on positive
+last sign and \(-\) denotes its full negative. Thus, taking
+independent samples \(L^+,R^+\), define
+\[
+ \begin{pmatrix} A&B\\ C&D\end{pmatrix}
+     =\begin{pmatrix}
+        f(L^+,R^+)&f(L^+,R^-)\\
+        f(L^-,R^+)&f(L^-,R^-)
+       \end{pmatrix},\qquad
+ \gamma_0=\Prb(f=1\mid Z_t=0)=\tfrac14\EE[A+B+C+D].
+\]
+Use \(|L|=|L^+|,\ |R|=|R^+|\) pointwise. Put
+\begin{align*}
+ u&=f(|L|,R^+), &v&=f(|L|,R^-),\\
+ a&=f(L^+,|R|), &b&=f(L^-,|R|),\\
+ \ell&=u+v-C, &d&=a+b-B.
+\end{align*}
+By monotonicity \(u\ge\max(A,C)\), \(v\ge\max(B,D)\),
+\(a\ge\max(A,B)\) and \(b\ge\max(C,D)\).
+In particular \(\ell,d\ge0\). We claim
+\begin{equation}
+        \ell+d\ge A+B+C+D,\qquad
+        \EE(u+a)\ge4\gamma_0 .                         \label{budget}
+\end{equation}
+For the first inequality use \(B+C\le1\) by complement
+exclusion. If \(B=C=0\), the bounds just given suffice.
+If \(B=1\), then \(a=v=1\), \(u\ge A,\ b\ge D\), and
+\(d=b\). If \(C=1\), use symmetry.
+
+For the second, let \(\widetilde R^-\) be obtained from
+\(R^+\) by reversing only its last excursion sign. It has
+the law of \(R^-\), and \(\widetilde R^-\le R^+\).
+By the first exclusion in (A), for either choice of sign,
+\[
+ f(L^\pm,R^+)+f(L^\mp,\widetilde R^-)\le u .
+\]
+Thus \(\EE u\ge\max(\EE[A+D],\EE[B+C])\ge2\gamma_0\).
+The other exclusion gives \(\EE a\ge2\gamma_0\).
+\newpage
+\head{3}{Full activation of one side}
+On a base bridge of length \(2j\), let a cut of length
+\(i\in\{0,\ldots,j\}\) make every excursion touching the first
+\(i\) odd positions positive. Call the side active if its last
+excursion is touched, in which case the entire side becomes
+its absolute value. Equivalently the first zero at or after
+\(2i\) is the terminal one. The cut length may be random,
+independently of the bridge. The right side uses length \(2r\)
+and the same convention.
+
+\begin{lem}\label{active}
+Let \(X^\pm\) be the two signed versions on a side from
+Section~2. Conditional on activity of positive probability,
+write \(Y^\pm\) for the corresponding pair. They admit a
+coupling with
+\[
+             |Y|\ge |X|,\qquad Y^+\ge X^+,\qquad Y^-\le X^- .
+\]
+\end{lem}
+
+\subhead{Proof.}
+It suffices to treat a fixed cut giving positive probability,
+then mix the couplings with the conditional law of the cut.
+Read the absolute bridges backwards from their terminal zero.
+The conditioned path must avoid zero until it has traversed the
+prescribed final segment. Its first step is to one.
+The unconditioned absolute path is the reflected walk bridge
+of [P, Section 3], since fixing the last sign does not affect
+absolute values.
+
+Use common quantiles to keep the conditioned absolute path
+above the unconditioned one. At unequal heights this is automatic.
+At equal positive heights during the restriction, taking the up-step
+weakly increases the probability of satisfying all remaining
+restrictions compared with the down-step. Indeed unconditioned
+reflected bridges to zero from two ordered starting heights are
+ordered by common quantiles, and avoiding zero over an initial
+segment is increasing. A down-step hitting a forbidden zero
+is ruled out directly. Once the restriction ends, both
+transitions at equal heights are identical.
+
+At the first return of the conditioned absolute path, the lower
+path is also at zero. Use identical remaining walks. Up to that
+return orient the conditioned path positively, and give the
+unconditioned path its required first positive excursion and
+independent fair signs thereafter. After the common zero give
+the two paths identical fair signs. The asserted signed order
+follows, and negation gives the other orientation.
+\hfill\(\square\)
+\newpage
+\head{4}{The gains on activation}
+Take independent cuts on the two sides. Let their activity
+events be \(I,J\) of probabilities \(p,q\), respectively.
+Only the changes on active sides will be counted. Any changes
+on inactive sides weakly help by monotonicity.
+
+\subhead{Left activation.}
+With \(I\) imposed, replace \(L^\pm\) by the coupled \(Y^\pm\)
+of Lemma~\ref{active}. Leave the other side at \(R^\pm\).
+Define \(A',B',C',D',u',v'\) using these new inputs. Four
+times the conditional gain from forcing the active side is
+\[
+              2u'+2v'-(A'+B'+C'+D').
+\]
+It is at least \(\ell(L,R)\).
+
+Indeed \(B'\) and \(D'\) cannot both equal one. Otherwise
+turning positive the last excursion of \(R^-\) in just one
+path would give opposite projections on the left through
+time \(t+1\). If \(A'+C'\le1\), the two column sums are
+at most \(u',v'\) respectively. The gain expression is then
+at least \(u'+v'\ge u+v\).
+
+If \(A'=C'=1\), the first exclusion of (A) forces
+\(B'=D'=0\). Also \(C=1\) since \(L^-\ge Y^-\).
+The gain expression is \(2v'\ge v=\ell\).
+Interchanging the roles of the two sides gives the corresponding
+bound \(d\) for right activation. Each argument also applies
+conditional on activity or inactivity of the other side. Such a
+conditioning preserves its fair final sign and the symmetry of
+its two orientations.
+
+\subhead{Both active.}
+For this case let the two activated pairs be \(Y^\pm,W^\pm\).
+Put \(e=f(|Y|,|W|)\). Four times the gain is at least \(2e\).
+Indeed the original four values sum to at most two by
+complement exclusion, and all vanish if \(e=0\).
+Under independent couplings from Lemma~\ref{active} we also have
+\begin{equation}
+ \ell(L,W)\le e+\ell(L,R)-u,\qquad
+ d(Y,R)\le e+d(L,R)-a .                              \label{cross}
+\end{equation}
+For the first bound, \(u(L,W)\le e\), \(v(L,W)\le v(L,R)\)
+and \(C(L,W)\ge C(L,R)\). The second follows by symmetry.
+\newpage
+\head{5}{An interval of common weights}
+Let \(\Delta\) be the gain after the two cuts on the independent
+bridges. Integrate the left-only estimate of Section~4 over
+the other side with its activity excluded. Its contribution to
+\(4\EE\Delta\) is bounded below by
+\(p\EE\ell(L,R)-pq\EE\ell(L,W)\).
+In fact the law conditional on inactivity multiplied by
+\(1-q\) is the original law minus \(q\) times the active law.
+Applying this also on the right and using \eqref{cross} gives
+\begin{align*}
+ 4\EE\Delta
+ &\ge p\EE\ell+q\EE d+
+            pq\,\EE[2e-\ell(L,W)-d(Y,R)]\\
+ &\ge p(1-q)\EE\ell+q(1-p)\EE d+pq\,\EE(u+a).
+\end{align*}
+Terms of zero mass are omitted. The argument applies also when
+an activity probability is one.
+
+By \eqref{budget}, choose any \(w\in[0,1]\) satisfying
+\begin{equation}
+             4\gamma_0 w\le\EE\ell,\qquad
+             4\gamma_0(1-w)\le\EE d .                  \label{weight}
+\end{equation}
+When \(\gamma_0=0\) any \(w\) is allowed. This choice depends
+only on the original rule at the zero slice. It gives
+\begin{equation}
+             \EE\Delta\ge\gamma_0(wp+(1-w)q).          \label{zero}
+\end{equation}
+
+\subhead{The lifted walks at zero.}
+As in [P, Section 2], target sets of size \(m-k+l\) correspond
+to walks \(Q\) from \(2k\) to \(2l\) with \(2m\) steps.
+Their acceptance is \(f(\widehat Q)\), where
+\(\widehat Q_i=\min(Q_i,i,2m-i)\). Any base path below \(Q\)
+lies below \(\widehat Q\). For \(Q_t=0\), the two lifted halves
+are independent walks from \(2k,2l\) to zero in \(2j,2r\) steps.
+Put
+\begin{gather*}
+ D_h(k)=\binom{2h}{h-k},\qquad W_h(k)=D_h(k)/D_h(0),\\
+ C_L=W_j(k),\qquad C_R=W_r(l),\qquad C_*=C_LC_R,
+\end{gather*}
+with invalid binomial coefficients zero and \(W_{-1}(k)=0\).
+\newpage
+If \(C_*>0\), give the left cut length \(i\in[0,j]\)
+probability \((W_i(k)-W_{i-1}(k))/C_L\), with analogous
+probabilities on the right. The first-zero matching [P, Lemmas
+2--3] couples each lifted side above its cut base bridge.
+Explicitly, match the first zero of the lifted side with the
+first zero of the base side at or after the cut, using the
+convolution identity [P, equation (2)]. The lifted initial
+segment dominates the absolute initial segment and the
+remaining bridge can be identical. This includes a first
+hit at the terminal time. A cut side is active precisely
+when this first hit is terminal.
+
+Thus \(p=k/j,\ q=l/r\). Indeed the last sign on the lifted
+left side is positive with probability \((1+k/j)/2\), by
+counting down-steps in the final position. It is certainly
+positive on a terminal first hit and fair otherwise.
+The right side is similar. Put \(h=wp+(1-w)q\).
+When \(C_*=0\) the zero slice is absent, and put \(p=q=h=0\).
+Writing \(b_0=D_j(0)D_r(0)\), the zero slice contributes
+\[
+        \text{at least } b_0 C_*\gamma_0(1+h)
+        \quad\text{to the accepted count by \eqref{zero},}
+\]
+and exactly \(b_0C_*(1+h)/2\) to the weighted block count.
+
+\head{6}{The nonzero heights}
+Now \(z\) ranges over positive even heights through
+\(z_0=2\min(j,r)\). Put
+\[
+ b_n(z)=\binom n{(n+z)/2},\quad b(z)=b_{2j}(z)b_{2r}(z),\quad
+ U(z)=\frac{\binom{2j}{j+z/2-k}\binom{2r}{r+z/2-l}}{b(z)}.
+\]
+Take independent uniform base halves \(L,R\) ending at \(z\),
+read from the outside. Use
+\begin{align*}
+    F(z)&=\EE f(L,R)+\EE f(-L,-R),\\
+    T(z)&=\min\{\EE f(|L|,R),\EE f(L,|R|)\}.
+\end{align*}
+Both blocks now test the sign of \(Q_t\), since a nonzero
+even height and its neighbours have that same sign.
+\newpage
+The following bounds hold, with \(G(z)\) counting all accepted
+lifted paths through either sign of \(z\).
+\begin{align}
+ T(z)&\ge F(z),\qquad T(z)\ge 2\gamma_0,                  \label{T}\\
+ G(z)&\ge b(z)\big(C_*F(z)+(U(z)-C_*)T(z)\big),          \label{G}\\
+ U(z)&\ge C_*(1+h).                                     \label{U}
+\end{align}
+Both \(T,U\) are nondecreasing.
+
+\subhead{Pairing.}
+For the first inequality in \eqref{T}, reflect all of the
+left side and just the final excursion from the last zero
+of the right side. The latter segment includes the step
+at the join. Thus the paired paths are opposite through
+time \(t+1\), and at most one passes. They are both dominated
+by \((|L|,R)\). Interchange the roles for the other bound
+inside the minimum. This pairing preserves the entire zero set.
+The monotonicity of \(T\) follows from the ordered walk
+couplings in [P, Section 3].
+
+At height \(2\) a uniform half walk dominates a bridge ending
+at zero with positive last sign. Indeed its penultimate height
+is \(1\) or \(3\), and the comparison bridge has penultimate
+height \(1\). The absolute half walk also dominates the
+unrestricted absolute base bridge ending at zero, by the
+reversed reflected coupling of [P, Section 3]. Therefore
+\(T(2)\ge\min(\EE u,\EE a)\ge2\gamma_0\) by Section~2.
+
+\subhead{Counts.}
+The binomial ratios give monotonicity of \(U\). If \(C_*>0\),
+its left factor at height \(2\) divided by \(C_L\) is
+\[
+        \frac{(j+1)(j+k)}{j(j+1-k)}
+                 \ \ge\ 1+k/j .
+\]
+The analogous factor on the right is at least \(1+l/r\),
+proving \eqref{U}. The case \(C_*=0\) is immediate.
+\newpage
+\subhead{Verification of \eqref{G}.}
+Apply [P, Lemma 3] on each half, with the following changes
+for even length \(2j\) on the left. Use the ordinary copies
+with masses \(W_i(k)-W_{i-1}(k)\) for \(0\le i\le j\).
+At height \(z>0\), the last copy \(i=j\) is always active.
+For every earlier zero, at time \(2a<2j\), the matching of
+inactive paths is exactly the same convolution as in [P].
+Its common suffix count for either sign is \(b_{2j-2a}(z)\).
+At endpoint \(-z\) this exhausts all lifted paths. At \(+z\)
+the remaining paths avoid zero and dominate the absolute walk
+in each active copy and in the additional copy of mass
+\(\binom{2j}{j+z/2-k}/b_{2j}(z)-C_L\), which is nonnegative
+by the ratio comparison. Use the analogous decomposition
+on the right.
+
+As in [P, Section 7], the ordinary pairs have mass \(C_*\)
+after normalization by \(b(z)\). On doubly inactive pairs
+use both lifted signs. If either side is active, use the positive
+lifted walk and the pairing from Section~6. The total pays for
+\(C_*F(z)\). For all other pairs at least one side dominates
+its unrestricted absolute walk and the other, on summing
+its cut states, dominates its ordinary walk. This contributes
+at least \((U(z)-C_*)T(z)\), as required.
+
+\subhead{Above the base range.}
+Write \(H_>\) for the number of lifted paths with \(Q_t>z_0\).
+A shorter side cannot hit zero on such a path. It dominates
+the absolute walk to \(z_0\) by [P, Lemma 2], and the other
+side dominates the ordinary walk to \(z_0\). Hence this part
+contributes at least \(H_>T(z_0)\). A height below \(-z_0\)
+is impossible. These arguments use actual lower base bridges,
+so the caps on \(Q\) preserve every comparison.
+\newpage
+\head{7}{Paying for the zero slice}
+Write \(\rho=b_0/N,\ p_z=2b(z)/N,\ F_0=2\gamma_0\).
+Then \(\rho+\sum_{z>0}p_z=1\) and
+\[
+                \theta=\rho F_0+\sum_{z>0}p_zF(z).
+\]
+Let \(H\) denote the weighted block count in Theorem~\ref{main}.
+The previous sections give
+\begin{align*}
+ \frac{2H}{N}
+  &=\rho C_*(1+h)+\sum_{z>0}p_z U(z)+2H_>/N,\\
+ \frac{2}{N}\big(|\Gamma_{kl}\G|-\theta H\big)
+  &\ge \rho C_*h(F_0-\theta) + (2H_>/N)(T(z_0)-\theta)\\
+  &\qquad+\sum_{z>0}p_z(U(z)-C_*)(T(z)-\theta).
+\end{align*}
+If \(F_0\ge\theta\), each term is nonnegative by \eqref{T}.
+Otherwise
+\[
+ \sum_{z>0}p_z(T(z)-\theta)
+    \ge \sum_{z>0}p_z(F(z)-\theta)=\rho(\theta-F_0)>0 .
+\]
+In particular \(T(z_0)\ge\theta\). The functions
+\(U-C_*\) and \(T-\theta\) are nondecreasing. Applying
+the covariance inequality for a single ordered variable under
+probabilities \(p_z/(1-\rho)\), then using \eqref{U}, gives
+\[
+ \sum_{z>0} p_z(U(z)-C_*)(T(z)-\theta)
+          \ \ge\ C_* h\,\rho(\theta-F_0).
+\]
+This cancels the possible loss at zero and proves the theorem.
+\hfill\(\square\)
+
+\subhead{Role of the two averages.}
+The weight uses the conditioned density \(\gamma_0\), which
+need not be the original density \(\theta/2\). The last
+calculation is needed even when the conditional zero-slice
+comparison is sharp.
+
+\medskip\noindent
+[P]\quad \emph{Two projections of a bridge}, companion research
+draft, \texttt{path-join.pdf}, Sections 2--8.
+\newpage
+\head{8}{An example with many relevant signs}
+Write \(x_i=\ind_{\{Z_{2i-1}>0\}}\). Choose a block of four
+positions strictly before \(j\) and another block of four
+strictly after \(j+1\). On each block arrange the four signs
+in a square. Let \(U\) mean a complete positive row, \(V\) a
+complete positive column, and \(M\) at least one positive sign.
+Use subscripts \(L,R\) for the two blocks. Take the rule
+\[
+  (x_j x_{j+1} M_L M_R)\ \lor\
+        (x_j U_L U_R)\ \lor\ (x_{j+1} V_L V_R).
+\]
+Pairs of accepted sign words share a positive position in
+\([1,j+1]\) and in \([j,m]\). In particular when the last
+two alternatives are used on different words, the chosen
+row and column cross on each side. Thus (A) holds.
+
+Two words using disjoint positive rows on both sides may have
+only position \(j\) in common. Two using disjoint columns
+may have only \(j+1\) in common. The projection test from
+[P] therefore fails at every individual mark. Indeed, given
+two words disjoint on one side of a mark, enlarge them to have
+complementary signs on that side, and use the bridges that
+return to zero after each sign. Their corresponding half paths
+are then opposite.
+
+The two blocks may be the first and last four positions,
+with \(j\) near the middle. The latest first positive position
+of an accepted word is at most four, and the earliest last
+positive is at least \(m-3\). Their separation can grow
+without bound. More generally either square can have any side
+length at least two, using its full rows and columns. The example
+shows that the two projection criteria cover different families.
+It makes no claim that a single comparison is impossible.
+\newpage
+\head{9}{Finite verification}
+Run \texttt{python -I -B -S check\_adjacent\_join.py}.
+Only the Python standard library is used. The reference output
+is \texttt{adjacent-join-check.txt}.
+
+\subhead{Testing the interval directly.}
+Through \(m=4\) the script enumerates all nonempty increasing
+families satisfying (A) and tests both endpoints of the
+weight interval \eqref{weight}. It forms the neighbourhood of
+a single set by its defining distance inequality, then takes
+unions. This gives \(189\,322\) rows including both endpoints.
+Linearity in \(w\) covers every point of each interval.
+
+\subhead{Testing the proof at individual heights.}
+For \(2\le m\le5\), check nonnegativity of the two budgets
+and the bounds of Section~2 in expectation. At the zero slice
+check the stronger bound with all three terms of Section~5,
+\[
+ \frac{\#\{\text{accepted lifted walks through zero}\}}{b_0 C_*}
+ \ \ge\
+ \gamma_0+
+ \frac{p(1-q)\EE\ell+q(1-p)\EE d+pq\EE(u+a)}{4}
+\]
+whenever \(C_*>0\). At positive base heights check
+\eqref{G} with the three separate extra-copy means, as
+in [P, Section 10]. Check the bound above the base range
+in aggregate.
+
+Each of these inequalities is linear in the indicator of the
+family. As in [P], branch in an order placing larger paths
+first. Rejecting a path removes every smaller path. Accepting
+it adds its coefficient and forbids both types of conflicts
+in (A). Memoizing the remaining paths and prohibitions gives
+the minimum for each inequality, with the empty family providing
+the value zero. The signed integer sums are packed as in [P],
+with an explicit bound on every row before packing.
+
+These minima use \(204\,672\) states and cover
+\(107\,297\,101\) nonempty family and mark-pair combinations,
+representing \(12\,297\,217\,044\) budget and conditional rows.
+The computations check finite instances independently of the
+general proof.
+\end{document}

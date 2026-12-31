@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Localizing the defect of an intersecting sign rule},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Localizing the defect}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Hplus}{H_+}
+\newcommand{\R}{\mathcal R}
+\newcommand{\wt}{\widetilde}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Bp}{B^+}
+\newcommand{\Bm}{B^-}
+\newcommand{\Bh}{\widehat B}
+\newcommand{\cw}{\mathcal W}
+\newcommand{\gap}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Localizing the defect of an\\[3pt]intersecting sign rule}
+\par\medskip\noindent
+When a cut forces an initial segment of a random walk bridge positive, the loss in a block comparison can be charged at the actual endpoint of the forced segment. The charge involves two probabilities of a projection admitting both orientations. A nonnegative convolution identity assigns the original defect to the same endpoints. This gives finite sufficient tests for a simultaneous comparison at all endpoint lifts.
+
+\head{1}{Setting and purpose}
+Fix $m\ge1$. A low walk is a uniform bridge of $2m$ unit steps from zero to zero. Write $S=\{s\in[m]:Z_{2s-1}>0\}$ and $x_s=\ind_{\{s\in S\}}$. Let $f$ be a nonzero increasing Boolean rule on $2^{[m]}$ whose accepted sets meet pairwise. Write
+\[
+ \gamma=\Prb(f(S)=1),\quad \eps=\tfrac12-\gamma,\qquad
+ p=\max_{f(T)=1}\min T,\qquad q=\min_{f(T)=1}\max T .
+\]
+The accepted suffix $[p,m]$ and prefix $[q]$ imply $p\le q$. The defect event $\gap$ is rejection of both $S$ and $[m]\setminus S$. Its probability is $2\eps$.
+
+Suppose a positive integer $\ell$ satisfies
+\begin{equation}
+ \#\{\text{missing complementary word pairs}\}<2^\ell,
+ \qquad p<q,\qquad m-q+1\ge\ell .                               \tag{1}
+\end{equation}
+A pair is missing when the rule rejects both words. A rejection containing $[p]$ has fewer than $\ell$ positive positions beyond $p$. Otherwise varying those extra positions yields at least $2^\ell$ missing pairs, since a word disjoint from $[p]$ cannot be accepted. In particular $q-p\le\ell$.
+
+\subhead{The desired comparison.}
+Let $A_{kl}(f)$ sum $f$ over walks from $2k$ to $2l$ of length $2m$, using the same sign observations. We seek $u_s\ge0$ on $[p,q]$ such that
+\begin{equation}
+ \sum_s u_s=\gamma,\qquad
+ A_{kl}(f)\ge 2\sum_s u_s A_{kl}(x_s)\qquad (0\le k,l\le m).      \tag{2}
+\end{equation}
+Section 6 gives a sufficient condition by linear inequalities in the tails of $u$. Its feasibility in general is left open. All auxiliary identities and bounds used here are proved below.
+
+\subhead{Verification.}
+The accompanying script \texttt{check\_local\_defect.py} checks the local inequalities and every possible truncation in Section 7 by exact arithmetic. It covers all nonzero increasing intersecting rules satisfying (1) through $m=5$, taking the least admissible $\ell$, and selected examples for $6\le m\le8$. The $27\,663$ cut tests supplement the proofs. They do not establish universal feasibility of the sufficient conditions.
+\page{2}{Cuts and projections}
+The consecutive zeros at times $2a,2b$ of a low walk delimit an excursion occupying $[a+1,b]$. The excursions partition the sign positions. Intervals with the lower endpoint larger than the upper one are empty. Given this partition their signs are independent and fair, by reflection.
+
+A cut $(i,h)$, $0\le i,h\le m$, forces all excursions meeting the first $i$ or last $h$ positions positive. Denote the gain in $f$ by $\Delta\ge0$. Let
+\[
+ R_i=\min\{r\ge i:Z_{2r}=0\},\qquad V=\max\{v\le m-h:Z_{2v}=0\}.
+\]
+The active positions are exactly $[R_i]\cup[V+1,m]$. Write $T_s=\{R_i\ge s\}$ and $A_s=T_s\cup\{V<s\}$. In particular $R_0=0$ and $V=m$ if $h=0$. The expected sign indicator after the cut is $(1+\Prb(A_s))/2$. As proved in Section 9, (2) follows if
+\begin{equation}
+       \E\Delta\ \ge\ \sum_s u_s\Prb(A_s)
+                                      \qquad\text{for every cut}. \tag{3}
+\end{equation}
+
+\subhead{The two kinds of boundary.}
+For $p\le r<q$ put
+\[
+ L_r=\{R_i=r,\ V\ge q\},\qquad D_r=\{V=r,\ R_i<p\}.
+\]
+The $L_r$ partition $A_p\setminus A_q$, and the $D_r$ partition $A_q\setminus A_p$. Let $F_r\subseteq L_r$ be failure of $f$ after the cut. On $A_p\cap A_q$ acceptance is certain after forcing. Indeed a whole accepted prefix or suffix may be forced. Otherwise the word contains $[p]$ and $[q,m]$, and (1) applies.
+
+\subhead{The projection.}
+At each $p\le r<q$, use the rule on $[r]$ given by
+\[
+ Y_r(W)=f(W\cup[r+1,m]),\qquad
+ \mathcal B_r=\{W:Y_r(W)=Y_r([r]\setminus W)=1\}.
+\]
+At least one of the two orientations is always accepted by $Y_r$. If neither were, all $2^{m-r}$ completions of a fixed orientation would give distinct missing pairs, violating (1). Thus for any sign-symmetric prefix law,
+\begin{equation}
+      \Prb(Y_r=1)=\tfrac12+\tfrac12\Prb(\mathcal B_r),\qquad
+      \Prb(Y_r=0)=\tfrac12-\tfrac12\Prb(\mathcal B_r).           \tag{4}
+\end{equation}
+The events $\mathcal B_r$ are nested when viewed on a common full word. Their probabilities below involve different laws.
+\page{3}{A nonnegative convolution at a pivot}
+Write $a_s=4^{-s}\binom{2s}s$. For $1\le t\le r$ let $c_t(r)$ be the probability on a free fair walk that the first zero at or after $2t$ occurs at $2r$. Allow also $c_0(r)=\ind_{\{r=0\}}$. Then
+\begin{equation}
+ c_t(r)=\frac{t}{r}a_t a_{r-t},\qquad
+ \nu_t(r):=\Prb(R_t=r)= c_t(r)\frac{a_{m-r}}{a_m}
+                                     \qquad(1\le t\le r\le m).     \tag{5}
+\end{equation}
+For the first identity let $e_d$ denote the free first return probability at $2d$. The positive first-return paths are counted by $C_{d-1}=\binom{2d-2}{d-1}/d$, by removing the two outer steps and reflecting at the first step below zero. Hence $e_d=2C_{d-1}/4^d=a_{d-1}/(2d)$. For $r>t$, splitting off walks with a zero at $2t$ gives
+\[
+              c_{t+1}(r)=c_t(r)+a_t e_{r-t}.
+\]
+The formula for $c_t(r)$ follows by induction starting at $t=0$ for fixed $r>0$, using $a_{s+1}/a_s=(2s+1)/(2s+2)$. Conditioning on the final zero proves the second identity. We use $\nu_0(r)=\ind_{\{r=0\}}$ and extend $\nu_t(r)$ and $c_t(r)$ by zero for $r<t$.
+
+\subhead{Truncating the distribution of $R_i$.}
+For $1\le i<p$ put
+\[
+    w_t=\frac{i a_i}{t a_t}c_{p-i}(t-i)\qquad(p\le t\le m).
+\]
+For $i\ge p$ put $w_t=\ind_{\{t=i\}}$ and for $i=0$ take every weight zero. In all cases
+\begin{equation}
+ \nu_i(r)=\sum_{t=p}^r w_t\nu_t(r)\quad(r\ge p),\qquad
+ \sum_{t=p}^m w_t=\Prb(T_p).                                     \tag{6}
+\end{equation}
+Indeed for $1\le i<p$ the first equation follows from (5) and
+\[
+     a_{r-i}=\sum_{t=p}^r c_{p-i}(t-i)a_{r-t}.
+\]
+This last identity splits a walk of length $2(r-i)$ ending at zero at its first zero at or after $2(p-i)$. The other cases are immediate. Summing the first equation proves the second. The coefficients $w_t$ are nonnegative, which permits averaging lower bounds indexed by $t$.
+\page{4}{Localizing the original defect}
+For $p\le r<q$, put $d_r=\Prb(f([r]\cup X)=0)$, where $X$ consists of the signs of an independent low bridge of length $2(m-r)$, indexed by $[r+1,m]$. Set
+\[
+  B_{r,t}=\Prb(\mathcal B_r\mid R_t=r)\qquad(1\le t\le r).
+\]
+Here and below a probability conditional on an impossible event can be assigned zero when multiplied by the probability of that event. The prefix in this conditional law is a bridge of length $2r$ with no zero from $2t$ through $2r-2$. There is no restriction when $t=r$.
+
+\subhead{One inequality at each $t$.}
+For $p\le t\le m$ we claim
+\begin{equation}
+          2\eps\ge\sum_{r=t}^{q-1}\nu_t(r)d_r(1-B_{r,t}).         \tag{7}
+\end{equation}
+An empty sum is zero. Given $R_t=r<q$, the prefix $W$ and remaining word $X$ are independent, with $X$ as above. If $f([r]\cup X)=0$ and $Y_r([r]\setminus W)=0$, then both the original word and its complement are rejected. This event and its full reflection are disjoint since $Y_r$ covers at least one orientation of $W$. Reflection preserves $R_t=r$. Thus by (4), the conditional probability of the defect is at least $d_r(1-B_{r,t})$. Summing proves (7).
+
+\subhead{Charging the actual left boundaries.}
+For a fixed cut define
+\[
+ \Bh_{r,i}=
+ \frac{\sum_{t=p}^r w_t\nu_t(r)B_{r,t}}{\nu_i(r)}
+                      \qquad(p\le r<q,\ \nu_i(r)>0).
+\]
+Use zero at a zero denominator. This is a convex average wherever it enters a nonzero term. If $i\ge p$ it is simply $B_{r,i}$ for $r\ge i$. By (6) and (7),
+\begin{align}
+ 2\eps\Prb(T_p)
+ &\ge\sum_{r=p}^{q-1}\nu_i(r)d_r(1-\Bh_{r,i})\notag\\
+ &\ge\sum_{r=p}^{q-1}\Prb(F_r)(1-\Bh_{r,i}).                      \tag{8}
+\end{align}
+The last step uses $\Prb(F_r)\le\nu_i(r)d_r$. Indeed, on $R_i=r$ the remaining bridge is unconditioned, and failure after both cuts implies failure after the left cut alone. Thus (8) uses the actual failures even though (7) was proved without a right cut.
+\page{5}{The two boundary estimates}
+For positive-probability boundaries use
+\[
+ \Bp_{r,i}=B_{r,i}\quad(L_r),\qquad
+ \Bm_{r,i}=\Prb_{\text{bridge of length }2r}
+                           (\mathcal B_r\mid R_i<p)\quad(D_r).
+\]
+The superscripts distinguish prefix laws. In the second expression $i<p$ whenever $D_r$ is possible.
+
+\subhead{Loss on the left.}
+By reflection and the symmetry of $A_p$,
+\[
+ \E[\Delta\ind_{A_p}]
+ =\tfrac12\Prb(A_p)+\tfrac12\Prb(\gap\cap A_p)
+                                  -\sum_{r=p}^{q-1}\Prb(F_r).
+\]
+Conditional on $R_i=r$, the event $F_r$ depends only on the remaining walk. In fact $V\ge q$ is decided there, and all signs through $r$ have been overwritten. When $F_r$ occurs, the original word is rejected. If $Y_r([r]\setminus W)=0$ as well, its complement is rejected too. Exactly as in (7), the reflected event is disjoint and has the same left boundary. Moreover $A_p$ contains both events. Consequently
+\[
+       \Prb(\gap\cap A_p)\ge
+           \sum_{r=p}^{q-1}\Prb(F_r)(1-\Bp_{r,i}).
+\]
+Using $T_p\subseteq A_p$ in (8) gives the local estimate
+\begin{equation}
+  \E[\Delta\ind_{A_p}]
+       \ge\gamma\Prb(A_p)
+         -\tfrac12\sum_{r=p}^{q-1}(\Bp_{r,i}+\Bh_{r,i})\Prb(F_r). \tag{9}
+\end{equation}
+
+\subhead{Gain on the right.}
+On $V=r$ the prefix is a fresh low bridge of length $2r$. The additional restriction $R_i<p$ in $D_r$ involves only that prefix. Given the prefix walk, define
+\[
+ \widetilde Y_{r,i}(W)=Y_r(W\cup[R_i]),\qquad
+ \widetilde B^-_{r,i}=
+ \Prb_{\text{bridge of length }2r}
+ \big(\widetilde Y_{r,i}(W)=\widetilde Y_{r,i}([r]\setminus W)=1
+                 \mid R_i<p\big).
+\]
+Here $R_i$ is read from the walk, so the same active positions are used on its reflection. This overlap is at least $\Bm_{r,i}$, since adding the forced prefix cannot destroy acceptance. On $D_r$ the cut gives exactly $\widetilde Y_{r,i}(W)$, and at least one orientation accepts. Initial conditional acceptance is at most $1/2$ by reflection. Hence
+\begin{equation}
+     \E[\Delta\ind_{A_q\setminus A_p}]
+      \ \ge\ \tfrac12\sum_{r=p}^{q-1}\widetilde B^-_{r,i}\Prb(D_r).           \tag{10}
+\end{equation}
+These estimates hold simultaneously, even when the two cuts interact. They do not require monotonicity of any conditional overlap probability.
+\page{6}{Finite sufficient tests}
+\subhead{Theorem.}
+Under (1), suppose there exist numbers
+\[
+          \gamma\ge\tau_p\ge\tau_{p+1}\ge\cdots\ge\tau_{q-1}\ge0
+\]
+such that for every cut $(i,h)$,
+\begin{equation}
+ \sum_{r=p}^{q-1} \tau_r\big(\Prb(L_r)-\Prb(D_r)\big)
+ \ge \tfrac12\sum_{r=p}^{q-1}
+     \big[(\Bp_{r,i}+\Bh_{r,i})\Prb(F_r)-\widetilde B^-_{r,i}\Prb(D_r)\big].  \tag{11}
+\end{equation}
+Then (2) and (3) hold for $u_s=\tau_{s-1}-\tau_s$ on $[p,q]$, with $\tau_{p-1}=\gamma$ and $\tau_q=0$.
+
+Indeed the claimed $u_s$ have the correct total mass. The active mass is $\gamma-\tau_r$ on $L_r$ and $\tau_r$ on $D_r$. If both pivots are active, the mass is at most $\gamma$. If neither is active the mass is zero. Hence (11), (9), (10) and nonnegative gain on the remaining events imply (3). Section 9 yields (2).
+
+\subhead{A simpler sufficient test.}
+On $L_r$ write $V=v\ge q$. Given these two boundaries, the intervening walk is an unconditioned bridge of length $2(v-r)$. If the word still fails, the number of positive signs in this bridge must be less than $\ell-(r-p)-(m-v)$. On a bridge with $n$ sign positions, their positive count is uniform on $\{0,\dots,n\}$. It follows that
+\[
+ \Prb(F_r\mid L_r,V=v)
+ \le\frac{(\ell-r+p-m+v)_+}{v-r+1}
+ \le\frac{\ell-r+p}{m-r+1}=:\alpha_r
+ \le\frac{\ell}{m-p+1}.
+\]
+The case $v=r$ does not arise. The second inequality uses $\ell\le m-p+1$ and $r-p<\ell$. Thus (11) follows, for example, from the two separate tests
+\begin{equation}
+ \sum_r[2\tau_r-\alpha_r(\Bp_{r,i}+\Bh_{r,i})]\Prb(L_r)\ge0,
+ \qquad
+ \sum_r[\widetilde B^-_{r,i}-2\tau_r]\Prb(D_r)\ge0 .                        \tag{12}
+\end{equation}
+For the uniform count law, let $C(x)=\sum C_j x^j$ be the Catalan series. The first-return decomposition gives $C=1+xC^2$. A sequence of signed excursions has generating function
+\[
+      \frac1{1-xC(x)-yC(y)}
+       =\frac{xC(x)-yC(y)}{x-y}
+       =\sum_{n\ge0}C_n\sum_{j=0}^n x^j y^{n-j}.
+\]
+Here $x,y$ mark positive and negative positions, respectively. This proves the law.
+\page{7}{A monotone envelope and a mass cap}
+The following reduction leaves only a comparison of prefix laws on the right. Write
+\[
+ b_v=\max_{\substack{v\le r<q\\1\le t\le r}} B_{r,t}
+        \quad(p\le v<q),\qquad \alpha=\frac{\ell}{m-p+1}.
+\]
+Then $b_v$ is nonincreasing, and both $\Bp_{r,i}$ and $\Bh_{r,i}$ are at most $b_r$ whenever their coefficients in (9) are nonzero.
+
+\subhead{Corollary.}
+Suppose every cut with $i<p$ and $h>0$ satisfies
+\begin{equation}
+   \tfrac12\sum_{r=p}^{q-1}\widetilde B^-_{r,i}\Prb(D_r)
+        \ \ge\ \alpha\sum_{r=p}^{q-1} b_r\Prb(D_r).              \tag{13}
+\end{equation}
+Then the tails $\tau_r=\min(\gamma,\alpha b_r)$ give (2) and (3). One may also replace the left side of (13) by the actual gain on $A_q\setminus A_p$.
+
+Without the cap on the tails, the first inequality of (12) holds termwise. With a cap we give the argument, since an estimate on a whole activation event need not automatically hold on the part of interest.
+
+Let $p'$ be the first $v\in[p,q-1]$ with $\alpha b_v<\gamma$, or $q$ if none exists. For $r<p'$ the active mass on $L_r$ is zero. Delete those events from $A_p$, leaving the reflection-invariant event
+\[
+      E=A_p\setminus\bigcup_{r=p}^{p'-1}L_r .
+\]
+It contains $T_{p'}$. The only failures after forcing on $E$ are $F_r$ with $r\ge p'$. Use (6) with $p'$ as the truncation index. All the needed inequalities (7) remain valid since $t\ge p'\ge p$. The average in (8) is now formed over $p'\le t\le r$ and is still at most $b_r$. Hence
+\[
+          2\eps\Prb(E)\ge
+               \sum_{r=p'}^{q-1}(1-b_r)\Prb(F_r).
+\]
+The reflection argument for (9) on $E$ gives
+\[
+ \E[\Delta\ind_E]\ge
+ \gamma\Prb(E)-\sum_{r=p'}^{q-1} b_r\Prb(F_r)
+ \ge\gamma\Prb(E)-\sum_{r=p'}^{q-1}\tau_r\Prb(L_r).
+\]
+This pays the required mass throughout $A_p$ in expectation. The right terms are covered by (13) and (10), or the stated actual-gain version. For $i\ge p$ or $h=0$ all $D_r$ are empty. The cap therefore works without any lower bound on $\gamma$.
+\page{8}{Evaluating the projections}
+The quantities in the tests concern ordinary bridges, sometimes conditioned on the final excursion or an earlier zero. We give explicit formulas so that the change of prefix law is visible.
+
+\subhead{The terminal excursion.}
+For $0\le u<r$, let $K_{u,r}$ be the probability of $\mathcal B_r$ on a low bridge of length $2u$ followed by a single fair sign repeated on $[u+1,r]$. With $e_s$ as in Section 3, splitting at the last zero before $2r$ gives
+\begin{equation}
+ c_t(r) B_{r,t}
+    =\sum_{u=0}^{t-1}a_u e_{r-u}K_{u,r}\qquad(1\le t\le r).      \tag{14}
+\end{equation}
+Indeed the no-zero condition at times $2t,\ldots,2r-2$ is exactly $u<t$. The final excursion sign is independent of the earlier bridge. Consequently for $r\ge\max(i,p)$ and $i>0$,
+\[
+ c_i(r)\Bh_{r,i}=
+     \sum_{u=0}^{r-1}a_u e_{r-u}K_{u,r}
+                  \sum_{t=\max(p,u+1)}^r w_t .
+\]
+For fixed $u$ the numbers $K_{u,r}$ are nonincreasing in $r\in[\max(p,u+1),q-1]$. Use the same prefix and keep appending the same final sign. Both projected acceptances can only decrease. A consequence is that for fixed $t$ the product $c_t(r)B_{r,t}$ is nonincreasing over the corresponding range of $r$, since $e_s$ decreases.
+
+\subhead{Avoidance on the prefix.}
+For $i<p$, let $H_{r,i}=\Prb_{\text{bridge of length }2r}(R_i<p)$. Write $J_{u,r;i}$ for the probability of $\mathcal B_r$ on the concatenation of two independent bridges. The first has length $2u$ and is conditioned on $R_i=u$, and the second has length $2(r-u)$. Then
+\[
+ H_{r,i}=\sum_{u=i}^{p-1}c_i(u)\frac{a_{r-u}}{a_r},\qquad
+ H_{r,i}\Bm_{r,i}=\sum_{u=i}^{p-1}c_i(u)\frac{a_{r-u}}{a_r}J_{u,r;i}.
+\]
+Here $i=u=0$ means the first bridge is empty. Terms of zero weight are omitted. By time reversal and (5), for $i<p$,
+\[
+             \Prb(D_r)=H_{r,i}\Prb(V=r)=H_{r,i}\nu_h(m-r).
+\]
+For $p\le r<q$ the corresponding left probability is
+\[
+ \Prb(L_r)=\nu_i(r)\left(1-
+       \sum_{v=r}^{q-1}\Prb_{\text{bridge of length }2(m-r)}
+                            (R_h=m-v)\right)
+\]
+when $h\le m-r$, and zero otherwise. This follows by reversing the remaining bridge after $R_i=r$.
+\page{9}{From cuts to simultaneous comparisons}
+For $a\ge0$ let $N_a(k)=\binom{2a}{a-k}$, with the usual zero convention. Set $W_a(k)=N_a(k)/N_a(0)$, $W_{-1}(k)=0$ and $z_a(k)=W_a(k)-W_{a-1}(k)$. These differences are nonnegative by the product expression $\prod_{s=0}^{k-1}(a-s)/(a+s+1)$ for $a\ge k$. Let $G_{i,h}(f)$ be the low expectation after forcing at both cuts. Then
+\begin{align*}
+ A_{kl}(f)&=N_m(0)\sum_{i,h=0}^m z_i(k)z_h(l)\,G_{i,h}(f)\\
+           &\quad+\left(N_m(k-l)-\frac{N_m(k)N_m(l)}{N_m(0)}\right)f([m]).
+\end{align*}
+To see this, let $d_u^*(k)$ count walks from $2k$ first reaching zero at $2u$, with $d_u^*(0)=\ind_{\{u=0\}}$. The number of length-$2u$ prefixes ending at their first zero at or after $2i$ is $4^u c_i(u)$, using zero for $u<i$. For each $s$, splitting a low walk at this zero gives
+\[
+ N_s(0)=\sum_{u=i}^s4^u c_i(u)N_{s-u}(0)\qquad(0\le i\le s).
+\]
+Multiply by $z_i(k)$ and sum over $i\le s$. The left side becomes $N_s(k)=\sum_{u=0}^s d_u^*(k) N_{s-u}(0)$, whence triangular inversion gives $d_u^*(k)=4^u\sum_{i=0}^u z_i(k)c_i(u)$.
+
+A lifted walk with zeros splits at the first and last. The outer signs are positive and the middle walk is a low bridge. The weighted cut sum counts the same terms by the inversion at both ends, using $R_i\le V$. When $R_i>V$ the cut forces every sign positive, and a lifted walk without zeros is entirely positive as well. Matching total masses gives the bracket above. It is nonnegative since $N_m(k-l)\ge\min(N_m(k),N_m(l))$. Now (3) proves (2) since $f([m])=1\ge 2\gamma$.
+
+\subhead{Mixed neighbourhoods.}
+An $m$-set $A\subseteq[2m]$ has walk $2|A\cap[t]|-t$. Sets with accepted signs form an intersecting family, since a shared positive position $s$ requires both sets to use at least $s$ labels among the first $2s-1$. For a set $B$ of size $m-k+l$, the largest possible prefix counts of an $A$ with $|A\setminus B|\le k$ are $\min(t,m,k+|B\cap[t]|)$, attained by adjoining the first $k$ missing labels and retaining the first $m$. At odd times the signs therefore agree with those of the lifted walk of $B$. Thus (2) compares all such neighbourhoods to the same mixture of block majorities. The tests here apply to one sign rule. This AI-assisted research draft has not been externally peer reviewed.
+\end{document}

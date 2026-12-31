@@ -1,0 +1,136 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Conditioning on a strict majority},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Conditioning on a strict majority}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\Ps}{\mathcal P}
+\newcommand{\prf}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.025}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Conditioning on a strict majority}
+\par\medskip\noindent
+For independent bits of unequal biases at most one half, conditioning on a strict majority stochastically dominates an explicit mixture of single-bit conditionings. The number of inputs is arbitrary. The proof uses an elementary averaging bound and a coupling of adjacent layers.
+
+\head{1}{An exact criterion}
+Let $X\subseteq [n]$ be random, $K=|X|$, $p_i=\PP(i\in X)>0$ and $s=\sum_i p_i=\E K$. Assume full support, and suppose that for every increasing real function $g$ the sequence $k\mapsto\E[g(X)\mid K=k]$ is nondecreasing. For $1\le h\le n$ use the event $F=\{K\ge h\}$.
+
+\subhead{Proposition.}
+With the specified weights $\alpha_i=p_i/s$, the comparison
+\begin{equation}
+   \E[g(X)\mid F]\ \ge\
+             \sum_{i=1}^n \frac{p_i}{s}\E[g(X)\mid i\in X]         \tag{1}
+\end{equation}
+holds for every increasing $g$ if and only if $\PP(F)\le s/n$.
+
+\subhead{Proof.}
+The right side is $\E[Kg(X)]/s$, the expectation under size bias. Necessity follows from $g(X)=\ind_{\{X=[n]\}}$ and full support. For sufficiency compare upper tails of $K$. For $t\le h$ the conditional tail is one. For $t>h$,
+\[
+ \PP(K\ge t\mid F)=\frac{\PP(K\ge t)}{\PP(F)}
+     \ge \frac{n\,\PP(K\ge t)}s
+     \ge \frac{\E[K\ind_{\{K\ge t\}}]}s .
+\]
+Both laws preserve the conditional distribution at any given size of positive mass. The increasing sequence $\E[g(X)\mid K=k]$ is a constant plus a nonnegative combination of upper-tail indicators. This proves (1).\prf
+
+\subhead{Theorem.}
+If the coordinates are independent, $0<p_i\le1/2$ and $h>n/2$, then (1) holds. Moreover $\PP(F)\le s/n$, so the output of such a threshold is again a bit of bias at most $1/2$. Sections 2 and 3 verify the two inputs to the proposition. No finite certificates are needed.
+
+\page{2}{Coupling the layers for unequal biases}
+We give the argument for arbitrary $p_i\in(0,1)$. Put $a_i=p_i/(1-p_i)$. Conditional on $K=k$, the probability of any $k$-set $B$ is proportional to $\prod_{i\in B}a_i$.
+
+\subhead{Coefficient inequality.}
+Write $e_j$ for the coefficient of $z^j$ in $\prod_{i=1}^{n-1}(1+a_i z)$, with out-of-range coefficients zero. We have
+\[
+                            e_j^2\ge e_{j-1}e_{j+1}.             \tag{2}
+\]
+Indeed the single coefficient of the empty product starts an induction. If the coefficients $e_j$ satisfy (2), multiplication by $1+a z$ gives $e'_j=e_j+a e_{j-1}$. The difference $(e'_j)^2-e'_{j-1}e'_{j+1}$ equals
+\[
+ (e_j^2-e_{j-1}e_{j+1})+
+ a(e_{j-1}e_j-e_{j-2}e_{j+1})+
+ a^2(e_{j-1}^2-e_{j-2}e_j).
+\]
+The middle term is nonnegative because consecutive ratios of positive coefficients are nonincreasing. At the ends, any factor outside the support is zero. This proves (2).
+
+\subhead{Nested samples.}
+Induct on $n$ to couple the laws at sizes $k$ and $k+1$ so that the first sampled set is contained in the second. For $n=1$ this is immediate. The probability of including the last site at size $k$ is
+\[
+                   q_k=\frac{a_n e_{k-1}}{e_k+a_n e_{k-1}}.
+\]
+By (2) it is nondecreasing, with $q_0=0$ and $q_n=1$. Use the same uniform quantile for this site at sizes $k$ and $k+1$. If the choices agree, the required sizes on $[n-1]$ still differ by one, so apply the induction hypothesis. If they differ, the larger sample includes the last site and the smaller one does not. The two remaining sizes then coincide. Use the identical sample of that size on $[n-1]$.
+
+In each branch the residual law at a prescribed size has weights $\prod_{i\in B}a_i$ on $[n-1]$. Thus both marginals are correct and inclusion holds. Applying any increasing function proves the layer ordering of Section 1.\prf
+\page{3}{The probability bound and its consequences}
+\subhead{Averaging the input biases.}
+For independent coordinates the expression $\PP(K\ge h)-s/n$ is affine in each $p_i$ separately. Its maximum on $[0,1/2]^n$ occurs at a vertex, by maximizing one coordinate at a time. At such a vertex let $t$ coordinates have bias $1/2$ and the others zero. Then $K$ is binomial with parameters $t,1/2$ and $s=t/2$.
+
+If $t=n$, symmetry gives $\PP(K\ge h)\le 1/2$. If $t=0$ the claim is immediate. For $1\le t<n$,
+\[
+ h\PP(K\ge h)\le\E[K\ind_{\{K\ge h\}}]
+       =\frac{t}{2}\PP\big(\mathrm{Bin}(t-1,1/2)\ge h-1\big)
+       \le\frac{t}{4}.
+\]
+The last step holds because $h-1>(t-1)/2$. Therefore $\PP(K\ge h)\le t/(4h)\le t/(2n)=s/n$. This proves the probability bound on the whole box and finishes the theorem.\prf
+
+\subhead{A second class.}
+The proposition also applies to a full-support exchangeable law satisfying
+\[
+       \PP(K=k)\ge\PP(K=n-k)\qquad (0\le k<n/2).
+\]
+In fact the layers are uniform and can be coupled by initial segments of a common random permutation. In each pair $k,n-k$ with $k<n/2$, the contribution to $\E K/n$ is at least $\PP(K=n-k)$ by the displayed inequality. Summing proves the required bound for $h>n/2$. In this case the weights in (1) are all $1/n$.
+
+\subhead{A bound for any decreasing weight.}
+For independent bits as in the theorem and any nonnegative decreasing function $b$, apply (1) to $-b$ to obtain
+\[
+  \E[b(X)\ind_F]\le\frac{\PP(F)}s\sum_i\E[b(X)x_i]
+       \le \frac1n\sum_i\E[b(X)x_i],\qquad x_i=\ind_{\{i\in X\}}.
+\]
+For fair independent bits and the indicator of any downset, the number of members of size at least $h$ is bounded by the average size of its stars. When $h=(n+1)/2$ and $n$ is odd, the first coefficient is exactly $1/n$.
+
+\page{4}{Composition with arbitrarily many children}
+Let distinct leaves of a finite rooted tree carry independent bits with biases in $(0,1/2]$. A node with $n$ children accepts if at least $h>n/2$ children accept, where $h\le n$ is an integer. The parameters can differ among nodes. Write $p_v$ for the probability that node $v$ accepts, and $F$ for acceptance at the root. Assign to each leaf $i$ the weight
+\[
+        \alpha_i=
+        \prod_{\substack{v\ \mathrm{on\ the\ path\ to}\ i\\v\ \mathrm{not\ the\ root}}}
+          \frac{p_v}{\displaystyle\sum_{u:\,\mathrm{parent}(u)=\mathrm{parent}(v)}p_u}.
+\]
+These weights sum to one. For every increasing real test $g$ of the leaf configuration,
+\begin{equation}
+          \E[g\mid F]\ge\sum_i\alpha_i\E[g\mid x_i=1].           \tag{3}
+\end{equation}
+
+\subhead{Proof.}
+Disjoint child blocks have independent outputs. By Section 3 all their probabilities belong to $(0,1/2]$, starting at the leaves. Given their output vector, the blocks are still independent. Within a single block the law given acceptance dominates the law given rejection. Indeed any two increasing functions of independent bits have nonnegative covariance, by conditioning on one bit at a time and applying the covariance decomposition. Apply this to the acceptance indicator and a test on that block.
+
+Thus the conditional mean of $g$ given the child outputs is increasing in each output. Applying (1) at the root bounds its mean on root acceptance from below by the weighted means on individual child acceptances. Repeat within each child, integrating out all other blocks first. Multiplying the successive weights gives (3).\prf
+
+\subhead{An optional enlargement.}
+By the composition lemma in \emph{Conditioning on an intersecting event}, one may also include nodes of at most six children carrying arbitrary increasing rules with nonempty intersecting accepted families. Use the corresponding weights from that theorem at those nodes. This enlargement uses the six-site certificates. The threshold-only case above is independent of them.
+
+\subhead{Checks.}
+The companion \texttt{check\_majority.py} verifies the probability bound, the layer couplings and several upward flows using exact arithmetic. The examples illustrate the theorem for unequal probabilities and for a tree. The full proof is in Sections 1--4.
+\end{document}

@@ -1,0 +1,358 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A one-sided condition at the join}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A one-sided condition at the join}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\newcommand{\om}{\omega}
+\newcommand{\Ga}{\overline\Phi}
+\newcommand{\Win}{\mathcal I}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\err}{\varepsilon}
+\newcommand{\Mass}{\mathcal M}
+\newcommand{\size}{\mathcal D}
+\newcommand{\asym}{\mathrel{\sim}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A one-sided condition at the join}
+\par\medskip\noindent
+For two increasing intersecting sign rules on opposite sides of
+one mark, their conjunction admits that mark alone whenever
+one of the two rules passes a list of simple probability tests.
+A self-dual side suffices. The other side can be arbitrary,
+without even a known comparison of its own.
+
+\head{1}{Product rule}
+A size-\(m\) bridge \(Z\) is a uniform walk of \(2m\) unit
+steps from zero to zero, with \(x_j=\ind_{\{Z_{2j-1}>0\}}\).
+Fix \(1\le s\le m\) and increasing, nonzero Boolean functions
+\(L,R\) on \([1,s]\) and \([s,m]\), respectively. Suppose
+each is intersecting, meaning that no word and its complement
+are both accepted. Put \(g=L\land R\). Either factor may
+ignore the shared mark.
+
+For \(s\le v\le m\), write \(Y\) for a fresh size-\((m-v)\)
+bridge sign word and define
+\[
+           b_v=\EE R(1^{v-s+1},Y).
+\]
+The bridge of size zero gives the empty word. We use the test
+\begin{equation}
+               b_v\ge\tfrac12\qquad(s\le v\le m).         \label{test}
+\end{equation}
+This holds for self-dual \(R\), since pairing \(Y\) with its
+complement gives at least one success by monotonicity.
+
+\begin{thm}\label{prod}
+Assume \eqref{test}. Let \(f\) be any increasing Boolean rule with
+\(f\le g\) and \(f=g\) whenever either side is entirely positive.
+Set \(\gamma=\EE f\). For the family \(\G_f\) of all \(m\)-subsets
+of \([2m]\) whose sign words pass \(f\),
+\[
+         |\Gamma_{kl}\G_f|\ge 2\gamma\,|\Gamma_{kl}\Hh_s|
+                       \qquad(0\le k,l\le m).
+\]
+\end{thm}
+Here \(Z_j=2|A\cap[j]|-j\) for the \(m\)-set \(A\),
+\(\Hh_s=\{A:x_s=1\}\), and \(\Gamma_{kl}\G\) consists of
+all \((m-k+l)\)-sets \(B\) with \(|A\setminus B|\le k\)
+for some \(A\in\G\). By reversal the test can instead be made
+on \(L\) in reverse order.
+\newpage
+\head{2}{What is needed at a fixed join height}
+Force positive all excursions touching the first \(i\) or last
+\(h\) sign positions, taking their absolute values. Denote the
+result by \(Z'\). An excursion is the path between consecutive
+zeros. Let \(U_L,U_R\) be the respective events that the left
+or right cut touches the excursion of \(s\), and
+\(U=U_L\cup U_R\). We prove
+\begin{equation}
+  \EE[(g(Z')-g(Z))\ind_U]\ \ge\ (\EE g)\Prb(U).           \label{cut}
+\end{equation}
+On \(U\) one side is entirely positive after the cut, so the
+gain for \(f\) is at least that for \(g\). Off \(U\) its gain
+is nonnegative. Since \(\EE x_s(Z')=(1+\Prb(U))/2\) by
+reflection, this gives \(\EE f(Z')\ge 2\gamma\,\EE x_s(Z')\).
+Theorem~\ref{prod} follows from the cut identity, proved with
+the passage to sets in \emph{A single block at the join},
+Sections~5--7. This is the only outside proof needed here.
+
+\subhead{Conditioning.}
+Put \(t=2s-1\) and \(H=|Z_t|\). Given \(H=z\), the two
+orientations \(Z_t=\pm z\) have equal probability. Given
+the orientation as well, the two sides are independent uniform
+walks with the specified endpoints. The events \(U_L,U_R\)
+are determined on their respective sides and invariant under
+negation. Their conditional probabilities \(p,q\) given \(H=z\)
+therefore do not depend on orientation, and
+\[
+                      P=\Prb(U\mid H=z)=p+q-pq .
+\]
+Write \(A,B\) for the success probabilities of \(L,R\) given
+\(Z_t=z\), and \(C,D\) for their success probabilities given
+\(Z_t=-z\). As usual,
+\[
+      2\EE[g\mid H=z]=AB+CD,\qquad
+      C\le\min(A,1-A),\quad D\le\min(B,1-B).
+\]
+Indeed negation and intersection give \(C\le1-A\). Flipping only
+the excursion at \(s\) from negative to positive increases the
+path and gives the other orientation, proving \(C\le A\).
+The same comparisons hold on conditioning additionally on
+activation or nonactivation from the corresponding side.
+\newpage
+\head{3}{Splitting the activation event}
+Let \(a,x\) be the conditional probabilities of \(L\) given
+\(Z_t=z\) and, respectively, \(U_L^c,U_L\). Similarly let
+\(b,y\) be the probabilities for \(R\) given \(Z_t=z\)
+and \(U_R^c,U_R\). Thus
+\[
+             A=(1-p)a+px,\qquad B=(1-q)b+qy .
+\]
+If a conditioning event has probability zero one may fill its
+unused entry by \(1/2\).
+Both \(b,y\) are at least \(1/2\). Indeed the first return to
+zero after \(t\), say at \(2v\), determines \(U_R\).
+Given this return and \(Z_t=z\), the signs from \(s\) through
+\(v\) are positive and the rest form a fresh bridge. Apply
+\eqref{test} and average.
+
+On each of the four activation patterns, double the original
+conditional success probability. The result is \(uv+u'v'\),
+where \(u,v\) are the positive-orientation probabilities on
+the two sides in this pattern, and \(u',v'\) are the negative
+ones. Independence conditional on orientation persists because
+the restrictions on the two sides are separate. As
+\(u+u'\le1,\ v'\le v\), we have \(uv+u'v'\le v\).
+It is also at most \(u\).
+
+On \(U_L\cap U_R^c\) the left test passes after the cut, and
+the right test passes with probability at least \(b\). Indeed
+the positive orientation gives that mean before the cut, and
+flipping just the excursion at \(s\) to positive produces this
+same orientation from either one. All remaining changes increase
+the path. Hence twice the conditional gain is at least \(2b-b=b\).
+On \(U_L^c\cap U_R\) it is at least \(a\), and on
+\(U_L\cap U_R\) it is at least one, since every sign
+becomes positive. Consequently
+\begin{align}
+ 2\EE[(g(Z')-g(Z))\ind_U\mid H=z]
+   &\ge p(1-q)b+(1-p)qa+pq \notag\\
+   &\ge p(1-q)b+qA .                                  \label{gain}
+\end{align}
+\newpage
+\head{4}{A monotone upper bound on the old success}
+Use the scalar function
+\[
+          S(A,B)=AB+\min(A,1-A)(1-B)
+             =\begin{cases}
+                 A & (A\le1/2),\\
+                 1/2+(2B-1)(A-1/2) & (A\ge1/2).
+               \end{cases}
+\]
+It dominates \(AB+CD\), and is increasing in each argument
+on \(0\le A\le1,\ 1/2\le B\le1\). We claim
+\begin{equation}
+              p(1-q)b+qA\ \ge\ P S(A,B).              \label{scalar}
+\end{equation}
+For \(A\le1/2\), use \(b\ge1/2\).
+Otherwise put \(u=2A-1,\ w=2b-1\) in \([0,1]\).
+Twice the left side minus \(P\) is \(p(1-q)w+qu\).
+As \(2B-1\le(1-q)w+q\), it suffices to show
+\[
+      p(1-q)w+qu\ \ge\ P u((1-q)w+q).
+\]
+The difference is affine in \(w\). At \(w=0\) it equals
+\(qu(1-P)\), and at \(w=1\) it equals \(p(1-q)(1-u)\).
+Both are nonnegative, proving \eqref{scalar}.
+
+\subhead{Averaging over the height.}
+Under \(Z_t=z>0\), the distributions of the two half paths
+increase with \(z\). Generate each walk from \(z\) toward the
+outer zero by common uniform quantiles. At distinct heights the
+parity constraint preserves their order whatever the two next
+steps are. Thus \(A,B\) increase with \(z\). The same holds
+for \(p,q\), since \(U_L\) requires a positive path through
+the separating segment when \(0<i<s\), and is constant
+otherwise. The right side follows by reversal.
+
+Hence \(P\) and \(S(A,B)\) increase together. Using
+\eqref{gain}, \eqref{scalar}, and averaging over \(H\) gives
+\[
+  2\EE[(g(Z')-g(Z))\ind_U]\ge \EE[P S(A,B)]
+       \ge \EE[P]\EE[S(A,B)]\ge 2\Prb(U)\EE g .
+\]
+The middle inequality follows by taking an independent copy of
+\(H\) and multiplying the two same-signed differences.
+This proves \eqref{cut}. \hfill\(\square\)
+\newpage
+\head{5}{Variants and examples}
+\subhead{Actual path tests.}
+Sections~2--4 use the right-side assumption only to guarantee
+\(b\ge1/2\) whenever \(q<1\), and \(B\ge1/2\). The second
+condition follows from the first by using no right cut. Hence
+one may take increasing Boolean tests of the two half paths
+\(Z_{0:t}\), \(Z_{t:2m}\) themselves, with the following conditions.
+Each rejects at least one of every pair of opposite half paths
+and accepts every half path positive at all its odd times.
+On the right require \(b\ge1/2\) for all positive shared heights
+and every right cut with \(q<1\). This is automatic for a
+self-dual right test. Indeed the positive orientation then has
+conditional mean at least half even after fixing absolute heights.
+The rule \(f\) is still increasing and satisfies the same boundary
+requirements. The height version of the cut transfer in
+\texttt{single-join.tex} applies.
+
+\subhead{Two non-self-dual factors.}
+Take \(m=s+6\). For positive \(x_s\) let \(R\) require at
+least one positive in each of the two consecutive triples after
+\(s\). For negative \(x_s\) require all six subsequent signs
+positive. The two sections are nested and cross-intersecting.
+The positive section rejects both \(111000\) and its complement,
+so no self-dual rule has this same section.
+With \(v=s\), of the \(924\) six-sign bridges, \(524\) succeed.
+Indeed \(266\) have a prescribed terminal triple negative, the
+same number have the initial triple negative, and \(132\) have
+both. Thus \(b_s=131/231\). For \(v>s\) the first clause on
+the triples is satisfied, and the second has probability at least
+\(1/2\). This works with any nonempty increasing intersecting \(L\)
+of any size.
+
+\subhead{A direct structural test.}
+For an increasing sign rule \(f\), take its projections by setting
+all positions strictly off the given side positive. Then \(f\)
+is at most the product of the two projections, with equality
+when either side is positive. The projections are intersecting
+exactly when every two accepted words meet on each side.
+Thus one can apply Theorem~\ref{prod} directly if one projection
+also passes the probability test.
+\newpage
+\head{6}{A weaker test using first returns}
+Write \(r=m-s+1\), and abbreviate \(D_n=\binom{2n}n\).
+By Section~5, it suffices to check
+\begin{equation}
+  \sum_{j=1}^J K_j(z)\,D_{r-j}\,(2b_{s+j-1}-1)\ge0
+              \qquad (1\le J\le r),                           \label{prefix}
+\end{equation}
+where \(z\) ranges over feasible positive values of \(Z_t\) and
+\[
+             K_j(z)=\frac{z}{2j-1}
+                           \binom{2j-1}{(2j-1-z)/2}.
+\]
+Use zero for invalid binomial indices. Indeed \(K_j(z)\) counts
+walks from \(z\) first reaching zero after \(2j-1\) steps. Reverse
+the walk, remove its first step and count nonnegative completions
+by the reflection principle. The remaining suffix has \(D_{r-j}\)
+choices. The event \(U_R^c\) is exactly \(j\le r-h\), where
+\(h\) is the right cut length. The case \(J=r\) gives \(B\ge1/2\).
+A test with no feasible first returns imposes no condition.
+
+For each \(J\) only \(z=\min(t,2J-1)\) needs checking. Indeed,
+proceed by induction on \(J\), descending in \(z\) at each \(J\).
+If \(z<\min(t,2J-1)\), use \eqref{prefix} at the same \(J\)
+for \(z+2\). The ratios
+\[
+           \frac{K_j(z+2)}{K_j(z)}
+             =\frac{z+2}z\,\frac{2j-1-z}{2j+1+z}
+\]
+increase with \(j\) on the positive denominator range. Summing
+by parts, the sum for \(z+2\) is bounded above by the last
+ratio times the sum for \(z\), because all earlier partial sums
+for \(z\) are nonnegative by induction. The last ratio is positive.
+
+\subhead{A strict relaxation.}
+Let \(s=3,r=10,\ y_j=x_{s+j-1}\). Take \(L=x_1x_2\) and
+\[
+ R=\big(y_1\land((y_6\land y_7)\lor(y_8\land y_{10}))\big)
+                         \lor \bigwedge_{j=2}^{10}y_j.
+\]
+The entries \(D_{r-j}(2b_{s+j-1}-1)\) are \(756,182,40,6,-2,\)
+\(12,20,6,2,1\). At \(J=5,\ z=5\) the sum is
+\(40+5\cdot6-20\cdot2=30\). This is the only potentially
+obstructed prefix among the reduced tests. Thus \eqref{prefix}
+holds although \eqref{test} fails. This refinement and example
+were supplied during independent review of the argument.
+\newpage
+\head{7}{Integer checks and scope}
+The verifier \texttt{check\_half\_join.py} uses only the Python
+standard library. Run it with assertions enabled. The stored
+output is in \texttt{half-join-check.txt}.
+
+\subhead{Products and cuts.}
+For sign words \(w\) let \(M(w)\) count the original bridges
+with that word. For each deterministic cut \(c\) let \(n_c\)
+be the number of bridges activating \(s\). Restrict to those
+bridges, and let \(D_c(w)\) be the number giving word \(w\)
+after the cut minus the number giving it before. With
+\(N=\binom{2m}m\), the program tests exactly
+\[
+            \sum_{w:g(w)=1}\big(N D_c(w)-n_c M(w)\big)\ge0.
+\]
+It groups literal walks by their zero positions and signs,
+then computes these sums for all cuts at once using base \(2^{40}\).
+Each signed sum has absolute value at most \(N^2<2^{39}\) in
+the tested range \(m\le10\). Adding \(2^{39}\) to every digit
+therefore prevents carries across cuts and exposes the sign
+in its highest bit.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Right rule & Products & Cut rows\\
+\midrule
+Self-dual & \(274\,000\) & \(25\,719\,480\)\\
+Other rules satisfying \eqref{test} & \(140\,220\) & \(10\,788\,587\)\\
+Seven-sign example of Section 5 & \(95\) & \(11\,087\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row uses every side length through five on either side.
+The second uses left lengths through four and right lengths through
+five. The third takes the stated right rule with all left lengths
+through four. Each row uses all nonempty increasing intersecting
+left rules at those lengths. The shared mark counts on both sides.
+
+The program also checks the Section~6 example by counting bridge
+signs and checks \eqref{scalar} at \(70\,304\) rational points.
+These computations supplement the proof. The result provides a
+single mark under the stated assumptions. It leaves the unrestricted
+common-mixture question open.
+\end{document}

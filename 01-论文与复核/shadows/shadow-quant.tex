@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={An explicit range for deep intersecting shadows}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Deep intersecting shadows}}
+\fancyhead[R]{\small\color{ink}Quantitative supplement}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 28 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\symd}{\mathbin{\triangle}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 28 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink} An explicit range for deep intersecting shadows}
+\par\medskip\noindent{\large Quantifying the two-level descent of OpenAI Codex and Cinna Davis}
+\par\bigskip
+\noindent
+Fix integers \(t,k\ge2\) and \(r>k\). Put
+\[
+ n=2r+t+1,\quad q=r+t,\quad
+ D=(t-1)(k-1),\quad j=\lfloor D/2\rfloor,\quad m_*=t+2j .
+\]
+For a family \(\G\) of \((r+1)\)-subsets of \([n]=\{1,\ldots,n\}\),
+let \(\partial_b\G\) be all \(b\)-sets contained in a member of \(\G\).
+An intersecting family has no disjoint pair.
+
+\begin{thm}\label{main}
+If
+\begin{equation}\label{rbound}
+ \boxed{\displaystyle r\ \ge\ 288t^2 k^3(t+k-1)\,2^{\,2m_*+t+k},}
+\end{equation}
+the only intersecting families maximizing
+\(\lvert\G\rvert-\lvert\partial_{r+1-k}\G\rvert\)
+are
+\[
+ \left\{G\in\binom{[n]}{r+1}:\ |G\cap B|\le j\right\},\qquad |B|=m_*.
+\]
+\end{thm}
+
+\noindent\textbf{Scope and attribution.}
+The eventual answer, including uniqueness, is already given by
+\cite[Theorem 3]{CD}. We adapt the coordinate descent and rounding
+in Sections 2--8 of that proof to obtain the explicit sufficient
+bound \eqref{rbound}. We give estimates for the score gain per edit,
+control the initial losses without assuming that intermediate scores
+stay positive, and use one common capacity estimate for all traces.
+The bound is large and does not replace the much smaller ranges known
+in special cases, including \(t=k=2\) in \cite[Theorem 4]{CD}.
+The general finite problem of \cite[p.~5]{LW} remains outside the claim.
+This is an AI-assisted research draft without external peer review.
+
+\head{1}{The two-level formulation}
+Complementation changes \(\G\) into a \(t\)-intersecting family of
+\(q\)-sets, since the intersection size increases by \(t-1\).
+Taking its increasing closure changes the lower shadow into the
+complements of the \((q+k)\)-level. Thus we maximize
+\[
+ W(\F)=|\F_q|-|\F_{q+k}|
+\]
+over increasing \(t\)-intersecting families on \([n]\), where subscripts
+denote levels. Conversely, taking only the increasing closure of
+\(\F_q\) cannot decrease the score. At an optimum \(\F_{q+k}\) is
+therefore exactly the \((q+k)\)-shade of \(\F_q\).
+
+A left shift replaces \(y\) by \(x<y\) when \(x\) is absent and the new
+set is missing. Such shifts preserve both properties and all level
+sizes. Indeed, the two sections containing exactly one of \(x,y\)
+become their union and intersection. A new violating pair would require
+a moved member and an unmoved member containing \(y\) but not \(x\).
+The latter's old partner would already violate intersection with the
+preimage of the former. Repeated shifts terminate and give a shifted family.
+
+\newpage
+\head{2}{One coordinate}
+Suppose a shifted family depends on \([m]\), with \(m>t\), in the sense
+that membership is determined by the trace on those coordinates.
+Set \(N=n-m,\ B_s=\binom Ns\) with zero outside \(0\le s\le N\), and
+\[
+ \mathcal P=\{X\subseteq[m-1]: X\notin\F,\ X\cup\{m\}\in\F\}.
+\]
+Every strict superset of \(X\) in \([m-1]\) is accepted by shifting
+\(m\). Thus \(\mathcal P\) is an antichain and \(X\cup\{m\}\) is minimal
+in \(\F\). To eliminate \(m\), make each \(X\) present or delete
+\(X\cup\{m\}\), including all extensions outside \([m]\). The gain on
+addition and cost on deletion, respectively, are
+\[
+ v_s=B_s-B_{s+k},\qquad u_s=B_{s-1}-B_{s-1+k},\qquad s=q-|X|.
+\]
+Two pivotal traces can conflict only if they meet in \(t-1\) points.
+Then their union covers \([m-1]\), since otherwise one could shift
+\(m\) to a missing point in just one member. Their indices consequently
+sum to \(N+1\). Indeed \(|X|+|Y|=m+t-2\) in this case.
+Accepted nonpivotal traces already meet every \(X\)
+in at least \(t\) points. Hence one can make a conflict-free collection
+present while dropping all its conflicts. Work independently on the
+index pairs, then shift on \([m-1]\). The distance from the old shifted
+\(q\)-level cannot increase under these new shifts, since sorting each
+pair of binary indicators cannot increase its distance to a sorted pair.
+The family obtained after eliminating \(m\) and shifting inside
+\([m-1]\) is shifted on the whole ground set by monotonicity.
+
+Let \(L\) count the changed \(q\)-sets before re-shifting. Put
+\(N_0=12k^2\) and \(C=k(t+k-1)\).
+
+\begin{lem}\label{off}
+Off the middle index one can achieve nonnegative gain with
+\(L\le2\sum_{X\in\mathcal P}B_{q-|X|}\), summing only over the
+off-middle traces. When \(N\ge N_0\) one can instead secure gain
+at least \(L/(N+1)\).
+\end{lem}
+\begin{proof}
+For a pair \(s<s'=N+1-s\), if \(s\le0\) drop the first class and
+add the second. The gain is nonnegative and \(L=0\).
+Otherwise \(1\le s<s'\le N\). Write \(d,d'\) for the two class
+sizes, allowing zeros, and \(p_h=B_{h+k}/B_h\) for \(0\le h\le N\).
+Making one class present and dropping the other gives two gains,
+with respective change counts \(L_1=B_s(d+d')\) and
+\(L_2=B_{s-1}(d+d')\). Binomial symmetry gives
+\[
+ \frac{G_1}{B_s}=d(1-p_s)-d'(1-p_{s'-1}),\qquad
+ \frac{G_2}{B_{s-1}}=d'(1-p_{s'})-d(1-p_{s-1}).
+\]
+Their sum after this normalization is
+\(d(p_{s-1}-p_s)+d'(p_{s'-1}-p_{s'})\ge0\).
+Choose \(G_2\) if nonnegative. Then \(L_2\le d B_s+d'B_{s'}\).
+If \(G_2<0\), then \(p_{s-1}\ge p_{s'}\) and \(p_{s'}<1\)
+force \(d>d'\), so \(L_1\le2dB_s\).
+
+For \(N\ge N_0\), if \(2(s-1)<N-k\), unimodality and symmetry give
+\(p_{s-1}\ge B_s/B_{s-1}\ge1+1/(N+1)\) and
+\(p_{s'}\le B_{s'+1}/B_{s'}\le1-1/(N+1)\).
+Choose \(G_2\). Otherwise \(h=s,s'\) both satisfy \(h\le(N+k)/2\).
+The smallest of the \(k\) consecutive binomial ratios defining \(p_h\)
+is \((N-h-k+1)/(h+k)\ge (N-3k+2)/(N+3k)\).
+Thus \(p_h\ge(1-6k/N)^k\ge1/2\), giving
+\[
+ p_{h-1}-p_h=\frac{p_h k(N+1)}{h(N-h-k+1)}\ge\frac{2k}{N+1}.
+\]
+One normalized gain is at least \(k(d+d')/(N+1)\).
+\end{proof}
+
+\newpage
+\head{3}{The middle index}
+Here \(m=t+2i\), \(h=r-i\), \(N=2h+1\). All middle traces have size
+\(t+i-1\), index \(h+1\), and the same change count \(B_h=B_{h+1}\).
+Choose \(p\in[m-1]\), make every middle trace missing \(p\) present,
+and drop the others. The additions have no mutual conflict. Write
+\(u=u_{h+1}\), \(v=v_{h+1}\) and
+\[
+ d_l=B_{h+l}-B_{h+l+1}
+     =\frac{2l}{h+l+1}B_{h+l}.
+\]
+Thus \(u=\sum_{l=1}^{k-1}d_l\) and \(v-u=d_k\).
+If \(L_*\) is the middle change count, averaging over \(p\) shows
+that some edit has gain at least
+\begin{equation}\label{middle}
+ \frac{i d_k-(t-1)u}{(m-1)B_h}\,L_*
+ \ \ge\ -\frac{t-1}{m-1}L_*.
+\end{equation}
+
+\begin{lem}\label{middlelemma}
+For \(i>j,\ N\ge N_0\) and \(r\ge3k^2(D+1)\), the left side
+of \eqref{middle} is at least \(L_*/[t(N+1)]\).
+\end{lem}
+\begin{proof}
+We have \(u/B_h\le k(k-1)/(h+1)\) and
+\[
+ \frac{d_k}{B_h}=\frac{2k}{h+k+1}
+  \prod_{l=1}^{k-1}\frac{h+1-l}{h+1+l}
+ \ \ge\ \frac{2k}{h+1}\left(1-\frac{k^2}{h+1}\right).
+\]
+Indeed the sum of the deficits of the product factors, including
+\((h+1)/(h+k+1)\), is at most \(k^2/(h+1)\).
+Now \(2i-D\ge2i/(D+1)\), since \(2i\ge D+1\).
+We claim \(2i-D-2ik^2/(h+1)\ge i/(D+1)\).
+For \(i\ge D\) use \(2i-D\ge i\) and \(h+1\ge6k^2\).
+For \(i<D\) use \(h+1\ge2k^2(D+1)\), from the hypothesis on \(r\).
+Consequently \eqref{middle} gives gain at least
+\[
+ \frac{ki}{(D+1)(h+1)(m-1)}L_*
+ \ge \frac{k-1}{(D+1)(N+1)}L_*
+ \ge\frac{L_*}{t(N+1)},
+\]
+as \(i/(m-1)\ge(k-1)/(2k)\) and \(D+1\le t(k-1)\).
+\end{proof}
+
+\head{4}{Counting the initial changes}
+Start from a shifted maximizer and descend from \(m=n\) to \(m=m_*\).
+Let \(M=\binom nq\). Call the first \(N_0\) stages, where \(N<N_0\),
+the initial stages. The hypothesis \eqref{rbound} gives
+\(r\ge\max\{2N_0(t-1),3k^2(D+1)\}\), so \(m\ge r+1\) throughout them.
+Let \(E\) be the largest number at any such stage of missing \(q\)-sets
+which enter the family on adding the current coordinate \(m\).
+This number at a given stage is exactly \(\sum_{X\in\mathcal P}B_{q-|X|}\).
+By Lemma~\ref{off} and \eqref{middle} each initial stage changes at most
+\(2E\) lower sets and loses at most \((t-1)E/r\) in score.
+
+Write \(\mu_l=|\F_l|/\binom nl\) and \(b=\binom n{q+k}/M\).
+The product of consecutive binomial ratios gives
+\(1-b\le\sum_{s=0}^{k-1}(t+2s)/(r+t+1+s)\le C/r\).
+Since the original maximum is nonnegative, any initial stage satisfies
+\[
+ \mu_{q+1}-\mu_q\le\mu_{q+k}-\mu_q
+       =(1-b)\mu_{q+k}-W(\F)/M
+       \le C/r+N_0(t-1)E/(rM).
+\]
+Here the densities increase weakly by counting incidences between
+successive levels of an increasing family.
+
+\newpage
+The total number of missing \(q\)-sets paired with accepted one-point
+extensions is \((r+1)M(\mu_{q+1}-\mu_q)\).
+Among the first \(m\) points the count for \(m\) is smallest. Indeed
+it is the number of accepted \((q+1)\)-sets containing that point
+minus the number of accepted \(q\)-sets missing it, and the family
+is shifted. As \(m\ge r+1\), taking the maximum proves
+\[
+ E\le CM/r+N_0(t-1)E/r,\qquad E\le 2CM/r.
+\]
+
+The later stages earn at least \(L/[t(N+1)]\) by the two lemmas.
+Their gains cannot exceed the initial losses in total, by optimality
+at the start. Thus the final family \(\HH\) on \(m_*\) coordinates
+satisfies, for the original shifted maximizer \(\F\),
+\begin{align}
+ |\F_q\symd\HH_q|
+ &\le 2N_0 E+tn\,N_0(t-1) E/r \notag\\
+ &\le (4+6t(t-1))N_0 C M/r
+ \le 72 t^2 k^3(t+k-1) M/r=:\Delta .
+ \label{distance}
+\end{align}
+We used \(n\le3r\) and the fact that re-shifting does not increase
+the distance to the family just before each edit.
+
+\head{5}{A common capacity for every trace}
+Put \(s=n-m_*\), \(J=r+1-m_*\), and \(B=2m_*+t+k\).
+For a fixed trace \(X\subseteq[m_*]\), the two levels on the
+remaining points have sizes \(l=q-|X|\) and \(l+k\).
+The quantities \(s-l\) and \(l+k\) are both at least \(J\).
+Since \(r\ge4B^2\), the successive ratios give
+\[
+ \frac{\binom{s}{l+k}}{\binom{s}{l}}
+ \le \left(\frac{r+1}{r+1-m_*}\right)^k
+ \le \exp\left(\frac{km_*}{r+1-m_*}\right)<2.
+\]
+Write \((a)_d=a(a-1)\cdots(a-d+1)\).
+The common capacity satisfies the following estimate by \eqref{rbound}.
+\begin{equation}\label{capacity}
+ \frac{\binom{2J-k-1}{J}}{M}
+ =\frac{(r+1)_{m_*}(r+t)_{m_*+t+k}}{(2r+t+1)_B}
+ \ge\left(\frac{1-2B/r}{2}\right)^B
+ \ge 2^{-B-1}\ge\frac{2\Delta}{M}.
+\end{equation}
+Here each numerator factor is at least \(r-B\) and each denominator
+factor at most \(2r+B\).
+
+If \(l'\ge J\), a nonempty family of \(l'\)-sets of size at most
+\(2\Delta\) has a strictly larger lower \(k\)-shadow. By
+\eqref{capacity} it fits in a colexicographic initial segment on
+\(2l'-k-1\) points, since \(\binom{2l'-k-1}{l'}\) increases with
+\(l'\). By Kruskal--Katona the initial segment minimizes the lower
+shadow. Counting inclusions there gives the factor
+\(\binom{2l'-k-1}{l'-k}/\binom{2l'-k-1}{l'}=l'/(l'-k)>1\).
+
+\newpage
+When \(\HH\) is empty at a trace, \(\F\) has at most \(\Delta\) lower
+members there. By complementation and the preceding fact with \(l'=s-l\),
+these members have a strictly larger upper \(k\)-shadow if nonempty.
+When \(\HH\) is full, \(\F\) has at most \(\Delta\) lower holes there
+and hence at most \(2\Delta\) upper holes by normalized matching.
+Their lower shadow consists of lower holes. Apply the fact with
+\(l'=l+k\), so the number of lower holes exceeds that of upper holes
+whenever there is any lower hole. Summing the comparisons gives
+\(W(\F)\le W(\HH)\), strictly if \(\F_q\ne\HH_q\). Therefore
+\(\F_q=\HH_q\) and \(\HH\) is optimal.
+
+\head{6}{Identifying the extremizer}
+For \(0\le i\le j\), set
+\(\C_i=\{S:|S\cap[t+2i]|\ge t+i\}\) and \(c_i=W(\C_i)\).
+For \(1\le i\le j\) the middle edit in \(\C_i\) gives a relabeled
+\(\C_{i-1}\), and its loss \(c_i-c_{i-1}\) is strictly positive.
+Indeed \(d_l/l\) in Section 3 decreases strictly while positive,
+so \(d_k/u<2/(k-1)\), and \(2i\le D\).
+For a general family the average middle loss is the same loss
+times the fraction of the middle layer that is pivotal.
+Off the middle, no loss is required. Descending to \(t\) coordinates,
+where the score is at most \(c_0\), yields \(W(\HH)\le c_j\).
+
+If \(j>0\), equality requires the first middle layer to be entirely
+pivotal, since a smaller fraction would save a strictly positive amount.
+Then all \((t+j-1)\)-sets omitting \(m_*\) are rejected, and adding
+\(m_*\) to any one of them gives an accepted set. By shifting and
+monotonicity this is exactly \(\C_j\). For \(j=0\) the only nonempty
+choice on \(t\) coordinates is \(\C_0\), and \(c_0>0\).
+
+\head{7}{Undoing the shifts}
+We include the argument of \cite[Section 8]{CD}.
+Suppose the shift \(y\to x\) produces a lower level with threshold
+\(t+j\) on a core \(B\) of size \(m_*\). When \(x,y\) are on the
+same side of the core boundary no pair changed. Otherwise \(x\in B\)
+and \(y\notin B\), as a pair with only the \(y\)-member present cannot
+be an output of the shift. With \(h=r-j\), the input contains exactly
+one of \(Z\cup Y\cup\{x\}\) and \(Z\cup Y\cup\{y\}\) precisely when
+\[
+ Z\in\binom{B\setminus\{x\}}{t+j-1},\qquad
+ Y\in\binom{[n]\setminus(B\cup\{y\})}{h}.
+\]
+For fixed \(Z\), two \(Y\)'s differing by one exchange lie in a common
+\((h+k)\)-set on the \(2h\) tail points, as \(h\ge k\).
+Opposite choices would force both extensions into the upper level,
+surviving the shift. This contradicts the exact upper shade of the
+output. Connectivity by exchanges makes the choice independent of \(Y\).
+
+Two \(Z\)'s with disjoint complements in \(B\setminus\{x\}\) meet
+in \(t-1\) points. Opposite choices with complementary tails violate
+\(t\)-intersection. For \(j>0\) this forces agreement everywhere,
+since two \(j\)-sets differing by one exchange have a common disjoint
+\(j\)-set among the \(t+2j-1\) points. For \(j=0\) there is one \(Z\).
+Thus unshifting only relabels the core. Complementation finishes the proof.
+\hfill\(\square\)
+
+\begin{thebibliography}{2}\small
+\bibitem{CD}
+OpenAI Codex and Cinna Davis.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/1bb01276f6adcc757aa53ff801883af3b0a54c46/results/deep-intersecting-shadows/PROOF.md}
+{\emph{Two signed levels in the intersecting shadow problem}}.
+Public proof, 27 December 2026, Sections 2--8.
+\bibitem{LW}
+Y.~Li and Y.~Wu.
+\emph{Proof of Frankl's conjectures on \(k\)-Sperner families with bounded unions}.
+\href{https://arxiv.org/abs/2612.34910v1}{arXiv:2612.34910v1}.
+\end{thebibliography}
+\end{document}
+

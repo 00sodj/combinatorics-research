@@ -1,0 +1,24 @@
+m >= 14 D <=   76 groups   2067 to profiles   2353
+m >= 15 D <=   92 groups   2483 to profiles   2734
+m >= 16 D <=  124 groups   3211 to profiles   3750
+m >= 17 D <=  156 groups   4770 to profiles   4603
+m >= 18 D <=  188 groups   5490 to profiles   4854
+m >= 19 D <=  252 groups   7020 to profiles   6993
+m >= 20 D <=  316 groups  10013 to profiles   8403
+m >= 21 D <=  380 groups  11849 to profiles   8793
+m >= 22 D <=  508 groups  14943 to profiles  12028
+m >= 23 D <=  636 groups  20197 to profiles  14570
+m >= 24 D <=  764 groups  23446 to profiles  15323
+m >= 25 D <= 1020 groups  29279 to profiles  21274
+m >= 26 D <= 1276 groups  39459 to profiles  26310
+m >= 27 D <= 1532 groups  45570 to profiles  30378
+m >= 28 D <= 2044 groups  56658 to profiles  45159
+m >= 29 D <= 2556 groups  74290 to profiles  61788
+m >= 30 D <= 3068 groups  84732 to profiles  79002
+m >= 31 D <= 4092 groups 105087 to profiles 119559
+m >= 32 D <= 4095 groups 105110 to profiles 116422
+Retained coordinate triples 148
+Profiles 1557 last-excursion tests 18351
+Largest retained prefix 20
+Subset transfers 31
+PASS

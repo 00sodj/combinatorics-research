@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A two-block comparison at an even prefix},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}An even prefix}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Hplus}{H_+}
+\newcommand{\R}{\mathcal R}
+\newcommand{\wt}{\widetilde}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A two-block comparison\\[3pt]at an even prefix}
+\par\medskip\noindent
+We give sufficient conditions for one common mixture of two adjacent block majorities when an even prefix contains at least half its labels in every member. A cyclic interval argument handles the equality layer. A convexity argument bounds the effect of missing members above that layer. The conditions allow more than polynomially many missing members at a balanced prefix.
+
+\head{1}{Setting}
+Let $a,b\ge1$, $m=a+b$, $N=\binom{2m}m$ and
+\[
+  \HH_j=\{A\in\tbinom{[2m]}m:|A\cap[2j-1]|\ge j\}.
+\]
+For an intersecting family $\G\subseteq\binom{[2m]}m$, write
+\[
+  \Gamma_{kl}\G=\{B\in\tbinom{[2m]}{m-k+l}:
+                         |A\setminus B|\le k\text{ for some }A\in\G\}.
+\]
+Assume $\G$ is shifted, meaning that replacing a selected label by a smaller missing label preserves membership. Our hypothesis at the prefix is
+\[
+                S(A):=|A\cap[2a]|-a\ge0\qquad(A\in\G).            \tag{1}
+\]
+Equivalently $\Gamma_{a-1,b-1}\G$ misses the last $2b$ labels as a set and hence is nonfull. Conversely a nonfull neighbourhood misses this set by shiftedness.
+
+\subhead{Three numerical quantities.}
+On a uniform $m$-set write $P_s=\Prb(S=s)$ and
+\[
+ \gamma=\Prb(A\in\G\mid S=0),\qquad c=\Prb(A\in\G\mid S>0),\qquad
+             M=2|\G|/N=(1-P_0)c+2P_0\gamma .
+\]
+We have $0\le\gamma\le1/2$ by complementation. Call a missing member of the strict region $S>0$ a hole, and write $\Hplus$ for the number of holes. Define
+\[
+            t_*=\E|S|=\frac{ab}{m}P_0,\qquad h=\lfloor t_*\rfloor+1 .
+\]
+In particular the equality slice and the strict region contribute separately to the size deficit $N/2-|\G|=\Hplus+NP_0(1/2-\gamma)$.
+
+\subhead{Use before shifting.}
+An arbitrary intersecting family can first be left shifted. The size is preserved and no mixed neighbourhood grows. Thus the conclusions apply to the original family whenever these hypotheses hold after shifting. Section 5 of the companion draft \emph{Exact compression tests for block-majority mixtures} recalls the shifting argument.
+
+\page{2}{Result and the base layers}
+\subhead{Theorem.}
+Assume (1). Each of the following is sufficient for a common mixture on $\HH_a,\HH_{a+1}$.
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item $c\ge2\gamma$.
+\item The average value of $S$ on the holes is at most $t_*$, with the condition vacuous if there are no holes.
+\item $\Hplus<\binom{a+h}{h-1}\binom{b+h}{h-1}$.
+\item $\Hplus<\min(a,b)$.
+\end{enumerate}
+More precisely, there is $w\in[0,1]$ such that simultaneously for $0\le k,l\le m$,
+\[
+ |\Gamma_{kl}\G|\ge M\left(w|\Gamma_{kl}\HH_a|+(1-w)|\Gamma_{kl}\HH_{a+1}|\right).
+                                                                    \tag{2}
+\]
+The unused mass $1-M$ is assigned to the empty family. The choice $w$ comes from the equality slice alone. The theorem gives sufficient conditions, and Section 6 gives a limitation when they are absent.
+
+\subhead{Block coordinates.}
+Represent a base set $A$ with $S=s$ by
+\[
+      X=A\cap[2a],\qquad Y=[2a+1,2m]\setminus A.
+\]
+These have sizes $a+s$ and $b+s$. Replacing $(X,Y)$ by $(X',Y')$ with $X\subseteq X'$, $Y\subseteq Y'$ at a higher level preserves membership, since this just moves labels from the right block to the left. Let $f_s$ be the conditional density of members at level $s$ and $d_s=1-f_s$ for $s>0$. It follows that $d_s$ is nonincreasing. Indeed from a uniform pair at the higher level, take independent uniform subsets of the prescribed smaller sizes. This gives a uniform pair at the lower level.
+
+\subhead{The first moment.}
+Put $j_*=\min(a,b)$. For $|s|\le j_*$ we have
+\[
+       P_s=\binom{2a}{a+s}\binom{2b}{b+s}/N.
+\]
+Thus $P_{-s}=P_s$ and $(a+s+1)(b+s+1)P_{s+1}=(a-s)(b-s)P_s$ for $0\le s\le j_*$, with $P_{j_*+1}=0$. Subtract this identity from $(a+s)(b+s)P_s$ and sum from $s=1$ to $j_*$. We get $2m\sum_{s>0}sP_s=abP_0$, proving the formula for $t_*$.
+
+\page{3}{The equality slice}
+\subhead{A one-block inequality.}
+Let $X$ be uniform among the $a$-subsets of $[2a]$, and let $F$ be a Boolean function on this layer. On a uniform $(a-k)$-set, $0\le k\le a$, let $F^\downarrow$ indicate that some completion to an $a$-set is accepted. For $\alpha=k/a$,
+\[
+ \E F^\downarrow
+    \ge (1-\alpha)\E F(X)+\alpha\E\max\{F(X),F(X^c)\}.            \tag{3}
+\]
+Place the labels in a uniform cyclic order. Let $U$ be the starting positions of the accepted cyclic intervals of length $a$. The successful starting positions for length $a-k$ contain $U+\{0,\ldots,k\}$, using cyclic addition. If $U$ is nonempty this enlarges $U$ by at least $\min(k,2a-|U|)$, by adding one step at a time. This is at least $(k/a)|U\setminus(U+a)|$ since the last cardinality is at most both $a$ and $2a-|U|$. When $U$ is empty the required bound is immediate. Average the counts divided by $2a$ to get (3), also valid for the empty interval at $k=a$.
+
+\subhead{Two blocks.}
+On the slice $S=0$ write $F(X,Y)$ for membership. Complement both blocks independently. On each orbit of four choices there cannot be two opposite accepted corners, by intersection. Let $F^\downarrow_{kl}$ be the indicator of a completion in both blocks from a pair of independent uniform sets of sizes $a-k,b-l$. Apply (3) first to the left block after taking the maximum over completions on the right. Both terms on the right side of (3) are again indicators of a completion on the right, since maxima commute. Hence (3) applies to each of them on that block as well.
+
+The resulting lower bound has a simple interpretation. Start at a uniform corner. Independently allow a flip to the opposite choice in the left block with probability $k/a$ and in the right block with probability $l/b$. Take the maximum over all accessible corners. Put
+\[
+                  u=(1+k/a)/2,\qquad v=(1+l/b)/2 .
+\]
+A specific left or right choice is available with probability $u$ or $v$. An orbit with two accepted corners therefore gives $u$ or $v$ according to the common coordinate, while an orbit with one gives $uv\ge(u+v)/4$. The empty orbit contributes zero.
+
+Give a two-corner orbit unit weight on its common coordinate and a one-corner orbit weight $1/4$ on each coordinate. The total weight is twice the orbit density. Averaging gives a fixed $w\in[0,1]$, arbitrary if $\gamma=0$, such that
+\[
+       \E F^\downarrow_{kl}\ge 2\gamma\,z,\qquad z=wu+(1-w)v .    \tag{4}
+\]
+
+\page{4}{Lifted layers and the first sufficient condition}
+For a uniform set $B$ of size $m-k+l$ put
+\[
+       S'=k+|B\cap[2a]|-a,\qquad Q_s=\Prb(S'=s),\qquad
+                              Q_+=\Prb(S'>0).
+\]
+The two block coordinates of $B$ have sizes $a+s-k,b+s-l$ given $S'=s$. The law is the uniform product on those layers. At $s=0$, a witness must add exactly $k$ labels in the left block and delete exactly $l$ in the right, since it must satisfy (1). Thus the conditional probability of neighbourhood membership is precisely the left side of (4).
+
+\subhead{The two candidate costs.}
+For $\HH_a$, a base member at $S=0$ has label $2a$ missing from $X$. For $\HH_{a+1}$, label $2a+1$ is missing from $Y$. Thus the two conditional success probabilities at $S'=0$ are $u,v$. Both candidates accept every positive level and reject every negative one. Indeed for a fixed $B$ the maximal prefix counts of a witness are $\min(t,m,k+|B\cap[t]|)$, attained by adding the first $k$ missing labels and keeping the first $m$ labels. Consequently their weighted average density is
+\[
+                       C=Q_++zQ_0 .                              \tag{5}
+\]
+If $Q_0=0$ then $k>a$ or $l>b$, all lifted levels are positive, and we simply put $z=1/2$ wherever multiplied by zero.
+
+\subhead{Comparing positive levels.}
+For any $1\le s\le j_*$ with $Q_s>0$, take independent uniform completions of the block coordinates to sizes $a+s,b+s$. The resulting uniform base set at $S=s$ is a valid witness whenever it belongs to $\G$. Hence the conditional success probability is at least $f_s$. For $s>j_*$ sample at level $j_*$ by uniform subsets or supersets in the two blocks, as their sizes require. With $d=s-j_*$ this gives $|A\setminus B|=(k-d)_++(d-l)_+\le k$, since $d\le\max(k,l)$ by the block sizes. The lower bound is then $f_{j_*}$.
+
+The positive conditional success probability is at least $c$ as well. To see this directly, take independent base and high walks conditioned to be positive at time $2a$. Exchange their pieces between the first and last meeting, keeping the paths unchanged if they never meet. This is an involution preserving both prescriptions. The new high walk dominates the old base walk by parity and the ordered endpoints. Whenever the old base set is accepted, its prefix counts are dominated by those of the maximal witness, so shiftedness gives high success.
+
+\subhead{First condition.}
+The lower bound $cQ_++2\gamma zQ_0$ exceeds or equals $MC$ if $c\ge2\gamma$ and $P_0 Q_+\ge (1-P_0)z Q_0$. The latter inequality is proved on the next page.
+
+\page{5}{Convexity of the likelihood ratio}
+Put $R_s=Q_s/P_s$ for $0\le s\le j_*$. Direct counting gives
+\[
+  R_s=\frac{N}{\binom{2m}{m-k+l}}
+        \prod_{i=0}^{k-1}\left(\frac{a+s-i}{a-s+i+1}\right)_+
+        \prod_{i=0}^{l-1}\left(\frac{b+s-i}{b-s+i+1}\right)_+.     \tag{6}
+\]
+In the first product a negative numerator forces the binomial count to be zero, and likewise in the second. All factors are nonnegative increasing convex functions of $s$ on this interval. So is their product, by the two-factor convexity inequality or by increasing secant slopes.
+
+If $Q_0>0$, then
+\[
+           R_1/R_0=
+      \frac{(a+k)(a+1)}{a(a-k+1)}
+      \frac{(b+l)(b+1)}{b(b-l+1)}\ge 2\max(u,v).
+\]
+Hence $Q_+\ge 2zR_0\sum_{s>0}P_s=zQ_0(1-P_0)/P_0$. This completes the proof under the first condition.
+
+\subhead{The cost of holes.}
+First fill all holes to obtain a family of mass parameter
+$M'=1-P_0+2P_0\gamma$. It remains intersecting because the complement of a strictly positive set is strictly negative. Its density after lifting is at least $M'C$ by the first condition. No negative level can enter after lifting, since (1) requires $S'\ge0$. Filling holes affects no tie witness. By Section 4 the loss in density on undoing the filling is at most
+\[
+       \sum_{s=1}^{j_*}P_s d_s \wt R_s,\qquad
+       \wt R_s=R_s\ (s<j_*),\quad
+       \wt R_{j_*}=\Prb(S'\ge j_*)/P_{j_*}.                        \tag{7}
+\]
+Increasing the final value preserves discrete convexity and monotonicity.
+
+Let $Z$ have the distribution of $S$ on the holes when they exist. Its likelihood ratio relative to $|S|$ has value zero at zero and is proportional to $d_s$ at positive $s$. It is therefore nonincreasing among the positive positions. If $\E Z\le\E|S|$ then every increasing convex sequence $r_s$ satisfies $\E r_Z\le\E r_{|S|}$. Indeed the signed masses of $Z$ minus those of $|S|$ are nonpositive at zero, then nonnegative up to some index $i\ge1$, then nonpositive. Subtract from $r$ the affine line through its values at $0,i$. The remaining sequence has nonpositive signed sum by convexity. The affine part does too by the mean inequality.
+
+Thus under the second condition the right side of (7) is at most
+\[
+       \frac{\Hplus}{N}\E \wt R_{|S|}
+          =\frac{\Hplus}{N}(2Q_++Q_0)\le\frac{2\Hplus}{N}C.
+\]
+Since $M=M'-2\Hplus/N$, this proves (2).
+
+\page{6}{Counting holes and a limitation}
+\subhead{The third condition.}
+If a hole occurs at $s\ge h$, choose inside its two block coordinates subsets of sizes $a+h,b+h$. The smaller pair is also a hole by the monotonicity in Section 2. All pairs of subsets of this new pair at sizes $a+1,b+1$ must likewise be holes. There are exactly
+\[
+                      \binom{a+h}{h-1}\binom{b+h}{h-1}
+\]
+such pairs. Under the third condition all holes therefore have $S\le h-1\le t_*$, giving the second condition. If $a$ and $b$ are both proportional to $m$, standard central binomial estimates give $t_*=\Theta(\sqrt m)$. The displayed count then has logarithm of order $\sqrt m\log m$, by the elementary factorial bounds.
+
+\subhead{The fourth condition.}
+Suppose a hole contains label $1$. Reduce its block coordinates to levels $a+1,b+1$, keeping that label. Replacing label $1$ by any missing left label gives another hole by shiftedness, so there are at least $a$ holes including the original reduced pair. Similarly a hole omitting label $2m$ gives at least $b$ holes by retaining this label in the right omission set and shifting it left in that set.
+
+Under the fourth condition no hole has either property. At every nonbase test the maximal witness of Section 4 contains label $1$ if $k>0$, and omits $2m$ if $l>0$. Hence filling the holes changes no such neighbourhood. The filled family is still shifted, so whenever its neighbourhood contains a set, the maximal witness belongs to the filled family and cannot be a hole. Apply the first condition to the filled family, then reduce the mass parameter from $M'$ to $M$. This proves (2).
+
+\subhead{One missing set can preclude the adjacent pair.}
+Take $b=1$, $a=m-1\ge2$. Include all members at $S=0$ containing label $1$ and all strictly positive members except the rightmost $(a+1)$-subset of the left block. This family is shifted and intersecting. Indeed the excluded set is rightmost in its strict level and omits label $1$, while the accepted ties all have that label. Here $|\G|=N/2-1$.
+
+After filling the hole, the $(0,1)$-neighbourhood has the density $p_a$ of the corresponding neighbourhood of $\HH_a$. Both accept every positive level and half the tie level. Removing the hole loses exactly two sets, obtained by adding one right label to it. Neither has a tie witness because each lacks label $1$. Thus the new density is
+\[
+     p_a-2/\binom{2m}{m+1} < (1-2/N)p_a=M p_a .
+\]
+The other candidate $\HH_{a+1}$ has full density at this lift. Consequently (2) fails for every $w$. This example addresses only the specified adjacent pair.
+
+\smallskip\noindent{\small\color{teal}Status.} {\small AI-assisted research draft. No external peer review is claimed.}
+\end{document}

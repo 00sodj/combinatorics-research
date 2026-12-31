@@ -1,0 +1,10 @@
+Section 2: 168 upper slices, 56448 exact covariance tests.
+Section 3: two failed averaging rules. Best restricted bound -1539/3992000, actual 107811/3992000.
+Section 4: monotone face weights would imply 20/16 <= 19/16.
+Section 5: failed fixed order and 28224 Boolean tests of (2) at n=4.
+Sections 6 and 8: exact upward flows with one bias on seven bits and two on eight.
+n=1  total=3  no transfer=3  adjusted=0
+n=2  total=6  no transfer=6  adjusted=0
+n=3  total=20  no transfer=20  adjusted=0
+n=4  total=168  no transfer=162  adjusted=6
+n=5  total=7581  no transfer=6716  adjusted=865

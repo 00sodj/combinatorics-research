@@ -1,0 +1,288 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Single positions and adjacent pairs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Single positions and adjacent pairs}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{13pt}
+\linespread{1.08}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Single positions and adjacent pairs}
+\par\medskip\noindent
+There are three different tests for a single comparison position.
+For increasing intersecting sign rules on at most six positions,
+every rule has a solution for the mixed neighbourhoods. A stronger
+cut test sometimes requires two positions, even at rank four.
+In every such case an equally weighted adjacent pair works.
+We first give a two-row certificate for the failure of a single
+position at any rank.
+
+\head{1}{Three tests}
+Fix a nonzero increasing Boolean rule \(f\) on \(m\) bits.
+Suppose any two accepted supports intersect.
+For each \(A\in\binom{[2m]}m\), write
+\(x_s(A)=\ind_{\{|A\cap[2s-1]|\ge s\}}\).
+Set
+\[
+ \G=\{A:f(x(A))=1\},\qquad \HH_s=\{A:x_s(A)=1\},\qquad
+ N=\binom{2m}m,\quad a=|\G|.
+\]
+The assumption on \(f\) gives \(2a\le N\) by complementation.
+The \emph{mixed test} asks for a probability vector \(\rho\) on
+\([m]\) satisfying, for every \(0\le k,l\le m\),
+\begin{equation}
+ \tfrac{N}{2}|\Gamma_{kl}\G|
+   \ \ge\ a\sum_s\rho_s|\Gamma_{kl}\HH_s|.              \label{mix}
+\end{equation}
+Here \(\Gamma_{kl}\) takes every \((m-k+l)\)-set \(B\)
+with \(|A\setminus B|\le k\) for some original \(A\).
+The actual comparison assigns mass \(2a\rho_s/N\) to
+\(\HH_s\) and the remainder to the empty family.
+
+View \(A\) as the up-step set of a path from zero to zero.
+Its odd positive heights give the word \(x(A)\).
+Write \(R_i\) for the first zero index at or after \(i\),
+and \(U_j\) for the last at or before \(j\), indexing time \(2z\)
+by \(z\). For a cut \(0\le i,h\le m\) set
+\[
+  F=[1,R_i]\cup[U_{m-h}+1,m],\qquad
+  C_s(i,h)=\#\{A:s\in F\}.
+\]
+Write \(x^F\) for \(x\) with those bits forced to one.
+The \emph{cut test} requires, on every row \((i,h)\),
+\begin{equation}
+ N\sum_A \big(f(x^F(A))-f(x(A))\big)
+       \ \ge\ a\sum_s\rho_s C_s(i,h).                  \label{cut}
+\end{equation}
+
+\newpage
+\head{2}{Certificates at any rank}
+Let \(B_j,B'_k\) be independent odd sign words of uniform bridges
+of sizes \(j,k\). Size zero gives the empty word.
+The \emph{direct test} at a single position \(s\) requires, for
+every \(0\le j<s\le m-k\),
+\[
+ \sum_{e=0}^1 \E f(B_j,e^{m-j-k},B'_k)\le
+ \min\{\E f(B_j,1^{m-j}),\,\E f(1^{m-k},B'_k)\}.
+\]
+Reversal preserves each bridge law. A failed direct row excludes
+the interval \([j+1,m-k]\). The direct test implies \eqref{cut}
+by \emph{Averaged tests at a single join}. The transfer in
+\emph{One comparison block for two intersecting tests},
+Sections~7--8, gives \eqref{mix} from \eqref{cut}, also for a
+mixture by linearity. In fact odd signs are identical in the matched
+pieces, so only the nonnegative remainder needs \(2a\le N\).
+
+\begin{thm}
+For either \eqref{mix} or \eqref{cut} at any rank, each row's
+feasible single positions form an interval, possibly empty.
+A failure of all single positions is witnessed by one or two rows.
+\end{thm}
+
+\begin{proof}
+For the mixed rows we recall Section~2 of \emph{Sharp sparse
+approximation of mixed neighbourhood profiles}.
+Fix \((k,l)\) and put \(b_s=|\Gamma_{kl}\HH_s|\).
+A target \(B\) is counted precisely if
+\(|B\cap[2s-1]|\ge s-k\). Set \(u=s-k,\ v=m-s+l\).
+At the next position a target enters only by including both new
+labels and having \(u-1\) earlier labels. It leaves only by including
+neither and having \(u\) earlier labels. Thus for \(1\le s<m\),
+\[
+\begin{aligned}
+ b_{s+1}-b_s&=\binom{2s-1}{u-1}\binom{2m-2s-1}{v-1}
+           -\binom{2s-1}{u}\binom{2m-2s-1}{v}\\
+ &=\binom{2s}{u}\binom{2m-2s}{v}\frac{s(k+l)-mk}{2s(m-s)} .
+\end{aligned}
+\]
+Out-of-range coefficients vanish. Hence \(b_s\) first decreases
+weakly and then increases weakly.
+
+For \eqref{cut} put \(C_s=C_s(i,h)\). If \(i+h\ge m\)
+all positions are forced. Otherwise \(C_s=N\) outside
+\([i+1,m-h]\). For \(i\le s\le m-h,\ 1\le s<m\), we have
+\[
+ (C_{s+1}-C_s)/N=\Prb(U_{m-h}=s)-\Prb(R_i=s).
+\]
+Indeed \(U_{m-h}=s\) ensures \(R_i\le s\), and \(R_i=s\)
+ensures \(U_{m-h}\ge s\).
+\newpage
+Write \(a_t=\binom{2t}t/4^t\) and
+\(g_j(t)=j a_j a_{t-j}/(t a_t)\) for \(t\ge\max(1,j)\).
+A size-\(t\) bridge has first zero at or after \(j\) exactly at
+its endpoint with probability \(g_j(t)\). To see this, split at
+its previous zero \(u<j\). With \(e_r=a_{r-1}/(2r)\) the free
+first-return probability at \(2r\), reflection gives the sum
+\[
+ \sum_{u=0}^{j-1}a_u e_{t-u}=\frac{j}{t}a_j a_{t-j}.
+\]
+The identity follows by differencing the right side in \(j\).
+Thus after dividing the preceding difference of probabilities
+by \(a_sa_{m-s}/a_m\) we get \(g_h(m-s)-g_i(s)\).
+For each \(j>0\), the ratio \(g_j(t+1)/g_j(t)\) is
+\(t(2t-2j+1)/((2t+1)(t-j+1))<1\), and \(g_0=0\).
+The sign therefore changes at most once from negative to positive.
+Again each sublevel set is an interval.
+
+If all rows have nonempty intervals but their intersection is
+empty, choose one with the largest lower endpoint and one with
+the smallest upper endpoint. These rows witness the failure.
+\end{proof}
+
+\head{3}{Exhaustive results}
+The columns count all nonzero increasing intersecting rules,
+then the rules without a feasible single position for each test.
+The last column counts cut failures at a single position that
+also fail every equal mixture of adjacent positions.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(m\)&Rules&Direct&Cut&Mixed&Still fail\\
+\midrule
+1&1&0&0&0&0\\
+2&3&0&0&0&0\\
+3&11&0&0&0&0\\
+4&80&8&6&0&0\\
+5&2,645&777&332&0&0\\
+6&1,422,563&616,138&185,872&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For any fixed candidate pair \(s,t\), let \(z_s,z_t\) denote
+the single-position margins on a row, meaning left minus right.
+Every weight \(\lambda\in[0,1]\) at \(s\) with the rest at \(t\)
+is tested by \(\lambda z_s+(1-\lambda)z_t\ge0\) on all rows.
+The last column uses \(t=s+1,\lambda=1/2\). No claim on
+support size for higher ranks follows from this enumeration.
+
+\newpage
+\head{4}{Two examples and a reproduction procedure}
+At \(m=4\), abbreviate a support \(\{i,j,k\}\) by \(ijk\).
+The increasing rule with minimal supports \(13,124,234\)
+gives \(a=29\). No position passes the direct test.
+Positions \(2,3\) pass both the cut and mixed tests.
+
+Take instead minimal supports \(23,124,134\), giving \(a=30\).
+The following two rows of \eqref{cut} suffice to rule out all
+single positions. The entries are the four margins.
+\[
+\begin{array}{c|rrrr}
+(i,h)&1&2&3&4\\\hline
+ (2,0)&-140&-140&940&1420\\
+ (0,2)&1420&940&-140&-140
+\end{array}
+\]
+The equal mixture on \(2,3\) passes every cut. For the actual
+mixed test, either \(2\) or \(3\) works on its own.
+
+This distinction also depends on the class of rules. The
+34-set example in \emph{The first obstruction to a single block}
+on eight labels is outside the sign class. Its accepted set
+\(\{1,2,6,8\}\) and rejected set \(\{1,2,7,8\}\) both give
+the word \(1100\).
+
+\medskip
+\noindent\textbf{Exact verification.}
+Run \texttt{python -I -B -S check\_small\_joins.py}.
+Encode truth tables by bits indexed by words. Enumerate the
+increasing tables on \(m-1\) coordinates recursively from
+\((0,1)\) at rank zero. Pair the two sections \(L,H\) of a
+rank-\(m\) rule whenever \(L\subseteq H\), \(H\ne\varnothing\)
+and \(H\cap\{\bar x:x\in L\}=\varnothing\). For increasing rules
+this last condition is equivalent to intersection, since disjoint
+supports extend to a complementary pair. Each rule occurs once.
+
+The script enumerates all bridges for \eqref{cut}. For
+\eqref{mix}, it counts paths from \(2k\) to \(2l\) by height and
+odd sign word. Indeed adding the first \(k\) missing labels of
+\(B\) and retaining the first \(m\) labels gives simultaneous
+maximum prefix counts \(\min(j,m,|B\cap[j]|+k)\). The two caps
+cannot change an odd sign. The direct test uses independent
+bridge counts and clears denominators.
+
+All margins are integer linear forms in the truth table with
+absolute value at most \(N^2\). Each is stored after adding
+\(G=2^{2\operatorname{bitlength}(N)+2}\) in a digit of base \(2G\).
+The high bit detects nonnegativity. To compare adjacent pairs,
+subtract \(G/2\) per digit before adding a shifted copy.
+Since \(2N^2<G\), no carry or borrow affects these tests.
+\newpage
+\head{5}{An exact reduction for finding obstructions}
+Fix a nonempty set \(S\subseteq[m]\) of observed indices.
+Use \(\mu_0\) for the base word law on \(S\), and \(\mu_r\)
+for its lifted version on row \(r=(k,l)\), as on page~4.
+Put
+\[
+ S_r=S\setminus\big([1,k]\cup[m-l+1,m]\big)
+\]
+and let \(\pi_r\) restrict a word on \(S\) to \(S_r\). The omitted
+bits are all positive under \(\mu_r\). Given a finite nonempty
+list of rows and numbers \(h_r\in[0,1]\), we seek an increasing
+intersecting rule \(f\) on \(S\) with
+\begin{equation}
+          \mu_r(f)< 2h_r\mu_0(f) \quad\text{for all listed rows}.
+                                                            \label{bad}
+\end{equation}
+For instance, to exclude a prescribed interval of candidate
+positions by row \(r\), let \(h_r\) be the smallest lifted
+probability of a positive bit on that interval.
+
+\begin{thm}
+Condition \eqref{bad} is achievable exactly when there are downsets
+\(D_r\subseteq\{0,1\}^{S_r}\) with
+\[
+  \mu_r(\pi_r^{-1}D_r)>1-h_r(1-\delta),\qquad
+  \delta=\mu_0\{x:g(x)=g(\bar x)=0\},\qquad
+  g(x)=\prod_r\ind_{\{\pi_rx\notin D_r\}}.
+\]
+\end{thm}
+\begin{proof}
+For a witness \(f\), take \(D_r\) to be the rejected words after
+setting the omitted bits to one. Then \(f\le g\) by monotonicity
+and \(\mu_r(f)=1-\mu_r(\pi_r^{-1}D_r)\). Opposite words have
+equal base mass, and \(f\) accepts at most one per pair.
+Consequently \(2\mu_0(f)\le1-\delta\), proving necessity.
+
+Conversely choose any \(a\in S\) and use
+\[
+             f_*(x)=g(x)\big((1-g(\bar x))\lor x_a\big).
+\]
+This rule is increasing and selects exactly one member of
+each pair available to \(g\), whence \(2\mu_0(f_*)=1-\delta\).
+Its lifted success is at most \(1-\mu_r(\pi_r^{-1}D_r)\).
+This proves \eqref{bad}.
+\end{proof}
+For an integer search this uses \(\sum_r 2^{|S_r|}\) binary
+variables \(d_{r,z}=\ind_{\{z\in D_r\}}\) with the downset
+constraints. For each complementary pair take a continuous
+variable \(y_x\in[0,1]\) with
+\(y_x\ge d_{r,\pi_rx}+d_{t,\pi_t\bar x}-1\) for all \(r,t\).
+The smallest possible \(\sum_{\{x,\bar x\}}2\mu_0(x)y_x\)
+equals \(\delta\). Using this sum in its place preserves
+feasibility, since a larger value only tightens the inequalities.
+The strict inequalities can be cleared of denominators for
+rational \(h_r\).
+\end{document}

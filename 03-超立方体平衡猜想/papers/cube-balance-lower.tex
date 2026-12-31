@@ -1,0 +1,164 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A lower bound for balance in the hard-core model on the cube}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Probabilistic combinatorics}}
+\fancyhead[R]{\small\color{ink}Balance on the cube}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Opt}{\mathcal O}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\linespread{1.08}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{13pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\Bal}{\mathcal B}
+\newcommand{\ind}{\operatorname{Ind}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Probabilistic combinatorics}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A lower bound for balance\\[3pt]in the hard-core model on the cube}
+\par\medskip\noindent
+We prove the lower bound in both regimes of Hadas and Peled's Conjecture 14.5 [1]. In the dilute regime two independent samples on parallel faces can be joined at a cost controlled by the size of just one sample. A coarse comparison of the parity counts makes the argument work even below activity of order $1/d$.
+
+\head{1}{Statement}
+The $d$-cube $Q_d$ has $n=2^d$ vertices, split into the even and odd Hamming weights $E,O$. Give an independent set $I$ weight $\lambda^{|I|}$, with $\lambda>0$. Write $Z_d(\lambda)$ for the sum of these weights and $\Prb_\lambda$ for the normalized law. Put $p=\lambda/(1+\lambda)$ and
+\[
+       \Bal=\big\{I:\min(|I\cap E|,|I\cap O|)>pn/10\big\}.
+\]
+This is the event in [1, equation (77)].
+
+\subhead{Theorem.}
+There are absolute constants $C,d_0$ such that for all $d\ge d_0$,
+\[
+\Prb_\lambda(\Bal)\ \ge\
+\begin{cases}
+ \exp(-C\lambda^2 n), & n^{-1/2}\le\lambda\le d^{-1/2},\\
+ \exp(-C\log(1+\lambda)n/\sqrt d), & \lambda\ge d^{-1/2}.
+\end{cases}                                                     \tag{1}
+\]
+More precisely, if $\lambda\to0$ and $d\lambda\to\infty$, then
+\[
+       \limsup_{d\to\infty}
+       \frac{-\log\Prb_\lambda(\Bal)}{\lambda^2 n}\le\frac14.       \tag{2}
+\]
+
+\subhead{Scope.}
+The first line includes the conjectured interval starting at a sufficiently large constant times $1/d$. Our second argument uses the separated Hamming-weight construction of [1, Section 14.3]. We give details to keep (1) self-contained. The upper bounds on the probability in that conjecture are a separate question. All logarithms here are natural.
+
+\page{2}{The size of a sample on one face}
+Let $D=d-1$ and $M=2^D=n/2$. For a sample $J$ on $Q_D$ we will need
+\[
+ \Prb_\lambda(|J|\le 0.2001pM)
+           \le \exp(-0.0005\lambda M)\qquad(0<\lambda\le10^{-4}).  \tag{3}
+\]
+Throughout this section $D\ge1$.
+
+\subhead{Partition bounds.}
+For $t>0$ we use
+\[
+ \tfrac12\big(1+(1+t)^{-D}\big)\log(1+t)
+ \le \frac{\log Z_D(t)}M
+ \le \min\left\{\log(1+t),\
+       \tfrac12\log(1+t)+\frac{\log2}{2D}\right\}.                \tag{4}
+\]
+Select the even vertices independently with probability $t/(1+t)$. For each odd vertex $v$ let $A_v$ indicate that all its neighbours are vacant. Summing the odd side first gives
+\[
+              Z_D(t)=(1+t)^{M/2}\E\prod_{v\ {\rm odd}}(1+t A_v).
+\]
+Jensen's inequality and $\E A_v=(1+t)^{-D}$ give the lower bound. For the nontrivial upper bound, a relaxation of the weighted regular bipartite graph bound [2], use the product inequality
+\[
+        \E\prod_v f_v\le\prod_v (\E f_v^D)^{1/D}
+\]
+for nonnegative functions of independent variables when each variable occurs in at most $D$ functions. This follows by integrating one variable at a time, using H\"older's inequality on its functions and padding with ones if needed. Here $f_v=1+t A_v$ has $\E f_v^D=2-(1+t)^{-D}\le2$. The other upper bound counts every subset.
+
+\subhead{The lower tail.}
+By exponential Markov, the logarithm in (3) of the probability, divided by $\lambda M$, is bounded above by
+\[
+  0.2001\log(1/z)+\frac{\log Z_D(z\lambda)-\log Z_D(\lambda)}{\lambda M}
+       \qquad(0<z<1).
+\]
+If $D\lambda\le3$, take $z=1/5$ and use (4) to bound this by
+$0.2001\log5+0.2-(1+e^{-3})(1-10^{-4}/2)/2$.
+If $D\lambda>3$, take $z=2/5$, giving at most
+$0.2001\log(5/2)+0.2+(\log2)/6-(1-10^{-4}/2)/2$.
+Both are less than $-0.0005$. We used $\log(1+t)\ge t-t^2/2$.
+
+\page{3}{Joining the samples}
+Identify the two faces with the same $Q_D$ using the last $D$ coordinates. The local parity on one face is reversed on the other. Take independent samples $J,K$ on $Q_D$, and let $\eta=10^{-5}$. Suppose $\lambda=o(1)$ and $\lambda M\to\infty$.
+
+\subhead{Matching the local counts.}
+At each vertex the probability of occupation is at most $p$, by conditioning on the other vertices. Thus $\E|J|\le pM$. With probability at least $1/2$, for large $d$,
+\[
+                    0.2001pM<|J|\le4pM
+\]
+by (3) and Markov's inequality. Split this event into a fixed finite number $B$ of cells by putting the numbers of locally even and locally odd occupied vertices into intervals of width $\eta pM$. For instance $B=(4/\eta+1)^2$ suffices. By Cauchy--Schwarz the probability that $J,K$ satisfy the bounds and lie in the same cell is at least $1/(4B)$.
+
+The expected number of conflicts is $\E |J\cap K|\le p^2 M$. Hence the probability of more than $\eta pM$ conflicts is at most $p/\eta=o(1)$. The event of matching cells and at most $\eta pM$ conflicts has probability at least $1/(8B)$.
+
+\subhead{Removing conflicts.}
+Map such a pair to the configuration with $J$ on the first face and $K\setminus J$ on the second. This is independent. Each global parity count is at least
+\[
+                    |J| - 2\eta pM > 0.2pM=pn/10 ,
+\]
+using one bin width and the cost of deletion. Given the output, the first sample is known and the second can only differ by some subset of $J$. Thus the total input weight over a fiber is at most $(1+\lambda)^{|J|}$ times the output weight, without requiring that all these preimages be feasible. Since $Z_d(\lambda)\le Z_D(\lambda)^2$, this gives
+\[
+                 \Prb_\lambda(\Bal)\ge
+                    (8B)^{-1}(1+\lambda)^{-4pM}.                  \tag{5}
+\]
+For $n^{-1/2}\le\lambda\le d^{-1/2}$ the estimates are uniform. Since $\lambda^2 n\ge1$, (5) proves the first line of (1).
+
+\page{4}{A sharper constant and the other scale}
+\subhead{When $d\lambda\to\infty$.}
+Fix $0<\eps<1/2$ and suppose also $\lambda\to0$. The probability that $|J|>(1/2+\eps)pM$ tends to zero. Indeed by (4), for any fixed $t>0$, the limsup of its logarithm divided by $\lambda M$ is at most
+\[
+                  \tfrac12(e^t-1)-(1/2+\eps)t,
+\]
+by using $Z_D(e^t\lambda)$ for the numerator. The bound is negative for small enough $t$. Thus the same argument as on page 3 allows $4pM$ in (5) to be replaced by $(1/2+\eps)pM$. Now $\lambda^2 n\to\infty$ and $p\log(1+\lambda)\sim\lambda^2$. Letting $\eps$ tend to zero proves (2).
+
+\subhead{Separating the two parities.}
+For $\lambda\ge d^{-1/2}$ put $k=\lfloor d/2\rfloor$. Allow even vertices of weight at most $k-2$ and odd vertices of weight at least $k+2$. Their union is independent. Each allowed part has size $n/4+O(n/\sqrt d)$. Indeed the largest binomial coefficient is $O(n/\sqrt d)$, and Pascal's identity gives
+$\sum_{j=0}^t(-1)^j\binom dj=(-1)^t\binom{d-1}t$.
+For the central estimate one can multiply the consecutive ratios
+$\binom{2j}j4^{-j}/(\binom{2j-2}{j-1}4^{1-j})=1-1/(2j)$
+and use $1-x\le e^{-x}$.
+
+Select allowed vertices independently with probability $p$. With probability at least $1/2$ both counts exceed $pn/10$ for large $d$, by Chebyshev's inequality and $pn\to\infty$. The total weight obtained is at least
+$\tfrac12(1+\lambda)^{n/2-O(n/\sqrt d)}$.
+Divide by the upper bound in (4) with $D=d,M=n$. Here $n/d=O(n\log(1+\lambda)/\sqrt d)$, completing (1).\done
+
+\subhead{References.}
+[1] D. Hadas and R. Peled, \emph{On the critical fugacity of the hard-core model on regular bipartite graphs}, \href{https://arxiv.org/abs/2603.27144}{arXiv:2603.27144}, especially (77) and Conjecture 14.5.
+
+\noindent [2] D. Galvin and P. Tetali, \emph{On weighted graph homomorphisms}, DIMACS Series 63 (2004), 97--104. See also Y. Zhao, \href{https://arxiv.org/abs/0909.3354}{\emph{The number of independent sets in a regular graph}}.
+\end{document}

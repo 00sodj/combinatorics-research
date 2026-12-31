@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact compression tests for block-majority mixtures},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Compression tests}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\slack}{\mathcal R}
+\newcommand{\Mes}{\mathcal M}
+\newcommand{\K}{\mathcal K}
+\newcommand{\sig}{\sigma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Exact compression tests\\[3pt]for block-majority mixtures}
+\par\medskip\noindent
+We give one rounding operation that never increases the three first-depth costs, together with a quantitative condition under which the same operation preserves all inequalities on a logarithmic grid. A separate crossing argument constrains the deficits of any two neighbourhoods of an intersecting family. The general logarithmic support bound remains open.
+
+\head{1}{Profiles and margins}
+Let $n=2m$, $\G\subseteq\binom{[n]}m$ be intersecting and
+\[
+ \begin{aligned}
+ \HH_j&=\{A\in\tbinom{[n]}m:2|A\cap[2j-1]|>2j-1\},\\
+ \Gamma_{kl}\G&=\{B\in\tbinom{[n]}{m-k+l}: |A\setminus B|\le k
+                                \text{ for some }A\in\G\}.
+ \end{aligned}
+\]
+For $0\le k,l\le m$ write $N_{kl}=\binom n{m-k+l}$,
+$p_j(k,l)=|\Gamma_{kl}\HH_j|/N_{kl}$ and $q(k,l)=|\Gamma_{kl}\G|/N_{kl}$. Assume a nonnegative weight vector $\lambda$ on $[m]$ satisfies
+\[
+     \sum_j\lambda_j=M=2q(0,0),\qquad
+     \slack_{kl}=q(k,l)-\sum_j\lambda_j p_j(k,l)\ge0.             \tag{1}
+\]
+
+\subhead{First depths.}
+Every $\lambda$ can be replaced by a vector of the same mass on at most two adjacent indices so that none of its costs increases at $k,l\in\{0,1\}$. This statement about the profiles needs no hypothesis on $\G$. More generally, for all $k\le K$, $l\le L$, the part of $\lambda$ remaining after the first $2K^2$ and last $2L^2$ positions can be replaced by at most two adjacent atoms, leaving both ends unchanged.
+
+\subhead{All depths.}
+Sections 2--4 specify a grid rounding and a sufficient condition on the margins in (1) giving exact support $O(\log(2m))$ after rounding. Only decreases in the discrete slopes of the individual profiles require a margin. We give an exact test for the proposed rounded vector as well.
+
+\subhead{Restrictions on small margins.}
+Sections 5--6 prove bounds for the deficits $1-q(k,l)$ directly from $\G$, independently of the existence of weights. In particular the most localized tests are automatically full whenever no single-block comparison is possible.
+
+\page{2}{A common grid and its slopes}
+For the uniform walk $Q_t=2k+2|B\cap[t]|-t$ from $2k$ to $2l$ we have $p_j(k,l)=\Prb(Q_{2j-1}>0)$. Indeed, for fixed $B$, the largest attainable prefix counts of an $m$-set $A$ with $|A\setminus B|\le k$ are $\min(t,m,k+|B\cap[t]|)$. To attain all of them, add the first $k$ missing elements to $B$ and keep the first $m$ elements.
+
+For integers $h\ge0$ put $c_h=4^{-h}\binom{2h}h$ and
+$R_h(x)=\binom{2h}{h-x}/\binom{2h}h$ at integral $x\ge0$, using zeros for impossible indices. Let $z_1=0$ and set, for $1\le j<m$ and $b=m-j$,
+\[
+     a_j=z_{j+1}-z_j=\frac{m\,c_j c_b}{2\sqrt{jb}},\qquad
+     A_j=l\sqrt{j/b}-k\sqrt{b/j}.
+\]
+With the test fixed, its slopes are
+\[
+    \sig_j=\frac{p_{j+1}-p_j}{a_j}
+          =\frac{A_j R_j(k)R_b(l)}{m c_m R_m(|l-k|)}.             \tag{2}
+\]
+In fact the counts of crossings from $-1$ to $1$ and back at consecutive observations are respectively
+\[
+ \binom{2j-1}{j-k-1}\binom{2b-1}{b+l-1},\qquad
+ \binom{2j-1}{j-k}\binom{2b-1}{b+l}.
+\]
+Their difference, divided by $N_{kl}a_j$, gives (2).
+
+\subhead{A convexity range.}
+For $1\le j\le m-2$,
+\[
+   \frac{k^2 b}{m(j+1)}\le\tfrac12,\qquad
+   \frac{l^2(j+1)}{mb}\le\tfrac12
+        \quad\Longrightarrow\quad \sig_j\le\sig_{j+1}.           \tag{3}
+\]
+If $k>j+1$ or $l>b$ both slopes vanish. Otherwise they have the common positive factor $R_{j+1}(k)R_b(l)/(m c_m R_m(|l-k|))$, multiplied respectively by
+\[
+       A_j(1-k^2/(j+1)^2),\qquad A_{j+1}(1-l^2/b^2).
+\]
+This uses $R_{h-1}(x)/R_h(x)=1-x^2/h^2$ for $0\le x\le h$. A sign change of $A_j$ is upward. If both values are positive, then $A_{j+1}/A_j\ge D=\sqrt{(j+1)b/(j(b-1))}$. If both are negative, $A_j/A_{j+1}\ge D$. In either case the result follows since
+\[
+         1-D^{-1}\ge \tfrac12(1-D^{-2})=\frac{m}{2(j+1)b}.
+\]
+
+\page{3}{Exact cost of rounding}
+Partition $[m]$ into consecutive pieces. In each piece $J$ of positive mass $w_J=\sum_{j\in J}\lambda_j$, let $\bar z_J$ be the mean of $z_j$ with respect to these weights. Replace the weights there by the unique pair of weights at the two adjacent grid values bracketing $\bar z_J$ that preserve the mass and the mean. At a grid point put all the mass there. Write $\lambda'$ for the result.
+
+For an interior index $i$ of $J$, define
+\[
+       K_i=\sum_{j\in J}(\lambda_j-\lambda'_j)(z_j-z_i)_+,\qquad
+       V_J=\sum_{j\in J}\lambda_j(z_j-\bar z_J)^2.
+\]
+Then $K_i\ge0$. Indeed the hinge at a grid point is affine between the two grid values chosen by the rounding, so Jensen's inequality applies. Put $V_J=0$ on empty pieces.
+
+\subhead{The cost identity.}
+A piecewise affine function on the grid is its initial affine segment plus a sum of hinges with coefficients equal to the slope changes. Therefore the cost change on $J$ is exactly
+\[
+ E_J=\sum_{j\in J}(\lambda'_j-\lambda_j)p_j
+       =\sum_{i\ {\rm interior\ to}\ J} K_i(\sig_{i-1}-\sig_i).  \tag{4}
+\]
+Thus the simultaneous criterion for this particular rounding is
+$\sum_J E_J\le\slack_{kl}$ at every test.
+
+Equation (3) makes every term of (4) nonpositive when $k,l\in\{0,1\}$, since $j+1,b\ge2$. Take all of $[m]$ as one piece. For the more general statement of Section 1 keep the end positions as singleton pieces and use (3) on the remaining interval. This proves both assertions.
+
+\subhead{Local upper estimates.}
+For one test put
+\[
+  T_J=\sum_{j\in J}\lambda_j(1-p_j),\qquad
+  B_J=\max_{i\ {\rm interior\ to}\ J}
+          \frac{(\sig_{i-1}-\sig_i)_+}{z_{i+1}-z_{i-1}},
+\]
+with maximum zero when there are no interior indices. Then
+\[
+                   E_J\le\min(T_J,B_J V_J).                      \tag{5}
+\]
+The first bound uses $p_j\le1$. For the other, apply the hinge identity to $z^2$, whose consecutive slopes are $z_i+z_{i+1}$. This gives
+\[
+ \sum_{i\ {\rm interior\ to}\ J}K_i(z_{i+1}-z_{i-1})
+    =V_J-\sum_{j\in J}\lambda'_j(z_j-\bar z_J)^2\le V_J .
+\]
+In particular a piece with a single atom contributes no error.
+
+\page{4}{A sufficient margin on a logarithmic grid}
+Divide the left half $j\le(m+1)/2$ into bands $a\le j<2a$ for powers of two $a$. Use the reflected division on the right, counting the middle position only once. In a left band put
+\[
+   u=k/\sqrt a,\quad v=l\sqrt a/m,\quad S=u+v,\qquad
+                       \Psi_a=S(1+S^2)e^{-S^2/16}.
+\]
+Interchange $k,l$ in a right band. This uses $p_{m+1-j}(k,l)=p_j(l,k)$ and the symmetry of the grid spacings.
+
+\subhead{Uniform estimate.}
+In such a band $a_j\asymp 1/a$ for internal grid steps, and every subinterval $J$ has $B_J\le C\Psi_a$ for an absolute $C$. The first claim follows from $c_h\asymp 1/\sqrt h$ for $h\ge1$.
+
+For the second claim use the two-slope factorization in Section 2. For $x\le h\le m$,
+\[
+ \frac{R_h(x)}{R_m(x)}
+         \le\exp\left(-\frac{x^2(m-h)}{2mh}\right).
+\]
+Indeed in $R_h(x)=\prod_{i=0}^{x-1}(h-i)/(h+i+1)$ the logarithmic derivative of each factor at a real argument $t\ge h$ is at least $(2i+1)/(2t^2)$. Also $R_m(|l-k|)\ge R_m(k)R_m(l)$ by monotonicity. For two internal steps with $j,j+1,j+2$ in the left band, the common factor is therefore at most
+\[
+       C_1 m^{-1/2}\exp(-u^2/8-v^2/2)
+                   \le C_1 m^{-1/2}e^{-S^2/16}.
+\]
+Here $j+1\le 2a$, $m-j-1\ge m/2$ and $j\ge a$. Directly,
+$|A_j|+|A_{j+1}|\le C_2\sqrt m\,S$ and
+$|A_{j+1}-A_j|\le C_2\sqrt m\,S/a$. The squared fractions in the factorization are at most $u^2/a$ and $4v^2/a$, respectively. Hence $|\sig_{j+1}-\sig_j|\le C_3\Psi_a/a$, giving the claim.
+
+\subhead{Conditional logarithmic support bound.}
+Write $w_a,T_a$ for the mass and the sum of weighted deficits on an entire band. Omit bands satisfying (3) throughout at the test in question. If for some fixed $\epsilon>0$ every test satisfies
+\[
+           \slack_{kl}\ \ge\ \sum_{\rm remaining\ bands}
+                                  \min(T_a,\epsilon\,w_a\Psi_a), \tag{6}
+\]
+then $O_\epsilon(\log(2m))$ positions suffice exactly. Indeed split each band into $O(1+1/h)$ pieces of grid diameter at most $h$ by a greedy scan, using its bounded total grid length. By (5) the cost increase in a band is at most $\min(T_a,Ch^2 w_a\Psi_a)$. Choose $Ch^2\le\epsilon$. The condition (6) is sufficient and is not known to follow from (1).
+
+\page{5}{A restriction from a nonfull neighbourhood}
+Write $d_{kl}=1-q(k,l)$ and $e=1-M$. Then
+\[
+       \slack_{kl}=e+\sum_j\lambda_j(1-p_j)-d_{kl}.
+\]
+In particular when $d_{kl}\le e$, every rounding of mass $M$ is harmless at this test. We now obtain restrictions from the existence of a missing set.
+
+\subhead{Shifting.}
+Apply left shifts to $\G$ until every member remains a member after replacing a present label by a smaller missing one. This preserves intersection and size and cannot increase any neighbourhood size. For clarity, a single shift replaces a set by its left mate if that mate is absent. In a newly disjoint pair the member retaining the larger label must have its left mate in the original family, contradicting intersection there. The lower shadow after shifting is contained in the shift of the original lower shadow. A subset newly using the smaller label has a mate in the original shadow, and a surviving subset using only the larger label has both mates there. Complementation gives the upper-shadow statement. Composing the two gives the result for $\Gamma_{kl}$, since one may first delete $k$ labels and then add $l$. Iteration terminates by a strict decrease of the sum of labels at each change.
+
+Henceforth use this shifted family. Base membership is increasing in the path order since a path with larger prefix counts has weakly smaller labels at every sorted position. A high path dominating a base member belongs to the neighbourhood, by the prefix maximum of Section 2.
+
+\subhead{A barrier.}
+The neighbourhood is shifted, so if it is nonfull it misses the final segment of $m-k+l$ labels. Thus, writing $\tau=m+k-l$, every member satisfies
+\[
+           |A\cap[\tau]|>k,\qquad 2|A\cap[\tau]|-\tau>k+l-m .     \tag{7}
+\]
+Conversely (7) excludes that final segment. Two nonfull tests with parameters $\tau_i,k_i,l_i$ consequently give, for a uniform base path $P$,
+\[
+     \Prb(P_{\tau_1}\le k_1+l_1-m,\ 
+                         P_{\tau_2}\ge m-k_2-l_2)\le e.
+\]
+Indeed both $P$ and $-P$ must then be outside the shifted family.
+
+\subhead{The narrowest tests.}
+When $k+l=m-1$, (7) forces $\G\subseteq\HH_{k+1}$. In this case weight $M$ at $k+1$ works at every test, including for the original family. To see it, take independent low and high paths conditioned to be positive at that mark. Swap pieces between first and last meeting, leaving a pair without meetings unchanged. This involution preserves both prescriptions. The new high path dominates the old low path, so its conditional probability of neighbourhood membership is at least $M$. Multiplying by the high mark probability proves the claim.
+
+\page{6}{Two-test deficit bound}
+For any two pairs $(k_1,l_1)$ and $(k_2,l_2)$, independently of (1), one has
+\[
+ \boxed{\quad
+ d_{k_1l_1}\,d_{k_2l_2}
+   \le e+
+   \frac{\binom n{m-k_1-l_2-1}\binom n{m-k_2-l_1-1}}
+        {N_{k_1l_1}N_{k_2l_2}} .
+       \quad}                                                     \tag{8}
+\]
+Impossible binomial coefficients are zero. The two tests may coincide. Since shifting only increases the deficits, it suffices to use the shifted family.
+
+\subhead{A three-path comparison.}
+Independently sample two high paths $Q^1,Q^2$ at the indicated depths and a uniform base path $P$. Call a high path bad if its set is missing from the corresponding neighbourhood. Consider the event
+\[
+                Q^1_t\ge -Q^2_t\qquad(0\le t\le n).
+\]
+Apply the piece exchange of Section 5 to $P,Q^1$. The new base path $P'$ satisfies $P'\le Q^1$ with $Q^1$ on the right denoting the original path. This follows from the ordered endpoints and the impossibility of crossing without meeting. Next apply the same exchange to $P',-Q^2$. The new base path $P''$ satisfies $P''\ge -Q^2$. At each time $P''$ takes one of the two values of $P'$ and $-Q^2$, so on the displayed event it still satisfies $P''\le Q^1$.
+
+Both exchanges are bijections of the full product space, with the sign of the second high path reversed back after the second exchange. Thus $P''$ has the uniform base law before conditioning on any event. If both original high paths are bad and the displayed order holds, neither $P''$ nor $-P''$ belongs to the family. This has probability at most $e$.
+
+\subhead{Crossing probability.}
+Failure of the displayed order is equivalent to a meeting between $Q^1$ and $-Q^2-2$, since their difference changes by at most two and is always even. Swap their tails after the first such meeting. The resulting walks have the two endpoint pairs
+\[
+       (2k_1,-2l_2-2),\qquad(-2k_2-2,2l_1).
+\]
+All pairs with these new endpoints meet, so the map is bijective. Counting the two resulting walk spaces and dividing by the original counts gives exactly the last term of (8). This completes the proof.
+
+\subhead{Scope.}
+The tests in (7)--(8) are necessary restrictions on the neighbourhood data. Turning them into a general sufficient margin for logarithmic support would require a further argument.
+
+\smallskip\noindent{\small\color{teal}Status.} {\small AI-assisted research draft. No external peer review is claimed.}
+\end{document}

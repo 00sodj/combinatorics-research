@@ -1,0 +1,514 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A quarter of the rank}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A quarter of the rank}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\raggedbottom
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\pf}{\hfill\(\square\)}
+\newcommand{\wk}{\nu_{kl}}
+\newcommand{\Er}{\mathcal E}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\comp}[1]{\overline{#1}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A quarter of the rank at either axis}
+\par\medskip\noindent
+This addendum to \emph{One mixture for a range of depths} [D]
+keeps exactly the same comparison distribution and extends
+its validity. The main step isolates a window of at most four
+signs. The remaining finite checks and polynomial identities
+use only integer arithmetic.
+
+\head{1}{An enlarged range}
+Write \([m]=\{1,\ldots,m\}\). For an intersecting family
+\(\G\subseteq\binom{[2m]}m\) let
+\[
+ \Gamma_{kl}\G=
+ \left\{B\in\tbinom{[2m]}{m-k+l}:
+        \exists A\in\G,\quad |A\setminus B|\le k\right\}.
+\]
+Take \(\Hh_0=\varnothing\) and let \(\Hh_s\), \(1\le s\le m\),
+consist of all \(m\)-sets with at least \(s\) elements in
+\([2s-1]\). Put \(B_n(j)=\binom{2n}{n-j}\), \(B_n=B_n(0)\),
+with infeasible binomials zero.
+
+\begin{thm}\label{thm}
+For each \(\G\) there is one random \(S\in\{0,\ldots,m\}\)
+with \(\EE|\Hh_S|=|\G|\) and
+\[
+              \EE|\Gamma_{kl}\Hh_S|\le |\Gamma_{kl}\G|
+\]
+simultaneously at \((0,0)\) and for every pair
+\(0\le k,l\le m\) satisfying at least one of
+\begin{align*}
+        \max(k,l)&\ge m/2,\\
+        \max(k,l)&\ge\max(11,m/4),\\
+  \min(2k+1,m-l)\min(2l+1,m-k) B_m(k+l)&\le B_m(k-l).
+\end{align*}
+\end{thm}
+In particular the threshold \(m/4\) applies for \(m\ge41\).
+Only the second condition requires a new proof. The computer
+checks in Sections 9--11 are part of that proof.
+
+\subhead{Coverage at rank 1000.}
+The three tests together with the origin cover \(991\,944\)
+of the \(1\,002\,001\) ordered depth pairs. This improves
+the count in [D] by \(3280\) pairs. No conclusion is drawn
+here about the remaining \(10\,057\).
+
+The main verifier is \texttt{check\_quarter\_band.py}.\par
+The independent audit, \texttt{check\_quarter\_review.py},
+compares forward path counts with the reversed enumeration
+and checks several specializations of the polynomial formulas.
+
+\page{2}{The same selected position}
+We recall the reduction from [D, Sections 2--5]. The uniform
+walk from \(2k\) to \(2l\) in \(2m\) unit steps induces a law
+\(\wk\) on \(X=\{i:Z_{2i-1}>0\}\), with \(\mu=\nu_{00}\).
+Fix a nonzero increasing intersecting Boolean rule \(f\)
+on these sign words. Each nonempty set \(D\) with
+\(f(\comp D)=0\) is a blocker, where complements are relative
+to \([m]\). Visit all such sets in nondecreasing order of
+\[
+                  \min(\max D,m+1-\min D).
+\]
+Starting with the accepted words of \(f\), admit a visited
+set if it meets every member so far. Break ties arbitrarily.
+The resulting rule \(f^*\) is increasing and accepts exactly
+one of each complementary pair. Define
+\[
+ s=\min\{i:f^*([i])=1\},\quad
+ \Er=\{f^*=1,\ f=0\},\quad p=\wk(s\in X).
+\]
+Then \(\mu(\Er)=1/2-\mu(f=1)\) and \(\wk(f^*=1)\ge p\).
+Thus it suffices to prove
+\begin{equation}
+                    \wk(\Er)\le 2p\,\mu(\Er).                    \tag{1}
+\end{equation}
+Indeed, this gives \(\wk(f=1)\ge 2p\,\mu(f=1)\). The sample
+of the rule places mass \(2\mu(f=1)\) at \(s\) and the rest
+at zero. Averaging as in [D] proves the claim for all
+families, keeping the other two conditions of the theorem.
+
+Reverse the walk and the sign positions if needed so that
+\(k=\max(k,l)\ge\max(11,m/4)\). The reversed extension is
+valid for the induced tie order. Its selected position is
+\(m+1-s\), since \([s,m]\) is accepted and \([s+1,m]\) is
+rejected. We keep the notation \(s\) in the chosen orientation.
+As in [D, Section 7],
+\begin{equation}
+                    2p\ge 1+k/m\ge5/4.                          \tag{2}
+\end{equation}
+When \(m<22\), [D] already suffices. Assume \(m\ge22\).
+
+\page{3}{Suffixes paid in full}
+For \(x\in\Er\), write \(a,c\) for the lengths of its initial
+and terminal positive runs and \(t=m-a\). Thus \(1\le t\le m\)
+and \(0\le c<t\). Let \(z\) be its suffix of length \(t\)
+and \(U_z\) the event of ending in \(z\). If \(t<s\), then
+\begin{equation}
+                         U_z\subseteq\Er .                       \tag{3}
+\end{equation}
+In fact the blocker \(\comp x\) was skipped because it was
+disjoint from a previously admitted blocker \(E\) among the
+first or the last \(t\) positions. The first option would
+give \(s\le t\). Therefore every \(y\in U_z\) contains \(E\)
+and satisfies \(y\subseteq x\), proving (3).
+
+Let \(\RR\) be the union of these events for \(t<s\).
+Retaining maximal suffix events makes this a disjoint union.
+We record a general bound
+\begin{equation}
+                       \wk(\RR)\le 2p\,\mu(\RR).                 \tag{4}
+\end{equation}
+
+Put \(W_n(j)=B_n(j)/B_n\) and
+\(R_n(j)=(2j+1)(n+1)W_n(j)/(n+1+j)\) for \(j\ge0\).
+By the exact likelihood [D, Section 5], changing the right
+endpoint from zero to \(2l\) multiplies the mass of each
+word in \(U_z\) by
+\[
+  M_c(l)= R_c(l)\frac{B_m(k)}{B_m(k-l)} .
+\]
+Here only suffixes that have positive lifted mass matter, so
+\(l\le c\) and \(c+1\le m-k\).
+Expanding the factors as in [D, Section 9] gives
+\[
+ M_c(l)\le (2l+1)\prod_{j=1}^l\frac{m-k-j}{m+k+1-j}
+       \le(2l+1)(3/5)^l\le 9/5.
+\]
+The last sequence peaks at \(l=1,2\).
+When \(t\le2\), \(c\le1\), so \(M_c(l)\le1\).
+
+\page{4}{Large distances from the right}
+For a fixed reversed final path of \(2t-1\) steps from zero,
+the endpoint is \(-(2j+1)\) with \(j\ge0\), since the first
+sign of \(z\) is negative. Put \(v=m-t+1\). The counts of
+paths reaching this endpoint from \(2k\) and from zero are
+\(\binom{2v-1}{v-1-j-k}\) and \(\binom{2v-1}{v-1-j}\).
+Their ratio decreases with \(j\), so
+\[
+ \frac{\nu_{k0}(U_z)}{\mu(U_z)}
+  \le \frac{v-k}{v}\frac{W_v(k)}{W_m(k)}
+  =\frac{v-k}{v}\prod_{j=v+1}^m (1-k^2/j^2)
+  \le \tfrac34(15/16)^{t-1}.
+\]
+The bound concerns feasible suffixes, so \(v>k\).
+For \(t\ge3\) the last expression times \(9/5\) is at
+most \(5/4\), and for \(t\le2\) use the sharper bound on
+\(M_c(l)\). This proves (4).
+
+\subhead{Two pointwise bounds.}
+For a feasible word with \(t\ge s\), (4) of [D] gives
+\begin{equation}
+ \frac{\wk(X=x)}{\mu(X=x)}
+    = M_c(l)\frac{(2k+1)(a+1)}{a+1+k}\frac{W_a(k)}{W_m(k)}.
+                                                                  \tag{5}
+\end{equation}
+When \(k\ge85\) and \(t>k\), this is at most
+\[
+            (9/5)(2k+1)(15/16)^{k+1}\le 5/4,
+\]
+by substitution at \(k=85\) and decreasing consecutive
+ratios of the displayed bound. Thus if \(k\ge85\) and
+\(s>k\), (4) and (5) already prove (1).
+
+We also need (5) to be at most \(2p\) whenever \(a<s\) and
+\(t\ge s\). Then \(a\le(m-1)/2\), so \(a\le2k-1\).
+If \(k\ge85\) the preceding argument applies, since
+\(a\ge k\) and \(t>a\). Smaller \(k\) are handled next.
+
+\page{5}{The remaining word bound and a partition}
+Suppose \(11\le k\le84\), \(k\le a\le(m-1)/2\). Since
+\(W_m(k)\) increases with \(m\),
+\[
+       \frac{W_a(k)}{W_m(k)}
+       \le\frac{W_a(k)}{W_{2a+1}(k)}
+       \le\frac{W_{2k-1}(k)}{W_{4k-1}(k)}.
+\]
+The middle quotient increases with \(a\), by
+\[
+ 1-\frac{k^2}{(a+1)^2}
+ \le\left(1-\frac{k^2}{(2a+2)^2}\right)
+     \left(1-\frac{k^2}{(2a+3)^2}\right).
+\]
+Since \((a+1)/(a+1+k)\le 2/3\), (5) is at most
+\[
+                   L_k=\frac65(2k+1)
+                   \frac{W_{2k-1}(k)}{W_{4k-1}(k)}.
+\]
+The short loop \texttt{boundary} in the verifier checks
+\(L_k\le5/4\) for \(12\le k\le84\), and
+\(L_{11}\le54/43\). When \(k=11\), \(m\le43\) implies
+\(2p\ge54/43\). For \(m=44\), we can multiply \(L_{11}\)
+by \(W_{43}(11)/W_{44}(11)=15/16\), giving at most \(5/4\).
+
+\subhead{Partitioning the loss.}
+If \(s>m/2\), all words in \(\Er\setminus\RR\) have
+\(t\ge s\) and \(a<s\). We are done by (4) and (5). We
+may now assume \(s\le m/2\) and either \(k<85\) or \(s\le k\).
+Put
+\[
+ P_s=\{[s]\subseteq X\},\qquad
+ \QQ=\{f(X)=0,\ [m-s+1]\not\subseteq X\}.
+\]
+The event \(\QQ\) is decreasing. Our loss is contained in
+the union of
+\[
+ \RR,\quad P_s\cap\QQ,\quad
+       \Er\setminus(\RR\cup P_s).
+\]
+These events need not be disjoint. We charge them respectively
+to the disjoint subsets \(\RR\setminus P_s\),
+\(P_s\cap\QQ\), \(\Er\setminus(\RR\cup P_s)\) of \(\Er\)
+under \(\mu\). For the third one the word bound already suffices.
+
+\page{6}{Paying the first two parts}
+We use ordered path couplings, including after fixing some
+odd signs. With common prescribed signs, raising either
+endpoint yields a stochastically larger uniform path whenever
+both constraints are feasible. We use this for a common
+positive prefix and, when comparing a lifted path with
+a bridge, also for other fixed signs.
+
+Here are details for the partial constraints. The heat-bath
+proof of [D, Section 3] works with resampling from low to
+high for both paths. At unpinned sites both legal extremes
+increase in the neighbours, and pinning a sign truncates a
+common side. For ordered signs their legal intervals are
+ordered as well. Connectivity follows by the same lowering
+of peaks. A lifted path and its capped bridge provide ordered
+initial paths with all common fixed signs. With just \(P_s\)
+prescribed, increasing \(l\) can be initialized by changing
+down-steps to up-steps. To increase \(k\), raise the start
+and change the corresponding number of up-steps to down-steps,
+keeping the final height. Both changes raise the path.
+An added positive constraint on the upper bridge also
+preserves order, starting both paths at the same positive
+bridge. For two lists of ordered pinned signs on bridges,
+use two-step excursions as initial paths.
+
+Since \(s\le m/2\), \(\RR=\{f(X\cup[m-s+1])=0\}\).
+Indeed the padded word contains \([s]\), so if rejected it
+belongs to \(\Er\) and has \(t<s\). The converse follows
+from (3) or monotonicity. Thus \(\RR\) is decreasing, giving
+\[
+  \wk(\RR)\le\mu(\RR),\qquad
+  \mu(\RR\setminus P_s)\ge(1-\mu(P_s))\mu(\RR).
+\]
+When \(s\le k\), \(p=1\) and \(\mu(P_s)\le1/2\).
+Otherwise \(s\ge12\) and \(\mu(P_s)\le b_s:=4^{-s}B_s<1/5\).
+To see the latter, start with a free fair walk. Given absolute
+height \(2h-1\) at step \(2s-1\), its probability of \(P_s\)
+is \(h/(s+h)\), by the reflection count
+\((h/s)\binom{2s}{s-h}\). Conditioning to end at zero tilts
+this absolute height by a decreasing binomial weight. Thus
+the probability can only fall from its free value \(b_s\),
+obtained by summing the reflection counts. In either case
+\(\wk(\RR)\le 2p\mu(\RR\setminus P_s)\) by (2).
+
+\page{7}{A conditional suffix estimate}
+Since \(\QQ\) is decreasing and \(P_s\) implies \(s\in X\),
+\[
+  \wk(P_s\cap\QQ)\le p\,\nu_{k0}(\QQ\mid P_s).
+\]
+It remains to show
+\begin{equation}
+      \nu_{k0}(\QQ\mid P_s)\le 2\mu(P_s\cap\QQ).                  \tag{6}
+\end{equation}
+For \(22\le m\le336\), we may use
+\(k=\max(11,\lceil m/4\rceil)\) in (6) by conditional order.
+For larger \(m\), our outstanding case has \(s\le k\).
+
+On \(P_s\), let \(T\) be the least suffix length \(t\)
+for which \(X\cup[m-t]\) lies in \(\QQ\), taking \(T=\infty\)
+if there is none. By monotonicity \(T<\infty\) is equivalent
+to \(\QQ\), and then \(s\le T\le m-s\). Each event \(T=t\)
+is determined by the suffix of length \(t\), which must
+start with a negative sign.
+
+\subhead{The comparison for one suffix.}
+Write \(v=m-t+1\), \(u=v-s\ge1\). As on page 4, fix
+a reversed final path ending at \(-(2j+1)\).
+The number of paths starting at \(2k\) with \(P_s\), reaching
+that height at step \(2v-1\), is
+\[
+  N'_j(k)=\sum_{h\ge1} Q_h(k)\, B_u(h+j),\qquad
+  Q_h(k)=\binom{2s-1}{s+h-1-k}-\binom{2s-1}{s+h+k}.
+\]
+Indeed \(Q_h(k)\) counts nonnegative starts ending at \(2h-1\)
+at step \(2s-1\), by reflecting at \(-1\). The total number
+of paths to zero with \(P_s\) is
+\[
+          M(k)=\sum_{h\ge1}Q_h(k)\binom{2m-2s+1}{m-s+1-h}.
+\]
+In particular \(M(k)=B_m(k)\) when \(s\le k\).
+
+\page{8}{Where the largest ratios occur}
+For \(b>a\), \(Q_b(k)Q_a(0)\ge Q_a(k)Q_b(0)\). Indeed
+any pair counted on the right must meet, as its endpoints
+are reversed in order and heights have the same parity.
+Exchange tails at the first meeting. This is injective and
+preserves nonnegativity. As in [D, Section 10], combine this
+inequality with
+\(B_u(b)B_u(a+j)\ge B_u(a)B_u(b+j)\), summing products of
+the differences over \(b>a\), to get
+\[
+                   N'_0(k)N'_j(0)\ge N'_j(k)N'_0(0).
+\]
+Also \(N'_0(0)=uB_s B_u/(2v)\) by the telescoping sum
+of [D, Section 10], and \(N'_0(k)\le\binom{2v-1}{v-1-k}\).
+
+Thus for any event \(U_z\) of the kind on page 7,
+\begin{align*}
+ \nu_{k0}(U_z\mid P_s)&\le r_t\,\mu(P_s\cap U_z),\\
+ r_t&=\frac{B_m}{M(k)}
+              \frac{2v}{u B_s B_u}\binom{2v-1}{v-1-k}.
+\end{align*}
+If \(v\le k\), \(r_t=0\). When \(v>k\), this reads
+\begin{equation}
+ r_t=\frac{B_m(k)}{M(k)}
+       \frac{v-k}{v-s}\frac{b_v}{b_{v-s} b_s}
+             \prod_{j=v+1}^m(1-k^2/j^2).                       \tag{7}
+\end{equation}
+
+Among positive terms the difference \(r_t-r_{t+1}\)
+has the sign of
+\[
+       (2n-2s+1)k(k+1)-s(n+1),\qquad n=m-t,
+\]
+by division of consecutive terms. For \(s\le k\) this is
+nonnegative. Otherwise \(s\le m/2\le 2k\), so the expression
+is still increasing in \(n\). Hence the maximum over any
+interval of positive terms occurs at an endpoint. If \(s>k\)
+all terms under consideration are positive since \(v>s\).
+When \(s\le k\) trailing zeros preserve monotonicity.
+
+\page{9}{Reducing a window to four signs}
+Whenever \(r_t\le2\) we have the required comparison
+for the entire event \(T=t\), by its disjoint suffixes.
+If both \(r_s,r_{m-s}\le2\), this proves (6) at once.
+Otherwise we will check a window \(s\le t\le s+d-1\),
+where \(d=\min(4,m-2s+1)\). The remaining terms are
+controlled by checking the two endpoints of the remaining
+interval if nonempty.
+
+Set \(w=s+d-1\) and let \(Y\) be the set of indices
+\(i\in\{0,\ldots,d-1\}\) for which position \(m-s+1-i\)
+has negative sign. The event
+\(H=\{X\cup[m-w]\in\QQ\}\) is decreasing and equivalent on
+\(P_s\) to \(T\le w\). It is impossible when \(Y=\varnothing\).
+Given \(P_s\) and \(Y\), the ordered couplings of Section 6 give
+\[
+ \nu_{k0}(H\mid P_s,Y)\ \le\ h(Y):=\mu(H\mid P_s,Y)
+\]
+on every feasible lifted pattern. Every pattern is feasible
+under \(\mu\) with \(P_s\), since \(w\le m-s\). Furthermore
+\(h\) increases with the negative bits and vanishes at zero.
+Consequently it suffices to show
+\begin{equation}
+        \nu_{k0}(Y\in U\mid P_s)
+          \le 2\mu(P_s,\ Y\in U)                               \tag{8}
+\end{equation}
+for every increasing set \(U\) excluding the empty pattern.
+Indeed, integrate over the positive level sets of \(h\).
+This pays for the window and proves (6) once the other
+terms are covered.
+
+The list in (8) is small. A monotone Boolean table on \(d\)
+bits is obtained by taking two such tables on \(d-1\) bits,
+one contained in the other. Starting from the two constants
+on zero bits gives \(3,6,20,168\) tables in dimensions
+\(1,2,3,4\), respectively, including both constants. We
+can omit those two constants in (8).
+
+\page{10}{The checks for bounded parameters}
+All checks use integers. Here is the calculation for
+\(22\le m\le336\), as implemented in \texttt{finite} of
+\texttt{check\_quarter\_band.py}. For each
+\(s\in[1,\lfloor m/2\rfloor]\) use
+\(k=\max(11,\lceil m/4\rceil)\). First check \(r_t\) at
+the endpoints of \([s,m-s]\), clearing \(M(k)N'_0(0)\).
+If either exceeds 2, use Section 9, checking both endpoints
+of \([s+d,m-s]\) whenever it is nonempty.
+
+For the window, put \(b=2w-1,\ e=b+2s-1\).
+Enumerate the reversed path of length \(b\) from zero by
+successively extending with both possible steps. Group
+the paths by their pattern \(Y\) and the number \(j\) of
+up-steps. An up-step in the reversed path is a down-step
+in the original one. Thus a given reversed path has
+\(b-j\) original up-steps. Its number of completions with
+\(P_s\), from initial height \(2q\), is
+\[
+       D_j(q)=\sum_{h\ge1} Q_h(q)
+                  \binom{2m-e}{m-(b-j)-(s+h-1)} .
+\]
+In fact the initial segment to \(2h-1\) uses \(s+h-1-q\)
+up-steps, and the complete path uses \(m-q\). This accounts
+for the cancellation of \(q\) inside the last binomial.
+
+For each \(U\) in Section 9, sum
+\[
+                  2M(k)D_j(0)- B_m D_j(k)
+\]
+over these reversed paths with \(Y\in U\), counting their
+multiplicity. Nonnegativity gives precisely (8).
+The following counts include the two endpoint tests in
+the decision whether a window is needed.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Pairs \((m,s)\)&28,114\\
+Pairs requiring a window&3,453\\
+Inequalities (8) checked&573,198\\
+\bottomrule
+\end{tabular}
+\end{center}
+All inequalities hold.
+
+\page{11}{Polynomial checks for unbounded rank}
+For \(m\ge337\) only \(s\le k\) remains. Here \(M(k)=B_m(k)\).
+For \(s\ge24\), (7) gives
+\[
+      r_s\le (15/16)^{s-1}/b_s\le2.
+\]
+The last estimate holds at \(s=24\) and then decreases
+since \(b_{s+1}/b_s=(2s+1)/(2s+2)\). All larger \(t\)
+follow by Section 8.
+
+For \(1\le s\le23\), always use \(d=4\). In (7) with
+\(t=s+4\) we may substitute \(k=m/4\) in the factors after
+\(B_m(k)/M(k)=1\), since each decreases in \(k\). Substituting
+\(m=337+x\) and clearing positive denominators gives a
+polynomial test for \(2-r_{s+4}\ge0\), using
+\(b_v/b_{v-s}=\prod_{i=v-s+1}^v(2i-1)/(2i)\).
+
+For (8), the lifted reversed path is an ordered sample
+without replacement from \(m+k\) up-steps and \(m-k\)
+down-steps. Replacing \(k\) by \(m/4\) can only raise the
+probability of an upset of negative bits. To justify the
+fractional value, at each draw use the remaining proportion
+of up-steps. Both initial fractional counts exceed \(b\).
+Couple by common uniform draws. At equal heights, the larger
+initial up-count makes an up-step more likely, and distinct
+ordered heights cannot cross in a single step.
+
+Write \(\fall nr=n(n-1)\cdots(n-r+1)\). For one reversed
+path the upper comparison probability and the bridge
+probability before doubling in (8) are
+\[
+ \frac{\fall{5m/4}j\,\fall{3m/4}{b-j}}{\fall{2m}b},
+ \qquad
+ \sum_{h=1}^s Q_h(0)
+        \frac{\fall mA\,\fall m{e-A}}{\fall{2m}e},
+        \quad A=b-j+s+h-1 .
+\]
+Multiply twice the second minus the first by
+\(4^b\fall{2m}e\), sum over each \(U\), and set \(m=337+x\).
+The function \texttt{infinite} checks all coefficients are
+nonnegative in the 23 ratio polynomials and the
+\(23\cdot166=3818\) window polynomials. Hence (6), (1)
+and Theorem~\ref{thm} follow.\pf
+
+\end{document}

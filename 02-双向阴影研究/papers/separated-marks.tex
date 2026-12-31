@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Common mixtures for separated observations of a lattice bridge},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Separated observations}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sign}{\mathcal S}
+\newcommand{\markproof}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Neg}{\mathcal N}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Common mixtures for separated\\[3pt]observations of a lattice bridge}
+\par\medskip
+\noindent
+We prove a simultaneous neighbourhood bound for intersecting set families whose intersections are certified by separated prefixes. There is an explicit separation threshold on the middle layer. The proof uses a product inequality allowing two biased bits, a uniform estimate for hypergeometric correlations and an exact formula for pivotal events under a single lift.
+
+\head{1}{The theorem for set families}
+Take integers $d,e\ge0$, $m\ge1$, $n=d+2m+e$, $R=d+m$. For $j\in[m]$ set
+\[
+ \HH_j=\{A\in\tbinom{[n]}R: |A\cap[d+2j-1]|\ge d+j\}.
+\]
+Choose $1\le j_1<\cdots<j_r\le m$ and put $s_i=d+2j_i-1$. Suppose that for every $A,B\in\G\subseteq\binom{[n]}R$, including $A=B$, we have
+\[
+               |A\cap[s_i]|+|B\cap[s_i]|>s_i+d
+                        \quad\text{for some }i\in[r].              \tag{1}
+\]
+This certifies an intersection of size at least $d+1$. It suffices, for example, that $A,B$ both belong to some $\HH_{j_i}$. Write
+\[
+ \rho_{ij}=\sqrt{\frac{s_i(n-s_j)}{s_j(n-s_i)}}\ (i<j),\qquad
+ \eta=\max_{i<j}\rho_{ij},\qquad p_i^0=|\HH_{j_i}|/\tbinom nR .
+\]
+For any $R$-uniform family $\mathcal A$ define $\Gamma_{kl}\mathcal A=\{B\in\binom{[n]}{R-k+l}:|A\setminus B|\le k\text{ for some }A\in\mathcal A\}$.
+
+\subhead{Theorem 1.}
+For every $r\ge2$ and $\alpha>0$ there is $\eta_0(r,\alpha)>0$ such that if $\eta\le\eta_0$ and $\min(p_1^0,p_r^0)\ge\alpha$, there are $\lambda_i\ge0$ of sum at most one with
+\[
+ |\G|=\sum_i\lambda_i|\HH_{j_i}|,\qquad
+ |\Gamma_{kl}\G|\ge\sum_i\lambda_i|\Gamma_{kl}\HH_{j_i}|
+                                                                    \tag{2}
+\]
+simultaneously for every $0\le k\le R$, $0\le l\le n-R$. If $d=e=0$ the conclusion holds whenever
+\[
+                     \eta\le \frac{1}{2^{4r+8}r^4}.
+\]
+In this case all $p_i^0=1/2$. For instance one may use rounded odd times near $n^{a_i}$ for fixed $0<a_1<\cdots<a_r<1$ and large even $n$.
+
+The unused mass belongs to the empty family. We first prove (2) for Boolean rules on these marks. Sections 12--13 give a finite reduction for arbitrary $\G$ satisfying (1).
+
+\page{2}{A product inequality with two biased coordinates}
+Let $f$ be an increasing Boolean function on $2^{[r]}$ whose accepted sets pairwise intersect. Write $x_i(S)=\ind_{\{i\in S\}}$. For a vector $p$ of inclusion probabilities, let $F(p)$ be the expectation of $f$ on independent bits with these parameters. A coordinate is relevant if changing it alone can change $f$. Call $f$ self-dual if $f(S)+f(S^c)=1$ for all $S$.
+
+\subhead{Theorem 2.}
+Assume $0<p_i\le1/2$, with at most two strict inequalities. If $f$ is increasing and intersecting, there are $\lambda_i\ge0$ satisfying
+\[
+     F(p)=\sum_i\lambda_i p_i,\qquad
+     F(q)\ge\sum_i\lambda_i q_i\quad(p_i\le q_i\le1).              \tag{3}
+\]
+Suppose all $r\ge2$ coordinates are relevant. We may take all $\lambda_i>0$, with strict inequality at every $q\ne p$ except possibly $q=\mathbf 1$. The latter is an equality exactly when all $p_i=1/2$ and $f$ is self-dual.
+
+\subhead{The coefficients.}
+Use independent variables $Z_i\in\{-1,0,1\}$ taking each sign with probability $p_i$ and zero otherwise. Put $\Pos=\{i:Z_i=1\}$, $\Neg=\{i:Z_i=-1\}$ and $H=f(\Pos)-f(\Neg)$. Then $\E H=0$ and $\E H^2=2F(p)$ since disjoint sets cannot both be accepted. For $I\subseteq[r]$ write
+\[
+   P_I H=\E(H\mid Z_I),\qquad V(I)=\E(P_I H)^2 .
+\]
+Reveal the biased variables first in any fixed order, then the fair variables in a uniformly random order. Assign to $i$ the expected increment $c_i$ of $V$ when it is revealed, and put
+\[
+                  \lambda_i=\frac{c_i}{2p_i},
+               \qquad b_i=\frac{1-p_i}{p_i}.
+\]
+Thus $c_i\ge0$ and $\sum_i c_i=2F(p)$. Increments of $V$ increase with the set already revealed. Indeed $P_I P_J=P_{I\cap J}$ by independence. For $I\subset J$, $i\notin J$, the smaller change in conditional expectation is the projection of the larger change onto $I\cup\{i\}$. Taking squared norms proves the claim. A relevant bit has $V(\{i\})>0$ by the strictly positive probability of being pivotal, so $c_i>0$.
+
+In the fair case this allocation shares the squared Walsh coefficient of the odd function $H$ equally among the coordinates of its index set. This is related to the coefficients of Kahn discussed by Ellis, Filmus and Friedgut \cite{EFF}. We give a direct argument for the tests here, including strictness.
+
+\page{3}{A local calculation for a set of forced bits}
+For $T\subseteq[r]$ let $p^T$ replace the coordinates in $T$ by ones. By independent forcing with probabilities $(q_i-p_i)/(1-p_i)$, it suffices for (3) to prove
+\[
+              2(F(p^T)-F(p))\ge\sum_{i\in T} b_i c_i .                \tag{4}
+\]
+Suppose $T$ is nonempty. Let $B$ consist of its biased variables and $W$ of its fair variables. Condition on $Y=Z_{[r]\setminus T}$, writing $Y_+$ and $Y_-$ for its sign sets. For $S\subseteq B$ set
+\[
+   A(S)=\E_U f(Y_+\cup S\cup U),\qquad
+   G(S)=\E_U f(Y_-\cup S\cup U)
+\]
+where $U$ is uniform on subsets of $W$. These functions are increasing and
+\[
+            A(S)+G(B\setminus S)\le1                                \tag{5}
+\]
+by using complementary subsets of $W$. With $Z_B$ random define
+\[
+ D=A(\Pos\cap B)-G(\Neg\cap B),\qquad
+ a=\E_B A(\Pos\cap B),\quad g=\E_B G(\Neg\cap B).
+\]
+Here $\E_B$ integrates the variables in $B$ only. We have $D=\E[H\mid Y,Z_B]$, $\E_B D=a-g$, and $a+g\le1$ by disjointness of $\Pos,\Neg$. By monotonicity and full support of the positive bits, forcing $T$ gives acceptance exactly when $a>0$. Using sign symmetry on $Y$, the left side of (4) is
+\[
+          \E_Y\big[\ind_{\{a>0\}}+\ind_{\{g>0\}}-a-g\big].
+\]
+The sum of the increments for the variables in $W$ is at most the sum obtained by moving them to the end in their original relative order. Since $b_i=1$ on $W$, this costs at most
+\[
+ \sum_{i\in W} c_i\le
+    \E H^2-\E D^2=\E_Y[a+g-\E_B D^2].
+\]
+It therefore remains to show
+\[
+  \sum_{i\in B} b_i c_i\le\E_Y L,\qquad
+  L=\ind_{\{a>0\}}+\ind_{\{g>0\}}-2(a+g)+\E_B D^2.                 \tag{6}
+\]
+
+\subhead{No biased variable in $T$.}
+In this case $L\ge0$. When both $a,g$ are positive use $a+g\le1$. If just $a$ is positive then $L=(1-a)^2$, and the other case is symmetric. With neither positive $L=0$.
+
+\page{4}{One or two biased variables in the forced set}
+\subhead{One biased variable.}
+Let $B=\{i\}$, $p=p_i$ in this paragraph, $u=A(1)-A(0)$, $v=G(1)-G(0)$, using binary arguments. The increment for $i$ is at most the increment after revealing $Y$, hence $c_i\le\E_Y\var_B D$. We prove $L\ge b_i\var_B D$ pointwise. Indeed
+\[
+   \var_B D=p(u^2+v^2)-p^2(u-v)^2\le p(u+v).
+\]
+When $a,g>0$, averaging the two inequalities (5) yields
+$2(1-a-g)\ge(1-2p)(u+v)$. This gives the desired bound since $b_i-1=(1-2p)/p$. If $a>0=g$, then
+\[
+ L=\E_B(1-A)^2\ge(1-p)u^2\ge (1-p)^2u^2=b_i\var_B D .
+\]
+The case $g>0=a$ is symmetric. The remaining case is zero.
+
+\subhead{Two biased variables.}
+These are the first two in the chosen order. For a function $J$ on $Z_B$ let $\Delta_i(J)$ be the increment of the squared norm of its conditional mean in that order. This is a squared norm of a linear operator. Put
+\[
+  M=(A+G)/2,\qquad
+  D_o=\tfrac12(D(Z_B)-D(-Z_B))=M(\Pos\cap B)-M(\Neg\cap B).
+\]
+Since $\E_Y D$ is odd in $Z_B$, $c_i=\Delta_i(\E_Y D_o)$ for $i\in B$. Convexity reduces (6) to the pointwise bound
+\[
+                      L\ge\sum_{i\in B}b_i\Delta_i(D_o).            \tag{7}
+\]
+
+For any increasing $M$ in $[0,1]$ let $I_i(M)$ be the mean of its change when bit $i$ is switched from zero to one, with the other bit sampled at its own inclusion probability. Given earlier variables, the new conditional mean for $D_o$ at $Z_i=1,-1,0$ has respective values $c+u,c-v,c$, with $u,v\in[0,1]$ the mean increases of $M$ on the positive and negative sides. Thus
+\[
+ \Delta_i(D_o)=\E[p_i(u^2+v^2)-p_i^2(u-v)^2]
+                         \le 2p_i I_i(M).                           \tag{8}
+\]
+Here each of $u,v$ has expectation $I_i(M)$. We use (8) first when both sides have positive probability. When just one side is possible we retain the squares and a factor $1/4$.
+
+\page{5}{Proof of the two-variable estimate}
+\subhead{Both $a,g$ positive.}
+Write $p,q$ for the two probabilities in $B$, and set $w=p+q-2pq$. A direct expansion on the four inputs gives
+\[
+ 2\E_B M+\sum_{i\in B}(1-2p_i) I_i(M)
+   =w(M_{00}+M_{11})+(1-w)(M_{01}+M_{10})\le1                      \tag{9}
+\]
+where $M$ is evaluated on the positive bits. The last inequality follows from (5). Also $a+g=2\E_B M$ and $\sum_i\Delta_i(D_o)=\E_B D_o^2\le\E_B D^2$ by orthogonality of the even and odd parts. Equations (8)--(9) give
+\[
+   \sum_{i\in B}(b_i-1)\Delta_i(D_o)
+       \le2\sum_{i\in B}(1-2p_i)I_i(M)\le2(1-a-g).
+\]
+This is (7).
+
+\subhead{Just one side positive.}
+Take $a>0=g$. Put $Z(S)=1-A(S)$ on $2^B$, using $Z(S)$ only in this paragraph as a real function. Here $L=\E_B Z(\Pos\cap B)^2$ and $M=A/2$. Use the equality in (8). Each of the two changes $u,v$ is half a conditional mean difference of $A$, so its square is bounded by one quarter of the conditional mean of $Z^2$ with bit $i$ absent. Consequently
+\[
+  b_i\Delta_i(D_o)
+   \le \tfrac12(1-p_i)\E_B[Z(\Pos\cap B)^2\mid i\notin\Pos]
+   \le \tfrac12 L .
+\]
+There are only two terms. This proves (7) and also shows where the restriction to two biased coordinates is used. The case $g>0=a$ is symmetric, and $a=g=0$ is immediate.
+
+\subhead{Conclusion and check.}
+This completes (4), hence (3). At $q=\mathbf 1$ we obtain $\sum_i\lambda_i\le1$ for every nonempty rule. A zero rule has all weights zero. The only nonzero rule depending on just one relevant variable is that coordinate.
+
+The companion \texttt{check\_product.py} performs exact integer checks of (4) including the strictness described below, for every rule depending on all its coordinates in dimensions two through five, with six choices of the parameters. The argument does not rely on those checks.
+
+\page{6}{Strictness of the product inequality}
+Assume now $r\ge2$ and all coordinates are relevant. We prove strictness for each nonempty $T$, allowing equality only for the full set when all variables are fair and $f$ is self-dual.
+
+\subhead{Two biased variables in $T$.}
+Equality in the convexity step preceding (7) forces the two successive conditional mean changes of $D_o$ to be independent of $Y$. Since $D_o$ is odd, it is their sum. Thus $D_o$ is the same function for every feasible $Y$. It is nonzero by relevance.
+
+If just one of $a,g$ is positive, equality in the last inequality of Section 5 for each bit requires $1-A$ (or $1-G$) to vanish whenever either bit is present. If it is nonzero on the empty set, the Jensen inequality on the first bit's squared change is strict, since the other bit can be either zero or one. Otherwise $D_o=0$. Thus both $a,g$ must be positive. Since $b_i>1$, equality requires equality in (8) for each $i$. In particular the first bit's mean change is zero or one. In the latter case $M$ equals that coordinate. In the former it ignores that bit by monotonicity and full support, so the same reasoning on the other bit makes $M$ a coordinate or constant. A constant would give $D_o=0$. Hence $M$, and therefore $A,G$, are the same coordinate for every $Y$, contrary to relevance of the other variables.
+
+\subhead{One biased variable in $T$.}
+The pointwise comparison in Section 4 is strict when just one side is positive and $u+v>0$. If both sides are positive, equality with $u+v>0$ requires $u=v=1$. Thus at equality $u=v$ always and each is binary. Also $c_i=\E_Y\var_B D$. The change from revealing $i$ after $Y$ is $u(Y)Z_i$. Equality of the squared norms with the earlier projection means this change is already measurable in $Z_i$ and the biased variables preceding it. Thus $u(Y)$ does not depend on any exterior fair sign. Its dependence on exterior biased signs must also be constant. Indeed $u$ depends only on the positive set and $v$ only on the negative set, and we can keep any positive set while making the negative set empty. As $u=v$ and all exterior fair patterns are allowed, this proves constancy. Relevance forces $u=1$ everywhere, again making $f$ a single coordinate.
+
+\subhead{No biased variable in $T$.}
+If a slice of $f$ on $T$ is nonconstant, equality in (6) requires $a=g=1/2$ for the paired exterior signs. By disjointness, the paired slice is its Boolean dual, meaning one minus its value on the complementary input. We give the remaining argument on the next page.
+
+\page{7}{Finishing strictness and passing to paths}
+Fix the fair exterior signs at which there is a nonconstant slice on $T$. By taking every exterior biased variable not in the positive set to be zero, we can pair the slice with one having no biased variables present, with the opposite exterior fair signs. This second slice is nonconstant. Pairing that second slice in turn with every choice of the positive biased set shows the original slice is unchanged by any choice of the biased bits.
+
+Equality in the fair increment bound in Section 3 must hold for every ordering of the fair variables, in particular for one revealing $T$ first among them. Denote all biased indices by $J$ and the other exterior indices by $K$. Equality of the increments gives
+\[
+                V(J\cup T)-V(J)=V([r])-V(J\cup K).
+\]
+Since the former change is the projection of the latter change in conditional means, $H=P_{J\cup T}H+P_{J\cup K}H-P_J H$. With all biased variables set to zero, $H$ is therefore a sum of a function on $T$ and a function on $K$. By the preceding paragraph and relevance, for some fixed exterior fair signs it attains both $1$ and $-1$ as the signs on $T$ vary. Since $|H|\le1$, the summand on $K$ must be constant. In fact on that slice $H$ has only the values $\pm1$, by the duality of paired slices. This now holds for all exterior fair signs. Hence $f$ at zero biased input is the same nonconstant rule on $T$ for every exterior fair input. Repeating the preceding paragraph for each exterior fair input eliminates any dependence on biased bits as well. Relevance forces $T=[r]$, and $f$ is self-dual with all bits fair.
+
+Conversely in that case $2F(p)=1$ and the coefficients sum to one. Independent forcing proves the strictness in Theorem 2 since only the empty and possibly the full forcing set can give equality. With at least two relevant bits the forcing distribution can be concentrated on those two sets only in the two deterministic cases. \markproof
+
+\subhead{An explicit margin for fair variables.}
+If all $p_i=1/2$, set $\delta_r=2^{-2r-1}/r$. At every nonempty forcing set $T$ where (4) is strict,
+\[
+                   F(p^T)-\sum_i\lambda_i p_i^T\ge\delta_r .
+\]
+To see this, expand $H=\sum_A h_A\prod_{i\in A}Z_i$ in the orthonormal basis of products of independent signs. Then $2^r h_A$ is integral, $V(I)=\sum_{A\subseteq I} h_A^2$ and each nonempty $A$ gives a share $h_A^2/|A|$ to every $i\in A$. The upper bound used in Section 3 for $\sum_{i\in T}c_i$ counts the whole weight of every $A$ meeting $T$. If one such nonzero term also meets $T^c$, the slack is at least $2^{-2r}/r$ before dividing by two. Otherwise the right side of (4) is an integer multiple of $2^{-2r}$ and so is its left side. Also $\lambda_i=c_i\ge h_{\{i\}}^2\ge2^{-2r}$ for every relevant bit.
+
+\subhead{Walk notation.}
+A uniform set $B$ of size $R-k+l$ gives a uniform bridge
+\[
+ P_t=2k-d+2|B\cap[t]|-t,\qquad P_0=2k-d,\quad P_n=2l-e .
+\]
+Write $X_i=\ind_{\{P_{s_i}>0\}}$ and $\E_{kl}$ for expectation. For a base family $\G_f$ given by the mark rule $f$, the density of $\Gamma_{kl}\G_f$ is precisely $\E_{kl} f(X)$. Indeed, adding the first $k$ missing labels to $B$ and retaining the first $R$ labels achieves the greatest possible prefix counts $\min(t,R,|B\cap[t]|+k)$ among $R$-sets $A$ with $|A\setminus B|\le k$. Both caps at $s_i$ are at least $d+j_i$, so the resulting set has exactly the marks of $B$. This proves the assertion by monotonicity. In particular the candidate densities are $\E_{kl}X_i$.
+
+\page{8}{Uniform decorrelation on every layer}
+We need independence estimates that do not deteriorate when the endpoints are extreme. Take a uniform bridge with arbitrary feasible endpoints and let $K_s$ count up steps through time $s$. For $0<s<t<n$ and arbitrary real functions $u,v$ we have
+\[
+ |\cov(u(K_s),v(K_t))|
+ \le \sqrt{\frac{s(n-t)}{t(n-s)}}\,
+          \sqrt{\var u(K_s)\,\var v(K_t)}.                         \tag{10}
+\]
+Here and below a deterministic variable has zero covariance.
+
+\subhead{Proof.}
+Let $M$ denote the total number of up steps, and write $(x)_h=x(x-1)\cdots(x-h+1)$. By sampling without replacement,
+\[
+ \E[(K_s)_h\mid K_t]=\frac{(s)_h}{(t)_h}(K_t)_h,\qquad
+ \E[(M-K_t)_h\mid K_s]=\frac{(n-t)_h}{(n-s)_h}(M-K_s)_h .
+\]
+Apply these successively to the operator taking a function of $K_s$ to its conditional expectation given $K_t$ and then back to $K_s$. The operator is positive self-adjoint, and triangular on polynomials in order of degree. If the support of $K_s$ has size $b+1$ then degrees zero through $b$ span, with $b\le\min(s,n-s)$. Its diagonal entries are
+\[
+        \frac{(s)_h(n-t)_h}{(t)_h(n-s)_h}\quad(0\le h\le b),
+\]
+where the value is zero when $h>n-t$. For $h\ge1$ these are at most the entry for $h=1$. This bounds the squared norm of conditional expectation on centred functions and proves (10) by Cauchy--Schwarz. \markproof
+
+By the Markov property, (10) also bounds the covariance of an event determined by times through $s$ and one determined by times from $t$ onwards by the displayed correlation factor times the product of their standard deviations. Indeed condition each event on its nearer separating height. The total variation distance of the joint law of the $r$ observed signs from the product of their marginals is at most $(r-1)\eta/2$, uniformly over the endpoints. Indeed the conditional probability of each successive bit given the previous signs has standard deviation at most $\eta/2$ by (10) and the Markov property. The mean absolute deviation from the marginal is bounded by this standard deviation. Replacing the last bit by an independent bit with the same marginal and iterating proves the assertion.
+
+We will also use the following relative form. If $u_i=\Prb(X_i=0)$ and $u=\max_i u_i$, then
+\[
+       \Prb(X_i=X_j=0)\le u_i u_j+\rho_{ij}\sqrt{u_iu_j}
+                         \le u(u+\max\rho_{ij}).                  \tag{11}
+\]
+This remains useful when every negative sign has very small probability.
+
+
+\subhead{Conditioning on a central height.}
+Given a proposed pin $P_{s_i}=z$, the probability $g(z)$ of a positive sign at $s_j$, $j\ne i$, increases with $z$. Indeed the two pieces are independent bridges, and raising either endpoint by two increases the bridge in stochastic order by the step coupling of Section 9. By (10), $\var g(P_{s_i})\le\eta^2/4$. If the two signs at $s_i$ each have probability at least $\beta>0$, the feasible pins $z=\pm1$ satisfy
+\[
+                    |g(z)-\E X_j|\le\eta/(2\sqrt\beta).             \tag{12}
+\]
+For a positive deviation use the event $P_{s_i}\ge z$, and for a negative one use $P_{s_i}\le z$. Both have probability at least $\beta$ because the heights are odd. Both pins are feasible since the support is an interval on the parity lattice.
+
+\page{9}{Exact increments and the limiting base law}
+\subhead{Changing one endpoint.}
+To increase $k$ by one, raise the start by two and turn a uniformly chosen up step down. To increase $l$ by one turn a uniformly chosen down step up. The outputs are uniform by permutation symmetry and no height decreases. In particular every lifted marginal is at least its base value.
+
+For a start increment replace the old signs by the new ones one by one from left to right. Let $\delta_i$ be the probability that sign $i$ changes. A change occurs exactly when the old height at $s_i$ is $-1$ and the flipped up step comes after $s_i$. Given that height, the number of eligible up steps is fixed. Thus, conditional on a change of positive probability, the signs other than $i$ at its replacement are independent between the following two pieces.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The earlier signs have the law of the new bridge pinned at $+1$ at $s_i$. The old prefix was uniform to $-1$ and has been translated up by two.
+\item The later signs have the law of the old bridge pinned at $-1$ at $s_i$. These signs have not yet been replaced.
+\end{itemize}
+For an end increment use the reverse order and interchange left and right. Let $\pi_i$ denote the conditional probability that bit $i$ is pivotal at its replacement. When $\delta_i=0$ its value is immaterial. Telescoping gives the exact identity for any fixed coefficients $\gamma_i$,
+\[
+     \text{gain in }\E\!\left[f(X)-\sum_i\gamma_i X_i\right]
+                      =\sum_i \delta_i(\pi_i-\gamma_i).            \tag{13}
+\]
+
+Suppose both the old and new marginal vectors are within $\tau$ of $p$ coordinatewise, and both signs of each bit have probability at least $\beta$. On either pinned piece the correlation factors among remaining observations can only decrease, by substituting the shorter length on the left and reversing time on the right. Apply the total variation bound of Section 8 to each piece and (12) to their marginals. By coupling independent bits, for the product pivotal probability $I_i(f;p)$ we obtain
+\[
+         |\pi_i-I_i(f;p)|\le r\big(\eta/2+\eta/(2\sqrt\beta)+\tau\big)
+                      \qquad(\delta_i>0).                         \tag{14}
+\]
+
+\subhead{Interior base marginals.}
+All $p_i^0\le1/2$ since the reflected base has higher endpoints and complementary signs. When $p_1^0,p_r^0\ge\alpha$ and $\eta\to0$, each interior $p_i^0$ tends to $1/2$. Pin the first observation to $+1$ and then the last to $+1$. The first pin changes remaining marginals by $O_\alpha(\eta)$ by (12). Hence the second pin is also central, and changes them by $O_\alpha(\eta)$ again. The bridge between two $+1$ pins dominates its reflection, proving the claim.
+
+\page{10}{Transfer for general base parameters}
+We first prove (2) for rules $f$ of the $r$ marks. Suppose along a sequence of failures the separation parameter $\eta$ tends to zero while $r,\alpha$ stay fixed. Pass to a subsequence with a fixed rule and limiting base marginals $p$. By Section 9 its coordinates are positive, at most $1/2$, with at most two biased. Delete irrelevant coordinates and relabel. The zero and single-coordinate cases are immediate, so continue with at least two relevant bits. Let $\lambda_i$ be the product coefficients of Theorem 2. Strictness for the singleton forcing sets implies
+\[
+                              I_i(f;p)>\lambda_i .                 \tag{15}
+\]
+Indeed the product gain from forcing bit $i$ equals $(1-p_i)I_i(f;p)$.
+
+\subhead{Small lifts.}
+For any sequence of lifts whose marginals have the same limits as the base, every intermediate marginal is squeezed between the two. Equation (14) gives $\pi_i=I_i(f;p)+o(1)$ uniformly over all steps with positive switch probability. By (13)--(15), for any fixed-per-bridge coefficients $\gamma_i$ tending to $\lambda_i$, the value of $\E[f-\sum_i\gamma_i X_i]$ at the lift is at least the base value for all sufficiently late members of the sequence.
+
+\subhead{Base calibration.}
+By Section 8 and (3), $L_n=\E_{00}f/\sum_i\lambda_i p_i^0\to1$. Take $\gamma_i=L_n\lambda_i$, giving exact base equality. If $\sum_i\lambda_i<1$, the finite coefficients have sum at most one eventually. Otherwise $p_i=1/2$ throughout and $f$ is self-dual. Reflecting the base bridge gives the lift $(d,e)$ with complementary signs. Its marginals have the same limits. Apply the small-lift comparison with the unscaled coefficients $\lambda_i$. The reflected value is the negative of the base value, so the latter is nonpositive and $L_n\le1$.
+
+\subhead{Arbitrary lifts.}
+Choose a violating pair for these finite coefficients. Pass to a subsequence with limiting lifted marginals $q\ge p$. By Section 8 the signs converge to the corresponding product law. Theorem 2 contradicts violation unless $q=p$ or $q=\mathbf 1$ in the self-dual fair case. The first is excluded by the small-lift comparison with $\gamma_i$.
+
+In the remaining case a self-dual rule on at least two relevant bits rejects every singleton, since accepting one would force its coordinate. It therefore accepts every string with at most one negative bit. With $u=\max_i\Prb(X_i=0)\to0$, (11) gives
+\[
+         1-\E f\le\binom r2 u(u+\eta)\le\sum_i\gamma_i\Prb(X_i=0)
+\]
+eventually since $\min_i\gamma_i$ stays positive. This includes $u=0$. The sum of the coefficients is at most one, proving the required inequality.
+
+\page{11}{An explicit finite threshold on the middle layer}
+Let $d=e=0$, so every base marginal is $1/2$. Assume first that all $r\ge2$ bits are relevant. Use the equal-sharing coefficients $\lambda_i$ from Section 7 and set
+\[
+     \delta=\frac{2^{-2r-1}}r,\qquad \tau_0=\frac{\delta}{4r},
+     \qquad \eta\le\frac{\delta^2}{64r^2}=\frac1{2^{4r+8}r^4}.
+\]
+At any lift let $q_i=\E_{kl} X_i$, $a=\max_i(2q_i-1)$ and $b=1-\min_i(2q_i-1)$. Both are in $[0,1]$ and $a+b\ge1$.
+
+If $a\le\tau_0$ then all intermediate marginals are within $\tau_0/2$ of $1/2$. Use (14) with $\beta=1/4$. The error is at most $r(3\eta/2+\tau_0/2)<2\delta$. Forcing a singleton at fair input gives $I_i(f;p)-\lambda_i\ge2\delta$ by Section 7. Thus (13) proves
+\[
+      \E_{kl} f-\sum_i\lambda_i q_i\ge
+                      \E_{00} f-\sum_i\lambda_i/2.                \tag{16}
+\]
+
+For a self-dual rule and $b\le\tau_0$, use $u=b/2$ and (11). The estimate
+$\binom r2(u+\eta)\le2^{-2r}\le\min_i\lambda_i$ proves (16) exactly as at the end of Section 10, the base difference being zero.
+
+For the remaining lifts, the independent forcing description gives product slack at least $\delta a$ in the non-self-dual case and at least $\delta ab$ in the self-dual case. Indeed the probability of forcing some bit is at least $a$. To force a nonempty proper subset it suffices to force a maximizer and leave a distinct minimizer unforced, with probability $ab$. When all forcing probabilities coincide we can still take distinct indices. Hence the slack is at least $\delta\tau_0/2$, using $a+b\ge1$. By Section 8 the combined error in comparing the lifted and base laws to their products is at most $(r-1)\eta\le\delta^2/(64r)<\delta\tau_0/2$. This proves (16).
+
+For a non-self-dual rule we have $1-\sum_i\lambda_i=1-2F(p)\ge\delta$ by forcing all bits. Thus the base normalization factor $L_n$ of Section 10 satisfies
+\[
+ |L_n-1|\le (r-1)\eta/\textstyle\sum_i\lambda_i,\qquad
+                         L_n\sum_i\lambda_i=2\E_{00} f\le1.
+\]
+For small lifts the same proof of (16) works with $L_n\lambda_i$ since the change per coefficient is at most $(r-1)\eta$. At the remaining lifts the extra error is at most $(r-1)\eta$, also covered by the product slack. This proves (2). Self-dual rules already have $L_n=1$. Deleting irrelevant bits only improves the threshold.
+
+\page{12}{A finite reduction using only the specified observations}
+We now take any family satisfying (1). We explain the reduction explicitly since deleting observations from a full sign representation requires care with the unobserved heights.
+
+\subhead{Shifts.}
+For labels $a<b$ replace $b$ by $a$ in a set containing only $b$ of the two whenever the mate is absent from its family. This preserves size and (1), since each prefix count can only increase. If $L$ denotes this shift, then
+\[
+                    \Gamma_{kl}(L\G)\subseteq L(\Gamma_{kl}\G).
+\]
+Indeed let $\tau$ exchange the labels and classify sets containing exactly one of them as left or right according as they contain $a$ or $b$. For an unchanged witness $A\in L\G$ of a target $B$, we have $B\in\Gamma_{kl}\G$. If $B$ is right we also need its left mate to be present. For right $A$, its left mate is present since $A$ survived. Otherwise $A$ itself is at least as close to the left mate. For a newly moved left witness $A$, its right mate $\tau A$ witnesses $\tau B$ in the original neighbourhood. For a right or invariant target, $\tau A$ is also at least as close to $B$ as $A$ is. These cases prove the inclusion.
+
+Repeat until shifted, as the sum of labels strictly decreases on a change. In the shifted family prefix domination preserves membership: the $h$th smallest chosen label can be moved left to its desired position in increasing order of $h$. For any path put $\chi(P)=1$ if it dominates the entire base path of some member of this shifted family. On each lifted layer $\chi$ gives exact neighbourhood membership by the greatest-prefix construction of Section 7. At the base it gives membership itself.
+
+\subhead{A comparison with pins and sign constraints.}
+Compare two feasible uniform bridge laws with ordered endpoints of the same parities. At common selected times prescribe signs at odd heights or exact heights, ordered from the first law to the second. The higher law dominates the lower. To see this, take independent paths and mark the endpoints and every prescribed time where the two conditions differ. The paths are ordered at these barriers. In each interval between consecutive barriers, exchange the pieces between the first and last meetings, doing nothing if there is no meeting. This preserves the two sets of prescriptions and is an involution, since meeting times are unchanged. On unexchanged pieces the paths are ordered by parity and unit steps. Thus the output higher path dominates the input lower one. Uniformity of the output pair proves the comparison.
+
+\page{13}{Simultaneous sampling and proof of Theorem 1}
+All mark sets $S\subseteq[r]$ occur on the base layer: take $d$ up steps, $m$ two-step returns with freely chosen signs and $e$ down steps. For each $S$ we construct a path $P^S$ uniform on the base paths with exactly those observed signs. We require simultaneously
+\begin{align}
+ P^S&\le P^U\quad(S\subseteq U),                                    \tag{17}\\
+ P^S_{s_i}&\le -P^{S^c}_{s_i}\quad(i\in[r]).                          \tag{18}
+\end{align}
+In (17) the order is at every time. In (18) only the specified times are needed.
+
+\subhead{Construction.}
+First expose the heights at the $r$ observations, then the remaining internal heights in any fixed order. At each exposure use one fresh uniform quantile for every path, drawing from its law conditional on all its sign requirements and all heights already exposed. At a positive observation use $U$, and at a negative observation use $1-U$. At unobserved times use $U$ for all paths.
+
+For (17), at a common sign or an unobserved time the conditional distributions are ordered by the comparison in Section 12 with the previous exposures as pins. At different signs the order is automatic. For (18) compare $P^S$ with the reflected path $-P^{S^c}$ throughout the first phase. The reflected law has higher endpoints $d,e$ and the same sign requirements. Negating a value from the opposite quantile gives the common quantile of the negated distribution, so the ordered pins persist. The second phase does not change those pins. The construction is finite: take each uniform quantile at a random midpoint of a grid whose size is a common multiple of all conditional probability denominators. This avoids breakpoints, commutes with reversal of quantiles, and preserves the conditional probabilities exactly.
+
+Now $f(S)=\chi(P^S)$ is an increasing random rule by (17). By (18), paths for complementary mark sets cannot both be accepted since their observed heights sum to at most zero everywhere, contrary to (1). Thus accepted mark sets intersect. Uniformity of the conditional samples gives
+\[
+    |\G|=\tbinom nR\,\E[\E_{00} f(X)],\qquad
+ |\Gamma_{kl}\G|\ge\tbinom n{R-k+l}\,\E[\E_{kl} f(X)].
+\]
+For the inequality condition on the observed signs in the lifted bridge and apply Section 12 with those signs fixed, using monotonicity of $\chi$. Empty lifted classes contribute nothing. The shifts can only have reduced the neighbourhood sizes.
+
+For each rule use its single coefficient vector from Sections 10--11 and take the expectation of that vector. This proves (2) with the same coefficients for all pairs, completing Theorem 1.\markproof
+
+\page{14}{Consequences and boundaries}
+\subhead{How many prefixes can be used?}
+Put $z(s)=\log(s/(n-s))$. Then $\rho_{ij}=\exp(-(z(s_j)-z(s_i))/2)$. Thus a uniform lower bound on the consecutive gaps on this scale suffices. On the middle layer take
+\[
+    B=2^{8r+16}r^8,\qquad s_i=(B+1)^{i-1}.
+\]
+These times are odd. If $(B+1)^{r-1}\le n-1$ they are valid and
+$\eta\le1/\sqrt{B+1}<1/(2^{4r+8}r^4)$. In particular one may use at least $c\sqrt{\log n}$ observations for some absolute $c>0$ and all sufficiently large even $n$. Every family satisfying (1) at those times has the common mixture. The constants are not optimized.
+
+\subhead{A direct optimization consequence.}
+Consider a fixed list of prefixes satisfying the hypotheses of Theorem 1. Give each member a real reward $a$, and for each $(k,l)$ charge a nonnegative amount $b_{kl}$ per member of the corresponding neighbourhood. The largest value of
+\[
+           a|\G|-\sum_{k,l} b_{kl}|\Gamma_{kl}\G|
+\]
+over families satisfying (1) equals the largest of its values on $\varnothing,\HH_{j_1},\ldots,\HH_{j_r}$. This follows by taking the expectation in (2). Each candidate satisfies (1), so the upper bound is attained. The case of one specified prefix also follows directly: applying (1) to $A=B$ forces membership in that block, and conditioning on its positive mark gives the scaled bound by the path comparison after shifting.
+
+\subhead{Scope and reproducibility.}
+Theorem 1 permits arbitrary families certified by the selected prefixes. It does not remove the separation assumption. Theorem 2 permits arbitrary increases of inclusion probabilities, while at the reference point at most two of the independent bits may be biased. The formal proof in \texttt{Walsh.lean} verifies the existence claim (4) for fair bits, using a fixed reveal order. The symmetric sharing, biased extension, strictness and bridge estimates are established in this paper by mathematical arguments.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize\color{ink}Related work}
+\begin{thebibliography}{1}
+\bibitem{EFF} D.~Ellis, Y.~Filmus and E.~Friedgut, \emph{Chv\'atal's conjecture: a proof from The Book}, \href{https://arxiv.org/abs/2609.28404}{arXiv:2609.28404}, Sections 2--3. The uniform spectral allocation motivates Section 2 here. All estimates needed above are proved in this note.
+\end{thebibliography}
+\noindent\textcolor{teal}{Status.} This AI-assisted research draft has not been peer reviewed.
+\endgroup
+\end{document}

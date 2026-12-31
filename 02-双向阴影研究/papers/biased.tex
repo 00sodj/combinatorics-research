@@ -1,0 +1,283 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Changing one bias on the cube},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Changing one bias on the cube}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\Ps}{\mathcal P}
+\newcommand{\prf}{\hfill$\square$}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.025}
+\raggedbottom
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\st}{\star}
+\newcommand{\x}{\mathbf x}
+\newcommand{\flip}{\overline}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}Changing one bias on the cube}
+\par\medskip\noindent
+For an increasing intersecting family on six fair bits and one bit of arbitrary bias, conditioning on the family dominates one mixture of single-bit conditionings. We prove the result by an integer flow check. For self-dual families we allow two exceptional bits among eight, or one among arbitrarily many. Three examples identify limits of averaging over random restrictions.
+
+\head{1}{Reduction to balanced tests}
+Let $X=(X_1,\ldots,X_n)$ have independent Bernoulli coordinates of parameters $0<p_i<1$. Identify a bit string with its set of ones. Let $f$ be the indicator of a nonempty increasing intersecting family. Our target is a single vector $\lambda\ge0$ of mass $\sum_i\lambda_i=\E f$ with
+\begin{equation}
+  \E[fg]\ \ge\ \sum_i\lambda_i G_i(g),
+  \qquad G_i(g)=\E[g\mid X_i=1]                                      \tag{1}
+\end{equation}
+for every increasing real $g$. Dividing by $\E f$ gives the desired mixture of conditional distributions.
+
+\subhead{Lemma.}
+It suffices to check $\E[fg]\ge0$ for increasing real $g$ with $G_i(g)=0$ for every $i$. If $g$ is nonconstant one may also impose $\E g=-1$.
+
+\subhead{Proof.}
+Apply finite-dimensional separation to the convex hull of the conditional laws given $X_i=1$. Use coordinates indexed by upper sets, recording their probabilities. If this hull misses the lower orthant with vertex the corresponding vector for $X$ given $f=1$, a strictly separating functional has nonnegative coefficients. Its weighted sum of upper-set indicators is an increasing $g$ with $\E[fg]<\E f\min_i G_i(g)$.
+
+Subtract $\min_i G_i(g)$ from $g$. To reset a remaining positive $G_i$, replace $g$ by $(1-s)g+s\,\E[g\mid X_{-i}]$, where $X_{-i}$ omits bit $i$. This preserves monotonicity, $\E g$ and every $G_j$ with $j\ne i$. It moves $G_i$ linearly toward $\E g\le0$. Conditional on $X_{-i}$ the covariance of $f$ and $g$ is nonnegative, so $\E[fg]$ cannot increase. Repeat for each $i$. If $\E g=G_i(g)=0$ for all $i$, positivity of the product weights forces all one-bit differences of $g$ to vanish. Otherwise rescale.\prf
+
+\page{2}{A family with one arbitrary bias}
+Write $Z$ for $m$ independent fair bits and $X_\st$ for an independent bit of parameter $0<t<1$. For a function $u$ on the fair cube put $u^*(z)=u(\flip z)$, with $\flip z$ the bitwise complement. Use Walsh coefficients $\widehat u(T)=\E[u(Z)\prod_{i\in T}(2Z_i-1)]$.
+
+\subhead{Fair-cube input.}
+For an increasing intersecting indicator $a$, assign the nonnegative masses $2\widehat a(T)^2$ for odd $|T|$ arbitrarily among coordinates of $T$. The resulting weights have sum $\E a$ and satisfy (1). This is the indicator case of P.~Keevash, \href{https://arxiv.org/pdf/2609.23595\#page=1}{\emph{On Kahn's flow conjecture}, Theorem~1.1}, applied to $a-a^*$. The antipodal function has odd coefficients $2\widehat a(T)$ and positive part $a$.
+
+\subhead{Theorem.}
+Let $B$ be an increasing indicator on the fair cube. Put $A=B(1-B^*)$ and take $f(z,0)=A(z)$, $f(z,1)=B(z)$. For any fair-cube allocation $\lambda_i$ just described for $A$, keep those weights and set
+\[
+     \lambda_\st=t(\E B-\E A).
+\]
+Then (1) holds. In particular this works whenever $f$ is increasing and self-dual, meaning $f(x)+f(\flip x)=1$. Indeed in that case $A=1-B^*\le B$, so $A=B(1-B^*)$.
+
+\subhead{Proof.}
+Since $A$ and $B$ are increasing, $A\le B$ and $AB^*=0$ imply that $f$ is increasing and intersecting. Write $H=B-A=BB^*$, so $H^*=H$. First make $X_\st$ fair. For odd $|T|$ the coefficient of $f$ on $T\subseteq[m]$ is $\widehat A(T)$, since $\widehat H(T)=0$. The coefficient on $T\cup\{\st\}$ for even $|T|$ is $\widehat H(T)/2$. Give every latter mass to $\st$. Parseval then gives $(\E H)/2$ at $\st$.
+
+Test this fair result on $X_\st u(Z)$ for increasing $u\ge0$. Multiplying by two gives
+\[
+   \E[Bu]\ge\sum_i\lambda_iG_i(u)+(\E H)\E u .
+\]
+The inequality extends to arbitrary increasing $u$ by adding a constant. Combine it for $u=g(\cdot,1)$ with (1) for $A$ and $g(\cdot,0)$ in proportions $t$ and $1-t$. This gives the stated weights.\prf
+
+\subhead{Maximality.}
+An increasing intersecting family contains at most one member of each complementary pair. If it is maximal, it must contain one. Indeed, whenever both members are missing, either nonempty member can be added together with its supersets, since every old set meets it. Thus maximal families are exactly the self-dual ones.
+
+\page{3}{Two failures of direct spectral averaging}
+Suppose $p_i\le1/2$. Independently include $i$ in a random set $S$ with probability $2p_i$. Given $S$, use fair bits in $S$ and zero elsewhere. Write $f_S$ and $g_S$ for the restrictions and $G_i^S$ for the fair conditional expectation on this face. The weights $\lambda_i(S)$ from the fair-cube input are zero for $i\notin S$.
+
+\subhead{Averaging only the weights.}
+In four bits take
+\[
+ f=x_4(x_1\vee x_2\vee x_3),\qquad g=x_1x_2x_3,\qquad
+ p_1=p_2=p_3=p=\tfrac15,\quad p_4=r\le\tfrac12.
+\]
+When $4\in S$ and $b\ge1$ other bits are active, each nonempty Walsh coefficient supported on those $b$ bits has magnitude $2^{-b-1}$. Thus the $2^{b-1}$ odd subsets avoiding bit 4 force a total mass $2^{-b-2}$ away from it. Averaging over $b$ and $S$ yields
+\[
+ L:=\sum_{i=1}^3\E_S\lambda_i(S)
+ \ \ge\ \frac r2\bigl((1-p)^3-(1-2p)^3\bigr)=\frac{37r}{250}.
+\]
+Yet (1) with $G_i(g)=p^2$ for $i\le3$, $G_4(g)=p^3$ and $\E[fg]=rp^3$ requires $L\le rp(1-p)^2=32r/250$.
+
+\subhead{Keeping the conditional tests on each face.}
+Take three equal biases $9/20$, $f=x_3(x_1\vee x_2)$ and the increasing test
+\[
+ g=\begin{cases}
+  3509/4491 & x_1x_2=1,\\
+  -99/499 & x_1x_2=0,\ x_3=1,\\
+  -1 & \text{otherwise}.
+ \end{cases}
+\]
+All three $G_i(g)$ vanish. On $S=13,23$ the two masses are $1/8$ each and the respective conditional tests are $-299/499,-99/499$. On $S=123$ the odd masses on $1,2,3,123$ are $(1,1,9,1)/32$ and the three conditional tests are $(409,409,209)/4491$. Other faces carry zero mass. Assigning the last mass optimally and averaging gives
+\[
+ \max_{\lambda(\cdot)}\E_S\sum_{i\in S}\lambda_i(S)G_i^S(g_S)
+   =-\frac{1539}{3992000}<0<\E[fg]=\frac{107811}{3992000}.
+\]
+Both examples satisfy (1) by placing all weight on the common bit. The negative value concerns the proposed intermediate lower bound.
+
+\page{4}{An obstruction to monotone weights on all faces}
+We now allow every choice satisfying (1) on each fair face $S$. Suppose one could choose the entire collection so that $\lambda_i(S)\le\lambda_i(T)$ whenever $S\subseteq T$. This would suffice for (1) at arbitrary biases at most one half. Indeed, conditional on $i\in S$, both $\lambda_i(S)$ and $G_i^S(g_S)$ are increasing functions of the remaining mask bits. Positive association gives the result with weights $\E_S\lambda_i(S)$, since $\E_S[G_i^S(g_S)\mid i\in S]=G_i(g)$.
+
+\subhead{Counterexample.}
+On six bits let the minimal accepted sets be
+\[
+   134,\quad234,\quad125,\quad235,\quad145,\quad126,\quad246,\quad456.
+\]
+Here $134$ stands for $\{1,3,4\}$, and similarly below. They intersect pairwise. Each listed triple $T$ has $\sum_i\lambda_i(T)=2/16$. Each four-set $S$ in the table contains exactly two such triples, say $R\cup\{i\}$ and $R\cup\{j\}$, so that $f_S=x_R(x_i\vee x_j)$ with $x_R=\prod_{k\in R}x_k$. Its mass is $3/16$. The test $x_i x_j$ gives
+\[
+ \tfrac1{16}\ge\tfrac14\bigl(\tfrac3{16}+\lambda_i(S)+\lambda_j(S)\bigr),
+ \qquad\lambda_i(S)+\lambda_j(S)\le\tfrac1{16}.
+\]
+In the table $T:I$ means $\sum_{i\in I}\lambda_i(T)$. Replace each $T$ by the larger $S$ of its row. The bound on the last column then follows from one of these two inequalities, or twice the latter.
+\begin{center}
+\small
+\begin{tabular}{clc}
+\toprule
+$S$ & Terms from triple faces & Upper bound in units of $1/16$\\
+\midrule
+$1234$ & $134:1+234:2$ &1\\
+$1235$ & $125:15+235:23$ &3\\
+$1245$ & $2(125:2+145:4)$ &2\\
+$1345$ & $134:34+145:15$ &3\\
+$2345$ & $234:4+235:5$ &1\\
+$1246$ & $126:1+246:4$ &1\\
+$2346$ & $234:3+246:6$ &1\\
+$1256$ & $125:15+126:26$ &3\\
+$1456$ & $145:15+456:46$ &3\\
+$2456$ & $246:2+456:5$ &1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The triples $125,145$ contribute their full masses twice. The other six contribute theirs once. Summation would give $20/16\le19/16$.\prf
+
+\page{5}{A sufficient inequality on the fair cube}
+We state an estimate and derive its implication for one special bit. All expectations use the fair cube. For increasing real $u$, set $\gamma_i(u)=G_i(u)-\E u$ and $Y_s(u)=\{i:\gamma_i(u)\ge s\}$. For any increasing indicator $a$ put
+\[
+ D_Y(a)=\tfrac12\,\E\left|\E[a-a^*\mid Z_Y]\right|.
+\]
+\subhead{Question in unrestricted dimension.}
+Does every increasing $u$ satisfy
+\begin{equation}
+      \cov(a,u)\ \ge\ \int_0^\infty D_{Y_s(u)}(a)\,ds\,?               \tag{2}
+\end{equation}
+The integrand is constant between consecutive $\gamma_i(u)$. It matters how the coordinates are ordered. For $a$ with minimal sets $12,23,134$, the successive drops of $D_Y(a)$ when deleting $1,2,3,4$ in that order are $(2,2,2,1)/16$. These weights fail (1) for $u=x_4\vee (x_1x_3)$, giving $21/64$ against $20/64$. In (2) the smallest $\gamma_i$ is at $i=2$, so this example does not decide the question.
+
+\subhead{Consequence in any dimension where (2) holds.}
+Allow arbitrary increasing slices $A\le B$ with $AB^*=0$. Then (1) would hold for any parameter of the special bit. To prove this, we seek weights of mass $\E A$ such that for every increasing $u$ both $\cov(A,u)$ and $\cov(B,u)$ are at least $\sum_i\lambda_i\gamma_i(u)$. Combining the two inequalities as on page~2 would suffice.
+
+By separation as in Section~1, now using two copies of the upper sets, it is enough to show
+\[
+ \cov(A,u)+\cov(B,v)
+   \ \ge\ (\E A)\min_i(\gamma_i(u)+\gamma_i(v)).
+\]
+Apply the same one-bit averaging to both tests together until all sums equal the minimum $r$. Put $C=B(1-B^*)$ and $h=C-C^*$. Then $A\le C$ and $h=1$ on $C$. For $Y_s=Y_s(u)$ write $P_s h=\E[h\mid Z_{Y_s}]$. Oddness gives
+\[
+ D_{Y_s}(A)\ \ge\ \E[A P_s h].
+\]
+Section~2 applied to $C,B$ gives the first bound below, also checked independently in Section~6. Here $h=B-B^*$, so $\widehat h(T)=2\widehat B(T)$ for odd $|T|$ and is zero otherwise.
+\begin{align}
+ \cov(B,v)&\ge\tfrac12\sum_{T\ne\varnothing}
+   \widehat h(T)^2\max_{i\in T}\gamma_i(v)
+    \tag{3}\\
+ &=\int_0^r\E[C(h-P_s h)]\,ds\notag
+ \ge\int_0^r \E[A(h-P_s h)]\,ds .
+\end{align}
+The equality holds because each odd term omitted by $P_s$ is integrated for length $r-\min_{i\in T}\gamma_i(u)=\max_{i\in T}\gamma_i(v)$. The last inequality uses $h-P_s h\ge0$ on $C$. Adding (2) gives $r\E A$.\prf
+
+
+\page{6}{Integer certificates in dimensions up to six}
+\subhead{Theorem.}
+Inequality (2) holds for all increasing real $a,u$ on at most six fair bits. Consequently (1) holds for any increasing intersecting event on at most seven independent bits if at most one parameter differs from $1/2$. The exceptional parameter may be anywhere in $(0,1)$.
+
+\subhead{Proof.}
+A constant shift of $a$ has no effect. Decompose $a$ into a nonnegative linear combination of upper-set indicators after subtracting its minimum. Each $D_Y$ is subadditive and positively homogeneous, so it suffices to check indicators. By relabelling we may assume $\gamma_1(u)\le\cdots\le\gamma_n(u)$. Set $N=2^n$, $\sigma_i(x)=2x_i-1$ and $Y_i=\{i,\ldots,n\}$, including $Y_{n+1}=\varnothing$. Define the integers
+\[
+       b_i=N\bigl(D_{Y_i}(a)-D_{Y_{i+1}}(a)\bigr).
+\]
+Indeed $N D_Y$ sums absolute differences between counts of accepted points over complementary pairs of $Y$-patterns, counting each pair once. Summing by parts, the right side of (2) is $N^{-1}\sum_i b_i\gamma_i(u)$.
+
+For each indicator choose $s_0=s_n=0$ and nonnegative integers $s_i$, then put $w_i=b_i+s_{i-1}-s_i$. The scalar product with $\gamma(u)$ increases by $\sum_{i<n}s_i(\gamma_{i+1}(u)-\gamma_i(u))\ge0$. It remains to certify
+\[
+   \sum_x u(x)\left(\sum_y a(y)-Na(x)+\sum_i w_i\sigma_i(x)\right)\le0 .
+\]
+The bracket is a signed integer supply of total zero. A nonnegative flow on the edges $x\to x\cup\{i\}$ with this divergence proves the inequality by summation against increasing $u$. All successful flows are checked again at every vertex.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Dimension & Upper sets & No shift needed & Shift used\\
+\midrule
+1, 2, 3 & $3+6+20$ & $29$ & $0$\\
+4 & $168$ & $162$ & $6$\\
+5 & $7\,581$ & $6\,716$ & $865$\\
+6 & $7\,828\,354$ & $6\,811\,004$ & $1\,017\,350$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The programs \texttt{check\_tv.py} and \texttt{check\_tv6.cs} enumerate all pairs of nested upper sets in one fewer dimension. They set $s_{n-1}=0$ and try the other shifts in $\{0,2,4\}$ up to dimension five and $\{0,2,4,6,8\}$ in dimension six. Every row is covered.
+
+\subhead{A separate check of (3).}
+For each of the $7\,828\,354$ six-bit indicators $B$, the same program orders coordinates by $\gamma_i(v)$ and uses
+\[
+  w_i=2\sum_{\substack{\max T=i\\ |T|\ {\rm odd}}}
+           \left(N\widehat B(T)\right)^2 .
+\]
+Take $a=B$ in the displayed supply and multiply its first two terms by $N$. The identical flow check proves (3). Smaller cubes follow by adding unused coordinates. Thus the finite conclusion from Section~5 also has a proof independent of the general fair-cube result.\prf
+
+\page{7}{Two cases of (2) in arbitrary dimension}
+\subhead{Self-dual indicators.}
+Suppose $a+a^*=1$ and set $h=a-a^*$. Then $h$ takes values in $\{-1,1\}$. For $Y\subseteq[n]$ put $k=\operatorname{sgn}\E[h\mid Z_Y]$ with $\operatorname{sgn}(0)=0$. This is odd under complementation, so its conditional mean given $Z_{Y^c}$ is zero. Write $m=\E[h\mid Z_{Y^c}]$. Then
+\begin{align*}
+  \E[hk\mid Z_{Y^c}]
+   &=\E[(h-\operatorname{sgn}m)k\mid Z_{Y^c}]\\
+   &\le 1-|m|\le 1-m^2 .
+\end{align*}
+Taking expectations and applying Parseval gives
+\[
+  2D_Y(a)\le \sum_{T:T\cap Y\ne\varnothing}\widehat h(T)^2.
+\]
+Integrate with $Y=Y_s(u)$. The fair-cube input of Section~2 permits assigning each mass $\widehat h(T)^2/2$ to an index of largest $\gamma_i(u)$ in $T$. This proves (2).
+
+\subhead{Adding a bit by conjunction or disjunction.}
+Suppose the increasing indicator $a$ satisfies (2) for all increasing tests. Set $b(z,x_j)=x_j a(z)$ with a new fair bit $j$. For a test $u$ on the enlarged cube let $u_1=u(\cdot,1)$ and $q=\gamma_j(u)$. Direct calculation gives
+\[
+  \cov(b,u)=\tfrac12 \cov(a,u_1)+\tfrac12(\E a)\,q.
+\]
+For $i\ne j$,
+\[
+  \gamma_i(u_1)-\gamma_i(u)=\E[\sigma_i\sigma_j u]\ge -q ,
+\]
+since $\E[\sigma_j u\mid Z_{-j}]\ge0$. If $j\in Y$ then $D_Y(b)=(\E a)/2$, by disjoint support of the two conditional terms defining $D_Y$. Otherwise $D_Y(b)=D_Y(a)/2$. The sets $Y_{s-q}(u_1)$ contain $Y_s(u)$ for $s>q$. As $D_Y(a)$ increases under inclusion by conditional Jensen, integrating these two cases proves (2) for $b$.
+
+The transformation $a\mapsto1-a^*$ preserves (2) by testing against $-u^*$, so the disjunction follows too. Thus Section~5 applies whenever its lower slice is obtained by successively adjoining bits by either operation to any indicator covered here or in Section~6. The upper slice remains arbitrary subject to the stated nesting and intersection conditions.\prf
+
+
+\page{8}{Two arbitrary biases for a self-dual family}
+\subhead{Theorem.}
+Let $Z$ consist of at most six fair bits. Let $X,Y$ be independent bits of parameters $t,s\in(0,1)$, independent of $Z$. Suppose $f(Z,X,Y)$ is increasing and self-dual. Then (1) holds. The same conclusion is valid with any number of fair bits if $f(\cdot,0,0)$ satisfies (2) for all increasing tests.
+
+\subhead{Proof.}
+Denote the four slice indicators at $(0,0),(1,0),(0,1),(1,1)$ by $A,B,C,D$ and their means by $a,b,c,d$. Then
+\[
+    A\le B,\qquad C=1-B^*,\qquad D=1-A^*,\qquad AB^*=0.
+\]
+By Sections~5 and 6, there exist weights $\lambda_i$ of sum $a$ such that for all increasing $u$ on the fair cube
+\[
+     \cov(F,u)\ \ge\ \sum_i\lambda_i\gamma_i(u)
+               \qquad(F=A,B).
+\]
+For $a=0$ use zero weights and positive association. Since
+$\cov(1-F^*,u)=\cov(F,-u^*)$ and $\gamma_i(-u^*)=\gamma_i(u)$, the very same weights work for $F=C,D$. The conditional mean of $f$ is affine because $a+d=b+c=1$. Namely
+\[
+     \E[f\mid X,Y]=a+(b-a)X+(c-a)Y.
+\]
+For any increasing $g$ on the full cube, apply the common covariance bound on each of its four slices and average. With the fair coordinates indexed by $i$, the result is
+\[
+   \E[fg]\ge
+    \sum_i\lambda_i G_i(g)+t(b-a)G_X(g)+s(c-a)G_Y(g).
+\]
+The weights are nonnegative by inclusion and sum to $\E f$.\prf
+
+\subhead{Independent substitutions.}
+In any application of (1) one may replace a bit by a nonconstant increasing Boolean output on an independent block, provided the output has the required bias and itself satisfies (1). For an increasing test on the original variables, average over each block conditional on its output. This produces an increasing function of the outputs, by positive association in each product block. Apply (1) to the outputs and then to each block separately, integrating the other blocks out. The resulting normalized weights are products of the outer and inner normalized weights.
+\end{document}

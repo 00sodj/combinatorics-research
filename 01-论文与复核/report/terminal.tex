@@ -1,0 +1,255 @@
+\beginpart{leaf}{一　叶距离与 Goubko 猜想}
+\sect{tree}{一　叶距离}{用平均行和估计最大特征值}{Goubko 猜想 3 的对象是一个相对误差。比较时允许两棵树的大小不同。}
+给一列从大到小的树度数 $d_1,\ldots,d_n$。先放一个根，给它 $d_1$ 个孩子。其后按照节点出现的顺序，给第 $i$ 个节点添加 $d_i-1$ 个孩子。这样确定的无标号树叫作\emphb{贪心树}，也叫广度优先树。度数为 1 的节点叫作叶子。每条边长为 1。
+\sub{只把叶子列入矩阵}
+设 $T$ 有 $m$ 片叶，令 $B_{ij}=d_T(i,j)$ 为两叶间路径的边数。记
+\[
+  r_i=\sum_{j\ {\rm leaf}}d_T(i,j),\qquad
+  R=\frac1m\sum_{i\ {\rm leaf}}r_i,\qquad
+  \rho=\max_{x\ne0}\frac{x^\T Bx}{x^\T x},\qquad E=1-\frac R\rho .
+\]
+$r_i$ 对内部节点也有定义。$R$ 与 $\rho$ 都只使用叶子。将全 1 向量代入得 $0<R\le\rho$，故相对误差 $E\ge0$。用 $S_{m,a}$ 表示共 $m$ 条臂的星形细分树，其中 $a$ 条臂长为 2，其余长为 1。
+\key{\tagg{定理 1}\quad 任一 $m$ 叶贪心树 $T$ 都满足
+\[
+ E(T)<E(S_{3m,m})<\frac{3\sqrt2-4}{3\sqrt2+4}=0.02943725\ldots .
+\]
+右端为最优上确界。原猜想只要求存在某棵这样的比较树。}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},line width=.95pt]
+\begin{scope}
+\coordinate (o) at (0,0);
+\draw[ink] (0,0)--(-.78,-.68);
+\foreach \j in {-.38,.38}{
+ \draw[teal] (-.78,-.68)--(-.78+\j,-1.41);
+ \fill[teal] (-.78+\j,-1.41) circle (2.6pt);
+}
+\foreach \i in {0,.78}{
+ \draw[teal] (0,0)--(\i,-.68);
+ \fill[teal] (\i,-.68) circle (2.6pt);
+}
+\fill[ink] (-.78,-.68) circle(2.6pt);
+\fill[ink] (0,0) circle(2.6pt);
+\node[quiet] at (0,-2) {一棵四叶贪心树};
+\end{scope}
+\begin{scope}[shift={(7.25,-.60)}]
+ \foreach \i in {0,...,11}{
+ \pgfmathsetmacro\ang{45+30*\i}
+ \draw[teal] (0,0)--(\ang:.72);
+ \fill[teal] (\ang:.72) circle (2.4pt);
+ }
+ \foreach \i in {0,3,6,9}{
+ \pgfmathsetmacro\ang{45+30*\i}
+ \draw[ochre] (0,0)--(\ang:1.44);
+ \fill[ochre] (\ang:1.44) circle (2.4pt);
+ \filldraw[fill=white,draw=ochre] (\ang:.72) circle (2.1pt);
+ }
+ \fill[ink] (0,0) circle (3pt);
+ \node[quiet] at (0,-1.78) {$S_{12,4}$ 具有 4 条长臂和 8 条短臂};
+\end{scope}
+\draw[-{Stealth[length=3mm]},ink!55] (2,-.72)--(5.05,-.72) node[midway,above,ink] {$m=4$};
+\end{tikzpicture}
+\end{center}
+\sub{证明分为两步}
+先证明贪心结构使最远和最近两片叶的行和相差至多 $m-2$。接着将距离拆成每条边的贡献，把行和波动转化为最大特征值的上界。最后对比较树选一个明确向量，直接验证它超过这个上界。
+\evidence{问题出处为 \sourceG，第 12 页猜想 3。原文的 $a,b$ 分别对应这里的长臂数与短臂数。公开摘要已报告此猜想成立，详见\pg{notes}{文献线索}。}
+
+\sect{spread}{一　叶距离}{为什么叶子的行和很接近}{沿一条边移动，只需问这条边把多少片叶子分到了两边。}
+若 $m=2$，树是路径，两行的和相等，$E=0$。以下先假定 $m\ge3$。从根向下，记 $\ell_v$ 为以 $v$ 为根的子树内的叶数。对父子边 $u\to v$，
+\[
+ \boxed{\quad r_v-r_u=m-2\ell_v.\quad}
+\]
+走向 $v$ 时，离该子树内的每片叶子近一步，离其余叶子远一步，故有这个等式。
+\sub{按广度优先顺序，行和不会下降}
+先证 $\ell_v$ 不增。若前后两个节点都有孩子，后者的孩子数不超过前者。把后者的孩子依次与前者最先的几个孩子配对。每对孩子仍保持两个父节点的先后顺序。从队尾逆向归纳求和即可。后者是叶子时它只有 1 片叶，自然成立。
+\par
+设根有 $d$ 个孩子。第一条分支若非单叶，它最多有 $d-1$ 个下一层分支。每个所含叶数都不超过根的最后一条分支。故第一条分支的叶数至多是其余分支之和，所有非根 $\ell_v\le m/2$。
+\par
+于是沿边的增量非负，且按孩子的编号不减。父节点的编号也不减，正向归纳得到 $r_i$ 不减。最后一片叶子的父节点排在第一片叶子之前，而最后这条边只增加 $m-2$。若最小叶行和为 $h$，便有
+\[
+                 h\le r_i\le h+m-2\quad (i\text{ 为叶子}).
+\]
+\sub{平均行和还受最小行和约束}
+从一片最小行和叶 $i$ 走向另外两片叶 $j,k$，至少共享第一条边。故
+\[
+ d(j,k)\le d(i,j)+d(i,k)-2 .
+\]
+对所有不含 $i$ 的无序叶对求和，加回含 $i$ 的叶对，再乘以 2，得
+\[
+                  mR\le 2(m-1)(h-m+2). \tag{1}
+\]
+等号要求从 $i$ 的邻点开始，走向其他叶子的各条路径不再共享边。这正是以该邻点为中心、每支只有一片叶的星形细分树。
+\evidence{前一条结论使用了贪心顺序。式 (1) 对任意树成立。后文固定叶数的等号分类只在这一个地方用到树的分支形状。}
+
+\sect{variance}{一　叶距离}{从行和波动到谱半径}{这一步也适用于全部顶点的距离矩阵。}
+设 $A=2(m-1)$、$L=m-2$，记
+\[
+ V=\frac1m\sum_{i\ {\rm leaf}}(r_i-R)^2,\qquad
+ u=\frac{R-h}{L},\qquad s=\frac{R-A}{A}.
+\]
+由上页，$0\le u\le1$ 且 $s\ge u$。把 $(r_i-h)/L$ 看成一个取值在 $[0,1]$、均值为 $u$ 的随机变量。它的平方不超过自身，故方差不超过 $u(1-u)$。于是
+\[
+ \frac V{R^2}
+ \le \frac{L^2}{A^2}\frac{u(1-u)}{(1+u)^2}
+ \le \frac{(m-2)^2}{32(m-1)^2} <\frac1{32}. \tag{2}
+\]
+第二个不等号只用了 $(1+u)^2-8u(1-u)=(1-3u)^2$。这也解释了为什么最后会出现约三分之一的长臂。
+\sub{切开每条边}
+删去边 $e$ 后，记一侧的叶集为 $S_e$。距离是把两片叶子分开的边数。若 $\sum_i\xi_i=0$，则一条边在二次型中贡献 $2\,\xi(S_e)\xi(S_e^c)$，这里 $\xi(S)=\sum_{i\in S}\xi_i$。所以
+\[
+ \xi^\T B\xi=-2\sum_e \xi(S_e)^2\le0 . \tag{3}
+\]
+令 $e_0=\one/\sqrt m$、$z=Be_0-Re_0$ 则 $z\perp e_0$ 且 $\norm z^2=V$。任取 $x=\alpha e_0+\xi$，其中 $\xi\perp e_0$，可得
+\[
+ x^\T Bx\le R\alpha^2+2\sqrt V\,|\alpha|\,\norm{\xi}.
+\]
+右边是矩阵 $\left(\begin{smallmatrix}R&\sqrt V\\\sqrt V&0\end{smallmatrix}\right)$ 在 $(|\alpha|,\norm{\xi})$ 处的二次型。其最大特征值为 $(R+\sqrt{R^2+4V})/2$。因此
+\key{\centering $\displaystyle \rho(\rho-R)\le V,\qquad
+     \left(\frac{\rho}{R}\right)\left(\frac{\rho}{R}-1\right)\le\frac V{R^2}.$}
+设 $c=(4+3\sqrt2)/8$。因 $c(c-1)=1/32$ 且 $\rho/R\ge1$，式 (2) 推出 $\rho/R<c$，故 $E<1-1/c$。对 $m=2$，直接取 $V=0$，同一结论成立。
+\evidence{形式证明用等价的配方直接控制所有 Rayleigh 商，再取上确界。这样无需假设最大特征向量存在或正性。}
+
+\sect{compare}{一　叶距离}{给出一棵一定能超过它的树}{选定一个向量即可比较，不必求出比较树的全部特征值。}
+取 $S_{3m,m}$。对长臂末端赋值 $\sqrt2$，对短臂末端赋值 1，得到向量 $f$。不同叶子的距离只有三种。
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{lccc}
+\toprule
+叶子配对 & 有序对数 & 距离 & 两端赋值之积\\
+\midrule
+长臂与长臂 & $m(m-1)$ & 4 & 2\\
+长臂与短臂，两个方向 & $4m^2$ & 3 & $\sqrt2$\\
+短臂与短臂 & $2m(2m-1)$ & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+按表求和，得 $\norm f^2=4m$，$f^\T Bf=4m((4+3\sqrt2)m-3)$，平均行和为 $8m-8/3$。因此
+\[
+       \frac{\rho(S_{3m,m})}{R(S_{3m,m})}
+       \ge b_m:=\frac{(4+3\sqrt2)m-3}{8m-8/3}>1\qquad (m\ge2).
+\]
+\sub{严格比较}
+仍记 $c=(4+3\sqrt2)/8$。直接相减得 $(3m-1)(c-b_m)=(5-3\sqrt2)/8$。由 $c(c-1)=1/32$，配方得到
+\begin{align*}
+ (3m-1)\{1-32b_m(b_m-1)\}
+   &=15\sqrt2-18-32(3m-1)(c-b_m)^2\\
+   &<4.
+\end{align*}
+又有 $4(m-1)^2<(2m-3)(3m-1)$，两边之差为 $2m^2-3m-1>0$。故
+\[
+                b_m(b_m-1)>\frac{(m-2)^2}{32(m-1)^2}.
+\]
+对原树应用式 (2)、(3)，立即有 $\rho(T)/R(T)<b_m$。函数 $x\mapsto1-1/x$ 在正数上严格递增，得到定理 1 的严格比较。当 $m\to\infty$，$b_m\to c$，故上确界也不能再小。\hfill$\square$
+\evidence{本页对应 \tfile{Terminal.lean} 中的 \tfile{scalar\_ratio}、\tfile{Spider.rho\_lower} 和 \tfile{BFS.goubko\_three\_explicit}。单边树在 \tfile{SingleEdge} 中另行处理。}
+
+\sect{fixed}{一　叶距离}{固定叶数后，哪棵树最坏}{现在要求比较树也有恰好 $m$ 片叶子。这个要求强于猜想 3。}
+\key{\tagg{定理 2}\quad 对给定的 $m\ge3$，最大误差只在 $S_{m,a}$ 上取得。下表给出全部最优长臂数，同构的树只计一次。}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+叶数 $m$ & 附加条件 & 最优 $a$\\
+\midrule
+$3k$ & & $k$\\
+$3k+2$ & & $k+1$\\
+$3k+1$ & $k<12$ & $k+1$\\
+$3k+1$ & $k=12$ & $12$ 或 $13$\\
+$3k+1$ & $k>12$ & $k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{先算候选树}
+长臂末端之间可以任意互换，短臂末端也一样。最大特征值的正特征向量在每组上为常数。把两组分别合为一个坐标，得到矩阵
+\[
+       \begin{pmatrix}4(a-1)&3(m-a)\\3a&2(m-a-1)\end{pmatrix}.
+\]
+令 $x=a/m$。由二次方程及行和公式，
+\[
+ R_a=A(1+x),\qquad
+ \rho_a=m+a-3+\sqrt{(m+a-3)^2+8(m-1)+a(m-a)} .
+\]
+两个端点 $a=0,m$ 直接计算也满足此式。记 $t_a=\rho_a/R_a-1$ 和 $t=\max_a t_a$，则
+\[
+ t_a A(1+x)\big((1+t_a)A(1+x)+4-2x\big)=L^2x(1-x). \tag{4}
+\]
+由 $t_1>0$ 和式 (2)，$0<t\le L^2/(8A^2)<1/32$。接下来须排除其他树拿到更大的值，尤其是那些叶行和分成三档或更多档的树。
+\evidence{本页起为固定叶数的纸笔论证。完整版本见 \tfile{terminal-trees.pdf} 第 6、7 节。仅比较上式列出的星形细分树，尚不足以证明定理 2。}
+
+\sect{inverse}{一　叶距离}{保留内部边提供的负项}{粗略估计只用了式 (3) 的符号。固定叶数时，还要量化这项有多大。}
+沿用 $e_0,z,s,A,L$。在 $e_0^\perp$ 上令 $C$ 为 $B$ 的正交压缩，即先作用 $B$ 再投影回来。将正特征向量写成 $\alpha e_0+\xi$，$\alpha>0$。两个分量给出
+\[
+ (\rho-R)\alpha=z^\T\xi,\qquad(\rho I-C)\xi=\alpha z .
+\]
+因为 $C\preceq0$，消去 $\xi$ 后得到精确等式
+\[
+              \rho-R=z^\T(\rho I-C)^{-1}z . \tag{5}
+\]
+\sub{把叶边与内部边分开}
+每条叶边分离 $m-1$ 对叶子。对每条内部边 $j$，令一侧叶集为 $S_j$，大小为 $k_j$。数出所有被分离的叶对，
+\[
+   \sum_j k_j(m-k_j)=m(R-A)/2=m(m-1)s .
+\]
+若没有内部边，则 $E=0$。否则 $s\ge1/m$。对任一 $\xi\perp e_0$，由边的贡献可得
+\[
+ \sqrt m\,\xi^\T z=\sum_j(m-2k_j)\xi(S_j),\qquad
+ -\xi^\T C\xi=2\norm{\xi}^2+2\sum_j\xi(S_j)^2 .
+\]
+第一式里叶边合计为零。利用 $(m-2k)^2\le L^2 k(m-k)/(m-1)$ 和柯西不等式，得 $(\xi^\T z)^2\le L^2s\sum_j\xi(S_j)^2$。故
+\[
+ \rho I-C\succeq(\rho+2)I+\frac{2zz^\T}{L^2s}.
+\]
+正定矩阵求逆使上述次序反转。向量 $z\ne0$ 时正好是右端矩阵的特征向量。代回式 (5)，用 $\norm z^2=V$，得
+\key{\centering $\displaystyle \rho-R\le\frac{V}{\rho+2+2V/(L^2s)}.$ \hspace{1em} (6)}
+$z=0$ 时式 (5) 直接给出 $\rho=R$。比起 $\rho-R\le V/\rho$，新分母中增加的两项使整数长臂数的比较成为可能。
+\evidence{这里用 $M\succeq N$ 表示对所有实向量 $v$ 都有 $v^\T Mv\ge v^\T Nv$。式 (6) 是对全部候选树都适用的上界。}
+
+\sect{convex}{一　叶距离}{为什么中间档不会胜出}{将 $m$ 个行和的方差上界按区间细分，问题就落到整数网格上。}
+写 $f=V/L^2$。若 $a/m\le u\le(a+1)/m$，有
+\[
+ f\le f_a(u)=(m-1)u^2-2au+\frac{a(a+1)}m .
+\]
+因为 $m$ 个 $[0,1]$ 内数字在总和 $mu$ 固定时，两项向两端分开会增大平方和。最大时可以取 $a$ 个 1、一个 $mu-a$，其余均为 0。
+\par
+令 $\tau=\rho/R-1$。为证 $\tau\le t$，只需证
+\[
+ \Phi(s,f):=\left(L^2-\frac{2tA(1+s)}{s}\right)f
+             -tA(1+s)\big((1+t)A(1+s)+2\big)\le0 .
+\]
+事实上，把 $t$ 改成 $\tau$ 后式 (6) 给出 $\Phi\ge0$，而表达式对这个参数严格递减。
+\sub{先减小尺度，再增大方差}
+$s\ge1/m$ 时，$f$ 的系数为正，因为 $2tA(1+s)/s\le L^2(m+1)/(4A)<L^2$。当 $f\le s$ 时，
+\[
+ \frac{\partial_s\Phi}{2tA}
+      =\frac f{s^2}-(1+t)A(1+s)-1\le m-A-1<0 .
+\]
+由 $f\le u(1-u)\le u\le s$，可以把 $s$ 降到 $\max(u,1/m)$。若 $u\le1/m$，则 $f\le(m-1)u^2\le(m-1)/m^2$，用式 (4) 中 $a=1$ 即可。其余情形只需考察 $\Phi(u,f_a(u))$，其中 $a\ge1$。
+\sub{严格凸性}
+在每个小区间内，$\Phi(u,f_a(u))$ 的二阶导数的一半为
+\[
+ (m-1)(L^2-2tA)-\frac{2tA\,a(a+1)}{mu^3}-t(1+t)A^2 .
+\]
+用 $u\ge a/m$、$(a+1)/a^2\le2$ 和 $t\le L^2/(8A^2)$，除以 $L^2$ 后下界为
+\[
+ (m-1)-\frac18-\frac{m^2}{4(m-1)}-\frac{1+t}{8}>0 .
+\]
+在 $m=3$ 时已为正，且第一项与第三项之和随 $m$ 递增。端点处 $f_a(x)=x(1-x)$，式 (4) 给出 $\Phi\le0$。严格凸性排除了所有内部点。
+
+\sect{tie}{一　叶距离}{唯一的平局发生在 37 片叶时}{连续的最优比例靠近三分之一。离散化以后，最优的舍入方向会变一次。}
+由前页的严格不等式，能取等号必须有 $s=u=a/m$ 且 $f=u(1-u)$。因此式 (1) 取等，树是星形细分树，最短臂长为 1。长度为 $d$ 的臂，其叶行和比最小值大 $(m-2)(d-1)$。归一化后的行和只能为 0 或 1，故 $d$ 只能为 1 或 2。
+\sub{选择正确的整数}
+令 $y_a=a/(m+a)$，把式 (4) 除以 $(1+x)^2$，得到 $P_{t_a}(y_a)=0$，其中
+\[
+ P_b(y)=L^2y(1-2y)-bA\big((1+b)A+4-6y\big).
+\]
+对 $0\le y\le1/2$，它随 $b\ge0$ 严格递减。故 $P_t$ 在网格上最大值为零。最优整数对应离抛物线顶点 $y_*=\tfrac14+\tfrac{3At}{2L^2}$ 最近的网格点。由 $t$ 的界，
+\[
+ \frac m3<\frac{my_*}{1-y_*}\le\frac m3+\frac{4m}{12A-3}<\frac m3+\frac13 .
+\]
+只需比较 $k=\lfloor m/3\rfloor$ 与 $k+1$。当 $m=3k$ 时，两网格点中点为 $1/4+3/(8(4k+1))>y_*$，故选 $k$。当 $m=3k+2$ 时，中点小于 $1/4$，故选 $k+1$。
+\sub{余数为 1 时}
+设 $m=3k+1$，$S=(4k+1)(4k+2)$。$b_0=L^2/(18S)$ 时顶点恰在中点。代入并因式分解，
+\begin{align*}
+ P_{b_0}(y_k)=P_{b_0}(y_{k+1})&=\frac{kL^2}{3S}\left(2-\frac{kL^2}{3S}\right),\\
+ kL^2-6S&=(k-12)(3k+1)^2 .
+\end{align*}
+若 $k<12$，上式第一行大于零，于是 $t>b_0$，顶点偏右，选 $k+1$。若 $k>12$，同理选 $k$。在 $k=12$ 时两个网格点同时最优。\hfill$\square$
+\key{\tagg{直接复核}\quad $S_{37,12}$ 与 $S_{37,13}$ 的谱半径分别为 98 和 100。平均行和分别为 $98\cdot36/37$ 与 $100\cdot36/37$，故两者误差都等于 $1/37$。}

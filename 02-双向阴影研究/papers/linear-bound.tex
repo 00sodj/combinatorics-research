@@ -1,0 +1,774 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153956}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A smaller linear threshold for mixed neighbourhoods},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Mixed neighbourhoods}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\phantomsection\pdfbookmark[1]{#2}{sec#1}\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Bstar}{\widetilde{\mathcal B}}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\Xcal}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\free}{\mathbb P_{\rm free}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\early}{s_*}
+\newcommand{\ee}{\mathfrak e}
+\newcommand{\cmp}[1]{\mathrel{\asymp_{#1}}}
+\linespread{1.09}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill Research draft \quad / \quad 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A smaller linear threshold for\\[3pt]mixed neighbourhoods}
+\par\medskip
+\noindent
+For an intersecting family of $m$-sets on $2m$ points, consider every neighbourhood obtained by deleting and then adding prescribed numbers of elements, allowing a deleted element to be reinserted. We compare all these sizes at once with one distribution on block majorities and the empty family. The comparison holds when fewer than $2^\ell$ complementary pairs are missing and $m\ge60\,000\,000\,\ell$. The argument uses cuts of a random walk bridge. Keeping a common random continuation of two opposite prefixes permits a summation with no loss for the number of length scales.
+
+\head{1}{Statement}
+Let $m$ be a positive integer. Write $[n]=\{1,\ldots,n\}$, $[0]=\varnothing$, and $N=\binom{2m}m/2$. For a family $\G\subseteq\binom{[2m]}m$ and $0\le k,l\le m$ put
+\[
+ \Gamma_{kl}\G=\left\{B\in\tbinom{[2m]}{m-k+l}:
+                    |A\setminus B|\le k\ \text{for some } A\in\G\right\}.
+\]
+The cases $l=0$ and $k=0$ give lower and upper shadows, respectively. When $k=l$ these are unions of closed balls in the Johnson graph. Our comparison families are
+\[
+ \HH_s=\{A\in\tbinom{[2m]}m:|A\cap[2s-1]|\ge s\}
+             \quad(1\le s\le m),\qquad \HH_0=\varnothing .
+\]
+Each nonempty family on this list takes one set from each complementary pair, since $2s-1$ is odd. Consequently any distribution that preserves the size of $\G$ must assign mass $|\G|/N$ to the nonempty families in total.
+
+\subhead{Theorem.}
+Suppose $\G$ is intersecting, $\ell$ is a positive integer and
+\[
+                   D=N-|\G|<2^\ell,\qquad m\ge60\,000\,000\,\ell .
+\]
+Then there is a random $I\in\{0,\ldots,m\}$ with
+\begin{equation}\label{goal}
+ \E|\HH_I|=|\G|,\qquad \E|\Gamma_{kl}\HH_I|\le|\Gamma_{kl}\G|
+                                    \quad(0\le k,l\le m).
+\end{equation}
+In particular $D\le2^{m/2^{27}}$ suffices if $m\ge2^{27}$. Take $\ell=1+\lfloor\log_2\max(1,D)\rfloor$. Equivalently the theorem covers $D<2^{\lfloor m/60\,000\,000\rfloor}$ whenever $m\ge60\,000\,000$. The conclusion without a deficit hypothesis remains unresolved here. This AI-assisted research draft has not been externally peer reviewed.
+\page{2}{Why a distribution is needed}
+On the middle layer two disjoint members are necessarily complements. Thus $D$ counts complementary pairs missed on both sides. If $D=0$, each nonempty comparison family has the desired size. Even $D=1$ can already require positive mass on two distinct nonempty indices.
+
+\subhead{Example.}
+Take $m\ge4$, $a=\lceil m/2\rceil$, $b=m-a$ and disjoint sets $L,R$ of sizes $a,b$. From each complementary pair choose one member which meets $L$ and does not contain $R$, whenever possible. The only pair with neither choice available consists of $L\cup R$ and its complement. Indeed one of the two sets must meet $L$ and at most one can contain all of $R$. If the only side meeting $L$ also contains $R$, that side must equal $L\cup R$ since $a+b=m$. Hence the resulting intersecting family has size $N-1$.
+
+Its lower shadow at depth $a$ misses $R$. Its upper shadow at depth $b$ misses $[2m]\setminus L$. The test for the comparison families is
+\[
+ B\in\Gamma_{kl}\HH_s
+    \quad\Longleftrightarrow\quad |B\cap[2s-1]|+k\ge s
+    \qquad (s\ge1,\ |B|=m-k+l).
+\]
+This follows by adding the first $k$ missing labels and keeping the first $m$ labels. Consequently every $s\le a$ has full lower shadow at depth $a$, and every $s>a$ has full upper shadow at depth $b$. In the latter case an $(m+b)$-set misses only $a$ labels and $2s-1-a\ge s$.
+
+Both layers have size less than $N$. Indeed $\binom{2m}b\le\binom{2m}a$ and
+\[
+ \frac{\binom{2m}a}{\binom{2m}m}
+  =\prod_{r=a+1}^m\frac r{2m-r+1}
+  \le\frac{(a+1)(a+2)}{(2m-a)(2m-a-1)}<\frac12 .
+\]
+The last inequality follows by substituting $m=2n$ or $2n+1$, $n\ge2$. Shrinking the size of a full layer by the factor $(N-1)/N$ costs less than one member. Thus a distribution supported on the empty family and indices all on the same side of this split would violate \eqref{goal}.
+
+\subhead{Plan of the proof.}
+Sections 3--7 reduce the problem to a Boolean rule on bridge signs. Sections 8--11 construct the weights from three estimates. Sections 12--14 bound the loss of activation on the left. Sections 15--19 use local returns to pay for intermediate positions. Sections 20--27 control the remaining costs, with a separate argument according as an auxiliary return lies before or after the pivot. Section 28 collects all the constants. Throughout, integer intervals are inclusive, and an interval with endpoints in descending order is empty.
+\page{3}{From sets to walks}
+A shift from label $b$ to $a<b$ replaces any member containing $b$ alone of these two labels by its exchange, unless that exchange is already present. This preserves size and intersection. Indeed two moved sets share $a$. If a moved set became disjoint from a stationary one, the stationary set would have to contain $b$ and miss $a$. Its exchange would have been present and disjoint from the original moved set.
+
+No neighbourhood size increases under a shift. Fix $k,l$ and call $A$ a witness for $B$ if $|A\setminus B|\le k$. Every new neighbour $B$ contains $a$ and misses $b$, and its exchange $B'$ was an old neighbour. If a stationary witness remains for $B'$, either it witnesses $B$ already or it contains $b$ alone and its exchange was present before the shift, witnessing $B$. If a moved set witnesses $B'$, its preimage witnesses $B$ by simultaneous exchange. Both cases contradict newness. This injects new neighbours into lost ones. Iterating produces a shifted family because the sum of all labels strictly decreases at each change.
+
+\subhead{Walk order.}
+Use walks of $2m$ unit steps from $2k$ to $2l$, with positive steps indexed by $B$. The height at time $t$ is $Z_t=2k+2|B\cap[t]|-t$. A walk from zero to zero is called a low walk. A shifted family is increasing in pointwise order on low walks, since increasing prefix counts can be realized by moving successive labels to smaller unused positions.
+
+Among the possible witnesses $A$ for $B$, temporarily disregarding membership in the family, the largest simultaneous prefix counts are
+\[
+               \min(t,m,k+|B\cap[t]|).
+\]
+They are attained by the earliest completion of Section 2. There are at least $k$ missing labels since $l\le m$. In the enlarged set the first $t$ positions contain $|B\cap[t]|$ original labels and $\min(k,t-|B\cap[t]|)$ added ones. Keeping the first $m$ labels gives exactly the claimed counts and a witness. The corresponding maximal low walk is $\min(Z_t,t,2m-t)$.
+
+Read a sign at each odd time and put $W=W_m=\{s\in[m]:Z_{2s-1}>0\}$, $W_r=W\cap[r]$. The maximal low walk has the same signs, since both caps are positive at the observation times. For a rule $f$ on sign words let $A_{kl}(f)$ be its sum over all walks with these endpoints. Then for $x_s(W)=\ind_{\{s\in W\}}$,
+\[
+                       A_{kl}(x_s)=|\Gamma_{kl}\HH_s|.
+\]
+Any low walk below the lifted walk is also below the maximal low walk. Thus if such a low walk belongs to our shifted $\G$, then $B\in\Gamma_{kl}\G$. We next arrange a sampling of low walks with this comparison in mind.
+\page{4}{Sampling the sign rules}
+For each $S\subseteq[m]$ there is a low walk of sign word $S$, for instance a sequence of two-step excursions. We can sample a uniform such walk $P^S$ for each $S$, jointly satisfying
+\[
+       P^S\le P^T\quad(S\subseteq T),\qquad
+       P^{[m]\setminus S}=-P^S .
+\]
+To see this, start with the two-step walks. They have height zero at every even time and height $+1$ or $-1$ at each odd time according to the prescribed sign. They satisfy both relations. At a shared uniformly chosen internal time resample the height uniformly from its legal choices with one shared fair bit. For two choices, order them from lower to higher for a positive prescribed odd sign, and in reverse order for a negative sign. At even times use the common sign of the two neighbours, with opposite signs forcing height zero.
+
+The unconstrained extremes are the larger neighbouring height minus one and the smaller plus one. Both increase in the neighbours. Within a common sign the truncation at odd sites preserves this order. Across different prescribed signs every negative choice lies below every positive choice. At even times two negative neighbours permit only nonpositive heights, and two positive neighbours only nonnegative heights. These facts also cover comparisons with a single legal choice. The update preserves both order and reflection.
+
+Every marginal chain is symmetric, with holding probability at least $1/2$. To prove connectivity take the pointwise minimum of two walks with the same signs and endpoints, again a legal walk. From any site where a walk exceeds the minimum, climb to a peak while keeping the positive difference. The endpoints cannot be reached with a positive difference. Lowering the peak by two keeps the walk above the minimum and respects the signs. Iterating joins each walk to the minimum. The uniform law is stationary by symmetry. Some fixed power of the transition matrix has all entries positive, by connectivity and holding. Thus every row of that power contains the same positive multiple of uniform. Iterating contracts the distance to uniform geometrically. A subsequential limit of the joint laws gives the coupling.
+
+For any sign word realized with lifted endpoints, a uniform lifted walk can likewise be coupled above a uniform low walk with that word. Start with the lifted walk and its maximal low completion and use the same ordered updates. This requires only a separate coupling at each word and pair of endpoints.
+
+\subhead{Reduction.}
+Let $f(S)$ indicate membership of $P^S$ in the shifted family. This rule is increasing and cannot accept both orientations of a word. Its accepted words intersect pairwise, since disjoint accepted words would give accepted complements by increasingness. Moreover
+\[
+ |\G|=\E_f A_{00}(f),\qquad |\Gamma_{kl}\G|\ge\E_f A_{kl}(f).
+\]
+The inequality follows from the lifted coupling and Section 3. In \emph{each sample}, every missing complementary word pair gives a distinct missing complementary pair of sets. Hence the number of missing word pairs is less than $2^\ell$.
+\page{5}{Returning to zero and cutting excursions}
+On a free walk from zero with independent fair steps, let $a_n=4^{-n}\binom{2n}n$ be the probability of zero at index $n$, meaning time $2n$. The first return has law $\ee_n=a_{n-1}/(2n)=a_{n-1}-a_n$ for $n\ge1$. Indeed for a positive first excursion remove its first and last steps. Reflection at the first visit below zero counts the remaining nonnegative bridges as $\binom{2n-2}{n-1}/n$, and either sign is possible. In particular the chance of no return through index $n$ is $a_n$.
+
+Write $\Prb_n$ for the uniform bridge of size $n$ and $\Prb=\Prb_m$. Let $R_i$ be the first zero index at or after $i$, and $U_y$ the last at or before $y$. The free and size-$m$ laws of $R_i$ are respectively
+\[
+ c_i(r)=\frac{i a_i a_{r-i}}r,\qquad
+ \nu_i(r)=c_i(r)\frac{a_{m-r}}{a_m}\qquad(1\le i\le r\le m).
+\]
+Use zero for $r<i$ and $c_0(r)=\nu_0(r)=\ind_{\{r=0\}}$. Indeed $c_{i+1}(r)-c_i(r)=a_i\ee_{r-i}$ for $r>i$, by splitting off paths returning at $i$. Start with $c_0(r)=0$ for $r>0$, and use $c_r(r)=a_r$ on the diagonal. The proposed formula has this diagonal. For $r>i$, putting $n=r-i$, its difference across $i$ equals
+\[
+ \frac{a_i a_{n-1}}r\left(i+\frac12-i\frac{2n-1}{2n}\right)
+                  =a_i\ee_n .
+\]
+Finally, conditioning on a return at $m$ gives $\nu_i$. On any feasible event $R_i=r$ the remaining path is an independent bridge of size $m-r$. The reversed statement applies to $U_y$.
+
+\subhead{Cuts.}
+On a low walk the excursions between consecutive zeros partition the sign positions. Given this partition their signs are independent and fair by reflection. A cut of lengths $0\le i,h\le m$ forces all excursions touching the first $i$ or last $h$ positions positive, hence activates
+\[
+       [R_i]\cup[V+1,m],\qquad V=U_{m-h}.
+\]
+Let $G_{ih}(f)$ be the expected value after forcing, $A_s$ the activation event at position $s$, and $\Delta$ the gain in $f$. Write $\gamma=\Prb(f(W)=1)\le1/2$. We will construct, for each sign rule, nonnegative weights $u_s$ with
+\begin{equation}\label{cut}
+ \sum_{s=1}^m u_s=\gamma,\qquad
+       \E\Delta\ge\sum_{s=1}^m u_s\Prb(A_s)
+                                  \qquad(0\le i,h\le m).
+\end{equation}
+Since $G_{ih}(x_s)=(1+\Prb(A_s))/2$, this gives $G_{ih}(f)\ge2\sum_s u_s G_{ih}(x_s)$. The same comparison holds at the all-positive word, using zero weights for the zero rule.
+\page{6}{From cuts back to all neighbourhoods}
+Put $N_s(k)=\binom{2s}{s-k}$, with zero for out-of-range lower indices. Define $\omega_s(k)=N_s(k)/N_s(0)$, with $\omega_{-1}(k)=0$, and write $z_s(k)=\omega_s(k)-\omega_{s-1}(k)$. These differences are nonnegative for $k\ge0$, by the product $\prod_{j=0}^{k-1}(s-j)/(s+j+1)$ for $s\ge k$. We claim
+\begin{align}
+ A_{kl}(f)&=N_m(0)\sum_{i,h=0}^m z_i(k)z_h(l)G_{ih}(f)\notag\\
+ &\quad+\left(N_m(k-l)-\frac{N_m(k)N_m(l)}{N_m(0)}\right)f([m]). \label{lift}
+\end{align}
+Let $d_u(k)$ count walks from $2k$ first reaching zero at time $2u$, including $d_u(0)=\ind_{\{u=0\}}$. Splitting a low walk of size $s$ at $R_i$ gives
+\[
+             N_s(0)=\sum_{u=i}^s4^u c_i(u)N_{s-u}(0)\quad(i\le s).
+\]
+Sum with weights $z_i(k)$ over $0\le i\le s$. This gives $N_s(k)=\sum_{u=0}^s d_u(k)N_{s-u}(0)$. The diagonal is $N_0(0)=1$, hence triangular inversion gives
+\[
+             d_u(k)=4^u\sum_{i=0}^u z_i(k)c_i(u).
+\]
+
+A lifted walk with zeros splits at the first and last. All signs in its two outside pieces are positive, and the middle is an ordinary low walk. Fix $R_i=u\le V=v$ on the cut side of \eqref{lift}. For a specified middle walk there are
+\[
+                4^u c_i(u)\cdot4^{m-v} c_h(m-v)
+\]
+choices of the two outside pieces. The events specifying the boundaries concern disjoint step intervals, including when $u=v$. Forcing makes both outside sign words positive. The inversion at each end therefore gives the same coefficient $d_u(k)d_{m-v}(l)$ as in the lifted count. When $R_i>V$ every sign is forced positive. Likewise a lifted walk having no zeros has every sign positive. Matching the total counts gives the bracket in \eqref{lift}, which is nonnegative because $|k-l|\le\max(k,l)$.
+
+Consequently \eqref{cut} gives $A_{kl}(f)\ge2\sum_s u_s A_{kl}(x_s)$. Returning to Section 4, use $\Prb(I=s)=2\E_f u_s$ for $s\ge1$. The sum is $2\E_f\gamma=|\G|/N$, and the remaining mass at zero proves \eqref{goal}.
+
+\subhead{The task on signs.}
+We may now work with any nonzero increasing intersecting sign rule for which fewer than $2^\ell$ unordered complementary word pairs are rejected on both sides. Every bound on a cut below must use coefficients independent of the chosen lengths $i,h$.
+\page{7}{Two pivots and uniform occupation}
+Set
+\[
+ p=\max_{f(T)=1}\min T,\qquad q=\min_{f(T)=1}\max T .
+\]
+The suffix $[p,m]$ and prefix $[q]$ are accepted, so $p\le q$. When $p=q$ activation at $p$ forces acceptance. Reflection bounds the original conditional acceptance by $1/2$ on any reflection-invariant event. Thus all the mass $\gamma$ may go to $p$. Suppose $p<q$. A useful consequence of the count of missing pairs is
+\begin{equation}\label{few}
+     [p]\subseteq S,\quad f(S)=0
+              \quad\Longrightarrow\quad |S\setminus[p]|<\ell .
+\end{equation}
+Indeed all words between $[p]$ and $S$ are rejected, and so are their complements since these miss $[p]$. They give distinct missing pairs. Applying this to $[q-1]$ gives $q-p\le\ell$. There is a reversed assertion for a rejected word containing $[q,m]$.
+
+\subhead{Occupation.}
+The number of positive positions on a bridge of size $n$ is uniform on $\{0,\ldots,n\}$. Write $C(x)=\sum_{j\ge0}\binom{2j}j x^j/(j+1)$. Decomposing nonnegative bridges at the first return gives $C=1+xC^2$. A bridge is a sequence of excursions of either sign. Marking positive and negative lengths separately, Section 5 gives the generating function
+\[
+  \frac1{1-xC(x)-yC(y)}
+    =\frac{xC(x)-yC(y)}{x-y}
+    =\sum_{n\ge0}\frac{\binom{2n}n}{n+1}\sum_{s=0}^n x^s y^{n-s}.
+\]
+
+\subhead{The easy range.}
+Reverse time and the order of the sign positions if necessary so that $p+q\le m+1$. This merely interchanges the two cut lengths. Assume $m\ge40\ell$. Then $m-q+1\ge(m+1-\ell)/2\ge\ell$. On $A_p\cap A_q$ the cut forces an accepted prefix, an accepted suffix, or $[p]$ and at least $\ell$ other positions. Thus it forces acceptance.
+
+On $A_p\setminus A_q$ the endpoints satisfy $p\le R_i=r<q\le V=v$. Given the endpoints, the middle is a fresh size-$(v-r)$ bridge, since all constraints are on the outside pieces. With $b=r-p+m-v$, the probability of failure is at most $(\ell-b)_+/(m-p+1-b)\le\ell/(m-p+1)$ by \eqref{few}. Reversing gives $\ell/q$ for $A_q\setminus A_p$. When $q\ge3\ell$ their sum is below $1/2$. By reflection the gains conditional on the two exclusive events are at least $1/2$ minus their respective errors. Thus take
+\[
+ u_p=\min(\gamma,1/2-\ell/(m-p+1)),\qquad u_q=\gamma-u_p.
+\]
+Then $u_q\le1/2-\ell/q$. On joint activation the gain is at least $1/2$ in expectation, and with neither position activated the right side contributes zero. This proves \eqref{cut} for these rules. If the order was reversed, reverse the weights back.
+\page{8}{Binomial estimates and acceptance}
+For the remainder put $g=q-p$ and $\eps=\ell/m$. We may suppose
+\[
+       1\le p<q\le 3\ell,\qquad 1\le g\le\ell,\qquad \eps\le 2^{-24}.
+\]
+The stronger hypothesis in the theorem is used only in the final choice of weights. We collect the elementary estimates supporting the numerical coefficients.
+
+\subhead{Central coefficients.}
+The ratio $a_{n+1}/a_n=(2n+1)/(2n+2)$ gives
+\[
+ \frac1{2\sqrt n}\le a_n\le\frac1{\sqrt{3n+1}}\quad(n\ge1),\qquad
+ a_{n-1}^{-1}\le1.8\sqrt n\quad(n\ge1).
+\]
+Indeed $\sqrt n\,a_n$ increases and both $\sqrt{n+1/2}\,a_n$ and $\sqrt{3n+1}\,a_n$ decrease. For the last bound use $3a_9>1/1.8$ for $n>9$, and the decrease of $\sqrt{n+1}\,a_n$ for smaller indices. These same ratios give
+\[
+ \sum_{x<n} a_x=2n a_n,\quad
+ \sum_{x<n}x a_x=\frac{2n(n-1)}3 a_n,\quad
+ \sum_{x\ge n}\frac{a_x}{x+1}=2a_n .
+\]
+Here and throughout, unrestricted lower summation limits for lengths are zero. The first two identities telescope, and the third uses $a_x/(x+1)=2\ee_{x+1}$. Also $\sum_{x=0}^n a_xa_{n-x}=1$ by squaring $(1-z)^{-1/2}$. For $0\le r<q$ we often use
+\[
+   1\le a_{m-r}/a_m\le \sqrt{m/(m-r)}\le m/(m-r)\le1.001 .
+\]
+
+\subhead{Acceptance.}
+On a size-$m$ bridge the expected fraction of positions in excursions of size at most $\ell$ is
+\[
+ \frac1{m a_m}\sum_{j=1}^\ell j\ee_j\sum_{u=0}^{m-j}a_u a_{m-j-u}
+      =\frac{\ell a_\ell}{m a_m}\le \frac{2}{\sqrt3}\sqrt\eps .
+\]
+Since the fraction equals one when all excursions are short, the same upper bound applies to that event. Now fix a partition with an excursion of size $j>\ell$. Fix every sign except the one on this excursion. If both choices were defective, meaning rejected with their complements, then all words between the choices would be defective by monotonicity. The interval contains $2^j\ge2^{\ell+1}$ words. Even if it contains both members of some pairs, as it does for a single excursion of size $m$, this gives at least $2^{j-1}\ge2^\ell$ missing complementary pairs. The conditional defect probability is therefore at most half. Since its unconditional value is $1-2\gamma$, it follows that $\gamma\ge1/5$.
+\page{9}{Costs and gains at a cut}
+Start with mass $\gamma$ at $p$. For $1\le x\le g$ put
+\[
+ L_x=\Prb(p\le R_i<p+x\le V),\quad P_x=\Prb(p\le V<p+x),
+ \quad P_x^*=\Prb(R_i<p\le V<p+x).
+\]
+Moving a unit to $p+x$ changes the expected active mass by $P_x^*-L_x$. These are precisely the two exclusive activation events.
+
+For $0\le v<q$ and $T\subseteq[v]$ let $Y_v(T)=f(T\cup[v+1,m])$. Let $\BB_v$ denote acceptance by $Y_v$ of both $W_v$ and $[v]\setminus W_v$. On $R_i<p\le v$, use $\Bstar_v$ for the same event after adjoining $[R_i]$ to each orientation. Put
+\[
+ Q(I')=\Prb(R_i<p,\ V\in I',\ \Bstar_V),\qquad Q=Q([p,q-1])
+\]
+for $I'\subseteq[p,q-1]$. On this event both orientations pass after forcing, while at most one passed before. Reflection preserves the boundaries, so $\E[\Delta\ind_{A_p^c}]\ge Q/2$.
+
+\subhead{An earlier position.}
+Let $H_b$ be the probability of acceptance when $[b]$ is forced and a fresh size-$(m-b)$ bridge starts at $b$. Choose
+\[
+ \early=\min\{s\in[1,p]: H_b\ge4/5\text{ for every }s\le b<p\},
+ \qquad A=p-\early .
+\]
+Write $\mathcal E_1=\{\early\le R_i<p\le V\}$, $\mathcal E_2=\{R_i<\early\le V<p\}$ and $E^*=\Prb(\mathcal E_1)+\Prb(\mathcal E_2)$. Moving to $\early$ costs the difference $\Prb(\mathcal E_1)-\Prb(\mathcal E_2)$ per unit.
+
+On boundaries $R_i=r,V=v$ in $\mathcal E_1$ the failure probability is at most $2(1-H_r)$. Indeed, the bridge in $H_r$ has nonpositive height at time $2v$ with probability at least half. Given such a height, the part through $2v$ is dominated by a bridge ending at zero, and making all later signs positive can only help. Domination follows by choosing nested sets of up-step locations from one random permutation. With common endpoint and higher starting point use nested down-step locations.
+
+Thus the gain on $\mathcal E_1$ is at least $1/10$ in expectation. Taking one quarter of this bound and three quarters of the bound from $Q$, for $0\le w\le1/80$ we obtain
+\begin{equation}\label{early}
+ \E[\Delta\ind_{A_p^c}]-w(\Prb(A_{\early})-\Prb(A_p))\ge 3Q/8+w E^* .
+\end{equation}
+Indeed the reserved gain $\Prb(\mathcal E_1)/40$ covers $2w\Prb(\mathcal E_1)$. This includes $\early=p$, when both $\mathcal E_1$ and $\mathcal E_2$ are empty.
+\page{10}{Two decreasing sequences}
+For $0\le u\le z<q$ set $X_{u,z}=\Prb_u(Y_z(W_u)=1)$, with positions $u+1,\ldots,z$ negative. Our first sequence is
+\[
+ M_x=\max_{0\le u\le p-x} X_{u,p+x-1},\qquad 1\le x\le\min(p,g).
+\]
+It decreases weakly since both the allowed set of indices and the acceptance events shrink. Extend by zero beyond its last index and put $\nabla M_x=M_x-M_{x+1}$.
+
+\subhead{A common continuation.}
+For $p\le r<q$ let $X$ consist of the positive positions in $[r+1,q-1]$ of an independent free walk starting at zero at $r$. Set
+\[
+ \BB_r^\#=\{Y_{q-1}(W_r\cup X)=Y_{q-1}(([r]\setminus W_r)\cup X)=1\},
+ \qquad B_{r,t}^\#=\Prb(\BB_r^\#\mid R_t=r).
+\]
+The same $X$ is used for both orientations. At $r=q-1$ it is empty. Put a conditional probability on an impossible event equal to zero whenever multiplied by its mass. Clearly $\BB_r^\#\subseteq\BB_r$.
+
+\subhead{Individual endpoints and one tail.}
+For $1\le t<q$ take $a=\max(p,t)$. Allow the following choices, each carrying an index $x$, a measure $\mu$ on $r$ and a score $\sum_r\mu_r B_{r,t}^\#$.
+\begin{itemize}\setlength{\itemsep}{4pt}
+ \item At each $a\le r<\min(9a,q)$ use $x=r-p+1$ and unit mass at $r$.
+ \item If $9a<q$, allow one additional choice at $x=9a-p$ with
+ \[
+ \mu_r=\frac{2\nu_t(r)\ind_{\{9a\le r<q\}}}{\sum_{s=a}^{9a-1}\nu_t(s)}.
+ \]
+\end{itemize}
+Let $T_x$ be the maximum score over all choices with index at least $x$. Use $T_{g+1}=0$ and $\nabla T_x=T_x-T_{x+1}$. Each possible index has a choice, for instance $t=r=p+x-1$. If $\nabla T_x>0$ then a maximizing choice has index exactly $x$.
+
+The point of the tail is to keep $r$ comparable with $\max(p,t)$ for the individual choices. Section 14 shows that $\sum_r\mu_r\le1.01$ even for the tail. The sequences $M,T$ and the earlier position $\early$ are fixed independently of the cut lengths.
+\page{11}{Three estimates and the weights}
+For $F=M,T$ abbreviate the savings and extra costs of a sequence of moves by
+\[
+               S_F=\sum_{x=1}^g\nabla F_x L_x,\qquad
+               C_F=\sum_{x=1}^g\nabla F_x P_x^* .
+\]
+We will prove the following estimates for every cut.
+\begin{align}
+ \E[\Delta\ind_{A_p}] &\ge\gamma\Prb(A_p)-5\eps S_T ,
+                                                 \label{mainL}\\
+ C_M &\le69\,000 Q+1\,530 E^*,                    \label{mainM}\\
+ C_T &\le175\,000 Q+46\,000 E^*+46S_M+16C_M .     \label{mainR}
+\end{align}
+The first uses a sparse bridge comparison and a nonnegative convolution. The second tests whether two smaller bridges can together supply both successes in $Q$. The third distinguishes two positions of an auxiliary return. Its last two terms account for a mismatch between the auxiliary cut and the one being tested.
+
+\subhead{Proof of the theorem given the estimates.}
+Take $\beta=5\eps$ and $w=(46\,000+62\cdot1\,530)\beta=140\,860\beta$. Start with mass $\gamma$ at $p$ and add the following moves, summing the amounts at coinciding destinations.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Destination & Amount from $p$ & Range\\\midrule
+$p+x$ & $\beta\nabla T_x$ & $1\le x\le g$\\
+$p+x$ & $46\beta\nabla M_x$ & $1\le x\le\min(p,g)$\\
+$\early$ & $w$ & once\\\bottomrule
+\end{tabular}
+\end{center}
+By $T_1\le1.01$ and $M_1\le1$, the total moved is at most $(1.01+46+140\,860)\beta$. If $m\ge60\,000\,000\,\ell$, this is below $1/80$ and hence below $\gamma$.
+
+The savings $\beta S_T$ cover the loss in \eqref{mainL}. The extra cost of the first row, after subtracting the savings from the second and adding its costs, is bounded by
+\[
+  \beta(C_T-46 S_M+46 C_M)
+    \le (175\,000+62\cdot69\,000)\beta Q+w E^*
+    \le 3Q/8+wE^* .
+\]
+This is available from \eqref{early} after the third move. We have proved \eqref{cut} and thus \eqref{goal}, subject to the three estimates and the bound on $T_1$.\done
+\page{12}{A sparse bridge near its start}
+Let $n=m-r$ with $p\le r<q$, and $0\le b\le q-1-r\le\ell$. If $G$ is any event of the first $b$ signs, then
+\begin{equation}\label{sparse}
+               \Prb_n(|W_n|<\ell,\ G)\le3.2\eps\,\free(G).
+\end{equation}
+The event can test the complementary signs, but the restriction on occupation always counts positives in the original orientation.
+
+\subhead{Proof.}
+Split at $u=U_b$ and put $t=b-u$, $N'=n-u\ge m-3\ell$. Fix the path through $u$. For $t=0$, return at $n$ and uniform occupation bound the ratio to the free mass by $(a_{N'}/a_n)\ell/(N'+1)$. Otherwise also fix the sign of the next excursion. Its probability $1/2$ cancels. The free probability of no return through $t$ is $a_t$. Ignore preceding positives and use uniform occupation after the first return $s>t$ to bound the ratio by
+\[
+   \frac1{a_n a_t}\sum_{s=t+1}^{N'}\ee_s a_{N'-s}
+                \min(1,\ell/(N'-s+1)).
+\]
+Write $v=N'-s$. For $s\le N'/100$ use $\sum_{s>t}\ee_s=a_t$ and $a_v/a_n\le\sqrt{n/v}$. This contributes at most $1.02\eps$.
+
+For $v\le N'/100$, $\ee_s\le0.294/(N')^{3/2}$ by Section 8. Also
+\[
+      \sum_{v\ge0}a_v\min(1,\ell/(v+1))=4\ell a_\ell .
+\]
+Using $a_\ell\le a_t$ and $1/a_n\le1.8\sqrt n$ gives at most $2.13\eps$. The latter bound on $a_n$ follows from $\sqrt n\,a_n\ge3a_9$ since $n\ge9$.
+
+On the remaining part with $s\le N'/2$, the sum of $\ee_s$ is at most $a_{\lfloor N'/100\rfloor}\le5.8/\sqrt{N'}$. Use $a_v/a_n\le\sqrt{2n/N'}$, $\ell/(v+1)\le2\ell/N'$ and $1/a_t\le2\sqrt\ell$. This part is at most $34\eps^{3/2}$. When $s>N'/2$ use $\ee_s\le0.82/(N')^{3/2}$ and
+\[
+      \sum_{v>N'/100} a_v\,\ell/(v+1)\le11.6\ell/\sqrt{N'}.
+\]
+Since $1/(a_n a_t)\le4\sqrt{n\ell}$ the last part is at most $39\eps^{3/2}$. The four bounds total less than $3.2\eps$ as $\eps\le2^{-24}$. Summing over the specified prefixes proves \eqref{sparse}.\done
+\page{13}{Localizing the original defect}
+For $i\ge p$ let $w_t=\ind_{\{t=i\}}$, for $i=0$ take zero, and for $0<i<p$ put $w_t=i a_i c_{p-i}(t-i)/(t a_t)$ at $t\ge p$. Let $\mathcal X$ be rejection of both orientations of $W_m$, with probability $1-2\gamma$. On $A_p$ failure after forcing can occur only at $R_i=r\in[p,q-1]$ with $V\ge q$, by Section 7. Let $F_r$ denote this failure on those boundaries. We claim
+\begin{align}
+ \E[\Delta\ind_{A_p}]\ \ge\ &\gamma\Prb(A_p)\notag\\
+ &-\frac{1.6\ell}m\sum_{r=p}^{q-1}\left(\nu_i(r)B_{r,i}^\#
+                    +\sum_{t=p}^r w_t\nu_t(r) B_{r,t}^\#\right).   \label{local}
+\end{align}
+
+Given a possible $R_t=r\in[p,q-1]$, the original prefix is symmetric and independent of the tail, a fresh bridge. Let $X_0$ be its positive signs and $\overline X_0$ their complement in $[r+1,m]$. Take a tail event $F$ implying $f([r]\cup X_0)=0$, so $|X_0|<\ell$ by \eqref{few}. Given the tail let $b(X_0)$ be the probability that $g_0(T)=f(T\cup\overline X_0)$ accepts both orientations of the random prefix. By symmetry $g_0$ rejects a random orientation with probability at least $(1-b(X_0))/2$.
+
+For fixed prefix, making the signs of $\overline X_0$ from $q$ onward positive preserves both successes. Apply \eqref{sparse} to the first $q-1-r$ complementary tail signs. Averaging gives
+\[
+ \E[\ind_F b(X_0)\mid R_t=r]\le(3.2\eps) B_{r,t}^\# .
+\]
+On $F$ the original word fails. Its complement fails precisely when $g_0$ rejects the reflected prefix. Thus the probability of $F$ together with a defect is at least $\E[\ind_F(1-b(X_0))/2\mid R_t=r]$ under this conditioning. This event and its full reflection are disjoint since the first tail has fewer than $\ell$ positives, the reflected one fewer than $\ell$ negatives. Hence
+\[
+  \Prb(\mathcal X\mid R_t=r)\ge\Prb(F\mid R_t=r)-(3.2\eps)B_{r,t}^\#.
+\]
+For $t=i$ take the tail condition of $F_r$, which depends only on the continuation since $V\ge q>r$ and the prefix is overwritten. Both events above lie in $A_p$. Summing bounds $\Prb(\mathcal X\cap A_p)$ below by $\sum_r\Prb(F_r)$ minus the first error in \eqref{local} doubled.
+
+For each $t\ge p$ take $F=\{f([r]\cup X_0)=0\}$, of probability $d_r$ independent of $t$. Sum over $r$ with factors $\nu_t(r)$, then average with $w_t$. The convolution below gives $\sum_t w_t\nu_t(r)d_r=\nu_i(r)d_r\ge\Prb(F_r)$ and $\sum_t w_t\le\Prb(A_p)$. The left side after summing is at most $\sum_t w_t\Prb(\mathcal X)\le(1-2\gamma)\Prb(A_p)$. This bounds $(1-2\gamma)\Prb(A_p)$ below by $\sum_r\Prb(F_r)$ minus the second error doubled. The reflection identity
+\[
+ \E[\Delta\ind_{A_p}]
+   =\tfrac12\Prb(A_p)+\tfrac12\Prb(\mathcal X\cap A_p)-\sum_r\Prb(F_r)
+\]
+proves \eqref{local}.
+\page{14}{Summation of the loss}
+For $r\ge p$ the nonnegative weights $w_t$ of Section 13 satisfy
+\[
+          \nu_i(r)=\sum_{t=p}^r w_t\nu_t(r),\qquad
+          \sum_{t=p}^m w_t=\Prb(R_i\ge p).
+\]
+For $0<i<p$ split a free walk returning at $r-i$ at its first zero at or after $p-i$. This gives $a_{r-i}=\sum_{t=p}^r c_{p-i}(t-i)a_{r-t}$. Multiply by $i a_i a_{m-r}/(r a_m)$ to get the first identity, then sum over $r$. The other cases are immediate.
+
+\subhead{The tail measure.}
+For a choice in Section 10 with $9a<q$, split the free law of $R_t$ at its last zero $u<t$. For $r\ge t$ this gives $c_t(r)=\sum_{u<t}a_u\ee_{r-u}$. The probability mass for $r\ge9a$ and that for $a\le r<9a$ have summands proportional to
+\[
+                 a_{9a-1-u},\qquad a_{a-1-u}-a_{9a-1-u}.
+\]
+The first is at most half the second, since
+\[
+      \frac{a_{9a-1-u}}{a_{a-1-u}}
+       \le\sqrt{\frac{a-1/2-u}{9a-1/2-u}}\le\frac13 .
+\]
+On $r<q$ the change from $c_t$ to $\nu_t$ costs at most $1.001$. Thus $\sum_r\mu_r\le1.01$ and $T_1\le1.01$.
+
+For fixed $1\le t<q$, the individual endpoint scores are at most $T_{r-p+1}$. The additional sum over the tail is at most $\frac12 T_{9a-p}\sum_{r=a}^{9a-1}\nu_t(r)$ when present. Hence
+\[
+ \sum_{r=p}^{q-1}\nu_t(r)B_{r,t}^\#\le1.5\sum_{r=p}^{q-1}\nu_t(r)T_{r-p+1}.
+\]
+Apply this to both terms in \eqref{local} and use the convolution. The total loss is at most $4.8\eps\sum_{r=p}^{q-1}\nu_i(r)T_{r-p+1}$.
+
+For $h\ge\ell$ no $F_r$ occurs. Otherwise given $R_i=r\in[p,q-1]$, the chance of $V\ge q$ is at least $0.99$. This is immediate at $h=0$. For $h>0$ sum the reversed weights $a_{v-r} h a_h a_{m-h-v}/((m-v)a_{m-r})$ for $r\le v<q$. The ratio $a_{m-h-v}/a_{m-r}$ is at most $1.001$, and $\sum_{v=r}^{q-1}a_{v-r}\le2\sqrt{\ell/3}$ for $r\ge p$. Thus the sum is at most $2\eps$. Now $L_x\ge0.99\sum_{r=p}^{p+x-1}\nu_i(r)$ for $1\le x\le g$. Expanding $T_{r-p+1}$ in differences gives \eqref{mainL}, since $4.8/0.99<5$.
+\page{15}{Right boundary probabilities}
+For \eqref{mainM} and \eqref{mainR} we may suppose $i<p$, $h>0$ and $J=m-h-p+1>0$, since otherwise both costs vanish. Put
+\[
+ R=p-i,\quad K=\frac{h a_h a_{J-1}}{m a_m},\quad
+ H=\sum_{z=i}^{p-1} c_i(z),\quad \pi_v=\Prb(V=v)=\frac{a_v h a_h a_{m-h-v}}{(m-v)a_m}.
+\]
+Here $K\le a_{J-1}$ since $n a_n$ increases. For $0\le x<b\le\min(g,J)$, the binomial ratios give
+\begin{equation}\label{pi}
+    K a_{p+x}\le\pi_{p+x}\le1.001 K a_{p+x}\frac{a_{b-1-x}}{a_{b-1}}.
+\end{equation}
+For the joint event with $R_i<p$ replace $a_{p+x}$ on both sides by $\sum_{z=i}^{p-1}c_i(z)a_{p+x-z}$, using the independent bridge up to $V$.
+
+For $B\ge0$ let $F_b(B)=\sum_{x<b}a_{B+x}$. Oppositely ordered factors, the sum identities and convolution in Section 8 give
+\[
+ \sum_{x<b}a_{B+x}\frac{a_{b-1-x}}{a_{b-1}}
+    \le\min\left(\frac{2a_b}{a_{b-1}} F_b(B),\frac1{a_{b-1}}\right)
+    \le\min\big(2 F_b(B),1.8\sqrt b\big).
+\]
+Indeed the first bound averages the second factor against the decreasing first one. The second follows by dropping $B$. Consequently
+\begin{align}
+ P_b&\le\min(2.01K b\,a_p,1.81K\sqrt b),\qquad
+ P_b^*\le1.81 K H\sqrt b,                                      \label{mass}\\
+ P_b^*/P_c^*&\le
+   \begin{cases}2.01\,b/c& b\ge c,\\
+           2.01\sqrt{b/c}& b\le c
+   \end{cases}\qquad (1\le b,c\le\min(g,J)).                  \label{rat}
+\end{align}
+For the ratio compare $F_b(B)/F_c(B)$ at the same $B=p-z$. The first case uses decreasing terms. In the second, $a_{B+x}/a_x$ increases with $x$, so this ratio is at most $F_b(0)/F_c(0)=b a_b/(c a_c)\le\sqrt{b/c}$.
+
+For $d\le b\le 2d$ define $\Lambda_d=\sqrt{p+d}/d$, $D_d=\sqrt{(p+d)/d}$. From \eqref{mass},
+\begin{equation}\label{norm}
+ P_b\le 2.33 Kd/\sqrt p,\qquad P_b\Lambda_d\le3.5 K .
+\end{equation}
+Indeed $P_b\le K\min(2.33d/\sqrt p,2.56\sqrt d)$, and $2.33^2+2.56^2<3.5^2$. In detail, after division by $K$ and multiplication by $\Lambda_d$ the minimum is bounded by $\min(2.33\sqrt{1+d/p},2.56\sqrt{1+p/d})$, whose maximum occurs at equality of the two terms.
+\page{16}{Grouping the costs and an earlier reserve}
+For either sequence $F=M,T$ let $g_F$ be its last allowed index, respectively $\min(p,g)$ and $g$. Group $1\le x\le g_F$ by successive powers $d$ of two, using $[d,2d-1]$ truncated at $g_F$. Once $2d\ge J$, make $[d,g_F]$ a single terminal group and stop. A terminal group may be absent. In particular $d\le J$ always. For every group put
+\[
+ b_d'=\min(2d-1,g_F,J)
+\]
+except in the terminal group, where $b_d'=\min(g_F,J)$. Write $b=b_d'$ when the group is clear. Then $d\le b\le 2d$ and $P_x^*\le P_b^*$ throughout, since $P_x^*$ is constant for $x\ge J$.
+
+The cost of a group is at most $P_b^*F_d$. For $T$, choose a maximizing option for $T_d$ of index exactly the first $x$ in the group with $\nabla T_x>0$. This exists since $T$ is constant from $d$ to that $x$ and then drops. Skip groups with zero cost. When $P_b^*$ itself has a useful bound, we may instead sum the actual differences over all groups with that bound. Their sum is at most $1$ for $M$ and $1.01$ for $T$.
+
+\subhead{The reserve.}
+Set $E^-=\Prb(\early\le V<p)$ and $\eta_b=P_b^*/P_b$. We have
+\begin{equation}\label{reserve}
+                   E^*\ge\min(1,E^-/P_b)P_b^* .
+\end{equation}
+Indeed, given $V=v\ge\early$ the chance of $R_i<\early$ is $\sum_{z=i}^{\early-1}c_i(z)a_{v-z}/a_v$, decreasing in $v$. Let $H_0$ be this chance at $p$. Then $\Prb(\mathcal E_2)\ge H_0 E^-$, while the part of $P_b^*$ with $R_i<\early$ is at most $H_0P_b$. The remainder is counted in $\mathcal E_1$, proving \eqref{reserve}.
+
+For $d\ge512$ and $1\le j\le\lceil d/320\rceil$ with $p-j\ge0$, the exact formula for $\pi_v$ gives
+\[
+               0.99K a_{p-j}\le\pi_{p-j}\le1.001K a_{p-j}.
+\]
+Here $a_{J-1+j}/a_{J-1}\ge\sqrt{(J-1)/(J-1+j)}\ge0.99$ as $J\ge d$. If $A\ge d/320$, summing over $j\le\lceil d/320\rceil$ gives $E^-\ge0.49 Kd/(320\sqrt p)$. Thus $P_b^*\le1\,530 E^*$ by \eqref{norm} and \eqref{reserve}. These groups together cost at most $1\,530 E^*$ for $M$ or $1\,546 E^*$ for $T$.
+\page{17}{The first right boundary and small groups}
+Write $b_p=\Prb_p(\BB_p)$. We claim
+\begin{equation}\label{first}
+            \pi_p b_p\le2Q,\qquad \pi_p M_1\le4Q,\qquad
+            B^\#_{r,t}\le b_p.
+\end{equation}
+
+\subhead{At the boundary.}
+Given $V=p$, there is a zero at $p-1$ with probability $a_{p-1}/(2a_p)\ge1/2$. It guarantees $R_i<p$ since $i\le p-1$. Orient the last sign negatively, reflecting the prefix when needed. The opposite orientation contains $p$ and passes $Y_p$ because $[p,m]$ is accepted. In the negative orientation $Y_p$ passes with probability at least $b_p$. Indeed the conditional probability of success given just the negative sign is $b_p$ by reflection. The height at $2p-2$ is then either zero or $-2$, and choosing zero maximizes the increasing test by nested up-step sets.
+
+For $M_1$ use the same zero and choose $u\le p-1$ attaining the maximum. Keep nonnegative height at $2u$, with probability at least half. The resulting prefix dominates a size-$u$ bridge. Ignore any positive signs between $u$ and $p$. This gives success with probability at least $M_1/2$ under the zero condition, proving the second bound.
+
+\subhead{For an arbitrary auxiliary return.}
+Given $R_t=r$, orient the path negatively at $p$. Success in $\BB_r^\#$ requires the resulting prefix to pass $Y_p$, by making all later signs positive. Given the height at $2p-1$, its unrestricted past is dominated by one ending at $-1$, the negative case in a size-$p$ bridge. If $t<p$, the extra condition on the past requires negative even heights from index $t$ through $p-1$, a decreasing event. Restrictions on the future are independent given the endpoint.
+
+For clarity, fixed-endpoint paths are associated. Their successive heights can be sampled by independent uniform quantiles increasing in the present height. Distinct heights at one time differ by at least two, so the possible next heights are ordered. Increasing functions of independent variables are positively correlated by the one-variable covariance identity and induction. Thus imposing the decreasing constraint on the past can only reduce the increasing probability, giving the last bound in \eqref{first}.
+
+\subhead{Small groups.}
+For $d<512$, \eqref{pi} and Section 15 give $P_b^*\le P_b\le2.01\cdot1024\,\pi_p$. Use the actual differences in Section 16, $T_1\le1.01 b_p$ and \eqref{first}. The total costs of these groups are at most $8\,233Q$ for $M$ and $4\,200Q$ for $T$.
+\page{18}{A first zero followed by two successes}
+Fix a remaining group. Thus $d\ge512$ and $A<d/320$. Put
+\[
+ z=p+\lfloor7d/8\rfloor-1,\quad c=p+\lceil d/1024\rceil,\quad I_d=[c,z].
+\]
+For $0\le u<p$ put $b_0=\min(p-u,p-i,\lfloor d/128\rfloor)$. We claim
+\begin{equation}\label{localQ}
+ A<b_0/2\quad\Longrightarrow\quad
+        X_{u,z}\sqrt{b_0/p}\le205\,\frac{Q(I_d)}{K\sqrt d}.
+\end{equation}
+The case $u=0$ vanishes because every accepted word meets $[p]$. Assume $u\ge1$ and $A<b_0/2$. Then $s=p-b_0\ge\max(i,u)$, and $w=\early-1=p-A-1\ge s\ge1$ satisfies $H_w<4/5$.
+
+\subhead{Success from the right.}
+On a bridge starting at $w$ let $Z(w)$ be the probability that its positive positions between $w+1$ and $z$ alone pass $Y_z$. Then
+\[
+           1-H_w\le Z(w)+\frac{\ell+z-w}{m-w+1},\qquad Z(w)\ge0.199 .
+\]
+In the experiment for $H_w$, the complementary prefix through $z$ has an accepted completion with probability $Z(w)$. If it has none, rejection in the first orientation requires fewer than $\ell$ positives after $z$. Otherwise deleting arbitrary subsets of those positives would give at least $2^\ell$ defective pairs, distinct since $[w]$ stays positive. Uniform occupation and $z\le3\ell$ give the bounds.
+
+\subhead{Choosing the first zero.}
+On a fresh size-$m$ bridge retain $R_s=\tau$ with $s\le\tau<s+\lceil b_0/2\rceil$. This ensures $\tau\le w$ and $R_i<p$. The retained probability is at least $\sqrt{b_0/p}/(2\sqrt2)$. Indeed put $n=\min(3s,\lceil b_0/2\rceil)$. Convexity of the reciprocal and the two finite sums in Section 8 give
+\[
+ \sum_{x<n}c_s(s+x)\ge
+ \frac{2n a_n s a_s}{s+(n-1)/3}
+ \ge\frac{\sqrt{ns}}{2(s+n/3)}
+ \ge\frac12\sqrt{\frac n{s+n}}.
+\]
+The last step uses $n\le3s$. If $n=3s$ the last expression is $\sqrt3/4$, and otherwise $n/(s+n)\ge b_0/(2p)$.
+
+Given a retained $\tau$, the prefix passes $Y_z(W_\tau)$ with probability at least $X_{u,z}/2$. Retain nonnegative height at $2u$ and apply the domination of Section 9. Because $u\le s$, given that height the past is unrestricted by $R_s=\tau$.
+\page{19}{Completing the local test}
+Independently after $\tau$ use the reflected continuation to pass $Y_z$ with signs from $w+1$ through $z$ only. Keep positive reflected height at $2w$ and a fair half of the zero case. This event has probability $1/2$. Given it, success has chance at least $Z(w)$ by Section 9. Independently pick $\xi$ uniformly from $[p+\lfloor2d/5\rfloor,z]$ and set $v=U_\xi$. The probability that $v<c$, given $\tau$, is at most
+\[
+ \sum_{j=\tau}^{c-1}\frac{a_{j-\tau}(m-\xi)a_{m-\xi}a_{\xi-j}}{(m-j)a_{m-\tau}}
+ \le1.001\cdot\frac23\sqrt{\frac{5/512}{\,2/5-1/512\,}}<0.105
+\]
+for each $\xi$. Indeed $c-\tau\le5d/512$ and $\xi-j\ge(2/5-1/512)d$. For the latter inequality take $j\le p$ at $d=512$ and use that $d/1024$ is an integer at larger powers. Section 8 bounds the sum of the first factors by $2\sqrt{(c-\tau)/3}$. The exceptional event is reflection invariant, hence it removes at most $0.105/2$ from the retained half. The remaining chance of success together with $v\ge c$ is at least $(0.199-0.105)/2$. With Section 18 the joint probability is at least $X_{u,z}\sqrt{b_0/p}/121$.
+
+At $v\in I_d$ both successes persist after forcing positions beyond $v$, so $\Bstar_v$ holds. The unconditioned weight of $U_\xi=v$, averaged over $\xi$, is at most $1.69a_v/\sqrt d$. In the preceding sum start at zero and use that the interval of $\xi$ has length $n\ge(19/40-1/512)d$, so the average of $\ind_{\{\xi\ge v\}}a_{\xi-v}$ is at most $2a_n$. Given this zero the prefix is an ordinary size-$v$ bridge. Since $\pi_v\ge K a_v$, the joint probability is at most $1.69Q(I_d)/(K\sqrt d)$. This proves \eqref{localQ}.
+
+\subhead{The cost $C_M$.}
+For $M_d>0$ take a maximizing $u\le p-d$. If $i\ge p-d$ then $Y_{p+d-1}([i])=1$, and $P_d^*\le Q$ as these signs are forced. Hence $P_b^*\le5Q$ by \eqref{rat}. Sum actual differences for these groups. Otherwise $b_0=\lfloor d/128\rfloor\ge d/160$, so $A<b_0/2$. Since $M_d\le X_{u,z}$,
+\[
+                M_d P_b^*\le 2.33\cdot205\sqrt{160}\, Q(I_d)\le6\,050Q(I_d)
+\]
+by \eqref{norm} and \eqref{localQ}. The intervals $I_d$ have multiplicity at most ten, since $8(v-p)/7<d\le1024(v-p)$ for each $v\in I_d$. Adding the bounds in Sections 16 and 17 gives \eqref{mainM}, as $8\,233+5+10\cdot6\,050<69\,000$.
+\page{20}{A mismatch of the two left returns}
+It remains to prove \eqref{mainR}. Take the groups for $T$ still present after Sections 16 and 17. Each uses a maximizing choice of Section 10 with index $x_0\ge d$, integer $t$ and measure $\mu$. Thus $r\ge p+d-1$ on its support. We bound $P_b^*\sum_r\mu_r B_{r,t}^\#$, considering $R_i\ge p$ and $R_i<p$ separately under the auxiliary law given $R_t=r$.
+
+\subhead{A forced test.}
+Let $X_*$ be the largest $x\in[1,\min(g,J)]$ for which $Y_{p+x-1}([i])=1$, or zero if none. If $X_*>0$ then $P_{X_*}^*\le Q$. All groups with $d\le64X_*$ have $P_b^*\le2.01\cdot128 Q$ by \eqref{rat} and monotonicity. Summing the actual differences costs at most $260Q$. Henceforth $X_*<d/64$.
+
+\subhead{An exact conditional law.}
+For $R_i=w\ge p$ we must have $i\ge1$ and $w\le r$. Orient the excursion from position $i$ through $w$ negatively. Success in $\BB_r^\#$ implies $Y_w([i-1])=1$ by monotonicity. Therefore $x=w-p+1\le X_*$, since if $x>\min(g,J)$ the last allowed test would pass and $X_*\ge d$. In particular $w<r$ and $w<t$. Splitting the free walk at $w$ gives
+\[
+ \Prb(R_i=w\mid R_t=r)
+   =c_i(w)\frac{c_{t-w}(r-w)}{c_t(r)}
+   \le c_i(w)\sqrt{\frac r{r-w}}\le1.009D_d c_i(w).
+\]
+Indeed $\sqrt n\,a_n$ increases and $(t-w)/t\le(r-w)/r$. The last inequality uses $r\ge p+d-1$ and $x<d/64$. More explicitly, $c_{t-w}(r-w)/c_t(r)=r(t-w)a_{t-w}/((r-w)t a_t)$, with the common $a_{r-t}$ and the factors conditioning the return at $m$ cancelled.
+
+In this orientation the height at $2i-2$ is nonpositive. Given that height all restrictions concern subsequent steps, so the earlier part is dominated by a size-$(i-1)$ bridge. Success requires that the positive positions there pass $Y_w$, yielding the bound $X_{i-1,w}\le M_{\min(R,x)}$. Hence the cost for this part of the group is at most
+\begin{equation}\label{mis}
+  1.01\cdot1.009\, D_d P_b^*
+       \sum_{x=1}^{X_*} c_i(p+x-1) M_{\min(R,x)} .
+\end{equation}
+No truncation of the auxiliary measure was required for this estimate.
+\page{21}{A ratio of free return probabilities}
+For Section 20 assume $1\le i<p$, so $R=p-i\ge1$. We need an estimate involving $H=\sum_{z=i}^{p-1}c_i(z)$ and
+\[
+ B_n=\sum_{x<n}\frac{a_{R+x}}{p+x},\qquad L_n'=i a_i B_n=\sum_{x<n}c_i(p+x).
+\]
+We will show
+\begin{equation}\label{sharp}
+     H\le\sqrt{R/p},\qquad
+     H B_n/B_R\le\min\big(4.2\sqrt{n/p},4.25\big).
+\end{equation}
+
+\subhead{An arcsine sum.}
+The event in $H$ is that the free walk has a zero in $[i,p-1]$. Splitting at the last zero through $p-1$,
+$H=\sum_{j=1}^R a_{p-j}a_{j-1}$. The $p$ summands are symmetric and decrease toward the centre, as seen from their successive ratios. For $R\ge p/2$ the omitted final $p-R$ terms have average at least $1/p$, so $H\le R/p$. For $j\le p/2$,
+\[
+ a_{p-j}a_{j-1}(\sqrt j+\sqrt{j-1})\le1/\sqrt p,
+\]
+since $(\sqrt j+\sqrt{j-1})^2/(3j-2)\le3/2$ for $j\ge2$, and the $j=1$ bound follows directly. Summing the square-root differences gives the claim.
+
+\subhead{The ratio.}
+The mean $x$ for weights $a_{R+x}$ on $0\le x<R$ is at most $R/2$. Thus
+\[
+ B_R\ge\frac{4R a_{2R}-2R a_R}{p+R/2}\ge
+      \frac{2(\sqrt2-1)R a_R}{p+R/2},\qquad
+ B_n\le\min\left(\frac{2\sqrt n}{\sqrt3\,p},\frac2{\sqrt p}\right).
+\]
+The first upper bound uses $\sum_{x<n}a_{R+x}\le2n a_n$. For the second upper bound use $\sum_{x\ge0}a_x/(p+x)=1/(p a_p)$ by integrating $z^{p-1}(1-z)^{-1/2}$ over $[0,1]$ and applying integration by parts. Hence $H/B_R\le 3.63\sqrt p$ by $2R a_R\ge\sqrt R$, giving the $4.2$ bound.
+
+If $R\le3p/8$, then $H\le 2R a_R a_i$, giving $H/B_R\le2.10\sqrt p$. Otherwise $B_n-B_R\le2a_{2R}$ since $p\ge R+1$. With $s=\sqrt{R/p}$ and $a_{2R}/a_R\le\sqrt{3/5}$ this gives
+\[
+       H B_n/B_R\le s+\frac{\sqrt{3/5}}{\sqrt2-1}\,(1/s+s/2)\le4.25.
+\]
+The last expression before the bound is convex in $s$, so check only $\sqrt{3/8}$ and $1$. This proves \eqref{sharp}.
+\page{22}{Summing the mismatch}
+Expand $M_{\min(R,x)}$ in \eqref{mis} in differences $\nabla M_y$. For fixed $y$ sum the free return masses over those $1\le x\le X_*$ with $\min(R,x)\le y$.
+
+\subhead{When $2y\le J$.}
+These masses sum to at most $L_y'$ when $y<R$, and at most $L_y' B_{X_*}/B_R$ when $y\ge R$. Since $X_*<d/64$, \eqref{sharp} gives
+\[
+  D_d H B_{X_*}/B_R\le\sqrt{4.25^2+4.2^2/64}<4.3 .
+\]
+It follows from \eqref{mass} and \eqref{norm} that
+\[
+    D_d P_b^* \max(1,B_{X_*}/B_R)\le11.1 K\sqrt d .
+\]
+In the second case we use $L_{X_*}'=L_R'B_{X_*}/B_R$ and $L_R'\le L_y'$. Here $D_dP_b\le3.5K\sqrt d$ and $1.81\sqrt2\cdot4.3<11.1$. All groups in question have $J\ge d\ge512$, so
+\[
+      \sum_d K\sqrt d\le (2+\sqrt2)\sqrt{\frac J{3J-2}}<2 .
+\]
+
+We have $L_y'\le2 L_y$. Indeed given $R_i=p+x$ for $0\le x<y$, the probability weights of $v=V-p-x$ over $0\le v\le J-1-x$ are proportional to
+\[
+                     \frac{a_v a_{J-1-x-v}}{m-p-x-v}.
+\]
+The numerator is symmetric and the reciprocal denominator is increasing. Since $2(y-x)\le J-x$, at least half the probability is on $v\ge y-x$. Also $\nu_i(p+x)\ge c_i(p+x)$. Thus \eqref{mis} costs at most $46 S_M$ for these coefficients, using $1.01\cdot1.009\cdot11.1\cdot2\cdot2<46$.
+
+\subhead{When $2y>J$.}
+Use all $L_{X_*}'\le\min(1,2\sqrt{iX_*}/(3p))$ by Section 21. Hence $D_d L_{X_*}'\le\sqrt{1+4/(9\cdot64)}<1.004$. Among powers $d\le J$ at most two exceed $J/4$. Each has $P_b^*\le4.02P_y^*$ by \eqref{rat}, replacing $y$ by $\min(y,J)$ as needed. For $d\le J/4$ use $P_b^*\le4.02\sqrt{d/J}\,P_y^*$ by the second part of \eqref{rat}. The geometric sum of $\sqrt{d/J}$ over these smaller powers is at most $(2+\sqrt2)/2$. Thus $\sum_d P_b^*\le4.02(2+(2+\sqrt2)/2)P_y^*$. Including $1.01\cdot1.009\cdot1.004$ gives cost at most $16 C_M$, completing the mismatch bound.
+\page{23}{The auxiliary prefix law before the pivot}
+Now consider $R_i<p$. Under each auxiliary law with $R_t=r$, choose $y$ independently and uniformly in
+\[
+      [z,b_d],\qquad z=p+\lfloor7d/8\rfloor-1,\quad
+                     b_d=p+\lfloor15d/16\rfloor-1.
+\]
+Thus $y<r$. Put $u=U_y$, so $u<t$. Fix $u,r,y$ and orient the excursion following $u$ negatively. Let $P$ be the full oriented path through $u$ and $T$ its set of positive positions. Conditional on these indices, $P$ is an ordinary size-$u$ bridge by reflection since the orientation depends only on the continuation. It leaves the independent free signs after $r$ unchanged. Keep $R_i<p$ as an indicator in the integral over $P$. This requires $i\le R_i\le u$ since $y\ge p$. Success requires
+\begin{equation}\label{two}
+                  Y_y(T)=1,\qquad Y_u([u]\setminus T)=1
+\end{equation}
+by making all signs after $y$ or $u$ respectively positive.
+
+\subhead{The marginal of $u$.}
+For $t\ge p/2$ let $\lambda_u$ be its probability given $R_t=r$, averaged over $y$. We claim
+\begin{equation}\label{lambda}
+ \lambda_u\le a_u\Lambda_d
+       \begin{cases}5.6&u<p+d/8,\\90&u\ge p+d/8.\end{cases}
+\end{equation}
+For fixed $y\ge u$ put $N'=r-u$, $n=t-u$ and $j=y-u+1$. Splitting at the next zero, the probability divided by $a_u$ is
+\[
+ \frac{\ee_{N'}}{c_t(r)}
+   +\sum_{k=j}^{n-1}\frac{\ee_k c_{n-k}(N'-k)}{c_t(r)}
+ \le \frac{r}{2N't a_t}+\sqrt{\frac r{N'}}\,a_{j-1}.
+\]
+For the first term use $a_{N'-1}\le a_{r-t}$. When $j\le n$, the sum is at most $rn/(N't a_t)$ times
+$\sum_{k=j}^n\ee_k a_{n-k}=(n-j+1)a_{n-j+1}a_{j-1}/n$ by telescoping. In fact the difference of this expression at $j$ and $j+1$ equals $\ee_j a_{n-j}$. Now use $\sqrt n\,a_n$ increasing and $n/t\le N'/r$.
+
+We have $p+d\le9\max(t,p)\le18t$. For $u<p+d/8$, $r/N'\le1.146(p+d)/d$ and $a_{j-1}\le0.67/\sqrt d$. Otherwise $r/N'\le16(p+d)/d$, and averaging $\ind_{\{y\ge u\}}a_{y-u}$ gives at most $4.7/\sqrt d$ by Section 8, using at least $(1/16-1/512)d$ indices. As $1/(2t a_t)\le1/\sqrt t$, the resulting factors in \eqref{lambda} are bounded by $1.146\sqrt{18}+0.67\sqrt{1.146}$ and $16\sqrt{18}+4\cdot4.7$, respectively.
+\page{24}{Prefixes away from the pivot}
+In the range $u<p+d/8$ and $t\ge p/2$, \eqref{lambda} and \eqref{norm} yield
+\begin{equation}\label{cost}
+                      P_b^*\lambda_u\le20K\eta_b a_u .
+\end{equation}
+This is uniform in $r$. Any subsequent factor depending on $r$ can be retained when summing with the masses $\mu_r$.
+
+\subhead{Below the pivot.}
+First suppose $u<p$ and $j=p-u>2A$. The first test in \eqref{two} requires $Y_z(T)=1$, of probability $X_{u,z}$. Since $i\le u$, the parameter $b_0$ of Section 18 is $\min(j,\lfloor d/128\rfloor)$ and $A<b_0/2$.
+
+For $j\ge\lfloor d/128\rfloor$, \eqref{localQ} and \eqref{norm} give $P_b^* X_{u,z}\le6\,050Q(I_d)$ as in Section 19. The total measure of the choices of $r,y,u$ is at most $1.01$. This covers every $t<p/2$, since then $u<t<p/2$ while $d\le8p$ by Section 10.
+
+For $j<\lfloor d/128\rfloor$ we may use \eqref{cost}. The total for this part of the group is at most
+\[
+   1.01\cdot20\cdot205\,Q(I_d)
+      \sqrt{\frac pd}
+      \sum_{\substack{1\le j< d/128\\j\le p}}\frac{a_{p-j}}{\sqrt j}
+       \le 8\,282 Q(I_d).
+\]
+Indeed if $p\le d$ use $1/\sqrt j\le2a_j$ and convolution. If $p>d$, use $a_{p-j}\le1/\sqrt p$ in the displayed range and $\sum_{j\le d}j^{-1/2}\le2\sqrt d$. The two ranges together cost at most $14\,400Q(I_d)$. Summing with multiplicity ten costs at most $144\,000Q$.
+
+\subhead{Above the pivot.}
+For $u\ge p+d/8$ we have $t\ge p/2$, and \eqref{two} implies $\BB_u$. Given $V=u$ the actual prefix has the same size-$u$ bridge law, and the event with $R_i<p$ contributes to $Q$. Here $P_b^*\lambda_u\le90\cdot3.5K a_u\le315\pi_u$. The intervals $p+d/8\le u\le b_d$ have multiplicity at most three, as the ratio of their extreme offsets is less than eight. Using total mass at most $1.01$ per choice gives a cost of at most $960Q$.
+\page{25}{One integral for prefixes near the pivot}
+The remaining prefixes have $p-2A\le u<p+d/8$ and $t\ge p/2$. For a fixed $u$, call a size-$u$ path $P$ eligible at $d$ if it is in this remaining range for some admissible $r,y$, has $R_i<p$ determined in the prefix, and passes both tests in \eqref{two}. Write $\alpha(P)$ for the maximum of $\eta_b$ over groups where it is eligible, or zero if none. With $j_*=\min(p+J-1,q-1)$ we have
+\begin{equation}\label{fixed}
+                K\sum_{u=0}^{j_*}a_u \E_u\alpha(P)\le Q+4.1 E^* .
+\end{equation}
+
+Indeed for $u\ge p$ the tests imply $\BB_u$ and we retain $R_i<p$. This part is at most $Q$ by \eqref{pi}. For $u<p$ eligibility requires $A\ge1$. As $A<d/320$, Section 16 gives $E^-\ge0.99K\sum_{j=1}^A a_{p-j}$. Also
+\[
+ E^-\le1.001K\cdot2A a_p,\qquad P_b\ge K d/(2\sqrt{p+d}).
+\]
+For the first bound use $\sum_{j=1}^A a_{p-j}=2p a_p-2(p-A)a_{p-A}\le2A a_p$. These bounds give $E^-\le P_b$, since
+$A\sqrt{p+d}/(d\sqrt p)\le\sqrt{320^{-2}+320^{-1}}$. Thus $\eta_b\le E^*/E^-$ by \eqref{reserve}. Finally $\sum_{j=1}^{\min(2A,p)}a_{p-j}\le4A a_p\le4\sum_{j=1}^A a_{p-j}$. This proves \eqref{fixed}.
+
+\subhead{The last possible success.}
+At a fixed eligible path with positive set $T$ define
+\[
+   L=\max\{v\in[u,j_*]:Y_v(T)=1\},\qquad D'=L-u .
+\]
+These numbers depend on $P$ and the cut, independently of $d$. Since $L\ge y$, $D'\ge d/2$ by the range of $y$ in Section 23. The terminal group and groups with $D'<4d$ cost at most $81$ times the left side of \eqref{fixed}. Indeed there is at most one terminal group, and $D'/4<d\le2D'$ allows at most three powers. Use \eqref{cost}, $\eta_b\le\alpha(P)$ and $4\cdot20\cdot1.01<81$.
+
+It remains to sum over nonterminal groups with $D'\ge4d$. The distinction between $P$ and $T$ is important here. The zero times specifying $R_i$ need not be recoverable from the signs. Also the last index $L$ is fixed for each $P$ even when many groups can use that prefix. We keep the free signs after $r$ in the next step to obtain a summable factor depending on $d/D'$.
+\page{26}{A free continuation beyond the auxiliary return}
+Fix $u,P$ as in Section 25 and a remaining nonterminal group. For the individual choice $r\le p+2d-2<L$, since $L=u+D'$ and $u\ge p-2A>p-d/160$. For a tail choice, $9a-p<2d$ and $p\le a$ give $a\le d/4$. In that case
+\[
+        \mu_r\le 5\sqrt d\,r^{-3/2}\quad(r\ge9a).
+\]
+Indeed $\sum_{s=a}^{9a-1}\nu_t(s)\ge(8/9)t a_t a_{9a-1}$, whereas $\nu_t(r)\le1.001t a_t\sqrt{3/8}\,r^{-3/2}$ since $r\ge9t$. Use $1/a_{9a-1}\le6\sqrt a$. Therefore $\sum_{r>L}\mu_r\le10\sqrt{d/D'}$. This costs at most $342$ times the integral in \eqref{fixed}, using \eqref{cost} and $\sum_{d\le D'/4}\sqrt{d/D'}\le(2+\sqrt2)/2$.
+
+\subhead{Requiring a success up to $L$.}
+For $r\le L$, acceptance in $\BB_r^\#$ implies
+\[
+             Y_L\big(([u]\setminus T)\cup[u+1,r]\cup X_{r+1:L}\big)=1
+\]
+in the opposite orientation, where $X_{r+1:L}$ uses the independent free signs. Indeed we have made all positions between $u+1$ and $r$ and beyond $L$ positive. Start a new free walk at $u$ with positive positions $B$ through $L$. Let $\mathcal A$ be the event
+\[
+      Y_L\big(([u]\setminus T)\cup B\big)=1,\qquad
+      \text{no zero in }(u,b_d].
+\]
+Since $u<b_d<r$, the chance of the preceding necessary success is at most $4\sqrt{r-u}\,\free(\mathcal A)$. With probability $a_{r-u}/2$ the new walk stays strictly positive through $r$ and then dominates the signs starting at zero after $r$ by using the same increments.
+
+For the individual choice $\sqrt{r-u}\le\sqrt{3d}$. For the tail use
+\[
+ \sum_{r=9a}^L r^{-3/2}\sqrt{r-u}\le\log(L/(9a-1))\le1+\log(D'/d),
+\]
+as $9a-1\ge p+d-1$ and $L\le p+d/8+D'$. By \eqref{cost} the cost at this prefix for $r\le L$ is at most
+\begin{equation}\label{continue}
+          400K\eta_b a_u\sqrt d\,(1+\log(D'/d))\,\free(\mathcal A).
+\end{equation}
+Here $\log$ is the natural logarithm. The coefficient is $20\cdot4\cdot5$. Although $\mathcal A$ still depends on $d$ and on the fixed path, it no longer depends on $r$, permitting this summation over the tail.
+\page{27}{Joining the two bridges}
+Independently choose $\xi$ uniformly from $[u+\lceil D'/2\rceil,L]$ and let $v$ be the last zero through $\xi$ in the new free walk from $u$. For each $v\in[u,L]$ the unconditional weight of this zero is
+\[
+       a_{v-u}\E_\xi[\ind_{\{\xi\ge v\}} a_{\xi-v}]\le2a_{v-u}/\sqrt{D'}.
+\]
+Indeed for an interval of $n\ge D'/2$ choices the average is at most $2a_n$. Given this zero the part through $v$ is an ordinary size-$(v-u)$ bridge. Since $u+D'/2>b_d$, on $\mathcal A$ we have $v=u$ or $v>b_d$. In the latter case this bridge has no zero in $(u,b_d]$.
+
+When $v=u$ use the unrestricted weight in \eqref{continue}. The cost is at most $800K\eta_b a_u$ times
+\[
+   \rho(d,D')=\sqrt{d/D'}(1+\log(D'/d))\le2(d/D')^{1/4}.
+\]
+Indeed $(1+\log x)/x^{1/4}$ has maximum $4\exp(-3/4)<2$ on $x\ge1$. At fixed $u,P$ the number $D'$ is fixed. Summing over powers $d\le D'/4$ costs at most $13$ times $800$ times the integral in \eqref{fixed}, since $2/(1-2^{-1/4})<13$.
+
+\subhead{The zero beyond $b_d$.}
+Join $P$ with the reflection of the bridge through $v>b_d$. The size-$v$ path has $R_i<p$ and $U_{b_d}=u$. Its first orientation passes $Y_v$ since $Y_L(T)=1$ and $v\le L$. Its opposite passes by $\mathcal A$ after making all positions beyond $v$ positive. Thus $\BB_v$ holds. Write $\mathcal J_{d,u,v}(P)$ for the condition on the second bridge that this joined path has $R_i<p$, $U_{b_d}=u$ and $\BB_v$. The cost at $P$ for this $v$ is at most
+\[
+       800 K\eta_b\,\rho(d,D')a_u a_{v-u}
+                         \Prb_{v-u}\big(\mathcal J_{d,u,v}(P)\big).
+\]
+The size-$(v-u)$ law is used without conditioning on $\mathcal A$. After integration over $P$ the two bridge laws times $a_u a_{v-u}$ equal $a_v$ times the size-$v$ law restricted to a zero at $u$. Reflection of the second bridge preserves its law. Each joined path determines $u=U_{b_d}$ uniquely at fixed $d$.
+
+Here $v-p>d/2$ and $D'\ge v-u\ge3(v-p)/4$. Hence at fixed $v$ the factors $\rho$ sum to at most $2(8/3)^{1/4}/(1-2^{-1/4})<17$ over $d<2(v-p)$, even as $D'$ varies. Using $\eta_b\le1$ and $\pi_v\ge K a_v$, we obtain the bound
+\[
+ 800\cdot17 K\sum_{v=p}^{j_*}a_v\Prb_v(R_i<p,\BB_v)\le800\cdot17Q .
+\]
+\page{28}{Collecting the constants}
+The table lists the contributions to the last two costs. The last two columns count coefficients of the probabilities $Q$ and $E^*$ respectively. Only the mismatch term, recorded separately, also uses the intermediate moves.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Cost & Source & $Q$ & $E^*$\\\midrule
+$C_M$ & Large $A$, Section 16 & 0 & $1\,530$\\
+ & Small $d$, Section 17 & $8\,233$ & 0\\
+ & Forced or local, Section 19 & $5+60\,500$ & 0\\\midrule
+$C_T$ & Large $A$, Section 16 & 0 & $1\,546$\\
+ & Small $d$, Section 17 & $4\,200$ & 0\\
+ & Forced test, Section 20 & $260$ & 0\\
+ & Distant prefixes, Section 24 & $144\,960$ & 0\\
+ & Fixed prefixes, Sections 25--27 & $10\,823$ & $4.1\cdot10\,823$\\
+ & Joined paths, Section 27 & $13\,600$ & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The fixed-prefix coefficient is $81+342+800\cdot13=10\,823$. Section 22 adds at most $46S_M+16C_M$ to the cost $C_T$. Thus the displayed totals imply \eqref{mainM} and \eqref{mainR}. Section 14 established \eqref{mainL} and $T_1\le1.01$. This completes the proof by Section 11.\done
+
+\subhead{What fixes the linear threshold.}
+All estimates prior to the choice of weights hold for $m\ge2^{24}\ell$. The two final numerical constraints, including a bound on the total mass moved, are
+\[
+   \frac{5(140\,860+46+1.01)\ell}{m}\le\frac1{80},
+   \qquad
+   \frac{5(175\,000+62\cdot69\,000)\ell}{m}\le\frac38.
+\]
+Both hold for $m\ge60\,000\,000\,\ell$. No finite rank computation enters this coefficient. The separate lower requirements on $m/\ell$ are $56\,362\,804$ and $178\,120\,000/3$. The accompanying program \nolinkurl{check_linear_bound.py} verifies 84 scalar comparisons by exact arithmetic. The proof itself is independent of the program.
+
+\subhead{Scope.}
+This note develops the earlier research draft \nolinkurl{standalone-exponential.pdf}, which gave $2^{256}\ell$ as a sufficient threshold. The changes include the endpoint choices in Section 10, the local return in Section 18, and the exact conditional law in Section 20. The final value is a sufficient bound, with no claim of optimality. It must be applied with the number of missing complementary pairs, before weighting sign words by their bridge counts.
+\end{document}

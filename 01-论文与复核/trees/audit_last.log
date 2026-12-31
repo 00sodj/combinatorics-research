@@ -1,0 +1,11 @@
+Initial interpolation complete. 0
+Independent interpolation: lower 0 2744
+Independent interpolation: lower 1 2744
+Initial interpolation complete. 1
+Independent interpolation: upper 0 4624
+Independent interpolation: upper 1 4624
+3146 38 6902199510749963368 6902199510749963368
+3147 38 6902197222464136853 6902197222464136853
+Earlier cases: 200 26 104
+All 104 table cells match.
+Later cases, widened window: 25208 363

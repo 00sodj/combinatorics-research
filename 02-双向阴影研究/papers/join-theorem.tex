@@ -1,0 +1,434 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={One comparison block for two intersecting tests}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Two intersecting tests}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{13pt}
+\linespread{1.08}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\Large\bfseries\color{ink}
+One comparison block for two intersecting tests}
+\par\medskip\noindent
+If two increasing intersecting sign rules act on opposite sides of
+one position, that position alone gives a simultaneous comparison
+for their conjunction at every rank. Each rule may ignore the
+common position. We also allow tests of actual heights and further
+restrictions away from the prescribed boundary.
+
+\head{1}{Statement}
+Write \(Z_j=2|A\cap[j]|-j\) for a uniform \(m\)-subset \(A\) of
+\([2m]\). This is a uniform walk of \(2m\) unit steps from zero
+to zero. Fix \(s\in[1,m]\), \(t=2s-1\).
+Call a half path positive if all its odd-time heights are positive.
+Let \(L,R\) be increasing Boolean tests on the attainable paths
+\(Z_{0:t}, Z_{t:2m}\), respectively, in pointwise order.
+Each test accepts every positive half path and never accepts both
+\(w\) and \(-w\). Thus any two nonempty increasing intersecting
+rules on the respective sign words qualify. Put \(g=LR\).
+Let \(f\le g\) be increasing and Boolean, with \(f=g\) whenever
+either side is positive. Write
+\[
+ \G=\{A:f(Z)=1\},\qquad \HH_s=\{A:Z_t>0\},
+\]
+\[
+ \Gamma_{kl}\G=\left\{B\in\binom{[2m]}{m-k+l}:
+                 |A\setminus B|\le k\text{ for some }A\in\G\right\}.
+\]
+\begin{thm}\label{main}
+Under the preceding assumptions, for every \(m\ge1\),
+\[
+  |\Gamma_{kl}\G|
+       \ \ge\ 2(\E f)\,|\Gamma_{kl}\HH_s|
+                 \qquad (0\le k,l\le m).
+\]
+Here \(2\E f=2|\G|/\binom{2m}m\). The same position \(s\)
+works for all \((k,l)\).
+\end{thm}
+The family is intersecting because disjoint \(m\)-sets are
+complements. In particular \(2\E f\le1\).
+
+\medskip
+\noindent\textbf{Sign criterion.}
+Let \(x_j=\ind_{\{Z_{2j-1}>0\}}\).
+The theorem applies directly to any nonzero increasing sign rule
+for which any two accepted words, possibly equal, have a common positive
+position in \([1,s]\) and a common positive position in \([s,m]\).
+Indeed, form each side test by fixing all positions strictly off
+that side positive. The two projections are intersecting by the
+pair condition. Monotonicity gives \(f\le LR\), and the projection
+on the opposite side equals \(f\) when one side is positive.
+
+For example, at \(m=5\) the rule \(x_1x_2x_4x_5\) admits
+\(s=3\). Both tests ignore the join. Neither is self-dual.
+Given a positive shared sign followed by a fresh two-position
+bridge, the right test passes with probability \(2/6\),
+and the reversed left test has the same value.
+
+\newpage
+\head{2}{Separating the two sides}
+For integers \(0\le i,h\le m\) force every excursion touching
+the first \(i\) or last \(h\) odd positions positive, forming \(Z'\).
+An excursion is the segment between consecutive zeros. Let
+\(U_L,U_R\) be the events that the excursion containing \(t\) is
+touched from the left or right, and put \(U=U_L\cup U_R\).
+We seek the stronger estimate
+\begin{equation}
+ \E[(g(Z')-g(Z))\ind_U]\ \ge\ \Prb(U)\E g.             \label{cut}
+\end{equation}
+On \(U\), at least one side becomes positive, so the gain for \(f\)
+is at least that for \(g\). Elsewhere the gain for \(f\) is
+nonnegative. Conditional on the absolute path, the excursion signs
+are independent fair signs by reflection. Hence
+\(\Prb(Z'_t>0)=(1+\Prb(U))/2\) and \eqref{cut} implies
+\(\E f(Z')\ge 2(\E f)\Prb(Z'_t>0)\).
+
+Write \(H=|Z_t|\). Given \(H=z\), both orientations are equally
+likely. Given \(Z_t=z>0\) the two sides are independent uniform
+walks. Use \(\Prb_z\) for this last law, and set
+\[
+ x=\Prb_z(U_L^c),\quad y=\Prb_z(U_R^c),\quad
+ d=\Prb_z(U_L^c,L=0),\quad e=\Prb_z(U_R^c,R=0).
+\]
+All four functions decrease weakly with \(z\). Indeed, generate
+each side backwards or forwards from \(z\) to the outer zero using
+common uniform quantiles. Distinct heights of the same parity cannot
+cross in one step. Also \(U_L\) requires strictly positive heights
+throughout \(2i,\ldots,t\) when \(0<i<s\), and is constant otherwise.
+The right side follows by reversal.
+
+On any fixed activation pattern, let \(u,v\) denote the two
+positive-orientation success probabilities and \(u',v'\) the
+negative ones. Ignore patterns of probability zero. Conditioning
+on a pattern preserves independence given orientation, since the
+two restrictions are separate. The pattern is unchanged by
+reflection, so the orientations remain equiprobable. Reflection gives \(u+u'\le1\),
+and flipping just the shared excursion gives \(u'\le u\).
+The same holds for \(v,v'\). Thus the doubled original success
+probability \(uv+u'v'\) is at most \(\min(u,v)\).
+
+On left-only activation the new success probability is at least
+\(v\), since the whole left side passes and flipping the shared
+excursion gives the positive orientation on the right. The other
+changes only increase the path. The right-only case uses \(u\),
+and double activation gives success one.
+
+\newpage
+\head{3}{A scalar comparison independent of the tests}
+At fixed \(H=z\), define
+\[
+ T_z=(1-x)(y-e)+(1-y)(x-d)+(1-x)(1-y)
+       =1-xy-(1-y)d-(1-x)e .
+\]
+By Section~2 this is a lower bound on the doubled gain on \(U\)
+and an upper bound on the doubled original success on \(U\).
+Off \(U\) the latter is at most
+\(\min((x-d)y,(y-e)x)\). Consequently
+\begin{align}
+ 2\E[(g(Z')-g(Z))\ind_U\mid H=z]&\ge T_z, \notag\\
+ 2\E[g(Z)\mid H=z]&\le 1-d-e+\min(yd,xe).         \label{old}
+\end{align}
+All expectations below average over \(H\). Write \(M=\E xy\)
+and \(P=1-M=\Prb(U)\). If \(M=0\) every path is activated, so \eqref{cut} follows
+directly from Section~2.
+If \(P=0\) it is immediate.
+
+\begin{lem}\label{scalar}
+Suppose \(0<M<1\). Given \(\lambda,\mu\in[M,1]\) such that
+\(\E[yd]\ge\lambda\E d\) and \(\E[xe]\ge\mu\E e\),
+a sufficient condition for \eqref{cut} is
+\begin{equation}
+             M(1/\lambda+1/\mu)\le1+M.               \label{test}
+\end{equation}
+\end{lem}
+\begin{proof}
+By \eqref{test} choose \(0\le\theta\le1\) with
+\(P\theta\le1-M/\lambda\) and \(P(1-\theta)\le1-M/\mu\).
+Using \(\min(yd,xe)\le\theta yd+(1-\theta)xe\) in
+\eqref{old}, twice the difference in \eqref{cut} is at least
+\[
+ (1-P\theta)\E[yd]+(1-P(1-\theta))\E[xe]-M\E[d+e]\ge0.
+\]
+\end{proof}
+Taking \(\lambda=\E y,\ \mu=\E x\) works for the two input
+bounds by one-variable positive association, since all four
+functions decrease with the same scalar height. Indeed, the product
+of the two differences at independent copies of that height is
+nonnegative. Thus it suffices that
+\[
+ \frac{P}{1-P}\ \ge\
+ \frac{\Prb(U_L)}{1-\Prb(U_L)}+
+ \frac{\Prb(U_R)}{1-\Prb(U_R)} .
+\]
+This includes an empty cut on either side. For the remaining
+cases put \(a=\Prb(U_L),\ b=\Prb(U_R)\) and
+\(w=\Prb(U_L\cap U_R)\). Since \(P=a+b-w\), clearing
+denominators gives an equivalent sufficient condition
+\begin{equation}
+             w\le D(a,b):=\frac{ab(2-a-b)}{1-ab}.       \label{D}
+\end{equation}
+We use \eqref{D} when both activations are infrequent. If either
+is frequent, we improve one input bound in Lemma~\ref{scalar}.
+\newpage
+\head{4}{A separate bound when one activation is frequent}
+We show \eqref{cut} at every rank whenever either side has
+activation probability at least \(1/2\). Assume \(0<i<s\)
+and \(0<M<1\). Let \(v=Z_{2i}\) under \(\Prb_z\).
+On \(U_L^c\), split the paths into the negative and positive
+halves according to \(v\), assigning half of each zero case
+to each half. A negative or zero value forces \(U_L^c\), and
+the two halves have equal mass \(x/2\). Indeed, when \(v>0\)
+on \(U_L^c\), the excursion containing \(2i\) is separate from
+the shared one. Reflecting it bijects the strictly positive and
+strictly negative cases and lowers the path. If \(\alpha(z)\)
+is the conditional failure probability for \(L\) on the negative half,
+with unused values set to zero, then
+\[
+             x\alpha/2\le d\le x\alpha .
+\]
+
+Moreover \(\alpha\) is nonincreasing wherever \(x>0\).
+The negative half is just the law with \(v\le0\), weighting
+zero by \(1/2\). The mass at \(v\le0\) is proportional to
+\[
+ c(v)\binom{2i}{i+v/2}
+        \binom{n}{(n+z-v)/2},\qquad n=t-2i,
+\]
+where \(c(0)=1/2\) and \(c(v)=1\) for \(v<0\).
+Upon increasing \(z\) by two, the last binomial has ratio
+\((n-z+v)/(n+z-v+2)\), nondecreasing in \(v\) on the old
+support. No new support point appears, so \(v\) increases
+stochastically by reweighting with this increasing ratio. Conditional on
+\(v\), both pieces are ordinary uniform bridges. Their joint
+law increases with the endpoints by the quantile coupling of
+Section~2, first raising \(v\le0\) and then \(z>0\). Both intermediate
+endpoints are feasible, so this proves the claim.
+
+Write \(X=\E x\). By association in the law weighted by \(x\),
+\[
+ \E[yd]\ge\tfrac12\E[xy\alpha]\ge\tfrac{M}{2X}\E[x\alpha],
+ \qquad
+ \E[(1-y)d]\le\E[x(1-y)\alpha]\le(1-M/X)\E[x\alpha].
+\]
+Cross multiplication gives \(\E[yd]\ge M\E d/(2X-M)\),
+including the case \(\E d=0\). If \(X\le1/2\), we may therefore
+take \(\lambda=M/(2X-M)\in[M,1]\) in Lemma~\ref{scalar}.
+With \(\mu=X\), condition \eqref{test} becomes
+\[
+           2X-M+M/X\le1+M,
+\]
+equivalent to \((1-2X)(X-M)\ge0\). This proves the assertion.
+Use reversal when the right activation is frequent.
+
+\newpage
+\head{5}{A trigonometric estimate for infrequent activation}
+\begin{lem}\label{trig}
+For \(0\le a,b\le1/2\),
+\[
+ \frac{2}{\pi}\arcsin\!\left(\sin\frac{\pi a}{2}\sin\frac{\pi b}{2}\right)
+ \ \le\ D(a,b):=\frac{ab(2-a-b)}{1-ab}.
+\]
+Equality holds precisely when \(ab=0\) or \(a=b=1/2\).
+\end{lem}
+
+\begin{proof}
+Put \(c=\pi/2\) and \(A(x)=cx\cot(cx)\), with \(A(0)=1\).
+We first record
+\begin{equation}
+       1-\tfrac9{10}x^2\le A(x)\le1-\tfrac45x^2
+                      \qquad(0\le x\le1/2).             \label{cot}
+\end{equation}
+Indeed \((1-u\cot u)/u^2\) is increasing on \(0<u\le\pi/4\).
+Its derivative has the sign of
+\(N(u)=u^2+u\sin u\cos u-2\sin^2u\).
+Here \(N(0)=N'(0)=0\), and
+\[
+       N''(u)=4\sin u\,(\sin u-u\cos u)\ge0.
+\]
+Thus \((1-A(x))/x^2\) lies between its limit
+\(\pi^2/12\) at zero and \(4-\pi\) at \(1/2\).
+Both bounds in \eqref{cot} follow from \(\pi>31/10\),
+for instance by an inscribed regular dodecagon.
+
+It suffices to consider \(a,b>0\). Write \(D=D(a,b)\) and
+\[
+  R=\frac{(1-b)^2}{(1-ab)(2-a-b)},\qquad
+  F(a,b)=\log\frac{\sin(cD)}{\sin(ca)\sin(cb)}.
+\]
+Since \(a-D=a(1-b)^2/(1-ab)\), we have \(0<D<a\).
+Differentiation gives
+\[
+ \frac{aD_a}{D}=1-aR>0,\qquad
+ a F_a=(1-aR) A(D)-A(a).
+\]
+Positivity in the first identity follows also from
+\(D_a=1-((1-b)/(1-ab))^2>0\).
+By \eqref{cot}, a sufficient condition for \(F_a<0\) is
+\begin{equation}
+    \frac Ra+\frac45\left(\frac Da\right)^2(1-aR)
+                     >\frac9{10}.                       \label{rat}
+\end{equation}
+
+\newpage
+All three positive factors \(R/a,\ D/a,\ 1-aR\) decrease
+as \(a\) increases at fixed \(b\). For the first, the logarithmic
+derivative of the denominator \(a(1-ab)(2-a-b)\) is
+\[
+       \frac1a-\frac b{1-ab}-\frac1{2-a-b}
+              \ge 2-\frac23-1>0 .
+\]
+For the second use \(D/a=1-(1-b)^2/(1-ab)\). The last follows
+since \(R\) increases with \(a\).
+
+It remains to verify \eqref{rat} at \(a=1/2\).
+With \(t=1-2b\in[0,1]\), the three factors there become
+\[
+  \frac{4(1+t)^2}{(3+t)(2+t)},\qquad
+  \frac{(1-t)(2+t)}{3+t},\qquad
+  \frac{5+3t}{(3+t)(2+t)} .
+\]
+Multiplying the left side minus the right side of \eqref{rat}
+by \(10(3+t)^3(2+t)\) now gives
+\[
+            34+167t+259t^2+229t^3+119t^4+24t^5>0 .
+\]
+Consequently \(F\) decreases strictly in each argument by
+symmetry. Its minimum is \(F(1/2,1/2)=0\), since
+\(D(1/2,1/2)=1/3\). Taking the inverse sine finishes the proof,
+with the zero cases immediate.
+\end{proof}
+
+\head{6}{The three marked times}
+We use one inequality from \texttt{bridge-sine.pdf}.
+For a uniform bridge
+let \(q(j,k)\) be the probability that odd positions \(j,k\)
+lie in one excursion. For \(1\le i<s<j\le m\) the inequality is
+\[
+ \sin\!\left(\frac{\pi q(i,j)}2\right)
+ \ \le\
+ \sin\!\left(\frac{\pi q(i,s)}2\right)
+ \sin\!\left(\frac{\pi q(s,j)}2\right).
+\]
+In the remaining cut cases \(1\le i<s\) and
+\(1\le h<m+1-s\). Set \(j=m+1-h\). Excursions are intervals,
+so \(a=q(i,s)\), \(b=q(s,j)\) and \(w=q(i,j)\).
+If \(a,b\le1/2\), taking the inverse sine and applying
+Lemma~\ref{trig} gives \eqref{D}. This proves \eqref{cut}
+by Section~3. Section~4 covers all other activation rates.
+Thus the same comparison at \(s\) holds for every deterministic
+cut.
+\newpage
+\head{7}{From cuts to actual neighbourhoods}
+For completeness we give the transfer used in
+\emph{A single block at the join}, Sections~5--7.
+Given a target \(B\) of size \(m-k+l\), form the walk
+\(Q_j=2k+2|B\cap[j]|-j\). Its endpoints are \(2k,2l\).
+Adding the first \(k\) missing labels and retaining the first
+\(m\) labels realizes the largest attainable prefix counts
+simultaneously, since the maximum in prefix \([j]\) is
+\(\min(j,m,|B\cap[j]|+k)\). Hence membership in \(\Gamma_{kl}\G\) is exactly
+\(f(\widehat Q)=1\), where
+\(\widehat Q_j=\min(Q_j,j,2m-j)\).
+
+Write \(D_j(k)=\binom{2j}{j-k}\), and let \(w_i(k)\) be the
+successive differences of \(D_i(k)/D_i(0)\), starting with
+previous value zero. These differences are nonnegative by the
+product formula. Here and below a binomial coefficient outside its
+range is zero. Let \(c_{iu}\) count size-\(u\) bridges whose
+first zero at or after \(2i\) occurs at \(2u\), and \(d_u(k)\)
+count first hits of zero at \(2u\) from \(2k\), including time
+zero. Then
+\[
+               d_u(k)=\sum_{i=0}^u w_i(k)c_{iu}.
+\]
+Indeed, convolution with \(D_n(0)\) on both sides gives
+\(D_n(k)\) by splitting at the indicated zero and summing the
+differences. Its constant coefficient \(D_0(0)=1\) allows
+cancellation.
+
+Match lifted walks with first and last zeros \(2u,2m-2v\)
+to base bridges with a cut \((i,h)\) and corresponding first
+zero weakly after \(2i\) and last zero weakly before \(2m-2h\).
+When \(u+v\le m\), their masses agree using weights
+\(w_i(k)w_h(l)\), by the preceding identity on both sides of the
+common middle bridge. In detail, both masses are
+\(d_u(k)D_{m-u-v}(0)d_v(l)\). The three pieces are conditionally
+independent. For these ordered zeros the cut takes absolute values on both
+outer pieces and leaves the intervening bridge unchanged.
+Match the middle identically, including the empty case. The remaining lifted walks have no zero, and the
+remaining cuts cover every excursion. Both give all positive
+odd signs. Their mass difference is
+\[
+ D_m(k-l)-D_m(k)D_m(l)/D_m(0)\ge0
+\]
+since \(D_m(k-l)\ge\min(D_m(k),D_m(l))\).
+
+\newpage
+\head{8}{The outer pieces and the final comparison}
+In a matched group couple the lifted left segment above the
+absolute value of the corresponding signed base segment. For
+\(k=0\) the only positive weight is at \(i=u=0\).
+Otherwise the lifted segment stays strictly positive until
+the terminal zero, whereas the signed segment forbids zeros
+only at times \(2i,\ldots,2u-1\). At distinct heights parity
+preserves the order. At equal positive height \(z\), let
+\(F_+,F_-\) denote the counts of continuations of the lifted
+walk after stepping to \(z+1,z-1\), and \(G_+,G_-\) the
+corresponding signed counts for the base walk, taking the
+current sign positive by reflection. Then
+\[
+                  F_-G_+\le F_+G_- .
+\]
+Given two paths counted on the left, exchange tails after their
+first meeting following the indicated steps. Until that meeting
+the signed path starting higher stays above the strictly positive
+path. The two new paths therefore satisfy their respective
+constraints, and the meeting is recoverable. The argument
+includes a first meeting at the terminal zero.
+This gives the required order of the upward probabilities, so
+common quantiles work. At a forced terminal step the order is
+automatic. The signed paths may be counted before taking absolute
+values because reflected suffixes have equal counts.
+
+Apply the same argument in reverse on the right. We obtain
+\(Q\ge Z'\), hence \(\widehat Q\ge Z'\) since the base bridge
+already respects the caps. The odd signs agree. Thus the
+following bound holds, with equality for the single sign rule
+\(\ind_{\{Z_t>0\}}\). Write \(Z'_{i,h}\) for the cut path and
+\(B_{kl}\) for the nonnegative remainder from Section~7. Then
+\[
+ |\Gamma_{kl}\G|\ \ge\
+ D_m(0)\sum_{i,h=0}^m w_i(k)w_h(l)\E f(Z'_{i,h})+B_{kl}.
+\] Use \(\E f(Z')\ge2(\E f)\Prb(Z'_t>0)\) for every
+cut and \(2\E f\le1\) for the remainder. This proves
+Theorem~\ref{main}. \hfill\(\square\)
+
+\medskip
+\noindent\textbf{Scope.} The point \(s\) is fixed for all
+neighbourhoods. The factorization and boundary assumptions are
+essential to this argument. General increasing intersecting rules
+need not satisfy the pair condition on both sides of a common
+position.
+\end{document}

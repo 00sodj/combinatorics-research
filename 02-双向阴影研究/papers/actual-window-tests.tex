@@ -1,0 +1,412 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Window tests using actual mixed neighbourhoods}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Tests with actual neighbourhoods}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\newcommand{\om}{\omega}
+\newcommand{\Ga}{\overline\Phi}
+\newcommand{\Win}{\mathcal I}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\err}{\varepsilon}
+\newcommand{\Mass}{\mathcal M}
+\newcommand{\size}{\mathcal D}
+\newcommand{\asym}{\mathrel{\sim}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Window tests using actual\\[3pt]mixed neighbourhoods}
+\par\medskip\noindent
+We sharpen the scope of the companion note
+\emph{Sharp deficits for exclusion at one height} [H].
+A test may now use the entire mixed neighbourhood, with no
+specified negative threshold. For increasing rules on a separated
+list of heights the same three sharp asymptotic bounds hold.
+In particular, this method cannot force arbitrarily many separated
+windows at a fixed positive relative deficit.
+
+\head{1}{Scope and statement}
+Use the notation of [H], with \(n=2m\), \(r\) marks
+\(s_1<\cdots<s_r\), fixed \(W\ge2^{20}\) and
+\[
+ \om_t=\frac{t}{n-t},\quad \sigma_t=\sqrt{t(n-t)/n},\quad
+ T=\sqrt{\log r},\quad
+ \om_{s_{i+1}}\ge W^2\om_{s_i},\quad
+ \min(s_i,n-s_i)\ge T^{12}.
+\]
+All candidate times are odd. Put
+\(\Win_i=\{t:1/W\le\om_t/\om_{s_i}<W\}\).
+Assume \(\G\subseteq\binom{[n]}m\) is intersecting, with
+\[
+                  M=1-D=\frac{2|\G|}{\binom nm}\ge r^{-10}.
+\]
+Assume membership is increasing in the vector of marked heights
+\(P_{s_i}(A)=2|A\cap[s_i]|-s_i\). In particular if \(A\in\G\)
+and another \(m\)-set dominates that vector, it too belongs to
+\(\G\). Finally assume there exists a common comparison
+\begin{equation}\label{cmp}
+ \sum_t\lambda_t=M,\qquad
+ \sum_t\lambda_t|\Gamma_{kl}\Hh_t|\le|\Gamma_{kl}\G|
+                    \quad(0\le k,l\le m),\qquad \lambda_t\ge0
+\end{equation}
+supported on the list. The witness condition in
+\emph{A fixed spacing condition for simultaneous mixed shadows}
+guarantees such a comparison. Here \(\Hh_t=\{A:P_t(A)>0\}\)
+on the middle layer, and \(\Gamma_{kl}\) comprises sets \(B\)
+of size \(m-k+l\) with \(|A\setminus B|\le k\) for some member \(A\).
+\newpage
+\head{2}{Testing all candidates}
+Use a separate lift \((k,l)\) for each window. Write
+\[
+ Q_t=2k+2|B\cap[t]|-t,\qquad
+ \mu_t=\frac{\EE Q_t}{\sigma_t}
+       =\frac2{\sqrt n}\left(\frac{k}{\sqrt{\om_t}}+
+                                     l\sqrt{\om_t}\right)
+\]
+for the lifted bridge, with \(B\) uniform on layer \(m-k+l\).
+Define \(p(t)=\Prb_{kl}(Q_t\le0)\) at this lift and put
+\[
+ q_i=1-\frac{|\Gamma_{kl}\G|}{\binom n{m-k+l}},\qquad
+ d_i=\max_{t\in\Win_i}p(t),\qquad e_i=\max_{t\notin\Win_i}p(t).
+\]
+The change from [H] is the definition of \(q_i\).
+Call a test successful when \(L_i=q_i-D-Me_i>0\).
+Using the listed comparison in \eqref{cmp} gives
+\[
+ p(s_i)>e_i,\qquad q_i\le D+M p(s_i).
+\]
+Indeed \(q_i-D\le\sum_t\lambda_t p(t)\), and only \(s_i\)
+among the listed times is in \(\Win_i\).
+Every comparison, even one using arbitrary odd times, must then have
+\begin{equation}\label{bound}
+        \lambda(\Win_i)\ge F_i=L_i/(d_i-e_i)>0 .
+\end{equation}
+
+\begin{thm}\label{act}
+Under the assumptions of Section 1 and successful tests at every
+window, the suprema of \(D,\min_i L_i,\min_i F_i\) have the
+same asymptotic equivalents as in Theorem 1 of [H], including
+the leading constants.
+\end{thm}
+The exponents when \(W=2^{20}\) are thus approximately
+\(-2.015733\) for \(D\) and \(-2.015725\) for \(F_i\)
+in powers of \(r\), with logarithmic factors specified in [H].
+The lower bounds follow immediately from [H]. Indeed its examples
+meet all assumptions, and using true failure probabilities can only
+increase the guarantees. We prove the upper bounds below.
+
+\subhead{Limit of the conclusion.}
+The theorem concerns weights forced by one lift per window.
+It leaves open other ways to force large support. The density
+restriction accommodates every fixed deficit in \((0,1)\).
+\newpage
+\head{3}{Windows with small exterior bias}
+Use the comparison on the list normalized to a probability \(w\).
+At each test write \(z_t=1/2-p(t)\) and
+\(a_i=1/2-e_i\). Success requires
+\begin{equation}\label{bias}
+       z_{s_i}<a_i,\qquad \sum_j w_j z_{s_j}<a_i .
+\end{equation}
+At the marked times we have absolute constants \(0<c_0<C_0\)
+such that
+\begin{equation}\label{linear}
+       c_0\min(1,\mu_t)\le z_t\le C_0\mu_t .
+\end{equation}
+Here and below estimates apply for all sufficiently large \(r\).
+
+\subhead{Upper bound.}
+A common random ordering of steps couples the lifted path above
+the base path as in [H, Section 6]. Suppose first \(k\le l\).
+Given a base height \(-x<0\) at \(t\), convert \(l-k\)
+uniformly chosen down-steps to up-steps. The height increase is
+\(2k+2Y\), where \(Y\) counts selected steps among the
+\((t+x)/2\) down-steps through \(t\).
+It is stochastically bounded by the corresponding count \(Y'\)
+on \(\min(t,m)\) of the \(m\) down-steps.
+Using this same bound for all negative heights and the base modal
+atom \(O(1/\sigma_t)\) gives
+\[
+ z_t\lesssim(k+\EE Y')/\sigma_t
+       \le (k+2(l-k)t/n)/\sigma_t\le\mu_t.
+\]
+The modal estimate follows by the binomial formula of [H,
+Section 4] at height 1 and the ratio in Section 6 there.
+When \(l<k\), reverse time.
+
+\subhead{Lower bound.}
+If \(\mu_t\ge1\), the normal and concentration bounds [H,
+(5)--(6)] give a positive constant lower bound by splitting at
+\(\mu_t=4\). For \(\mu_t\le1\), the probability of
+\(Q_t\in[\sigma_t,2\sigma_t]\) is bounded below by an absolute
+constant by the local estimate there. For \(x\) in this range
+the ratio of the negative atom at \(-x\) to the positive atom at
+\(x\) is
+\[
+ \prod_{j=1}^{x}
+   \frac{t-x+2j-2k}{t-x+2j+2k}
+   \frac{n-t-x+2j-2l}{n-t-x+2j+2l}
+ \ \le\ e^{-x(k/t+l/(n-t))}\le e^{-\mu_t/2}.
+\]
+All factors are nonnegative in this range. Every other pair
+also has its positive atom at least as large, by the same ratio
+when the negative atom is feasible. Summing differences proves
+\eqref{linear}.
+\newpage
+\head{4}{Discarding a vanishing fraction}
+The standardized means have the following interpolation property.
+If \(u,v,w\) occur in that order, in either direction, then
+\begin{equation}\label{interp}
+ \mu_v\le\mu_u\exp(-|\log(\om_v/\om_u)|/2)
+        +\mu_w\exp(-|\log(\om_w/\om_v)|/2).
+\end{equation}
+Bound the decreasing term in the mean by its value from the first
+endpoint and the increasing term from the last.
+
+\subhead{Small bias.}
+Suppose \(a_i<c_0/8\). The indices with \(z_{s_j}<4a_i\)
+include \(i\) and carry more than \(3/4\) of \(w\) by \eqref{bias}.
+They have \(\mu_{s_j}\le4a_i/c_0\), whereas for every
+\(j\ne i\) we have \(\mu_{s_j}\ge a_i/C_0\).
+By \eqref{interp} no index of the first kind can be a large
+constant distance from \(i\), since a midpoint would violate the
+second bound. These bounded-radius lists all meet pairwise by
+their mass, so there are only \(O(1)\) such tests.
+
+\subhead{Moderate exterior failure.}
+Now take \(a_i\ge c_0/8\) and \(e_i\ge r^{-1/4}\).
+Thus \(\mu_{s_j}\ge c_0/(8C_0)\) for \(j\ne i\), but
+\(\mu_{s_i}\le T\) since \(p(s_i)>e_i\) and [H, (5)] applies.
+Consequently \(\mu_{s_j}>32T\) outside
+\(J_i=[i-A,i+A]\cap[r]\), with \(A=O(\log T)\).
+Otherwise \eqref{interp} at a midpoint gives a contradiction
+for sufficiently large \(A\) of this order.
+
+Retain the subfamily \(\G^\circ\) of sets in \(\G\) with every
+marked height at most \(16T\sigma_t\). By [H, (5)] its loss
+in base probability is at most \(r^{-63}\).
+Let \(E_i\) be the event that a base walk fails to dominate any
+member of \(\G^\circ\) on \(J_i\) alone.
+At the test lift, failure to dominate any member on all marks
+has probability at most \(\Prb_{00}(E_i)+r^{-63}\), by the
+monotone coupling and [H, (5)] outside \(J_i\).
+This bounds \(q_i\) above. Indeed, if the lifted heights dominate
+one member, add the first \(k\) missing labels to \(B\) and
+retain the first \(m\) elements. The resulting low path is the
+minimum of \(Q_t,t,n-t\) at time \(t\), and still dominates
+that member at every mark. It belongs to \(\G\).
+Thus \(\Prb_{00}(E_i)\ge r^{-1/4}/2\) by success.
+\newpage
+\head{5}{A counting argument and an extreme-tail estimate}
+Every event \(E_i\) of Section 4 is avoided by members of
+\(\G^\circ\), whose probability is at least \(r^{-10}/3\).
+Select disjoint \(J_i\)'s from that list with gaps at least
+\(\lceil 6\log r\rceil\). Greedy selection loses at most an
+\(O(\log r)\) factor. For \(d\) selected intervals the probability
+of avoiding all their events is at most
+\[
+                  (1-r^{-1/4}/2)^d+d\,r^{-70}.
+\]
+Indeed apply [H, Section 5] between each new interval and all
+earlier events. It follows that \(d=O(r^{1/4}\log r)\), so only
+\(o(r)\) tests were discarded. Likewise only \(O((\log r)^2)\)
+marks can be positive in every member of \(\G^\circ\).
+Use the same argument with singleton intervals and failure probability
+\(1/2\). Discard these marks as well.
+
+\subhead{An estimate for very large lifts.}
+For the remaining tests \(e_i<r^{-1/4}\).
+We will need an error small even relative to a very small \(d_i\).
+Write \(p=(m-k+l)/n\). Here \(0<p<1\) since \(p(s_i)>0\).
+Set \(J=1\) for \(p\in[1/10,9/10]\) and
+\(J=-\log\min(p,1-p)\) otherwise.
+For \(\sigma_t\gtrsim_W T^6\), \(\mu_t\to\infty\),
+\(0\le z\le\min(16T,\mu_t/10)\), we have
+\begin{equation}\label{exp}
+ \Prb_{kl}(Q_t\le z\sigma_t)\le e^{-J\mu_t^2/25},\qquad
+ p(t)>0\ \Longrightarrow\ p(t)\ge e^{-6J\mu_t^2}.
+\end{equation}
+In the middle range of \(p\), the first bound follows from
+[H, (5)]. For \(p>9/10\), if the event is feasible then
+\(2k/t,2l/(n-t)\le1+o(1)\) by the deterministic endpoint bounds.
+Thus \(\mu_t^2\le(4+o(1))t\). At least \((1/2-o(1))t\)
+down-steps are needed in the first \(t\) positions, so the chance is
+at most \(2^t(1-p)^{(1/2-o(1))t}\) by a union bound.
+Since \(1/2-\log 2/\log 10>4/25\), this suffices.
+Reverse the path for \(p<1/10\).
+\newpage
+\head{6}{The lower tail when a negative height is feasible}
+Write \(v=n-t\), \(\sigma=\sigma_t\) and \(\mu=\mu_t\).
+For a feasible odd height \(-\sigma\le x\le-1\), put
+\[
+ u=\tfrac12-k/t+x/(2t),\qquad w=\tfrac12+l/v-x/(2v).
+\]
+Then \(tu+vw=np\) and
+\(w-u=(\mu+|x|/\sigma)/(2\sigma)\).
+For binary relative entropy \(K(a,p)=a\log(a/p)
+ +(1-a)\log((1-a)/(1-p))\), with \(0\log0=0\),
+Stirling's inequalities give
+\begin{equation}\label{lower}
+ \Prb_{kl}(Q_t=x)=\frac{\binom{t}{tu}\binom{v}{vw}}{\binom n{np}}
+ \ \gtrsim\ \frac{\sqrt{p(1-p)}}{\sigma}
+              \exp\big(-tK(u,p)-vK(w,p)\big).
+\end{equation}
+The lower binomial estimates with denominators \(\sqrt t,\sqrt v\)
+hold even at the endpoint counts.
+
+When \(1/10\le p\le9/10\), the inequality
+\(K(a,p)\le(a-p)^2/(p(1-p))\) follows from \(\log z\le z-1\).
+It gives
+\[
+      tK(u,p)+vK(w,p)
+       \le\frac{\sigma^2(w-u)^2}{p(1-p)}
+       \le\frac{(\mu+1)^2}{0.36}.
+\]
+For \(p>9/10\), \(u\le1/2\), so \(t/n\le2(1-p)\) and
+\(w-u\ge2/5\). Thus \(t\le5\sigma^2/4\le2(\mu+1)^2\) and
+\[
+ tK(u,p)\le tJ,\qquad
+ vK(w,p)\le\frac{(t/n)\sigma^2(w-u)^2}{p(1-p)}
+                    \le(\mu+1)^2 .
+\]
+The opposite case follows by reversal.
+
+If \(p(t)>0\) then \(-1\) is feasible, by the contiguous parity
+support and the nonnegative mean. If \(\mu>\sigma/2\), the single
+atom at \(-1\) suffices since \(\log\sigma=o(\mu^2)\).
+Otherwise \(2k/t,2l/v\le1/2\), so all odd heights in
+\([-\sigma,-1]\) are feasible and the number of atoms cancels
+the denominator \(\sigma\) in \eqref{lower}.
+Since \(-\log(p(1-p))=O(J)\), both cases give the second bound
+of \eqref{exp}. This covers lifts near the boundary layers as well.
+\newpage
+\head{7}{Reducing the true failure to one threshold}
+For each remaining test write \(s=s_i\), \(\mu=\mu_s\). We claim
+\begin{equation}\label{outside}
+    \Prb_{kl}(\exists j\ne i:\ Q_{s_j}\le16T\sigma_{s_j})
+                                      \le r^{-1000}d_i .
+\end{equation}
+For \(s_j>s\), let \(t\) be the first odd time with
+\(\om_t/\om_s\ge W\). Then \(s<t<s_j\),
+\(\sigma_t\gtrsim_W T^6\) and \(\om_t/\om_s=W(1+o(1))\),
+as in [H, Section 8]. By \eqref{interp},
+\begin{equation}\label{inter}
+               \mu_t\le(1+o(1))(\mu+\mu_{s_j})/\sqrt W .
+\end{equation}
+For \(s_j<s\), use the last odd time with \(\om_t/\om_s<1/W\)
+and the same argument in reverse.
+
+\subhead{Moderate central mean.}
+If \(\mu\le8T\), then \(d_i\ge p(s)>r^{-33}\) by [H, (6)].
+Since \(p(t)\le e_i<r^{-1/4}\), the same estimate shows
+\(\mu_t\ge T/2\), using it only if \(\mu_t<T/2\).
+By \eqref{inter}, \(\mu_{s_j}>470T\).
+The union bound and [H, (5)] prove \eqref{outside}.
+
+\subhead{Large central mean.}
+Suppose \(\mu>8T\). If \(p(t)>0\), then \(\mu_t\to\infty\)
+because \(p(t)\le e_i<r^{-1/4}\) and [H, (6)] applies at bounded
+means. From \(p(t)<p(s)\) and \eqref{exp} we obtain
+\(\mu_t\ge\mu/\sqrt{150}\). Thus
+\(\mu_{s_j}>80\mu\) by \eqref{inter}.
+Another use of \eqref{exp} gives
+\[
+    \Prb_{kl}(Q_{s_j}\le16T\sigma_{s_j})
+          \le e^{-256J\mu^2}\le p(s)e^{-250J\mu^2}.
+\]
+If \(p(t)=0\) on the right, then \(2k<s<t\) since \(p(s)>0\),
+so \(2l>n-t\). Deterministically \(Q_{s_j}>s_j-t\).
+But \(s_j-t=(1-\om_t/\om_{s_j})s_j(n-t)/n
+             \ge\sigma_{s_j}^2/2\), enough for \eqref{outside}.
+Reverse for the left. This proves \eqref{outside} in all cases.
+
+\subhead{The threshold.}
+Let \(\ell_i\le-1\) be the minimum marked height at \(s_i\)
+among members of \(\G^\circ\). Set
+\(H_i=(1-\ell_i)/\sigma_s\) and
+\(q'_i=\Prb_{kl}(Q_s\le-H_i\sigma_s)\).
+Outside the event in \eqref{outside}, \(Q_s\ge\ell_i\) ensures
+domination of a minimizing member. Thus \(q_i\le q'_i+r^{-1000}d_i\).
+\newpage
+\head{8}{Stability of the sharp bound}
+There remain \(r'=(1-o(1))r\) marks. Their windows are unchanged,
+and their spacing and endpoint bounds still hold with \(r'\).
+Let \(D^\circ=D+O(r^{-63})\) be the deficit of \(\G^\circ\).
+Choose a remaining \(i\) minimizing
+\(p_*=\Prb_{00}(P_{s_i}\le-H_i\sigma_{s_i})\).
+For this test, with \(\err=r^{-1000}\), we have
+\begin{align*}
+ D^\circ &\le p_*+O(r^{-63}),&
+ e_i&< q_i\le q'_i+\err d_i,\\
+ q'_i/d_i&\le\min(2p_*,e^{-\mu(H_i-1/\sigma_s)}),&
+ F_i&\le (q'_i/d_i+\err)/(1-e_i/d_i).
+\end{align*}
+The first line uses \(D<q_i\) and stochastic domination.
+The tail ratio in the second is the estimate of [H, Section 6],
+independent of the success of the modified threshold test.
+
+\subhead{Negligible cases.}
+If \(p_*<r^{-5}\), then \(e_i/d_i\le2p_*+\err\) and all three
+objectives are negligible at the scales of [H].
+Otherwise [H, (7)] applies to \(\G^\circ\) on the remaining list,
+as it only uses the exclusions and intersection.
+It yields \(p_*=O(r^{-2})\) as before, and \(H_i\ge T\) for
+large \(r\). The case \(\mu\ge10T\) is again negligible by the
+exponential ratio above and \(\max(D,L_i)\le q_i\).
+
+\subhead{The critical range.}
+For \(r^{-5}\le p_*=O(r^{-2})\), the opposite-tail estimate
+in [H, Section 7] gives
+\[
+ D\ge(1-o(1))(r')^2p_*^2-O(r^{-63})
+       =(1-o(1))r^2p_*^2 .
+\]
+Hence \(q'_i\ge D-\err\gtrsim r^{-8}\).
+All uses of \(D<q_i\) and \(e_i<q_i\) in [H, Sections 8--9]
+may now use \(D,e_i\le(1+o(1))q'_i\) instead, since
+\(q_i\le q'_i+\err\). The upper bounds on \(L_i,F_i\) there
+use only an upper estimate for \(q_i\), and
+\(e_i/d_i\le2p_*+\err=o(1)\) keeps the denominator stable.
+The same optimization therefore gives all three asserted upper
+bounds, with their leading constants. \hfill\(\square\)
+
+\smallskip\noindent\small
+[H] \emph{Sharp deficits for exclusion at one height},
+companion draft \texttt{height-deficit.tex}. Supplementary
+finite checks are in \texttt{check\_windows.py}.
+\end{document}

@@ -1,0 +1,756 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A sharp window for mixed sign comparisons on balanced bridges}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A sharp window for balanced bridges}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A sharp window for mixed sign comparisons\\[3pt]on balanced bridges}
+\par\medskip\noindent
+For a simple random walk bridge from zero to zero, condition
+on any word of positive and negative signs in a fixed time interval.
+We ask whether lifting both endpoints increases the mass of
+each word containing both signs by a factor no larger than that of
+any single positive sign in the interval. We give an exact criterion
+requiring only two scalar tests. An explicit sufficient condition
+in terms of the interval has best possible constant \(4/\pi^2\).
+It yields a common single-block comparison for all mixed
+neighbourhoods of intersecting sign families in that interval,
+with no bound on the number of signs. The result extends to
+Brownian bridges.
+
+\head{1}{The interval and the comparison}
+Let \(n=2m\), and let \(P\) be a walk of \(n\) unit steps from
+\(2k\) to \(2l\), with \(0\le k,l\le m\). For an event \(E\)
+let \(A_{kl}(E)\) denote its number of such walks. For real functions
+we sum their values over the walks. Write \(x_j=\ind_{\{P_j>0\}}\)
+at odd times \(j\). In this note indices on \(x\) are actual walk
+times. The low bridge has \(k=l=0\).
+
+Choose odd \(1\le a<b\le n-1\) and set
+\[
+  D=\{a,a+2,\ldots,b\},\qquad L=b-a,\qquad T=n-b .
+\]
+A mixed word \(w\) prescribes the signs on \(D\) and contains
+at least one positive and one negative sign. Every word has
+positive low count. We study the assertion
+\begin{equation}\label{word}
+ \frac{A_{kl}(w)}{A_{00}(w)}
+      \le \frac{A_{kl}(x_j)}{A_{00}(x_j)}
+ \qquad (j\in D,\quad 0\le k,l\le m)
+\end{equation}
+for all mixed words \(w\). Equivalently one may compare ratios
+of probabilities under the respective uniform bridges. Summing
+\eqref{word} with the low word masses as weights gives the same
+bound on every event consisting entirely of mixed words, including
+a mixed prescription on only some positions in \(D\).
+
+\begin{thm}\label{main}
+The comparisons \eqref{word} hold if and only if the following
+two instances hold.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item The word \(+\cdots+-\), on lift \((1,0)\), compared to \(x_b\).
+\item The word \(-+\cdots+\), on lift \((0,1)\), compared to \(x_a\).
+\end{itemize}
+In particular all comparisons hold whenever
+\begin{equation}\label{window}
+                       \frac{nL}{aT}\le\frac{4}{\pi^2}.
+\end{equation}
+No larger constant in \eqref{window} suffices for all even \(n\).
+\end{thm}
+
+\subhead{Scope and checks.}
+The constant is sharp also for prescribed pivots in Section~9.
+No optimal threshold for the existence of a comparison is asserted.
+The script \texttt{check\_window.py} checks the scalar conditions,
+the moment identities and short bridges by exact enumeration.
+This AI-assisted draft has not been externally peer reviewed.
+
+\head{2}{Consequences for intersecting families}
+An increasing family of sign sets on \(D\) is identified with
+its indicator \(f\). Suppose any two accepted sign sets intersect.
+For nonempty \(f\), define
+\[
+ p=\max_{f(S)=1}\min S,\qquad q=\min_{f(S)=1}\max S .
+\]
+Then \(p\le q\), since two witnessing sets must meet. Equivalently,
+every accepted set meets both \(D\cap[a,j]\) and \(D\cap[j,b]\)
+whenever \(j\in D\cap[p,q]\).
+
+\begin{thm}\label{family}
+If the two tests in Theorem~\ref{main} hold, in particular under
+\eqref{window}, then for every such \(f\) and every
+\(j\in D\cap[p,q]\),
+\[
+  c_f=\frac{A_{00}(f)}{A_{00}(x_j)}
+      =\frac{2A_{00}(f)}{\binom nm}\le1,\qquad
+  A_{kl}(f)\ge c_f A_{kl}(x_j)
+           \quad\text{for all }k,l .
+\]
+\end{thm}
+
+\begin{proof}
+The low bridge is invariant under negation and \(f\) cannot
+accept a complementary pair. This gives \(c_f\le1\).
+Write \(f^*(S)=1-f(D\setminus S)\), so \(f\le f^*\).
+The increasing function
+\[
+            g=f\vee(x_j\wedge f^*)
+\]
+is self-dual, meaning \(g(S)+g(D\setminus S)=1\).
+It accepts the entire prefix through \(j\) and the entire suffix
+from \(j\), since each meets every accepted set of \(f\).
+
+For a walk from \(2k\) to \(2l\), condition on its first and
+last zero, allowing a zero at either endpoint. Walks with no zero
+are entirely positive. Off the closed interval between the zeros
+the signs are positive. If \(j\) is outside this interval, both
+\(g\) and \(x_j\) accept. If \(j\) is inside, the middle segment
+is a uniform bridge from zero to zero. It gives \(x_j\) probability
+one half. The acceptance probability of \(g\) is at least one half
+by sign reversal in that segment, self-duality and monotonicity,
+since all exterior signs are positive. Thus
+\(A_{kl}(g)\ge A_{kl}(x_j)\), with equality on the low bridge.
+
+The difference \(g-f\) is supported on mixed words because
+\(f\) is nonempty and intersecting. Applying \eqref{word} to this
+difference yields
+\[
+ A_{kl}(f)\ge A_{kl}(x_j)
+     -\frac{A_{kl}(x_j)}{A_{00}(x_j)} A_{00}(g-f)
+     =c_f A_{kl}(x_j).
+\]
+\end{proof}
+
+\subhead{Uniform sets.}
+For \(A\in\binom{[2m]}m\), take \(P_s=2|A\cap[s]|-s\) and
+let \(\G_f\) be the family accepted by \(f\).
+A common positive sign at \(j\) forces two sets to take more
+than half of \([j]\) each, so \(\G_f\) is intersecting.
+The coordinate family is
+\(\Hh_j=\{A:|A\cap[j]|>j/2\}\) on that same layer.
+For any \(m\)-uniform family \(\G\), let
+\[
+   \Gamma_{k,l}(\G)=\{B\in\tbinom{[2m]}{m-k+l}:
+                         |A\setminus B|\le k
+                         \text{ for some }A\in\G\}.
+\]
+This includes both kinds of shadows and all closed Johnson
+neighbourhoods. The walk \(Q_s=2k+2|B\cap[s]|-s\) starts at
+\(2k\) and ends at \(2l\). The pointwise largest feasible low
+walk of an \(A\) with \(|A\setminus B|\le k\) is
+\(\min(Q_s,s,n-s)\). Indeed the prefix counts are bounded by
+\(|B\cap[s]|+k,s,m\) and their minimum is attained by adding
+the first \(k\) missing labels to \(B\) and taking the first
+\(m\) labels of the result. The two fixed caps are positive at
+every observation. Hence
+\[
+ |\Gamma_{k,l}(\G_f)|=A_{kl}(f),\qquad
+ |\Gamma_{k,l}(\Hh_j)|=A_{kl}(x_j).
+\]
+Theorem~\ref{family} therefore supplies the same weights \(c_f\)
+and \(1-c_f\) on \(\Hh_j\) and the empty family for all pairs.
+This conclusion is for families described by the indicated signs.
+
+\head{3}{Reduction to the extreme runs}
+Let \(K_s(z)=2^{-s}\binom{s}{(s+z)/2}\) be the walk kernel,
+taken to be zero outside its lattice support. It is symmetric
+and unimodal in \(z\). On fixed parity lattices the matrix
+\(K_s(v-u)\) has nonnegative two-by-two minors when rows and
+columns are in increasing order. This follows from the decreasing
+ratio \(K_s(z+2)/K_s(z)=(s-z)/(s+z+2)\) on the support and
+the interval of nonzero entries. We will use the same property
+for products of such matrices, by the two-by-two Cauchy--Binet
+formula.
+
+For even \(h\ge2\), define
+\[
+  P_h(z)=\ind_{\{z>0\}}(z+1)K_h(z+1),\qquad
+  G_{a,h}(k)=
+   \frac{\sum_z K_a(z-2k) P_h(z)}
+        {\sum_z K_a(z)P_h(z)},
+\]
+summing over odd \(z\). The denominator is positive.
+Suppose the initial run in a mixed word is positive and contains
+\(h/2\) signs. The first change of sign forces a zero at
+time \(a+h-1\). On the reversed segment from this zero to the
+positive height \(z\) at \(a\), the walk is nonnegative,
+since each odd height on this segment is positive.
+The reflection principle gives the number of such segments as
+\[
+  \binom{h-1}{(h-1+z)/2}
+       -\binom{h-1}{(h+1+z)/2}
+     =\frac{z+1}{h}\binom h{(h+1+z)/2}.
+\]
+Thus the left factor of the count ratio is \(G_{a,h}(k)\).
+For a negative first run its numerator instead uses
+\(K_a(z+2k)\le K_a(z-2k)\).
+
+The analogous right factor uses \(T=n-b\) and \(l\).
+All changes of sign pin zeros, so the two extreme segments are
+independent in the counting product and the middle factor cancels.
+This also covers a single change of sign, where the two segments
+meet at their common zero.
+
+For fixed \(k\ge0\), the function \(G_{a,h}(k)\) increases weakly
+with \(h\). Indeed the two-column matrix with columns
+\(P_h(z),P_{h+2}(z)\) has nonnegative two-by-two minors, since
+on the common support
+\[
+  \frac{P_{h+2}(z)}{P_h(z)}
+       =\frac{(h+2)(h+1)}{(h+2)^2-(z+1)^2}
+\]
+increases with \(z>0\), and the support extends on the right.
+Multiplying by the kernel with rows at \(0,2k\) proves the
+assertion. Consequently, for every mixed word,
+\begin{equation}\label{factor}
+    \frac{A_{kl}(w)}{A_{00}(w)}
+              \le G_{a,L}(k)G_{T,L}(l).
+\end{equation}
+For \(w=+\cdots+-\) and \(l=0\), equality holds in
+\eqref{factor}, and similarly after reversal.
+
+Write \(B_j(k,l)=A_{kl}(x_j)/A_{00}(x_j)\).
+The matrix \(A_{kl}(x_j)\) is a positive scalar times
+\(\sum_{z>0}K_j(z-2k)K_{n-j}(z-2l)\).
+By the same minors argument,
+\[
+    B_j(k,l)\ge B_j(k,0)B_j(0,l)
+               \ge B_b(k,0) B_a(0,l)\qquad(j\in D).
+\]
+The second inequality follows by conditioning on the first zero
+of a uniform walk from \(2k\) to zero. Every earlier sign is
+positive, and each later observed sign is fair. Thus
+\(B_j(k,0)\) decreases weakly in \(j\), and reversal handles
+the other factor. We have proved that \eqref{word} for all mixed
+words is equivalent to
+\begin{equation}\label{axes}
+   G_{a,L}(k)\le B_b(k,0)\quad(0\le k\le m),
+   \qquad
+   G_{T,L}(l)\le B_a(0,l)\quad(0\le l\le m).
+\end{equation}
+
+\head{4}{The one-step test is exact}
+We focus on the first inequality in \eqref{axes}.
+For odd \(z\) define
+\[
+  Q(z)=\sum_{y>0,\ y\ {\rm odd}}K_L(z-y)K_T(y),\qquad
+  d(z)=\frac{Q(z)}{\sum_v K_a(v)Q(v)}
+           -\frac{P_L(z)}{\sum_v K_a(v)P_L(v)} .
+\]
+All sums are finite. By splitting at times \(a\) and \(b\),
+\[
+      B_b(k,0)-G_{a,L}(k)=\sum_z K_a(z-2k)d(z).
+\]
+The only potentially negative entries of \(d\) are at odd
+\(1\le z\le L-1\), and the strictly negative entries form an
+interval in this lattice. To see this, write
+\(L=2h,\ z=2i-1,\ y=2j-1\). For \(1\le i\le h\) we have
+\[
+ \frac{K_L(z-y)}{K_L(z+1)}
+   =\frac{\binom{h+i}{j}}{\binom{h-i+j}{j}}.
+\]
+For fixed \(j\ge1\) this is a nonnegative increasing convex
+sequence in \(i\). The numerator has these properties by Pascal's
+identity, including its initial zeros. The reciprocal denominator
+is a product of positive increasing convex factors, and products
+of nonnegative increasing convex sequences have the same properties.
+It follows that \(Q(z)/K_L(z+1)\) is convex in \(i\).
+The inequality \(d(z)<0\) compares this convex sequence with a
+constant times \(2i\), giving the interval claim.
+
+Now set \(z=2i-a\) and \(d_i=d(2i-a)\).
+For \(0\le i\le a\) put
+\[
+  x_i'=\frac{i}{a-i+1},\qquad
+  y_i^{(k)}=\frac{\binom i k}{\binom{a-i+k}k}
+    =\frac{\binom a{i-k}}{\binom a i}.
+\]
+Here \(x_i'=y_i^{(1)}\). For each \(k\ge1\), the sequence
+\(y_i^{(k)}\) as a function of \(x_i'\) is increasing and
+convex, since the successive slopes are
+\begin{equation}\label{slopes}
+   \frac{y_{i+1}^{(k)}-y_i^{(k)}}{x_{i+1}'-x_i'}
+      = k\,\frac{\binom i{k-1}}{\binom{a-i+k}{k-1}}
+                    \qquad(0\le i<a).
+\end{equation}
+Let \(S_k=\sum_i\binom a{i-k}d_i\), so that
+\(S_k=2^a(B_b(k,0)-G_{a,L}(k))\).
+We have \(S_0=0\). Suppose \(S_1\ge0\).
+
+The strictly negative interval of \(d_i\) intersects \([0,a]\),
+since \(d_{(a-1)/2}>0\) and \(S_0=0\).
+Its right endpoint cannot exceed \(a\). Otherwise inside
+\([0,a]\) all positive terms precede the negative terms.
+Multiplication by the strictly increasing \(x_i'\) would make
+the weighted sum strictly negative, and the extra \(i=a+1\)
+term of \(S_1\) would also be negative.
+
+Take the secant line \(u+v x\) through the two points
+\((x_i',y_i^{(k)})\) at the ends of the negative interval.
+For a singleton use a supporting line with a slope from
+\eqref{slopes}. The line has \(v\ge0\). By convexity the graph
+lies below the line inside and above outside. Thus
+\[
+     d_i\left[\binom a{i-k}-u\binom a i
+                       -v\binom a{i-1}\right]\ge0
+                   \qquad(0\le i\le a).
+\]
+The same is true at \(i=a+1\). Indeed the largest slope in
+\eqref{slopes} is
+\(2\binom{a-1}{k-1}/(k+1)\le\binom a{k-1}\), and
+\(d_{a+1}\ge0\). For larger \(i\) only the first binomial
+can contribute, with \(d_i\ge0\). For \(i<0\) all terms vanish.
+Summing gives \(S_k\ge uS_0+vS_1\ge0\).
+
+This proves the reduction from all \(k\) to \(k=1\) without any
+restriction on \(L\). Reversing and using Section~3 proves the
+two-test assertion of Theorem~\ref{main}.
+
+\head{5}{A sufficient condition from two means}
+We now assume \eqref{window}. In particular \(L<\min(a,T)\).
+Both \(P_L\) and \(Q\) define probability measures on heights
+at time \(a\) by weighting with \(K_a\) and normalizing.
+Denote these measures by \(\mu,\nu\), respectively.
+The difference \(\nu-\mu\) on this support is \(K_a(z)d(z)\).
+As seen above its negative entries are in one interval.
+It follows that
+\begin{equation}\label{mean}
+   \mathbb E_\mu z\le\mathbb E_\nu z
+          \quad\Longrightarrow\quad
+   G_{a,L}(1)\le B_b(1,0).
+\end{equation}
+Indeed the sign pattern and the mean inequality give
+\(\mathbb E_\mu \psi\le\mathbb E_\nu\psi\) for every increasing
+convex function \(\psi\), by subtracting the secant line through
+the ends of the negative interval as in Section~4. Use
+\(\psi(z)=(a+z)/(a-z+2)\).
+The shifted kernel also has an extra term at \(z=a+2\).
+This term is nonnegative in the difference since \(L<a\).
+
+Put \(A=a+1,\ B=T+1,\ N=A+L=b+1\), all even.
+Write \(D_s=K_s(0)\) for even \(s\).
+The conditional law \(\nu\) is that of the low height at \(a\)
+given a positive height at \(b\). Exchangeability of the first
+\(b\) steps gives \(\mathbb E_\nu z=(a/b)\mathbb E|P_b|\).
+In particular
+\begin{equation}\label{nu}
+   \mathbb E_\nu z=\frac{a}{N-1}\,\frac{NB}{n}
+                                  \frac{D_N D_B}{D_n}.
+\end{equation}
+To verify this, if \(\pi_z=K_b(z)K_T(z)/D_n\), then
+\[
+ (b-z)(T-z)\pi_z=(b+z+2)(T+z+2)\pi_{z+2}.
+\]
+Subtract this identity from \((b+z)(T+z)\pi_z\) and telescope
+over positive odd \(z\). It gives
+\(n\mathbb E|P_b|=NB\pi_1\), where
+\(\pi_1=D_ND_B/D_n\).
+
+For \(\mu\) introduce an even random variable \(W\) with
+\(\Prb(W=y)=K_A(y)K_L(y)/D_N\).
+Define \(U=\mathbb E|W|,\ V=\mathbb EW^2,\ R=V/U\).
+We will use
+\begin{equation}\label{mom}
+  U=\frac{AL}{N}\frac{D_A D_L}{D_N},\qquad
+  V=\frac{AL}{N-1},\qquad
+  \mathbb E|W|^3=\frac{2AL}{N-2}U .
+\end{equation}
+
+The second identity follows from the variance of a hypergeometric
+sample. For the other two let \(p_y=\Prb(W=y)\) and
+\(C_y=(A+y)(L+y)p_y\). The recurrence
+\[
+       C_y-C_{y+2}=2Ny p_y,\qquad C_2=AL p_0
+\]
+summed over positive even \(y\) gives \(NU=AL p_0\).
+Multiplying by \(y^2\) before summing gives
+\[
+  N\mathbb E|W|^3=4\sum_{y>0}(y-1)C_y
+    =2\bigl[\mathbb E|W|^3+(N-1)V+(AL-N)U-AL(1-p_0)\bigr],
+\]
+which proves the last identity.
+
+Since \(K_a(y-1)=(1+y/A)K_A(y)\), the law of \(z+1\) under
+\(\mu\) is obtained by weighting the positive values of \(W\)
+by \(y(1+y/A)\). Formula \eqref{mom} gives
+\begin{equation}\label{mu}
+ \mathbb E_\mu z
+  =\frac{V+\mathbb E|W|^3/A}{U+V/A}-1
+  =\frac{(a/A)R-\eta}{1+R/A},\qquad
+     \eta=\frac{A-L-2}{A+L-2}\ge0.
+\end{equation}
+The adjustment in this formula permits a clean finite bound
+without any rounding loss. In fact,
+\begin{equation}\label{clean}
+           \mathbb E_\mu z
+          \le\frac aA R\sqrt{\frac L{L+1}} .
+\end{equation}
+To see this, \(2\le R\le L\) since it is the mean of \(|W|\)
+weighted by \(|W|\). If \(A\le4L\), then
+\(1+R/A\ge1+1/(2L)\ge\sqrt{1+1/L}\).
+If \(A\ge4L\), then \(\eta\ge1/2\) using \(L\ge2\), and
+\[
+    1-\frac{\eta A}{aR}\le1-\frac1{2L}
+                              \le(1+1/L)^{-1/2}.
+\]
+This proves \eqref{clean} in both cases.
+
+As \(R=N D_N/((N-1)D_A D_L)\), comparison of
+\eqref{clean} with \eqref{nu} reduces to
+\[
+            nD_n\sqrt{\frac L{L+1}}\le AB D_A D_B D_L.
+\]
+For even \(s\ge2\) the Wallis inequalities give
+\(\sqrt{2/(\pi(s+1))}\le D_s\le\sqrt{2/(\pi s)}\).
+For instance, integrate successive powers of sine on
+\([0,\pi/2]\) using integration by parts and compare the adjacent
+integrals of orders \(s-1,s,s+1\). Therefore the left side is
+at most \(\sqrt{2n/\pi}\sqrt{L/(L+1)}\), and the right side is
+at least
+\[
+        (2/\pi)^{3/2}\sqrt{\frac{aT}{L+1}},
+\]
+using \(A^2/(A+1)\ge a\) and \(B^2/(B+1)\ge T\).
+Condition \eqref{window} gives the desired inequality.
+Applying \eqref{mean} and then the reversed argument proves
+sufficiency.
+
+\head{6}{Sharpness of the constant}
+Take \(a/n\to s,\ b/n\to t\) with \(0<s<t<1\).
+From \eqref{nu}, \eqref{mom} and \eqref{mu}, using
+\(D_h\sim\sqrt{2/(\pi h)}\), one gets
+\begin{equation}\label{asym}
+ \begin{aligned}
+  \mathbb E_\mu z&\sim\sqrt{\frac{\pi aL}{2b}},\\
+  \mathbb E_\nu z&\sim\sqrt{\frac{2a^2 T}{\pi b n}},\\
+  \frac{\mathbb E_\mu z}{\mathbb E_\nu z}
+           &\longrightarrow \frac{\pi}{2}
+                 \sqrt{\frac{t-s}{s(1-t)}} .
+ \end{aligned}
+\end{equation}
+Moreover the first-step comparisons detect the same leading
+difference:
+\begin{equation}\label{detect}
+      B_b(1,0)-G_{a,L}(1)
+          =\frac2a\bigl(\mathbb E_\nu z-\mathbb E_\mu z\bigr)
+                    +O(1/n).
+\end{equation}
+Indeed for \(|z|\le a/2\) the likelihood ratio is
+\[
+     \frac{a+z}{a-z+2}
+          =1+\frac{2z}{a}
+                    +O\left(\frac1a+\frac{z^2}{a^2}\right).
+\]
+The second moments under \(\mu,\nu\) are \(O(n)\).
+For \(\nu\) this follows directly from conditioning on a
+probability-one-half event. For \(\mu\) use
+\(\mathbb E_\mu(z+1)^2\le2\mathbb E|W|^3/U\)
+and \eqref{mom}. The contributions from \(|z|>a/2\)
+are exponentially small by the binomial tail bound, as are
+the possible extra kernel terms at \(z=a+2\).
+In detail, \(P_L(z)\le L+1\), \(Q(z)\le1\), and their low
+normalizing factors are respectively
+\(D_N(U+V/A)/2\) and \(D_n/2\), both bounded below by an
+inverse power of \(n\). This proves \eqref{detect} also for
+intervals outside \eqref{window}.
+
+Whenever \((t-s)/(s(1-t))>4/\pi^2\), the first comparison
+fails for all sufficiently large \(n\). Varying \(t\) continuously
+from \(s\) to \(1\) gives arbitrarily small strict excesses over
+\(4/\pi^2\), proving sharpness in Theorem~\ref{main}.
+
+\head{7}{Brownian bridges}
+Consider a standard Brownian bridge on \([0,1]\) from \(x\) to \(y\),
+with \(x,y\ge0\). Write \(\Prb_{xy}\) for its probability law.
+Fix \(0<s<t<1\). The standardized low heights at these two
+times have correlation
+\[
+     \rho=\sqrt{\frac{s(1-t)}{t(1-s)}}.
+\]
+The following version of the interval bound has no restriction
+on the finite number of tested signs.
+
+\begin{thm}\label{brownian}
+If
+\[
+    \frac{t-s}{s(1-t)}\le\frac4{\pi^2},
+        \qquad\text{equivalently}\qquad
+       \rho\ge\frac{\pi}{\sqrt{\pi^2+4}},
+\]
+then for any mixed sign prescription \(w\) on finitely many
+times in \([s,t]\) and any \(u\in[s,t]\),
+\[
+ \frac{\Prb_{xy}(w)}{\Prb_{00}(w)}
+       \le 2\Phi\left(x\sqrt{\frac{1-u}{u}}
+                       +y\sqrt{\frac{u}{1-u}}\right)
+            \qquad(x,y\ge0).
+\]
+Here \(\Phi\) is the standard normal distribution function.
+The same factor is a lower bound for the probability ratio of
+every nonempty increasing intersecting sign family whenever
+\(u\) belongs to its interval \([p,q]\) of Section~2.
+The correlation threshold for the mixed-word assertion is sharp.
+\end{thm}
+
+\begin{proof}
+Approximate \(s,t\) by odd lattice times divided by \(n\), rounding
+\(s\) up and \(t\) down. The ratio in \eqref{window} can only
+decrease. Include the finitely many interior observations and
+the comparison time by rounding to nearby odd times in order,
+and choose \(2k/\sqrt n\to x,\ 2l/\sqrt n\to y\).
+If \(u\) is not one of the tested times, insert it as an ignored
+coordinate of the family. The finite-dimensional bridge
+distributions converge to the indicated Gaussian laws. For
+completeness, the probability mass at prescribed interior heights
+is the product of the \(K\)-kernels on the successive segments
+divided by \(K_n(2l-2k)\). On compact sets of scaled heights,
+Stirling's formula turns each factor on a segment of length
+asymptotic to \(v n\) into \(2/\sqrt n\) times the normal density
+of variance \(v\) at the scaled displacement, with relative error
+tending uniformly to zero. The normalizing kernel is treated in
+the same way. The height tails are uniformly tight by the
+hypergeometric variance bound, and the sign boundaries have zero
+Gaussian probability. Thus the probability limits follow by
+Riemann sums. Theorems~\ref{main} and \ref{family} now give the
+two assertions since the positive sign at \(u\) has exactly the
+displayed factor relative to its low probability.
+
+\subhead{Sharpness for words.}
+We give the details separately because the dense words used in
+Section~6 have vanishing low probabilities. Let
+\(0<\delta<t-s\) and consider the event \(E_\delta\) that
+the bridge is positive throughout \([s,t-\delta]\) and negative
+at \(t\). The uniform bound for every finite mixed word would
+imply the same bound for \(E_\delta\) by taking nested finite
+grids dense in the positive interval. Touching zero without
+crossing has probability zero, by the reflection principle.
+
+Write \(Z_r\) for the unstandardized height at time \(r\)
+and \(\phi_v\) for the normal density of variance \(v\).
+For any event \(E\) of positive low probability determined
+by the bridge from time \(s\) onward,
+\[
+ \left.\frac{\dd}{\dd x}
+       \frac{\Prb_{x0}(E)}{\Prb_{00}(E)}\right|_{x=0}
+                    =\frac1s\mathbb E_{00}[Z_s\mid E] .
+\]
+Indeed the likelihood ratio on this segment is
+\(\phi_s(Z_s-x)\phi_1(0)/(\phi_s(Z_s)\phi_1(x))\).
+For the comparison sign at \(t\) the conditional mean of
+\(Z_s\) is \(s\sqrt{2(1-t)/(\pi t)}\).
+
+We claim that on \(E_\delta\) the limiting mean as
+\(\delta\downarrow0\) is
+\(\sqrt{\pi s(t-s)/(2t)}\).
+Set \(H=t-s\). By reflection on the positive interval, the
+unnormalized density at \(z>0\) is proportional to
+\[
+ \phi_s(z)\int_0^\infty\!\!\int_0^\infty
+ \bigl[\phi_{H-\delta}(v-z)-\phi_{H-\delta}(v+z)\bigr]
+       \phi_\delta(v+w)\phi_{1-t}(w)\,\dd w\,\dd v .
+\]
+Substitute \(v=\sqrt\delta\,r,\ w=\sqrt\delta\,q\)
+and divide by \(\delta\). The bracket divided by
+\(\sqrt\delta\) converges to \(2rz\phi_H(z)/H\) and is
+bounded by a constant times \(r\) for \(\delta\le H/2\),
+using the bounded derivative of the normal density.
+Dominated convergence applies also after multiplication by \(z\),
+since \(r\phi_1(r+q)\) is integrable on the positive quadrant.
+The limiting normalized density is thus proportional to
+\(z\phi_s(z)\phi_H(z)\) on \(z>0\), a Rayleigh density with
+the claimed mean.
+
+The ratio of the two means is exactly the limit in
+\eqref{asym}. If the proposed threshold is violated, for small
+\(\delta\) the derivative at zero for \(E_\delta\) exceeds
+that for the last coordinate. A sufficiently small positive
+left lift violates the bound, hence so does a sufficiently
+fine finite grid. This proves sharpness.
+\end{proof}
+
+\newpage
+\head{8}{A prefix condition on arbitrary families}
+The sign description in Section~2 can be relaxed. Keep the
+two tests of Theorem~\ref{main} and the notation of Section~2.
+
+\begin{thm}\label{prefix}
+Suppose \(\G\subseteq\binom{[2m]}m\) satisfies the following
+condition. For each \(A,B\in\G\), including \(A=B\), some integer
+\(s\in[a,b]\) has \(|A\cap[s]|+|B\cap[s]|>s\). Then there is
+a random \(J\in D\cup\{0\}\), with \(\Hh_0=\varnothing\), such that
+\[
+     |\G|=\mathbb E|\Hh_J|,\qquad
+     |\Gamma_{k,l}(\G)|\ge\mathbb E|\Gamma_{k,l}(\Hh_J)|
+                    \quad(0\le k,l\le m).
+\]
+\end{thm}
+\begin{proof}
+We may left-shift the family. For a transposition \(\tau=(i,j)\)
+with \(i<j\), the shift replaces a set containing \(j\) but
+missing \(i\) by its mate if that mate is absent. It preserves
+the prefix condition, size and uniformity, and cannot increase
+any neighbourhood size. Indeed, if a new neighbour appears,
+its witness must have moved, so the new neighbour contains \(i\)
+but misses \(j\) and its mate was an old neighbour. That mate
+cannot still have a witness after shifting. A moved witness would
+give an old witness for the new neighbour by reflection, and a
+surviving old witness either witnesses the new neighbour already
+or has its reflected mate in the old family. Thus every gain is
+paired with a loss. Iterating terminates as the sum of labels drops.
+Membership on low walks is now increasing under pointwise order.
+
+We couple uniform low walks \(P^S\) with prescribed positive set
+\(S\subseteq D\) so that \(P^S\le P^{S'}\) when \(S\subseteq S'\),
+and \(P^S=-P^{D\setminus S}\) throughout \([a,b]\).
+Here are details. Sample the odd heights in \(D\) in order, given
+all prescribed signs. Starting with the final endpoint indicator,
+compute suffix weights backwards by multiplying by the kernels
+of Section~3 for the successive time gaps, and at each observed
+height masking by the prescribed half-line. For two ordered sign
+patterns and ordered endpoints the two columns of suffix weights
+have nonnegative two-by-two minors. This follows inductively by
+Cauchy--Binet, since different prescribed signs give disjoint
+ordered supports. Conditional on the preceding height, multiply
+the suffix weight by the incoming kernel from that height.
+For ordered preceding heights the two columns still have
+nonnegative minors, by multiplying the respective inequalities.
+After normalization this gives stochastic order, by summing the
+minors across each cut.
+
+At an observed time use a common uniform quantile for a positive
+sign and its reflection for a negative sign. This preserves order
+and commutes almost surely with negation on low walks. For each
+intervening even height, different neighbouring signs force zero.
+Use the same quantile convention for equal signs. This preserves
+order because two negative neighbours force a nonpositive height
+and two positive ones force a nonnegative height. Complete the
+outer segments by common random permutations of step positions,
+taking initial segments for up steps. Increasing an endpoint by
+two either adds one up step or removes one while raising the
+starting height by two, so the order persists. All random choices
+at different stages are independent. The same construction
+couples every feasible lifted bridge with signs \(S\) above its low
+counterpart.
+
+For each joint sample let \(f(S)\) be membership of \(P^S\) in
+the shifted family. This is increasing and intersecting, since
+complementary sign sets give opposite walks on the whole witness
+interval. The lifted comparison and the cap formula in Section~2
+give \(\mathbb E A_{kl}(f)\le|\Gamma_{k,l}(\G)|\), with equality
+on the low layer. Apply Theorem~\ref{family} to each nonempty
+sample, placing mass \(1-c_f\) on the empty block. Use only that
+block for empty samples and average.
+
+If each original pair has a common positive sign in \(D\), this
+stronger property also survives shifting. The union of the sampled
+supports is then intersecting, so its interval \([p,q]\) supplies
+one common nonempty block for all nonempty samples.
+\end{proof}
+
+\newpage
+\head{9}{Shorter tests and sharpness for prescribed pivots}
+The family bound can hold even if the two tests for the full
+interval fail. Write \(p,q\) as in Section~2. It suffices that
+the left test hold on \([a,q]\) and the right test on \([p,b]\)
+with the same ambient length \(n\). In particular it suffices that
+\[
+    \max\left\{\frac{n(q-a)}{a(n-q)},
+                   \frac{n(b-p)}{p(n-b)}\right\}
+              \le\frac4{\pi^2}.
+\]
+If \(q=a\) or \(p=b\), the family is a single coordinate and
+the conclusion is immediate.
+
+Indeed, every word contributing to \(g-f\) in Section~2 has a
+negative sign by time \(q\) and another at or after \(p\), possibly
+the same one. This follows since \(f\) accepts the full prefix
+through \(q\) and the suffix from \(p\). The initial positive
+run, if present, therefore uses at most \((q-a)/2\) signs.
+A negative initial run of any length has ratio at most
+\[
+       \frac{K_a(1+2k)}{K_a(1)}
+       \le\frac{K_a(1-2k)}{K_a(1)}=G_{a,2}(k),
+\]
+because \(K_a(z+2k)/K_a(z)\) decreases on the positive support.
+Use the reversed argument for the final run. Sections~3--4 now
+bound the word ratio by
+\(G_{a,q-a}(k)G_{T,b-p}(l)\le B_q(k,0)B_p(0,l)\le B_j(k,l)\)
+for every \(p\le j\le q\) in \(D\), as required.
+
+\begin{prop}\label{pivot-sharp}
+No constant larger than \(4/\pi^2\) in \eqref{window} guarantees
+the conclusion of Theorem~\ref{family} for \emph{every} prescribed
+\(j\in D\cap[p,q]\). The same sharpness holds for the Brownian
+family assertion in Theorem~\ref{brownian}.
+\end{prop}
+\begin{proof}
+Use \(s,t\) with \((t-s)/(s(1-t))>4/\pi^2\) and put
+\(u=t-\delta\) as in Section~7. On the first axis, write \(X_r\)
+for the event of a positive height at time \(r\). Let \(E^+\)
+be positivity throughout \([s,u]\) followed by a negative sign
+at \(t\), and \(E^-\) its sign reversal. For all \(x\ge0\),
+\[
+     \Prb_{x0}(X_u)-\Prb_{x0}(X_t)
+                   =\Prb_{x0}(E^+)-\Prb_{x0}(E^-).
+\]
+To see this, condition on the first zero. If it is at or before
+\(s\), the remaining bridge is symmetric. If it lies in \((s,u]\),
+neither event \(E^\pm\) occurs and the two later sign probabilities
+agree, ignoring a null endpoint. For a first zero after \(u\)
+both differences coincide pathwise. The conditional symmetry is
+the usual reflection at the first zero of a bridge ending at zero.
+
+Consider \(f=X_t\) together with the requirement of at least one
+positive height in \([s,u]\). Up to null events its probability
+is \(\Prb_{x0}(X_t)-\Prb_{x0}(E^-)=
+\Prb_{x0}(X_u)-\Prb_{x0}(E^+)\).
+By Section~7 the derivative of the probability ratio of \(E^+\)
+at zero exceeds that of \(X_u\) for all sufficiently small
+\(\delta\), since the latter derivative tends to that of \(X_t\).
+Thus the probability ratio of \(f\) is strictly smaller than that
+of \(X_u\) for some \(x>0\).
+
+Replace \([s,u]\) by a sufficiently fine finite grid including
+both ends. The strict failure persists by continuity of paths.
+This increasing intersecting family has minimal sets consisting
+of \(t\) and one grid time, hence \(p=u,\ q=t\). The pivot \(u\)
+is allowed. The lattice approximation of Section~7 preserves
+strict failure, with interval parameters tending to the same ratio.
+Taking ratios arbitrarily close to \(4/\pi^2\) from above finishes
+the proof.
+\end{proof}
+
+This sharpness is for a prescribed pivot. In the construction the
+comparison at \(t\) itself works by conditioning on its positive
+sign and using monotonicity under lifts, as in Section~8.
+\end{document}

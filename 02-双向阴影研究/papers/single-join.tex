@@ -1,0 +1,443 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,needspace,booktabs}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A single block at the join}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}A single block at the join}
+\fancyfoot[L]{\small\color{teal}Research draft \quad / \quad 30 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hp}{\widehat p}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\scl}{\delta}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\setlength{\parindent}{14pt}
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\ev}{\mathcal B}
+\newcommand{\act}{\mathcal D}
+\newcommand{\Gain}{\mathcal S}
+\raggedbottom
+\newcommand{\om}{\omega}
+\newcommand{\Ga}{\overline\Phi}
+\newcommand{\Win}{\mathcal I}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\err}{\varepsilon}
+\newcommand{\Mass}{\mathcal M}
+\newcommand{\size}{\mathcal D}
+\newcommand{\asym}{\mathrel{\sim}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 30 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A single block at the join}
+\par\medskip\noindent
+Test the two sides of a bridge separately, allowing a shared
+endpoint. If each test is increasing and self-dual, their
+conjunction admits one comparison block at the join. Further
+increasing conditions can be imposed if they preserve specified
+boundary cases. The proof allows each test to use actual heights,
+including even times.
+
+\head{1}{Middle-layer families}
+Fix \(m\ge1,\ 1\le s\le m\), put \(t=2s-1\) and
+\(N=\binom{2m}m\). For an \(m\)-subset \(A\) of \([2m]\)
+write \(Z_j=2|A\cap[j]|-j\). These are all walks of \(2m\)
+unit steps from zero to zero. Complementing \(A\) negates \(Z\).
+Define
+\[
+   \Hh_s=\{A:Z_t>0\},\qquad
+   \Gamma_{kl}\G=\left\{B\in\binom{[2m]}{m-k+l}:
+           |A\setminus B|\le k\ \text{for some }A\in\G\right\}.
+\]
+The two sides are \(Z_{0:t}\) and \(Z_{t:2m}\), both including
+the shared height \(Z_t\). Let \(L,R\) be increasing Boolean
+functions on the respective sets of attainable half paths, ordered
+pointwise. Suppose each is self-dual under negation, so that
+\(L(-z)=1-L(z)\), and similarly for \(R\). Put
+\[
+                  g(Z)=L(Z_{0:t})R(Z_{t:2m}).
+\]
+A \emph{positive side} has all odd-time heights on it positive.
+Its even-time heights are then nonnegative. Such a side passes
+its test since it dominates its own negative.
+
+\begin{thm}\label{main}
+Let \(f\) be increasing, Boolean and at most \(g\). Suppose
+\(f=g\) whenever at least one side is positive.
+Then \(\G=\{A:f(Z)=1\}\) is intersecting, and
+\[
+    |\Gamma_{kl}\G|
+       \ \ge\ \frac{2|\G|}{N}\,|\Gamma_{kl}\Hh_s|
+                         \qquad(0\le k,l\le m).
+\]
+\end{thm}
+The mass \(1-2|\G|/N\) is assigned to the empty family. Indeed
+\(f(Z)+f(-Z)\le1\), which also proves intersection since disjoint
+\(m\)-sets are complements.
+\newpage
+\head{2}{A rule operation and a cut estimate}
+Write \(x_j=\ind_{\{Z_{2j-1}>0\}}\). In particular the theorem
+applies to increasing self-dual sign rules on
+\([1,s]\) and \([s,m]\). They may ignore the join. For example,
+if their supports lie in \([1,a]\) and \([b,m]\) with \(a<b\),
+\emph{every} \(a\le s\le b\) works for their product.
+
+One may also take arbitrary nonzero increasing Boolean sign rules
+\(W,T\) on the two respective sides and use
+\[
+                     f=L\land R\land(W\lor T).
+\]
+Indeed either positive side guarantees the added clause. Arbitrarily
+many such clauses can be imposed at once. A single additional
+increasing test also suffices whenever it accepts on the prescribed
+boundary of \(g\).
+
+\subhead{Deterministic cuts.}
+Take the bridge \(Z\) uniformly. Its successive zeros partition
+the sign positions into excursions. With \(0\le i,h\le m\),
+replace by its absolute value every excursion meeting the first
+\(i\) or last \(h\) positions. Call the resulting path \(Z'\).
+Let \(U_L,U_R\) mean that the excursion of position \(s\)
+meets the left or right cut respectively, and \(U=U_L\cup U_R\).
+These events depend only on \(Y=|Z|\).
+
+\begin{prop}\label{cut}
+For every cut and \(f\) in Theorem~\ref{main},
+\[
+ \EE[f(Z')-f(Z)]\ \ge\ \EE[g(Z)\ind_U]
+       \ \ge\ (\EE g)\Prb(U)\ \ge\ (\EE f)\Prb(U).
+\]
+Thus \(\EE f(Z')\ge2(\EE f)\EE x_s(Z')\).
+\end{prop}
+The last implication uses \(\EE x_s(Z')=(1+\Prb(U))/2\).
+Given \(Y\), the excursion signs are independent and fair by
+reflection. The first inequality estimates gain with \(Y\)
+fixed. The second shows that a large gain on activated paths
+survives averaging over \(Y\).
+\newpage
+\head{3}{What happens on activation}
+Given \(Y\) and \(x_s=1\), let
+\[
+  a(Y)=\EE[2L-1\mid Y,x_s=1],\qquad
+  b(Y)=\EE[2R-1\mid Y,x_s=1].
+\]
+The first number is a function of \(Y_{0:t}\) alone and the
+second of \(Y_{t:2m}\). In fact the only excursion seen on both
+sides is the one containing \(s\), whose sign is prescribed.
+The remaining signs on opposite sides are independent.
+By self-duality the two means conditional on \(x_s=0\) are
+\(-a,-b\), respectively. Changing just that excursion from negative
+to positive increases the path, so
+\[
+         0\le a,b\le1,\qquad
+         \gamma_Y:=\EE[g\mid Y]
+           =\frac{(1+a)(1+b)+(1-a)(1-b)}8
+           =\frac{1+ab}4 .
+\]
+In particular \(1/4\le\EE g\le1/2\).
+
+On \(U_L\) every position through \(s\) is positive after the
+cut. Therefore \(f(Z')=g(Z')=R(Z'_{t:2m})\).
+Orienting just the excursion at \(s\) positively would give
+the conditional mean \((1+b)/2\) for \(R\). The other changes
+can only increase it. Since \(ab\le b\),
+\[
+             \EE[f(Z')\mid Y]\ \ge\ (1+b)/2
+                          \ \ge\ 2\gamma_Y .
+\]
+On \(U_R\) the same proof uses \(a\). Either bound suffices on
+the overlap. Using \(\EE[f(Z)\mid Y]\le\gamma_Y\) and the
+pointwise inequality \(f(Z')\ge f(Z)\) off \(U\), we have
+\[
+            \EE[f(Z')-f(Z)\mid Y]\ \ge\gamma_Y\ind_U .
+\]
+This proves the first inequality in Proposition~\ref{cut}.
+
+\subhead{Why another step is needed.}
+The conditional acceptance probability \(\gamma_Y\) may depend
+on the excursion lengths. The cut also selects paths according
+to these lengths. We will prove \(\EE[ab\ind_U]\ge\EE[ab]\Prb(U)\)
+without assuming that \(a,b\) increase pointwise in all absolute
+heights.
+\newpage
+\head{4}{Positive correlation at the join}
+We may condition on \(x_s=1\) without changing the law of \(Y\).
+Write \(H=Z_t>0\) under this conditioning. Given \(H=z\)
+the two sides are independent uniform walks between the prescribed
+heights. Denote their joint law by \(\Prb_z\).
+
+On this space \(U_L\) is increasing in the left path. For
+\(1\le i<s\) it requires \(Z_j>0\) throughout
+\(2i\le j\le t\), since a zero there would separate position
+\(i\) from \(s\). For \(i=0\) or \(i\ge s\) it is constant.
+Reversal gives the analogous fact for \(U_R\).
+
+Each side at fixed \(z\) is positively associated, and its
+distribution increases as \(z\) increases. To see both, generate
+the walk from \(z\) toward the outer zero using a fresh uniform
+quantile at each step. At two distinct current heights with the
+same parity, even the largest next height from the lower one
+is at most the smallest from the higher one. Thus all the heights
+increase jointly in \(z\) and the independent quantiles.
+Two increasing functions of independent variables have nonnegative
+covariance, by conditioning on one variable at a time.
+
+In particular \(A(z)=\EE_z a=\EE_z(2L-1)\) and
+\(B(z)=\EE_z b=\EE_z(2R-1)\) are nonnegative and increasing.
+Crucially, with \(U_L^c\) denoting nonactivation from the left,
+\[
+ 0\le \EE_z[a\ind_{U_L^c}]
+   = \EE_z[(2L-1)\ind_{U_L^c}]
+   \le A(z)\Prb_z(U_L^c).
+\]
+The first inequality uses \(a(Y)\ge0\) after revealing absolute
+heights. The last uses association. The same bounds hold on
+the right, so multiplying is legitimate. Independence of the sides
+gives
+\[
+  \EE_z[ab\ind_{U^c}]\le A(z)B(z)\Prb_z(U^c),\qquad
+  \EE_z[ab\ind_U]\ge A(z)B(z)\Prb_z(U).
+\]
+Both \(A(z)B(z)\) and \(\Prb_z(U)\) increase in \(z\).
+Averaging and applying the one-variable covariance inequality
+proves \(\EE[ab\ind_U]\ge\EE[ab]\Prb(U)\).
+This completes Proposition~\ref{cut}. \hfill\(\square\)
+\newpage
+\head{5}{Passing from cuts to mixed neighbourhoods}
+For each \(B\) of size \(m-k+l\), set
+\[
+       P_j=2k+2|B\cap[j]|-j,\qquad
+       \widehat P_j=\min(P_j,j,2m-j).
+\]
+The \(P\)'s are all walks from \(2k\) to \(2l\).
+Among \(m\)-sets \(A\) with \(|A\setminus B|\le k\) a single
+one attains the simultaneous upper bounds
+\(\min(|B\cap[j]|+k,j,m)\) for every prefix count. Add the first
+\(k\) missing labels to \(B\), retaining the first \(m\) labels
+of the result. Its path is \(\widehat P\).
+Thus membership in \(\Gamma_{kl}\G\) is tested by \(f(\widehat P)\),
+and membership in \(\Gamma_{kl}\Hh_s\) by \(P_t>0\).
+
+For an increasing Boolean path rule \(d\) accepting every
+all-positive sign word, let
+\[
+     T_{kl}(d)=\sum_P d(\widehat P),\qquad
+     F_{i,h}(d)=\EE[d(Z')].
+\]
+With invalid binomial coefficients interpreted as zero put
+\[
+ D_j(k)=\binom{2j}{j-k},\quad W_j(k)=D_j(k)/D_j(0),\quad
+ w_i(k)=W_i(k)-W_{i-1}(k),\qquad W_{-1}(k)=0 .
+\]
+Here \(w_i(k)\ge0\) by the product formula for \(W_i(k)\).
+We claim
+\begin{align}
+ T_{kl}(d)&\ge N\sum_{i,h=0}^m w_i(k)w_h(l)F_{i,h}(d)+B_{kl},
+                                                      \label{lift}\\
+ B_{kl}&=D_m(k-l)-D_m(k)D_m(l)/N\ \ge0 .             \notag
+\end{align}
+For \(d=x_s\) this is an equality. Nonnegativity follows from
+\(D_m(k-l)\ge\min(D_m(k),D_m(l))\).
+The sign identity is the cut formula of \emph{Deterministic cuts
+of excursions in a balanced bridge}. The next two pages give the full
+argument, including the extra coupling needed for height tests.
+
+Assuming \eqref{lift}, apply Proposition~\ref{cut} with
+\(\gamma=\EE f=|\G|/N\). As \(2\gamma\le1\), we obtain
+\(T_{kl}(f)\ge2\gamma T_{kl}(x_s)\), proving the theorem.
+\newpage
+\head{6}{Matching the outer pieces}
+Write \(c_{i,u}\) for the number of \(2u\)-step walks from zero
+to zero whose first zero at or after \(2i\) occurs at \(2u\).
+Let \(d_u(k)\) be the number of walks from \(2k\) that first
+hit zero at \(2u\), including the initial time as a possible hit.
+For \(n\ge i\) the first decomposition below counts by the
+specified return, and the second by the first hit.
+\[
+ D_n(0)=\sum_{u=i}^n c_{i,u}D_{n-u}(0),\qquad
+ D_n(k)=\sum_{u=0}^n d_u(k)D_{n-u}(0).
+\]
+Multiply the first identity by \(w_i(k)\), sum over \(0\le i\le n\)
+and compare the two expressions for \(D_n(k)\). Since \(D_0(0)=1\),
+triangularity yields
+\[
+                  d_u(k)=\sum_{i=0}^u w_i(k)c_{i,u}.
+\]
+
+When a lifted walk has at least one zero, let its first and last
+zeros be at \(2u,2m-2v\). For \(u+v\le m\) the number of such
+walks is
+\[
+                 d_u(k)\,D_{m-u-v}(0)\,d_v(l).
+\]
+All three pieces are conditionally independent. On the base
+bridge use instead the first zero at or after \(2i\) and the last
+zero at or before \(2m-2h\). If these times are \(2u,2m-2v\)
+with \(u+v\le m\), their count before weighting is
+\[
+                 c_{i,u}\,D_{m-u-v}(0)\,c_{h,v}.
+\]
+The weighted cut sum in \eqref{lift} therefore matches each
+such group in total mass. The cut retains the middle bridge
+unchanged and takes absolute values on the outer pieces.
+The group \(u+v=m\) has an empty middle.
+
+All remaining lifted walks have no zero and all remaining cuts
+have the selected zeros in the opposite order. Both cases yield
+only positive odd-time heights. The difference of their counts
+is \(B_{kl}\) by subtraction of the total masses. It remains to
+compare the matched groups.
+\newpage
+\head{7}{Domination of the erased signs on the outer pieces}
+For fixed \(i,u\) with \(w_i(k)c_{i,u}>0\), we couple a uniform
+walk counted by \(d_u(k)\) above the absolute value of a uniform
+walk counted by \(c_{i,u}\). When \(k=0\), necessarily \(i=u=0\)
+and there is nothing to show. Otherwise \(1\le i\le u\).
+
+The higher walk starts at \(2k\) and is strictly positive until
+its terminal zero. The lower path starts at zero and is the
+absolute value of a signed walk forbidden to hit zero only at
+times \(2i,\ldots,2u-1\). Its next absolute height depends on
+the current absolute height and time, since reflecting a signed
+suffix gives the same completion counts.
+
+At distinct heights parity preserves order. At a common height
+\(z>0\) before the terminal step use the following comparison.
+Let \(F_+,F_-\) count completions of the higher walk after the
+step to \(z+1,z-1\), respectively. Let \(G_+,G_-\) count signed
+completions of the lower walk after those steps from positive
+\(z\), subject to its own restrictions. Then
+\[
+                       F_-G_+\le F_+G_- .
+\]
+Indeed, given a pair on the left, exchange the two tails at
+the first meeting of the two signed paths after the indicated
+steps. The path starting at \(z+1\) stays above the positive
+path from \(z-1\) until this meeting, which occurs at latest
+at the terminal zero. Hence the new upper path meets its
+strict positivity requirement and the other satisfies the
+weaker restriction. The first meeting is recoverable, so this
+is an injection. If the lower signed height was negative,
+reflect before applying this argument.
+
+The inequality orders the probabilities of stepping up at
+equal absolute heights. Using a common uniform quantile keeps
+the two paths ordered, including the forced terminal step.
+Apply the same coupling backwards on the right and take the
+same middle bridge in Section~6. The lifted walk \(P\) now
+dominates \(Z'\), as does \(\widehat P\), since \(Z'\) is
+itself a base bridge. Their odd-time signs agree everywhere.
+Thus \(d(\widehat P)\ge d(Z')\), with equality for sign rules.
+This proves \eqref{lift} and Theorem~\ref{main}. \hfill\(\square\)
+\newpage
+\head{8}{Examples with many essential coordinates}
+Let \(m=4r+2\), and require a strict majority of positive signs
+separately in the first and last \(2r+1\) positions. All positions
+matter. Either \(s=2r+1\) or \(s=2r+2\) alone works. Even the
+smallest list of positions witnessing all pairwise intersections
+has size \(2r+1\). If a position is omitted on each side, take
+two majorities on each side meeting exactly at the omitted
+position. The resulting two accepted words have no common listed
+position. The same example applies to prefix witnesses for
+ordinary \(m\)-sets by using paths returning to zero after
+every two steps. The latest start of a winning suffix is
+\(r+1\), while the earliest end of a winning prefix is \(3r+2\).
+
+The deficit as a proportion of the maximum stays bounded below.
+Choose an excursion occupying \([u+1,v]\) in the first half and
+one in the reflected range in the second, with
+\[
+ r/8\le u,u'\le r/4,\qquad 7r/4\le v,v'\le15r/8 .
+\]
+The second excursion runs from zero index \(m-v'\) to \(m-u'\).
+Each covers a strict majority of its half. Require the first
+to be positive and the second negative. Writing
+\(C_a=D_a(0)/(a+1)\), the probability for fixed indices is
+\[
+ \frac{D_u(0)C_{v-u-1}\,D_{m-v-v'}(0)\,C_{v'-u'-1}D_{u'}(0)}
+      {D_m(0)}\asymp r^{-4}
+\]
+by the first-return and central binomial counts. The choices
+are disjoint, since each long excursion is unique in its half.
+There are order \(r^4\) choices. On all these paths both the
+word and its complement fail, proving the assertion.
+
+\subhead{A genuinely height-dependent test.}
+For \(m=7,\ s=3\) take \(L=\ind_{\{2Z_1+Z_5>0\}}\) and \(R\)
+a majority of \(x_5,x_6,x_7\). The odd heights
+\[
+           1,\ -1,\ z,\ -1,\ 1,\ 1,\ 1
+                  \qquad(z=-1\text{ or }-3)
+\]
+are both attainable with the same signs and give opposite
+answers. Both side tests are self-dual, so the theorem applies.
+\newpage
+\head{9}{Checks and scope}
+All checks use integer arithmetic. With assertions enabled, run
+\begin{center}
+\texttt{python -I -B -S check\_join.py}
+\end{center}
+The reference output is in \texttt{join-check.txt}.
+
+\subhead{Sign rules.}
+For \(1\le m\le7\) and every join with at most six sign
+positions on either side, the program takes all pairs of increasing
+self-dual Boolean rules. For each pair and each deterministic cut
+it checks both
+\[
+   \EE[g(Z)\ind_U]\ge (\EE g)\Prb(U),\qquad
+   \EE[g(Z')]\ge\EE[g(Z)]+\EE[g(Z)\ind_U].
+\]
+All expectations are evaluated by counting uniform walks.
+The enumeration has \(17\,371\) products and \(1\,017\,320\)
+cut rows, counting labelled choices with repetitions of the
+resulting product allowed.
+
+\subhead{Path rules.}
+For \(1\le m\le5\) take four tests per side, including a weighted
+height sum and a test using both the largest and the smallest
+height. Of \(240\) labelled products, \(92\) distinguish at least
+two paths with identical signs. For each product the program
+checks the cut estimates and independently counts every mixed
+neighbourhood by the defining distance from a target set to
+an accepted set. It repeats both checks after deleting all
+accepted paths on which neither side is positive, a strict
+reduction in \(96\) cases. There are \(5\,600\) ordered rows
+in each of the four comparisons.
+
+\subhead{Outer coupling.}
+A separate recursion counts signed completions at equal heights
+under the two different zero restrictions, through \(u=32\).
+It checks \(290\,224\) transition inequalities.
+
+\subhead{Extent of the result.}
+The paired self-duality assumptions allow the two nonnegative
+conditional means in Section~4. General increasing intersecting
+rules need not admit such a factorization or the boundary
+conditions in Theorem~\ref{main}. The unrestricted common-mixture
+problem remains open here. The argument develops the return
+decomposition of the companion manuscript
+\texttt{excursion-cuts.tex}, Section~2.
+\end{document}

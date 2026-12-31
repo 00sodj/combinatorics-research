@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Limits of linear block weights for intersecting families},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Mixed neighbourhoods}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Maj}{\mathsf M}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\block}{\mathcal B}
+\newcommand{\emptyprob}{\Delta}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\zz}{\widetilde Z}
+\newcommand{\xx}{\widetilde X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\pow}{2^{[m]}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+Limits of linear block weights\\[3pt]for intersecting families}
+\par\medskip\noindent
+Can one linear operator choose the block weights for every increasing intersecting sign rule? We prove a quantitative obstruction in every rank $m\ge79$. In large ranks the worst additive error in a pure-shadow density is at least $195/2048-o(1)$. A simple rule that deletes endpoints of positive runs works exactly through rank nine and fails at rank ten.
+
+\head{1}{Setting and results}
+For $0\le k,l\le m$ take a uniform walk of $2m$ steps $\pm1$ from $2k$ to $2l$ and record $S=\{i\in[m]:P_{2i-1}>0\}$. Write $\nu_{kl}(f)$ for the expectation of $f(S)$, $\mu=\nu_{00}$ and $x_i(S)=\ind_{\{i\in S\}}$. We consider increasing Boolean functions $f$ whose accepted sets are pairwise intersecting, including the empty rule. Such a rule will be called admissible.
+
+Let $\lambda=(\lambda_1,\ldots,\lambda_m)$ be linear on functions of $S$ and require, for every admissible $f$,
+\[
+  \lambda_i(f)\ge0,\qquad \sum_i\lambda_i(f)=2\mu(f).
+                                                               \tag{1}
+\]
+Let $e_m$ be the infimum over such maps of the maximum of
+\[
+       \sum_i\nu_{kl}(x_i)\lambda_i(f)-\nu_{kl}(f)               \tag{2}
+\]
+over admissible $f$ and pure depths $kl=0$. The maximum includes the base test, which has value zero. Condition (1) alone is easy to meet, for example by assigning all mass to one fixed position.
+
+\subhead{Theorem 1.}
+For every $m\ge79$,
+\[
+       e_m>1/48000,\qquad
+       \liminf_{m\to\infty}e_m\ge195/2048.
+\]
+The first bound uses at most eight tests of admissible functions per side, with the same four functions on each side tested at one or two depths. A weighted average over depths suffices.
+
+\subhead{Theorem 2.}
+For every $1\le m\le9$ a single explicit deletion rule satisfies (1) and makes (2) nonpositive for all $k,l$, including mixed depths. At $m=10$ this particular rule fails for both $(k,l)=(1,0)$ and $(1,1)$.
+
+\subhead{Scope.}
+The obstruction concerns linear dependence on $f$. It leaves open whether each admissible $f$ admits its own common weights in all ranks. Section 6 relates the statements to set families and gives reproduction instructions.
+
+\page{2}{A necessary inequality for linear selection}
+Take a probability mixture $\nu_-$ of the laws $\nu_{k0}$, and its reflection $\nu_+$, with the same weights on $\nu_{0k}$. Write
+\[
+ b_i=\nu_+(x_i)=\nu_-(x_{m+1-i}),\qquad
+ a=\min_i b_i,\qquad c=\min_i(b_i+b_{m+1-i})-2a.
+\]
+Suppose $c>0$. Choose $w_i\in[0,1]$ with
+\[
+          cw_i\le b_{m+1-i}-a,\qquad c(1-w_i)\le b_i-a.
+\]
+The definition of $c$ makes these intervals nonempty. If the worst error of a map satisfying (1) is $\varepsilon$, then for admissible $f$,
+\[
+       0\le c\sum_i w_i\lambda_i(f)
+                    \le \nu_-(f)-2a\mu(f)+\varepsilon.            \tag{3}
+\]
+The same statement holds for $1-w_i$ and $\nu_+$.
+
+\subhead{A telescoping decomposition.}
+Take $L\subseteq[m]$ disjoint from its reflection $R$, and order $R$ as $i_1,\ldots,i_s$. Write $u_D(S)=\ind_{\{D\cap S\ne\varnothing\}}$ and $R_j=\{i_1,\ldots,i_{j-1}\}$. Put
+\[
+ F=\sum_{j=1}^s x_{i_j}u_{L\cup R_j},\qquad
+ G=\sum_{j=1}^s x_{i_j}u_{R_j},\qquad H=u_Lu_R.
+\]
+Every summand of $F$ and $G$ is admissible since it requires the indicated position. Moreover $F-G=H$, since only the first positive position of $R$ can contribute to the difference. This identity uses linearity without requiring positivity for $H$.
+
+Let $p=\mu(1-u_L)$ and $q=\mu((1-u_L)(1-u_R))$. We have
+\[
+     \mu(H)=1-2p+q,\qquad \mu(F)=s/2-p+q.
+\]
+Indeed $F$ counts all positive positions of $R$ except the first when $L$ is empty of positives. Apply (3) to the summands of $F$, use nonnegativity on the summands of $G$ and bound $F\le\sum_{i\in R}x_i$. Thus
+\[
+        c\sum_i w_i\lambda_i(H)
+          \le \sum_{j\in L} b_j-2a(s/2-p+q)+s\varepsilon.
+\]
+Reflect this argument and add. Since $H$ is invariant under reflection and (1) extends to $H$ by the identity $H=F-G$, the resulting necessary condition is
+\[
+ \boxed{\quad D:=c(1-2p+q)-2a(p-q)-\sum_{j\in L}(b_j-a)
+                       \ \le\ s\varepsilon .\quad}              \tag{4}
+\]
+No symmetry assumption on the linear map was used.
+
+\page{3}{Exact finite obstruction}
+Fix $L=\{1,2,3,10\}$. For $79\le m\le87$ use depths $4,5$ with weights $6/13,7/13$. For $88\le m\le624$ use only $k=\lfloor(\lfloor\sqrt m\rfloor+1)/2\rfloor$.
+
+\subhead{Two window counts.}
+Let $T=2\max L-1=19$, $N=\binom{2m}m$ and let $d_u$ count paths of $T$ steps from zero with $u$ up-steps and all marks in $L$ negative. For $u=0,\ldots,9$ the counts are
+\[
+ (1,18,152,798,2912,7826,16016,25454,31746,31174).
+\]
+All later counts vanish. Reversing the final $T$ steps of a base path gives
+\[
+  Np=\sum_u d_u\binom{2m-T}{m-u},\qquad
+  Nq=\sum_{u,v}d_ud_v\binom{2m-2T}{m-T-u+v}.                     \tag{5}
+\]
+Here and below impossible binomial coefficients are zero.
+
+\subhead{Adjacent differences.}
+For one depth $k>0$ put $U=\binom{2m}{m+k}$, $C_h=\binom{2h}h$, $B_h=\binom{2h}{h-k}$ and $b_j^{(k)}=\nu_{0k}(x_j)$. Then
+\[
+ b_1^{(k)}=\frac{m+k}{2m},\qquad
+ b_{j+1}^{(k)}-b_j^{(k)}
+    =\frac{k C_j B_{m-j}}{2(m-j)U}\qquad(1\le j<m).              \tag{6}
+\]
+To see this, count the crossings $-1$ to $1$ and $1$ to $-1$ at the two consecutive marks. Their difference is
+\[
+ \binom{2j-1}{j-1}
+   \left(\binom{2h-1}{h-k}-\binom{2h-1}{h-k-1}\right)
+           =\frac{k C_j B_h}{2h},\qquad h=m-j .
+\]
+The first binomial coefficient also equals $\binom{2j-1}j$. The middle two steps of each crossing are forced. This proves (6).
+
+\subhead{Integer check.}
+The script \texttt{check\_obstruction.py} uses (5) and (6), then forms $a,c,D$ exactly. In each range it verifies $c>0$ and $D>1/12000$ for every rank. The displayed approximations are for orientation only.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Range & Rank minimizing $D$ & Minimum $D$ (rounded)\\
+\midrule
+$79$--$87$ & $79$ & $0.00008748020436$\\
+$88$--$624$ & $88$ & $0.00078873903748$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equation (4) now gives the finite part of Theorem 1.
+
+\page{4}{All larger ranks and the limiting error}
+For $m\ge625$ take $k=\lceil\sqrt m\rceil$ and this one depth on each side. Equation (6) gives $a=(1+k/m)/2<0.521$. In fact $c=1-a$. To prove this let $g_h=B_h/(hC_h)$ for $1\le h\le m$. This vanishes for $h<k$ and thereafter
+\[
+       g_{h+1}/g_h=\frac{h(h+1)}{(h+1)^2-k^2}\ge1\qquad(h<m).
+\]
+Thus (6) gives $b_{j+1}-b_j\ge b_{m+1-j}-b_{m-j}$ for $j\le m/2$. The sum of reflected prices is minimized at the two ends, where it is $1+a$.
+
+\subhead{Window estimates.}
+Conditional on the middle height, the first half and the reversed second half are independent and identically distributed. Hence $q\ge p^2$ by the second moment inequality. Since $4^h C_{m-h}/C_m\le\sqrt{m/(m-h)}$ for $0\le h<m$, (5) implies
+\[
+ p\le \frac{116097}{2^{19}}\sqrt{\frac{m}{m-19}}<0.226.
+\]
+Indeed the binomial coefficient in (5) is at most $4^T C_{m-T}$ by splitting at the central $2m-2T$ steps. The ratio bound follows by multiplying $2r/(2r-1)\le\sqrt{r/(r-1)}$.
+
+Also $B_h/C_h$ increases with $h$, by the product $\prod_{j=0}^{k-1}(h-j)/(h+j+1)$ for $h\ge k$. Applying (6) and the same ratio bound,
+\[
+ \sum_{j\in L}(b_j-a)
+ \le\frac{k}{2m}\left(\frac{m}{m-9}\right)^{3/2}
+               \sum_{j\in L}\sum_{r=1}^{j-1}\frac{C_r}{4^r}
+ \le\frac{26}{1250}\left(\frac{625}{616}\right)^{3/2}
+                 \frac{255521}{65536}<0.084 .
+\]
+Thus $D=1-a-2p+(1+a)q-\sum_{j\in L}(b_j-a)$ exceeds
+$0.479-2(0.226)+1.5(0.226)^2-0.084>0.019$, as $-2p+1.5p^2$ decreases on the interval in question. This handles every remaining rank.
+
+\subhead{Limiting error.}
+Instead take $L=\{1,h,h^3,h^9\}$ for a fixed integer $h>1$, and first send $m$ to infinity. The two fixed windows converge to independent fair walks, by the ratio of the numbers of completions of any fixed initial and terminal strings to $N$. Also $a,c\to1/2$ and $\sum_{j\in L}(b_j-a)\to0$ by (6). As $h\to\infty$, the four observations in a fair walk become independent in the limit. Indeed, given the path up to the previous mark at time $t$, the next sign differs in conditional probability from a fair sign by $O((t+1)/\sqrt{t'-t})$, using the largest binomial mass for the fresh steps to time $t'$. This bound tends to zero at each gap. Therefore $p\to1/16$, $q\to1/256$ in the iterated limit, and (4) gives
+\[
+      \liminf_{m\to\infty} e_m
+         \ \ge\ \tfrac14\left(\tfrac12-\tfrac2{16}+\tfrac3{512}\right)
+         =195/2048 .
+\]
+
+\page{5}{Deleting endpoints of runs}
+Start with a sign set $S$ of mass $2\mu(\{S\})$ at each nonempty subset. At every step choose uniformly among the maximal runs of consecutive positions in the current set. Toss a fair coin and delete the left or right endpoint of the chosen run. A singleton run has the same endpoint for both outcomes. Continue until the set is empty.
+
+Write $Q(S,i)$ for the total mass sent from $S$ to $S\setminus\{i\}$. It is computed in descending order, adding incoming mass to the initial mass. The relative weight at $i\in S$ is $2-x_{i-1}(S)-x_{i+1}(S)$, with exterior indicators zero. Define
+\[
+  \lambda_i(f)=\sum_{S\ni i}Q(S,i)\big(f(S)-f(S\setminus\{i\})\big).
+                                                               \tag{7}
+\]
+For increasing $f$ with $f(\varnothing)=0$, nonnegativity is immediate and telescoping gives (1). We also have $\lambda_i(x_j)=\ind_{\{i=j\}}$.
+
+\subhead{Exact certificates.}
+For nonempty disjoint $A,B$ write $\Delta_{A,B}f=f(A\cup B)-f(A)-f(B)$. Every admissible function has nonnegative increments of this type. More generally call $f$ superadditive if these increments are nonnegative and $f(\varnothing)=0$.
+
+For $2\le m\le9$ and $0<k+l<m$ the certificates give rational numbers $z(A,B)>0$ such that, for every $f$ vanishing at the empty set,
+\[
+    \nu_{kl}(f)-\sum_i\nu_{kl}(x_i)\lambda_i(f)
+                     =\sum_{\{A,B\}}z(A,B)\Delta_{A,B}f .         \tag{8}
+\]
+The pairs are exactly the unordered disjoint nonempty pairs for which one part misses $J=[k]\cup\{m-l+1,\ldots,m\}$ or $J\subseteq A\cup B$. Section 6 specifies the checks. Thus even for real superadditive functions the left side is nonnegative.
+
+If $k+l\ge m$ all marks are positive, so the inequality reduces to $f([m])\ge2\mu(f)$. This follows by complement symmetry and superadditivity. For $k=l=0$ use (1). These observations cover $m=1$ as well.
+
+\subhead{Failure at rank ten.}
+For $f=x_i u_D$ the following are exact values of (2) under (7), computed by the same integer verifier. Each rule is admissible.
+\begin{center}
+\begin{tabular}{cccr}
+\toprule
+$(k,l)$ & $i$ & $D$ & Excess in density\\
+\midrule
+$(1,0)$ & 8 & $\{1,2,3,10\}$ & $6129377743639/1781921425489920$\\
+$(1,1)$ & 6 & $\{1,2,9,10\}$ & $14806365704173/4632995706273792$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These examples concern (7) alone. They leave other maps at rank ten undecided.
+
+\page{6}{Set families and reproduction}
+\subhead{Embedding sign rules.}
+Represent an $m$-subset $A$ of $[2m]$ by $P_t=2|A\cap[t]|-t$. For an admissible $f$ take the family $\G_f$ of all sets with $f(S)=1$. This family is shifted since increasing any prefix count cannot destroy membership. It is intersecting since two disjoint $m$-sets are complements, whose sign sets are complementary. Let $\HH_i=\G_{x_i}$. Put
+\[
+ \Gamma_{kl}\G=\{B\in\tbinom{[2m]}{m-k+l}:
+                      |A\setminus B|\le k\text{ for some }A\in\G\}.
+\]
+Then
+\[
+     \frac{|\G_f|}{\binom{2m}m}=\mu(f),\qquad
+     \frac{|\Gamma_{kl}\G_f|}{\binom{2m}{m-k+l}}=\nu_{kl}(f).
+\]
+Indeed the largest attainable prefix counts of $A$ for a given $B$ are $\min(t,m,k+|B\cap[t]|)$. They are attained simultaneously by adding the first $k$ missing labels to $B$ and keeping the first $m$ labels. At $t=2i-1$ both caps are at least $i$, so the largest attainable sign set is read from the walk starting at $2k$ and ending at $2l$.
+
+Consequently Theorem 1 also excludes a linear selector acting on family indicators, even on these shifted families. The substitution $f\mapsto\ind_{\G_f}$ is linear on indicators in the sense of evaluating $f$ at the sign set of each $A$. For arbitrary intersecting families the reduction in Sections 2--3 of the companion draft \emph{Linear choice of block weights for mixed neighbourhoods} supplies a nonnegative superadditive sign function with the same base density and lower bounds for all neighbourhood densities. Equation (8) therefore extends the common-mixture result for arbitrary intersecting families to $m=9$.
+
+\subhead{Reproduction.}
+Use Python 3.10 or newer and its standard library. Keep \texttt{check\_linear.py} and the files \texttt{run-m2.json.gz} through \texttt{run-m9.json.gz} beside the two scripts below. Run
+\begin{verbatim}
+python check_obstruction.py
+python check_run.py
+\end{verbatim}
+The first command verifies the finite range of Section 3. The second recomputes the rational flow (7), compares every edge to the stored values, and invokes the integer checker of the companion draft. That checker counts walks by elapsed time, up-steps and sign mask. It verifies the set of depth pairs, the full list of allowed disjoint pairs, strict positivity and every nonempty coefficient in (8) after clearing denominators. At rank nine there are 1,856 positive deletion edges, 44 depth pairs and 149,160 disjoint-pair terms. The final two checks recompute the excesses at rank ten from scratch.
+
+\smallskip\noindent{\small\color{teal}Status.} {\small This AI-assisted research draft and its finite certificates have not undergone peer review.}
+\end{document}

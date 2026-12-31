@@ -1,0 +1,424 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163954}
+\definecolor{teal}{HTML}{106760}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A free continuation at a forced boundary},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Extremal set theory}}
+\fancyhead[R]{\small\color{ink}Free continuation}
+\fancyfoot[L]{\small\color{ink}Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[2]{\par\medskip\noindent{\large\color{ink}\bfseries #1.\quad #2\par}\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{14pt}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\page}[2]{\newpage\head{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Proj}{\mathcal B}
+\newcommand{\Bstar}{\widetilde{\mathcal B}}
+\newcommand{\early}{s_*}
+\newcommand{\Proof}{\hfill$\square$}
+\newcommand{\free}{\mathbb P_{\rm free}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\mm}{\mu}
+\newcommand{\fbar}{\overline f}
+\newcommand{\ws}{\mathcal W}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Ul}{\mathcal U}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\ecal}{\mathcal E}
+\newcommand{\RR}{\mathcal R}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Extremal set theory}\hfill 29 December 2026}
+\par\smallskip\noindent{\color{ink}\rule{\textwidth}{0.7pt}}
+\par\bigskip\noindent{\LARGE\bfseries\color{ink}
+A free continuation at a forced boundary}
+\par\medskip\noindent
+In a simultaneous comparison for two cuts of a bridge, the signs following a forced boundary still carry information. We retain a common random continuation for two orientations of the prefix. This gives a summable comparison across dyadic intervals. A last-zero condition identifies the position where a transferred path was extended.
+
+\head{1}{Setup}
+A bridge of size $n$ is a uniform walk of $2n$ steps of size $\pm1$ from zero to zero, with law $\Prb_n$. A free walk starts at zero and uses independent fair steps, with law $\free$. At sign position $s$ read the sign at time $2s-1$. Write $W_b$ for the positive positions through $b$, and $Z$ for the height process. An index $u$ is a zero when $Z_{2u}=0$. Define
+\[
+ R_t=\min\{r\ge t:Z_{2r}=0\},\qquad
+ U_y=\max\{u\le y:Z_{2u}=0\}.
+\]
+Use $\Prb=\Prb_m$. Let $f$ be a nonzero increasing Boolean rule on $2^{[m]}$ with pairwise intersecting accepted sets. Suppose fewer than $2^\ell$ unordered complementary pairs are rejected on both sides, with $\ell$ a positive integer. Put
+\[
+ p=\max_{f(T)=1}\min T,\qquad q=\min_{f(T)=1}\max T,\qquad
+ \gamma=\Prb(f(W_m)=1).
+\]
+Throughout the application assume $p<q\le3\ell$, $m\ge40\ell$. The suffix $[p,m]$ and prefix $[q]$ are accepted. Every rejected word containing $[p]$ has fewer than $\ell$ positive signs outside $[p]$. Indeed removing any of its other positives gives another rejected word whose complement must also be rejected. Applying this to the rejected word $[q-1]$ gives $q-p\le\ell$.
+
+\subhead{Guide to the results.}
+Theorem 1 bounds sparse bridges by free walks on an initial segment. Section 3 uses this estimate for a pair of complementary prefixes with a common continuation. Theorem 2 bounds the total loss at the first pivot by differences of a monotone sequence. Theorem 3 sums over the auxiliary paths whose left boundary precedes the pivot. It also specifies the estimates needed for the other paths. All constants implicit in $\lesssim$ and $\asymp$ are absolute. The latter notation means bounds in both directions.
+\page{2}{A sparse bridge observed near its start}
+For $s\ge0$ let $a_s=4^{-s}\binom{2s}s$ be the free return probability at $2s$. The first return probability at $2j$ is $e_j=a_{j-1}/(2j)=a_{j-1}-a_j$, by reflection. In particular $\sum_{j>t}e_j=a_t$. The binomial ratios give
+\[
+  \frac1{2\sqrt s}\le a_s\le\frac1{\sqrt{3s+1}}\quad(s\ge1),
+  \qquad e_j\le\frac1{2j^{3/2}}\quad(j\ge1).
+\]
+We use that the number of positive sign positions on a size-$s$ bridge is uniform on $\{0,\ldots,s\}$. A generating function proof appears in [L, Section 6].
+
+\subhead{Theorem 1.}
+If $n\ge37\ell$, $0\le b\le3\ell$ and $G$ is any event of the first $b$ signs, then
+\begin{equation}
+ \Prb_n\big(|W_n|<\ell,\ G\big)
+          \le 64\,\frac{\ell}{n}\,\free(G).                       \tag{1}
+\end{equation}
+The event may specify the zeros through $b$ and the entire path up to $U_b$. In particular $G$ may be read in the opposite orientation.
+
+\subhead{Proof.}
+Split at $u=U_b$ and put $t=b-u$, $N=n-u\ge34n/37$. Fix a prefix through $u$. If $t=0$, return to zero at $2n$ and the occupation restriction give a ratio at most $(a_N/a_n)\ell/(N+1)$ to the free mass. If $t>0$, fix also the sign of the excursion after $u$. Its probability $1/2$ cancels. The free probability that the walk after $u$ has no return through $t$ is $a_t$. Splitting at its first return $j>t$, using uniform occupation on the remaining bridge, gives an upper bound for the ratio
+\[
+ \frac1{a_n a_t}\sum_{j=t+1}^{N} e_j a_{N-j}
+            \min\left(1,\frac{\ell}{N-j+1}\right).
+\]
+For $j\le N/2$ use $\sum_{j>t}e_j=a_t$ and $a_{N-j}/a_n\le2\sqrt{2n/N}$. This part is at most $4\sqrt2(37/34)^{3/2}\ell/n$. For $j>N/2$ use $e_j\le\sqrt2 N^{-3/2}$ and
+\[
+     \sum_{s\ge0}a_s\min(1,\ell/(s+1))\le4\sqrt\ell,
+\]
+by summing $(s+1)^{-1/2}$ for $s<\ell$ and $\ell(s+1)^{-3/2}$ thereafter. This part is at most $16\sqrt6(37/34)^{3/2}\ell/n$ since $t\le3\ell$. The two constants sum to less than $64$. Summing the disjoint observations proves (1).\Proof
+\page{3}{A common continuation on the left}
+A cut $0\le i,h\le m$ forces all signs in $[R_i]\cup[V+1,m]$ positive, where $V=U_{m-h}$. Denote activation of $s$ by $A_s$ and the increase in $f$ by $\Delta$. For $p\le r<q$ let $F_r$ be failure after forcing on $R_i=r$, $V\ge q$. These are the only failures on $A_p$. Indeed $V<p$ forces $[p,m]$, $R_i\ge q$ forces $[q]$, and $R_i\ge p$, $V<q$ force $[p]$ and at least $\ell$ more signs. Put
+\[
+       \nu_t(r)=\Prb(R_t=r),\qquad
+       Y_v(T)=f(T\cup[v+1,m])\quad(T\subseteq[v]).
+\]
+Given a bridge prefix through $r$, use an independent free walk from zero after $r$ with positive positions $X$ through $q-1$. Define the event
+\[
+ \Proj_r^\#=\{Y_{q-1}(W_r\cup X)=Y_{q-1}(([r]\setminus W_r)\cup X)=1\},
+ \qquad B_{r,t}^\#=\Prb(\Proj_r^\#\mid R_t=r).
+\]
+Both orientations use the same $X$. Set $B_{r,t}^\#=0$ at impossible conditionings. Use the nonnegative weights $w_t$ of [L, (6)] satisfying
+\[
+ \nu_i(r)=\sum_{t=p}^r w_t\nu_t(r)\quad(r\ge p),\qquad
+ \sum_{t=p}^m w_t=\Prb(R_i\ge p).
+\]
+For $i=0$ use $w_t=0$ throughout.
+
+\subhead{The localized estimate.}
+With the preceding notation and $\alpha=\ell/m$,
+\begin{align}
+ \E[\Delta\ind_{A_p}]\ \ge\ &\gamma\Prb(A_p)\notag\\[-2pt]
+ &-36\alpha\sum_{r=p}^{q-1}\left(\nu_i(r)B_{r,i}^\#
+                       +\sum_{t=p}^r w_t\nu_t(r)B_{r,t}^\#\right). \tag{2}
+\end{align}
+For $h\ge\ell$ one may omit the entire error term, since every $F_r$ is then empty and reflection bounds the original acceptance on $A_p$ by half its mass.
+
+\subhead{What changes from a deterministic projection.}
+Write $X_0$ for the actual tail after $r$ in a bridge conditioned on $R_t=r$, and $\overline X_0$ for its complement in $[r+1,m]$. At each possible conditioning the prefix is symmetric and independent of the tail. Given the entire tail path, write $g(W)=f(W\cup\overline X_0)$, and let $b(X_0)$ be the probability on that prefix that $g$ accepts both orientations. Symmetry gives $\Prb(g(W_r)=0\mid X_0)\ge (1-b(X_0))/2$, even if some complementary prefix pairs are rejected on both sides.
+\page{4}{Proof of the localized estimate}
+Set $\mathcal D=\{f(W_m)=f([m]\setminus W_m)=0\}$, with probability $1-2\gamma$. At a possible conditioning $R_t=r\in[p,q-1]$, let $F$ be an event of the tail path implying $f([r]\cup X_0)=0$. We have $|X_0|<\ell$. For fixed prefix, acceptance of both orientations by $g$ implies acceptance of both after making the signs from $q$ onward positive. Applying (1) to the first $q-1-r$ signs of $\overline X_0$ and averaging gives
+\[
+ \E[\ind_F b(X_0)\mid R_t=r]\le
+             \frac{64\ell}{m-r}B_{r,t}^\#\le72\alpha B_{r,t}^\# .
+\]
+On $F$ the original word is rejected. Its complement is also rejected with conditional probability at least $(1-b(X_0))/2$. This event and its full reflection are disjoint since one tail has fewer than $\ell$ positives and the other fewer than $\ell$ negatives, with $m-r\ge 2\ell$. Both events lie in $\mathcal D$ and keep the same $R_t$. Thus
+\begin{equation}
+ \Prb(\mathcal D\mid R_t=r)
+     \ge \Prb(F\mid R_t=r)-72\alpha B_{r,t}^\#.                  \tag{3}
+\end{equation}
+
+Apply (3) first with $t=i$ and $F$ the tail condition in $F_r$. It is determined by the tail since $V\ge q>r$ is decided there and the whole prefix is overwritten. Both the event and its reflection lie in $A_p$. Summing gives
+\[
+ \Prb(\mathcal D\cap A_p)
+       \ge\sum_{r=p}^{q-1}\big(\Prb(F_r)-72\alpha\nu_i(r)B_{r,i}^\#\big).
+\]
+Next take each $t\ge p$ with $F=\{f([r]\cup X_0)=0\}$ of conditional probability $d_r$ independent of $t$. Sum (3) with factors $\nu_t(r)$, then average with $w_t$. Since $\nu_i(r)d_r\ge\Prb(F_r)$, this yields
+\[
+ (1-2\gamma)\Prb(A_p)\ge
+ \sum_{r=p}^{q-1}\left(\Prb(F_r)-72\alpha\sum_{t=p}^r w_t\nu_t(r)B_{r,t}^\#\right).
+\]
+Here $\Prb(A_p)\ge\sum_t w_t$. Finally, by reflection and intersection,
+\[
+ \E[\Delta\ind_{A_p}]=
+   \tfrac12\Prb(A_p)+\tfrac12\Prb(\mathcal D\cap A_p)-\sum_r\Prb(F_r).
+\]
+Substitution proves (2).\Proof
+\page{5}{Grouping the possible endpoints}
+Let $\DD$ be the powers of two at most $q-p$. Put
+\[
+ n_d=\min(q-1,p+2d-2),\qquad I_d=[p+d-1,n_d],\qquad
+ \Lambda_t(d)=\sum_{r=p}^{n_d}\nu_t(r).
+\]
+For $d\in\DD$ allow every $1\le t\le n_d$ with $d<2a$, where $a=\max(t,p)$. For such $(d,t)$ write
+\[
+ J_d(t)=
+ \begin{cases}
+ I_d &d<a,\\
+ [p+d-1,q-1]&d\ge a.
+ \end{cases}
+\]
+Thus the first power of two reaching $a$, if present, absorbs the entire remaining tail for this $t$. Define
+\[
+  C_d^\#=\max_{t\ {\rm allowed}}
+       \frac{\sum_{r\in J_d(t)}\nu_t(r)B_{r,t}^\#}{\Lambda_t(d)},\qquad
+  T_d=\max_{x\in\DD,\ x\ge d}C_x^\#,
+\]
+and put $T_{2d}=0$ following the last index. The allowed list is nonempty since $t=n_d$ is permitted.
+
+\subhead{Theorem 2.}
+We have $T_1\lesssim1$. For an absolute $C_L$ and every pair of cuts,
+\begin{equation}
+ \E[\Delta\ind_{A_p}]\ge\gamma\Prb(A_p)
+    -C_L\frac\ell m \sum_{d\in\DD}(T_d-T_{2d})\Prb(p\le R_i\le n_d,\ V\ge q).
+                                                                   \tag{4}
+\end{equation}
+The argument below uses only bounds for the probabilities of the endpoints. In particular it requires no monotonicity of the new continuation probabilities in $r$.
+
+\subhead{Endpoint estimates.}
+By [L, (5)], for $1\le t\le r<q$,
+\[
+ c_t(r)=\free(R_t=r)=\frac{t a_t a_{r-t}}r,\qquad
+ \nu_t(r)=c_t(r)\frac{a_{m-r}}{a_m}
+                     \asymp \frac{\sqrt t}{r\sqrt{r-t+1}} .
+\]
+If $J_d(t)$ extends past $n_d$, then $a\le d<2a$ and $n_d=p+2d-2$. In this case $\Lambda_t(d)\gtrsim\sqrt{t/d}$ by keeping $r\in I_d$ since $r\le3d$. Also $\sum_{r>n_d}^{q-1}\nu_t(r)\lesssim\sqrt{t/d}$ by summing $\sqrt t\, r^{-3/2}$. Thus $\sum_{r\in J_d(t)}\nu_t(r)/\Lambda_t(d)\lesssim1$ in all cases, proving the mass cap.
+\page{6}{Paying the left loss}
+Write $T(r)=T_d$ for $r\in I_d$. We claim, for every $0\le t\le m$,
+\begin{equation}
+ \sum_{r=p}^{q-1}\nu_t(r)B_{r,t}^\#
+           \lesssim\sum_{r=p}^{q-1}\nu_t(r)T(r).                  \tag{5}
+\end{equation}
+We may assume $1\le t<q$. For this fixed $t$, the nonempty pieces $J_d(t)\cap[t,q-1]$ over allowed $d$ partition $[a,q-1]$. For full intervals with $d<a$, $n_d=p+2d-2$, we have
+\[
+                  \Lambda_t(d)\lesssim\sum_{r\in I_d}\nu_t(r).
+\]
+Indeed this is equality when $a\ge p+d-1$. Otherwise $r$ stays between $a$ and $3a$ on the support, and summing $(r-t+1)^{-1/2}$ over at most $2d$ consecutive terms starting at $a$ gives $O(d/\sqrt{a-t+d})$. Keeping just the last $d$ terms gives the same order from below. Consequently the cost of each such piece is at most a constant times $T_d\sum_{r\in I_d}\nu_t(r)$.
+
+There can be only one final piece left, either the first $d\ge a$ or a shortened interval with $d<a$. For it use $C_d^\#\Lambda_t(d)\le\sum_{r=p}^{q-1}\nu_t(r)T(r)$, because $T(r)\ge C_d^\#$ through $n_d$. This proves (5). Applying (5) to (2) first at $t=i$ and then to each $t$ with factor $w_t$, the convolution in Section 3 bounds the entire loss by a constant times
+\[
+ \alpha\sum_{r=p}^{q-1}\nu_i(r)T(r)
+        =\alpha\sum_d (T_d-T_{2d})\Prb(p\le R_i\le n_d).
+\]
+
+\subhead{Retaining the right boundary.}
+We need this bound only for $h<\ell$, by Section 3. Given $R_i=r$ with $p\le r<q$, the continuation is an ordinary bridge. If $h>0$, the conditional weights for $V=v$, $r\le v\le m-h$, are proportional to
+\[
+                         \frac{a_{v-r}a_{m-h-v}}{m-v}
+\]
+by time reversal of the first-zero law. The numerator is symmetric and the reciprocal denominator increases. Since $q\le(r+m-h)/2$, the conditional probability of $V\ge q$ is at least $1/2$. For $h=0$ this is automatic, completing (4).\Proof
+\page{7}{The right comparison to be summed}
+Consider $0\le i<p$, $h>0$, $j=m-h+1>p$. In all other cases $\Prb(R_i<p\le V<q)=0$. Set
+\[
+  J=j-p,\qquad K=\frac{h a_h}{m a_m\sqrt J},\qquad
+  e=\min(d,J),\qquad L_e=\frac{\sqrt{p+e}}{e},
+\]
+\[
+       P_d=\Prb(p\le V\le n_d),\qquad
+       P_d^*=\Prb(R_i<p\le V\le n_d),\qquad \eta_d=P_d^*/P_d .
+\]
+For $R_i<p\le v$ let $\Bstar_v$ mean that $Y_v$ accepts both $W_v$ and $[v]\setminus W_v$ after adding $[R_i]$ to each. For $I\subseteq[p,q-1]$ put
+\[
+ Q^*(I)=\Prb(R_i<p,\ V\in I,\ \Bstar_V),\qquad Q^*=Q^*([p,q-1]).
+\]
+Use the position $\early$ of [E, Section 2]. Explicitly, $H_b$ is the chance that $f$ accepts $[b]$ followed by a fresh bridge of size $m-b$, and $\early$ is the least $s\in[1,p]$ such that $H_b\ge19/25$ whenever $s\le b<p$. Set
+\[
+ A=p-\early,\qquad
+ E^*=\Prb(\early\le R_i<p\le V)+\Prb(R_i<\early\le V<p).
+\]
+
+\subhead{Source measure.}
+For each $d\in\DD$ choose any allowed $t$, which may depend on $d$. Under the finite measure $\mu_d$, assign each $r\in J_d(t)$ mass $\nu_t(r)/\Lambda_t(d)$ and sample the bridge conditional on $R_t=r$. Skip zero masses. Include the independent free continuation for $\Proj_r^\#$ from Section 3. These auxiliary walks are separate from those defining $P_d^*,Q^*$ and $E^*$.
+
+\subhead{Theorem 3.}
+For any sublist $\DD_0\subseteq\DD$ containing at most one $d\ge J$,
+\begin{equation}
+       \sum_{d\in\DD_0} P_d^*\,\mu_d(\Proj_r^\#,\ R_i<p)
+                          \ \lesssim\ Q^*+E^* .                   \tag{6}
+\end{equation}
+Sections 8--13 prove (6). Section 9 also supplies bounds for the auxiliary last zero used in the complementary case $R_i\ge p$. The estimates allow the maximizing $t$ at each index. Since $P_d^*$ is constant for $d\ge J$, the difference sum with coefficients $T_d-T_{2d}$ beyond $J$ can be represented by a single maximizing index there.
+\page{8}{Normalization and bounded intervals}
+Let $\pi_v=\Prb(V=v)$. The first-zero formulas of [A, Section 5], [E, (5)--(6)] and [S, (2)] give
+\begin{align}
+ \pi_v&=\frac{h a_h}{a_m}\frac{a_v a_{j-1-v}}{m-v}
+                  \gtrsim K a_v  && (p\le v<\min(q,j)),\notag\\
+ P_d&\asymp K/L_e,\qquad
+ P_d^*\asymp K\sqrt{\frac{p-i}{p}}\frac{e}{\sqrt{p-i+e}},\notag\\
+ E^*&\gtrsim P_d^*\min\{1,L_e\min(A,e)/\sqrt p\}.                \tag{7}
+\end{align}
+For $d<J$, the $P_d^*$ sum geometrically up to a constant, since $x/\sqrt{p-i+x}$ grows by at least $\sqrt2$ at a doubling. This remains true with at most one additional $d\ge J$. In particular, if $e\le C A$ for fixed $C\ge1$, then $P_d^*\lesssim_C E^*$ by (7), and all these indices together cost $O_C(E^*)$ by the mass bound of Section 5. For $A\le e$, (7) gives
+\begin{equation}
+                   \eta_d K A/\sqrt p\lesssim E^* .               \tag{8}
+\end{equation}
+Indeed when $e\le p$ we have $L_e A/\sqrt p\le\sqrt2$. When $e>p$ use $A\le p$ to obtain the same bound.
+
+\subhead{Small $e$.}
+Let $\Proj_v$ be acceptance by $Y_v$ of both original orientations, without adding any positions at the left. Put $b_p=\Prb_p(\Proj_p)$. Then
+\begin{equation}
+              \mu_d(\Proj_r^\#)\lesssim b_p,\qquad
+              \pi_p b_p\lesssim Q^*.                            \tag{9}
+\end{equation}
+For the first estimate, $\Proj_r^\#$ implies $\Proj_r$ by monotonicity, and [A, Section 5] gives $\Prb(\Proj_r\mid R_t=r)\le b_p$. Use the mass bound of Section 5.
+
+For the second, conditional on $V=p$ impose a zero at $p-1$ and a last negative sign. This costs a factor $a_{p-1}/(4a_p)\ge1/4$ and gives $R_i<p$. For a last negative sign alone, the chance of $Y_p$ accepting the original orientation is $b_p$ by reflection, since the other orientation contains $p$. The height at $2p-2$ is zero or $-2$. Choosing zero maximizes that probability, by coupling nested sets of up-step locations. This proves (9). For bounded $e$, $P_d\lesssim e\pi_p$ by (7), so all such indices in (6) cost $O(Q^*)$ for any fixed threshold.
+\page{9}{Averaging over a last zero}
+In this section take $e\ge64$. The larger absolute threshold in [E, Section 5] will be used only from Section 10 onwards. Put $z=p+\lfloor e/4\rfloor$. Independently choose $y$ uniformly from $[z,p+\lfloor e/2\rfloor]$, and write $u=U_y$ in the source. Then $u\le y<r$ and $u<t$. Conditional on $u,r,y$ the prefix through $u$ is a fresh bridge of size $u$, because all restrictions concern the continuation after $u$. The excursion after $u$ has a fair sign independent of that prefix. Define
+\[
+  \lambda_{u,r}=\mu_d(U_y=u,\ \text{selected endpoint }r),\qquad
+  \lambda_u=\sum_r\lambda_{u,r}.
+\]
+For $t\ge p/2$ we have
+\begin{equation}
+  \lambda_u\lesssim L_e a_u,\qquad
+  \lambda_{u,r}\lesssim a_u r^{-3/2}\ \ (e=d,\ r>n_d).          \tag{10}
+\end{equation}
+
+\subhead{The ordinary group.}
+For $r\in I_d$ and $t\ge p$ use [A, (9)] with $T=t$. For $p/2\le t<p$ we use the same proof without replacing $t$. Its estimate for all terms except the direct return with $r>2t$ holds for every $t$, by [A, Section 7]. For that direct term, $e_{r-u}/c_t(r)\lesssim1/\sqrt t$ since $u<t<r/2$. Here $e\le d<2p$, so $1/\sqrt t\lesssim L_e$. The total normalized mass of $I_d$ is at most one.
+
+\subhead{An extended tail.}
+If $r>n_d$ belongs to $J_d(t)$, then $a\le d<2a$, $t\ge p/2$ in this estimate, $t\asymp d$, $\Lambda_t(d)\gtrsim1$ and $r\ge2d\ge2t$. For fixed $y$, splitting at the first return after $u$ as in [A, (10)] bounds the mass at $(u,r)$ by
+\[
+ C a_u\left(e_{r-u}+\sum_{b=y+1}^{t-1}e_{b-u} c_{t-b}(r-b)\right)
+ \ \lesssim\ a_u r^{-3/2}
+                \left(1+\frac{\sqrt d}{\sqrt{y-u+1}}\right)
+\]
+when $u\le y$, and it vanishes otherwise. Indeed $r-t\ge r/2$ and $\sum_{b>y}e_{b-u}=a_{y-u}$. Averaging over $y$ bounds the parenthesis, including the restriction $u\le y$, by $O(1+\sqrt{d/e})$. This proves the second estimate in (10). Summing over $r>n_d$ gives $O(a_u/\sqrt e)$, proving the first.
+
+If $t<p/2$, we still have $u<t<p/2$ and $e\le d<2p$. Neither bound in (10) will be needed for this case.
+\page{10}{The prefixes before the pivot}
+Take $e$ sufficiently large for [E, Section 5], using Section 8 for smaller values. Fix $u,r,y$ in the source and orient the path so that the excursion following $u$ is negative. Let $P$ be the full oriented path through $u$, with sign set $T$. Its law given $u,r,y$ is the ordinary size-$u$ bridge law by reflection. The event $R_i<p$ implies $i\le R_i\le u$ since $y\ge p$. We retain this event as an indicator in the integral over $P$, without conditioning the prefix law on it. If $\Proj_r^\#$ occurs then
+\begin{equation}
+               Y_y(T)=1,\qquad Y_u([u]\setminus T)=1.             \tag{11}
+\end{equation}
+Both conditions follow by forcing later signs positive.
+
+For $u<p$ put $g=p-u$ and $X_u=\Prb_u(Y_z(W_u)=1)$. The first condition of (11) implies success in this test. Take the small absolute constant $\delta$ of [E, Sections 5--6]. Since $i\le u$, when $b=\lfloor\delta\min(g,e)\rfloor\ge1$, that lemma gives at least one of
+\begin{equation}
+ A\ge b,\qquad
+ X_u\sqrt{\frac bp}\sqrt{\frac{p+e}e}
+       \lesssim \frac{Q^*(\mathcal I_e)}{P_d},
+ \qquad
+ \mathcal I_e=[p+\lfloor\delta e\rfloor,z].                       \tag{12}
+\end{equation}
+The intervals $\mathcal I_e$ have bounded overlap by doubling, including at most one exceptional $d\ge J$.
+
+\subhead{Terms satisfying the second estimate.}
+Write $B=Q^*(\mathcal I_e)/P_d$. For $t<p/2$ we have $g>p/2$ and $e<2p$, so $X_u\lesssim_\delta B$. Use the bounded source mass. Otherwise (10) applies. When $e\le p$, (12) gives $X_u\lesssim_\delta B$ if $g\ge e/2$. For $g<e/2$ one has $\lambda_u\lesssim 1/e$ and $X_u\lesssim_\delta B\sqrt{e/g}$. Their products sum to $O_\delta(B)$. When $e>p$ the sum is bounded by a constant times
+\[
+          B\sqrt{p/e}\sum_{u=0}^{p-1}
+                    \frac1{\sqrt{(u+1)(p-u)}}\ \lesssim\ B.
+\]
+Thus after multiplication by $P_d^*\le P_d$ this case costs $O(Q^*)$ over all $d$.
+
+\subhead{Where the other terms can lie.}
+Use Section 8 to discard every $e\le C_\delta(A+1)$ for a sufficiently large fixed $C_\delta$, at least $128/\delta$. This pays for small $e$ and all $e$ comparable to $A$. For every remaining $u<p$ with $b=0$ or $A\ge b$, we have $g<(A+1)/\delta< e/8$. This excludes $t<p/2$, since then $g>p/2>e/4$.
+\page{11}{Prefixes close to the pivot}
+For $u\ge p$, (11) implies $\Proj_u$. Also $R_i<p$ is visible in the prefix through $u$. By (7) and (10), the cost for a fixed $d$ restricted to $u\in I\subseteq[p,p+\lfloor e/2\rfloor]$ is at most
+\begin{equation}
+ C K\sum_{u\in I}a_u\Prb_u(R_i<p,\Proj_u)\ \lesssim\ Q^*(I),    \tag{13}
+\end{equation}
+since adding $[R_i]$ preserves both successes. This pays for all $u\ge p+e/8$ by bounded overlap, and also for all $u\ge p$ at the one possible $d\ge J$.
+
+\subhead{A bound for a single charge per prefix.}
+After Section 10 it remains to consider $|u-p|<e/8$, with $p-u<(A+1)/\delta$ whenever $u<p$. For any such path $P$ satisfying (11) and $R_i<p$, define the integer
+\[
+ L=\max\{v:u\le v\le \min(q-1,j-1),\ Y_v(T)=1\},
+ \qquad D=L-u.
+\]
+This depends only on $u,T$ and the fixed right cut, while $R_i<p$ uses the zero indices of $P$. Since $y\le\min(q-1,j-1)$, (11) gives $L\ge y$, so $D\ge e/16$ for large $e$. In particular $L\ge p$ and $Y_p(T)=1$ if $u<p$.
+
+Here and below, a cost bounded at each fixed oriented prefix by a constant times $K a_u\eta_d$ is integrated against the size-$u$ bridge law. Such a cost can be paid once per prefix, or with any nonnegative factors whose sum over $d$ at that prefix is bounded. For $u\ge p$ sum the unrestricted prefix probabilities as in (13), since $\eta_d\le1$ and both $\Proj_u$ and $R_i<p$ hold. For $u<p$ and $A\ge1$, summing $a_u$ over the possible indices gives $O_\delta(A/\sqrt p)$ by summing inverse square roots. Apply (8) with the largest relevant $\eta_d$ to pay $O_\delta(E^*)$ in total.
+
+If $u<p$ and $A=0$, only $O_\delta(1)$ indices occur, and $a_u\lesssim_\delta a_p$. In a size-$p$ bridge, impose a zero at $p-1$ and a negative final sign. With probability at least $1/2$ the earlier bridge has nonnegative height at $2u$ and then the prefix dominates a size-$u$ bridge. Since the other orientation contains $p$, this gives $\Prb_u(Y_p(W_u)=1)\le8 b_p$. Use $K a_p b_p\lesssim Q^*$ by (7) and (9).
+
+In particular (10) and $P_d^* L_e\lesssim K\eta_d$ now pay the remaining case $d\ge J$ in one charge. For all other indices $e=d$.
+\page{12}{Extending a prefix into a free walk}
+Fix a remaining oriented path $P$ through $u$ and take $d<J$. If $D<4d$, we have $d/16\le D<4d$, so only a bounded number of such $d$ occur and (10) permits the single-charge bound of Section 11. Assume henceforth that $D\ge4d$. Then $b_d:=p+\lfloor d/2\rfloor<r$ and $L>n_d$. Terms with $r>L$ are in the extended tail of Section 9. Their total cost at this prefix is at most
+\[
+  C P_d^* a_u\sum_{r>L}r^{-3/2}
+        \lesssim K\eta_d a_u\sqrt{d/D},
+\]
+using (7). This is summable at fixed $D$ and is again paid by Section 11.
+
+\subhead{Using the forced run just once.}
+Suppose $r\le L$. In the orientation opposite to $T$, acceptance in $\Proj_r^\#$ requires
+\[
+ Y_L\big(([u]\setminus T)\cup [u+1,r]\cup X_{r+1:L}\big)=1,      \tag{14}
+\]
+where $X_{r+1:L}$ uses the independent free signs. This is a necessary condition since we have forced the entire interval through $r$ and everything after $L$ positive. The test in (14) depends on no further part of the source prefix.
+
+Start a new free walk at $u$ from zero, with positive positions $B$ through $L$. Let $\mathcal H$ denote the event
+\[
+  Y_L\big(([u]\setminus T)\cup B\big)=1,\qquad
+  \text{no zero with index in }(u,b_d],\qquad
+  u<b_d<r .
+\]
+The chance of (14) is at most $C\sqrt{r-u+1}\,\free(\mathcal H)$. Indeed the new walk stays strictly positive for the next $2(r-u)$ steps with probability $a_{r-u}/2$. From that height it dominates the independent signs starting at zero after $r$ by using the same increments. Also $r\ge b_d$.
+
+For $r\le n_d$ sum (10) and use $r-u\le3d$. For $n_d<r\le L$, (10) and $r>n_d$ give $\sum r^{-3/2}\sqrt{r-u+1}\lesssim1+\log(D/d)$, since $L=u+D$, $u<p+d/8$ and $n_d\ge p+d-1$. Thus the total cost at this prefix is at most
+\begin{equation}
+      C K\eta_d a_u\sqrt d\,(1+\log(D/d))\,\free(\mathcal H).     \tag{15}
+\end{equation}
+The tail estimate uses $P_d^*\lesssim K\eta_d\sqrt d$. The first part uses $P_d^* L_d\lesssim K\eta_d$.
+\page{13}{The last zero identifies the extension point}
+Independently choose $\xi$ uniformly from $[u+\lceil D/2\rceil,L]$ and let $v$ be the last zero through $\xi$ in the new free walk started at $u$. For any $v\in[u,L]$ the unconditioned weight of this zero, averaged over $\xi$, is
+\[
+        a_{v-u}\E_\xi[\ind_{\{\xi\ge v\}}a_{\xi-v}]
+                    \lesssim a_{v-u}/\sqrt D .
+\]
+Here $\sum_{k=0}^D a_k\lesssim\sqrt D$. Given this zero the part through $v$ is a fresh bridge of size $v-u$. On $\mathcal H$ we have $v=u$ or $v>b_d$. In the latter case this bridge has no zero in $(u,b_d]$.
+
+For $v=u$, use the unrestricted weight above in (15). The result is a single charge as in Section 11 multiplied by
+\[
+                    \rho(d,D)=\sqrt{d/D}\,(1+\log(D/d)).
+\]
+At fixed $u,T$ the number $D$ is fixed, and these factors sum to an absolute constant over the powers $d\le D/4$. This follows from $\rho(d,D)\lesssim(d/D)^{1/4}$.
+
+\subhead{Reassembling the two bridges for $v>b_d$.}
+Join the prefix path $P$ with signs $T$ to the reflection of the size-$(v-u)$ bridge just obtained. The resulting size-$v$ path has $R_i<p$ and $U_{b_d}=u$. Its first orientation passes $Y_v$ because $Y_L(T)=1$ and $v\le L$. Its opposite orientation passes by the first condition in $\mathcal H$, after making all positions beyond $v$ positive. Thus $\Proj_v$ holds.
+
+More explicitly, write $\mathcal J_{d,u,v}(P)$ for the condition that the joined path has $R_i<p$, $U_{b_d}=u$ and $\Proj_v$. Discard every other constraint in $\mathcal H$ after recording these consequences. For fixed $P$ the part of (15) with this $v$ is bounded by
+\[
+ C K\eta_d\,\rho(d,D)\,a_u a_{v-u}
+                       \Prb_{v-u}\big(\mathcal J_{d,u,v}(P)\big).
+\]
+No conditioning on $\mathcal H$ is needed in the bridge law on the right.
+
+Integrating against the prefix law, the factor $a_u a_{v-u}$ times the two bridge laws is precisely $a_v$ times the size-$v$ bridge law restricted to a zero at $u$. Reflection of the second bridge preserves its law. For fixed $d$ each resulting path determines $u$ uniquely as $U_{b_d}$, so summation over $u$ introduces no multiplicity. Although $D$ now depends on $d$ through $u$, we have $v-p>d/2$ and $D\ge v-u\ge (v-p)-d/8\ge 3(v-p)/4$. Consequently $\rho(d,D)\lesssim(d/(v-p))^{1/4}$, whose sum over $d<2(v-p)$ is bounded.
+
+The total cost in (15) for $v>b_d$ is therefore at most a constant times
+\[
+       K\sum_{v=p}^{\min(q-1,j-1)}a_v\Prb_v(R_i<p,\Proj_v)
+                         \lesssim Q^*
+\]
+by (7). This finishes (6).\Proof
+\page{14}{Using the estimates}
+For a choice of $t$ attaining each $C_d^\#$ in Section 5, we have $\mu_d(\Proj_r^\#)=C_d^\#$. Let $\DD_0$ consist of those $d<J$ with $T_d>T_{2d}$, and one maximizing index at or beyond $J$ if such indices exist. For $d<J$ in this list we necessarily have $T_d=C_d^\#$. At and beyond $J$ the factors $P_d^*$ coincide. Hence
+\[
+ \sum_{d\in\DD}(T_d-T_{2d})P_d^*
+     \le\sum_{d\in\DD_0} P_d^* C_d^\#
+     \lesssim Q^*+E^*+
+        \sum_{d\in\DD_0}P_d^*\,\mu_d(\Proj_r^\#,R_i\ge p).
+\]
+The final sum is separate. For this sum the continuation may be enlarged to an all-positive suffix since $\Proj_r^\#\subseteq\Proj_r$. Section 9 bounds the distribution of the last zero for $t\ge p/2$. When $t<p/2$, $u<t<p$ and $R_i\ge p$ imply $R_i>y$, because $u$ is the last zero through $y$.
+
+\subhead{Why the free continuation matters.}
+The implication (14) retains actual random signs after $r$ through $L$. It permits one factor $\sqrt{r-u+1}$ for the entire forced interval, even when $L$ is much larger than $r$. The subsequent last-zero average gives a compensating factor $1/\sqrt D$. If the continuation had already been set to all positive signs, (14) would only test an all-positive extension, and this argument would no longer give the summable factor $\rho(d,D)$.
+
+\subhead{Companion references.}
+We use four research notes on signs and cuts.
+\begin{description}\setlength{\itemsep}{4pt}
+ \item[{[L]}] \emph{Localizing the defect of an intersecting sign rule}. Sections 3 and 6 give the convolution, the first-zero identities and uniform occupation.
+ \item[{[A]}] \emph{Both shadow directions near the middle-layer maximum}. Sections 5--7 give the initial projection estimate and the averaged law of the last zero.
+ \item[{[E]}] \emph{An earlier position under simultaneous cuts}. Sections 2 and 4--6 give the earlier position, the conditional estimates and the localized interval comparison.
+ \item[{[S]}] \emph{Summing short intervals of cut boundaries}. Section 3 gives the normalization for $P_d^*$.
+\end{description}
+
+\subhead{Checks.}
+The companion program \texttt{check\_continuation.py} checks $81\,750$ sparse-bridge atoms, $845$ cuts, $2\,629$ free extensions and $49\,206$ bridge reassemblies using integers and rational numbers. It also tests the grouping procedure and summed comparisons on a family of explicit rules. The estimates in arbitrary rank are proved in the text. This research draft has not been externally peer reviewed.
+\end{document}
